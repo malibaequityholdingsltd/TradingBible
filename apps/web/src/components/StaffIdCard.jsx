@@ -18,7 +18,7 @@ import { staffProfileSlug } from '@/lib/staffSlug';
 export const CARD_W = 648; // 2× CR80 @ 96dpi
 export const CARD_H = 408;
 
-const INK = '#f4f1e6';
+const INK = '#f5f5f7';
 const MUTED = '#cfc3a1';
 const GOLD = '#c9a227';
 const GOLD_LIGHT = '#f0df9a';
@@ -327,7 +327,7 @@ function Front({ staff, bioUrl }) {
           <LogoMark size={58} />
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontFamily: DISPLAY, fontSize: 24, fontWeight: 800, letterSpacing: 0.2, lineHeight: 1, whiteSpace: 'nowrap' }}>
-              <span style={{ color: '#f4f1e6', WebkitTextStroke: '0.4px #f4f1e6' }}>TRADING</span>
+              <span style={{ color: '#f5f5f7', WebkitTextStroke: '0.4px #f5f5f7' }}>TRADING</span>
               <span style={{ color: WORD_GOLD, WebkitTextStroke: `0.4px ${WORD_GOLD}` }}>BIBLE</span>
             </div>
             <div style={{ fontFamily: DISPLAY, fontSize: 9.5, fontWeight: 700, color: GOLD_LIGHT, letterSpacing: 0.6, marginTop: 4, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
@@ -419,7 +419,7 @@ function Front({ staff, bioUrl }) {
 
       {/* signature */}
       <div style={{ position: 'absolute', left: 14, top: 348, width: 156 }}>
-        <div style={{ fontFamily: SCRIPT, fontSize: 17, lineHeight: 1, color: '#f4f1e6', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontFamily: SCRIPT, fontSize: 17, lineHeight: 1, color: '#f5f5f7', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {staff?.name || 'Team Member'}
         </div>
         <div style={{ height: 1, background: 'rgba(212,175,55,0.5)', marginTop: 7 }} />
@@ -541,7 +541,7 @@ function Back({ staff, bioUrl }) {
 
       {/* signature */}
       <div style={{ position: 'absolute', left: 406, top: 258, width: 182, textAlign: 'center' }}>
-        <div style={{ fontFamily: SCRIPT, fontSize: 18, lineHeight: 1, color: '#f4f1e6', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontFamily: SCRIPT, fontSize: 18, lineHeight: 1, color: '#f5f5f7', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {staff?.name || 'Team Member'}
         </div>
         <div style={{ height: 1, background: 'rgba(212,175,55,0.5)', marginTop: 7 }} />

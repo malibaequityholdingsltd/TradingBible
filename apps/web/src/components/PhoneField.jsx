@@ -111,7 +111,7 @@ export default function PhoneField({
         onChange={(e) => pickCode(e.target.value)}
         aria-label="Country code"
         disabled={disabled}
-        className={`w-[7.5rem] shrink-0 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2.5 font-mono text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50 ${selectClassName}`}
+        className={`w-[7.5rem] shrink-0 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2.5 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50 ${selectClassName}`}
       >
         {options.map(([c, label]) => <option key={c} value={c} className="bg-[#0f0f14]">{label}</option>)}
       </select>
@@ -124,7 +124,7 @@ export default function PhoneField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         disabled={disabled}
-        className={`min-w-0 flex-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 ${inputClassName}`}
+        className={`min-w-0 flex-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 ${inputClassName}`}
       />
     </div>
   );

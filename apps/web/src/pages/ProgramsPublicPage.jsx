@@ -175,7 +175,7 @@ function ProgramExplorer({ products, loading }) {
             </button>
           ))}
         </div>
-        <div className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">
+        <div className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">
           {loading ? 'Loading live catalog…' : products.length ? `${products.length} live products` : 'Catalog unavailable · showing formats'}
         </div>
       </div>
@@ -197,7 +197,7 @@ function ProgramExplorer({ products, loading }) {
         </AnimatePresence>
       </motion.div>
       {!filtered.length && (
-        <div className="rounded-xl border border-dashed border-[#d4af37]/25 p-6 text-center text-sm text-[#8a8577]">
+        <div className="rounded-xl border border-dashed border-[#d4af37]/25 p-6 text-center text-sm text-[#8e8e93]">
           No live products in this format right now. The in-app catalog is the source of truth.
         </div>
       )}
@@ -218,13 +218,13 @@ function ModeSummary({ products }) {
               <span className="pm-program-card__format">{MODE_LABEL[mode]}</span>
               <span className="font-mono text-[9px] text-[#6f6a5d]">{rows.length ? `${rows.length} live` : 'Format'}</span>
             </div>
-            <h3 className="mt-3 text-base font-bold text-[#f0ecdd]">
+            <h3 className="mt-3 text-base font-bold text-[#f5f5f7]">
               {mode === 'futures' ? 'Dollar targets. Contract limits.' : mode === 'one-step' ? 'Shorter path. Tighter rails.' : 'Two stages. One standard.'}
             </h3>
             <dl className="mt-3 space-y-1.5 text-[11px]">
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8a8577]">Sizes</dt><dd className="font-semibold text-[#e2ddcf]">{sizes.length ? `${money(Math.min(...sizes))} – ${money(Math.max(...sizes))}` : 'Shown in app'}</dd></div>
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8a8577]">Max split</dt><dd className="font-semibold text-[#e2ddcf]">{splits.length ? `Up to ${Math.max(...splits)}%` : 'Up to 90%'}</dd></div>
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8a8577]">Live seats</dt><dd className="font-semibold text-[#e2ddcf]">One per balance</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Sizes</dt><dd className="font-semibold text-[#e2ddcf]">{sizes.length ? `${money(Math.min(...sizes))} – ${money(Math.max(...sizes))}` : 'Shown in app'}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Max split</dt><dd className="font-semibold text-[#e2ddcf]">{splits.length ? `Up to ${Math.max(...splits)}%` : 'Up to 90%'}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Live seats</dt><dd className="font-semibold text-[#e2ddcf]">One per balance</dd></div>
             </dl>
             <Link to="/app/challenges" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">Read live terms <ArrowRight className="h-3 w-3" /></Link>
           </Card>
@@ -288,7 +288,7 @@ export default function ProgramsPublicPage() {
                   <GoldButton to="/app/challenges" className="justify-center px-6 py-3.5">
                     See live programs <ArrowRight className="h-4 w-4" />
                   </GoldButton>
-                  <GhostButton href="#rails" className="justify-center border px-6 py-3.5 text-[#e9e7df]">
+                  <GhostButton href="#rails" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">
                     Read the rails
                   </GhostButton>
                 </div>
@@ -321,7 +321,7 @@ export default function ProgramsPublicPage() {
                     <div className="pm-arena__row"><span>Live seat rule</span><b>One per balance</b></div>
                     <div className="pm-arena__row"><span>Payouts</span><b>TBC credit wallet</b></div>
                   </div>
-                  <div className="mt-3 flex items-center gap-2 text-[9px] leading-relaxed text-[#8a8577]">
+                  <div className="mt-3 flex items-center gap-2 text-[9px] leading-relaxed text-[#8e8e93]">
                     <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#ff9b54]" />
                     A pass is not guaranteed. Evaluation fees, rails and payout terms apply.
                   </div>
@@ -380,12 +380,12 @@ export default function ProgramsPublicPage() {
                   <h2 className="mt-3 max-w-md text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[2.7rem]">
                     The rules are the product.
                   </h2>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8a8577]">
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8e8e93]">
                     A funded evaluation should be readable before it is buyable. These are the four things that matter — no hidden daily reset, no invented payout screenshot.
                   </p>
                   <div className="mt-5">
                     <PublicNotice>
-                      <span className="font-semibold text-[#e9e7df]">One live seat per balance.</span>{' '}
+                      <span className="font-semibold text-[#f5f5f7]">One live seat per balance.</span>{' '}
                       You can hold different balances at once, but never two live attempts of the same size. Rebuy opens if an attempt breaches or pays.
                     </PublicNotice>
                   </div>
@@ -419,8 +419,8 @@ export default function ProgramsPublicPage() {
                     <div key={title} className="flex gap-2.5 rounded-xl border border-[#d4af37]/12 bg-[#d4af37]/[0.035] p-3.5">
                       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#ff9b54]" />
                       <div>
-                        <div className="text-xs font-bold text-[#f0ecdd]">{title}</div>
-                        <div className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{body}</div>
+                        <div className="text-xs font-bold text-[#f5f5f7]">{title}</div>
+                        <div className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{body}</div>
                       </div>
                     </div>
                   ))}
@@ -452,7 +452,7 @@ export default function ProgramsPublicPage() {
                 <h2 className="mt-3 max-w-2xl text-balance text-[1.8rem] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[2.5rem]">
                   Capital is earned. <span className="tb-gold-text">The record is the proof.</span>
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
                   The evaluation tests execution, not storytelling. The same journal, risk tools and review that run inside TradingBible are the record behind every attempt.
                 </p>
               </Reveal>
@@ -467,7 +467,7 @@ export default function ProgramsPublicPage() {
                     <Card className="h-full rounded-xl p-4">
                       <Icon className="h-4 w-4 text-[#ff9b54]" />
                       <div className="mt-2 font-mono text-lg font-bold text-[#e8c95a]">{title}</div>
-                      <div className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{body}</div>
+                      <div className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{body}</div>
                     </Card>
                   </StaggerItem>
                 ))}

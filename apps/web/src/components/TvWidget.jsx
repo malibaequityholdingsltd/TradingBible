@@ -6,7 +6,7 @@ import { measureShellBounds, watchShellBounds } from '@/lib/navClearance';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useI18n, localizeAd } from '@/lib/i18n';
 import { useAuth } from '@/hooks/useAuth';
-import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { hardenEmbed, useLiveChannels, ytVideoEmbed, swapEmbedHost, youtubeEmbedUrl, localizeChannelHours } from '@/lib/liveChannels';
 import { useLiveStatus } from '@/lib/useLiveStatus';
 import { useLockBody } from '@/hooks/useLockBody';
@@ -799,7 +799,7 @@ export default function TvWidget() {
       { id: 'live247', label: 'On air 24/7', dot: 'bg-emerald-400', items: withIdx.filter(({ c }) => c.roundTheClock && c.desk !== 'Music' && liveOf(c) !== true && liveOf(c) !== false) },
       { id: 'music', label: 'Music', dot: 'bg-violet-400', items: withIdx.filter(({ c }) => c.desk === 'Music' && liveOf(c) !== true && liveOf(c) !== false) },
       { id: 'scheduled', label: 'Scheduled live shows', dot: 'bg-[#d4af37]', items: withIdx.filter(({ c }) => !c.roundTheClock && c.desk !== 'Music' && liveOf(c) !== true && liveOf(c) !== false) },
-      { id: 'offair', label: 'Currently off-air', dot: 'bg-[#6a665a]', items: withIdx.filter(({ c }) => liveOf(c) === false) },
+      { id: 'offair', label: 'Currently off-air', dot: 'bg-[#6e6e73]', items: withIdx.filter(({ c }) => liveOf(c) === false) },
     ]
       .filter((s) => s.items.length)
       .map((s) => (s.id === 'live' ? s : { ...s, label: `${s.label} · ${s.items.length}` }));
@@ -889,7 +889,11 @@ export default function TvWidget() {
               <span className="relative shrink-0">
                 <img src={TRADINGBIBLE_LOGO} alt="TradingBible" draggable={false} className="h-10 w-10 select-none rounded-2xl border border-[#d4af37]/40 bg-[#0c0c11] object-contain p-0.5" onError={e => { e.currentTarget.style.display = 'none'; }} />
               </span>
-              <span className="gold-text font-display truncate text-base">{settings.headerText || 'TradingBible TV'}</span>
+              <span className="font-display truncate text-base text-[#f5f5f7]">
+                {settings.headerText && settings.headerText !== 'TradingBible TV'
+                  ? settings.headerText
+                  : <><BrandName name="TradingBible" /> TV</>}
+              </span>
             </div>
             <div className="flex w-14 shrink-0 items-center justify-end">
               <button onClick={closePanel} aria-label={t('tv.closeTv')} className={`${iconBtn} shrink-0`}>
@@ -907,7 +911,7 @@ export default function TvWidget() {
                 <button key={id} onClick={() => switchTab(id)} aria-pressed={isActive}
                   className={`flex min-h-[30px] flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold transition-colors ${isActive
                     ? 'bg-[#d4af37]/12 text-[#d4af37] shadow-[inset_0_0_0_1px_rgba(212,175,55,0.25)]'
-                    : 'text-[#8a8577] hover:bg-white/5 hover:text-[#f0ecdd]'}`}>
+                    : 'text-[#8e8e93] hover:bg-white/5 hover:text-[#f5f5f7]'}`}>
                   <Icon className="h-3 w-3" />
                   {label}
                 </button>
@@ -921,7 +925,7 @@ export default function TvWidget() {
               <ErrorBoundary
                 fallback={
                   <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
-                    <p className="text-xs font-semibold text-[#f0ecdd]">This player hit a snag</p>
+                    <p className="text-xs font-semibold text-[#f5f5f7]">This player hit a snag</p>
                     <button onClick={() => { setView('channels'); }} className="min-h-[40px] rounded-xl border border-[#d4af37]/30 px-5 text-xs font-bold text-[#d4af37]">
                       Back to channels
                     </button>
@@ -961,10 +965,10 @@ export default function TvWidget() {
                     />
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#07070a] p-4 text-center">
-                      <Radio className="h-6 w-6 text-[#6a665a]" />
-                      <p className="text-xs font-semibold text-[#f0ecdd]">This desk is off-air right now</p>
-                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8a8577]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
-                      <a href={ordered[playing]?.url} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8a8577] hover:text-[#d4af37] hover:underline">
+                      <Radio className="h-6 w-6 text-[#6e6e73]" />
+                      <p className="text-xs font-semibold text-[#f5f5f7]">This desk is off-air right now</p>
+                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8e8e93]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
+                      <a href={ordered[playing]?.url} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8e8e93] hover:text-[#d4af37] hover:underline">
                         Open on YouTube instead
                       </a>
                     </div>
@@ -972,14 +976,14 @@ export default function TvWidget() {
                   {/* Network wall slate: this browser can't reach YouTube. */}
                   {isYoutube && ytBlocked && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#07070a] p-4 text-center">
-                      <WifiOff className="h-6 w-6 text-[#6a665a]" />
-                      <p className="text-xs font-semibold text-[#f0ecdd]">Can't reach YouTube</p>
-                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8a8577]">Your network is blocking youtube.com — check connection, VPN, ad-blocker or region restrictions, then re-open the channel.</p>
-                      <p className="text-[10px] uppercase tracking-wider text-[#6a665a]">Retrying automatically…</p>
+                      <WifiOff className="h-6 w-6 text-[#6e6e73]" />
+                      <p className="text-xs font-semibold text-[#f5f5f7]">Can't reach YouTube</p>
+                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8e8e93]">Your network is blocking youtube.com — check connection, VPN, ad-blocker or region restrictions, then re-open the channel.</p>
+                      <p className="text-[10px] uppercase tracking-wider text-[#6e6e73]">Retrying automatically…</p>
                       <button onClick={() => { attemptsRef.current.clear(); setUseEndpoint(false); setAltHost(false); setYtBlocked(false); setYtError(false); setFrameLoaded(false); setYtRetry((n) => n + 1); }} className="mt-1 min-h-[40px] rounded-xl border border-[#d4af37]/30 px-5 text-xs font-bold text-[#d4af37] transition hover:bg-[#d4af37]/10">
                         Try again
                       </button>
-                      <a href={ordered[playing]?.url} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8a8577] hover:text-[#d4af37] hover:underline">
+                      <a href={ordered[playing]?.url} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8e8e93] hover:text-[#d4af37] hover:underline">
                         Open on YouTube instead
                       </a>
                     </div>
@@ -987,9 +991,9 @@ export default function TvWidget() {
                   {/* Off-air slate: this desk isn't broadcasting right now. */}
                   {isYoutube && ytError && !ytStarted && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#07070a] p-4 text-center">
-                      <Radio className="h-6 w-6 text-[#6a665a]" />
-                      <p className="text-xs font-semibold text-[#f0ecdd]">This desk is off-air right now</p>
-                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8a8577]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
+                      <Radio className="h-6 w-6 text-[#6e6e73]" />
+                      <p className="text-xs font-semibold text-[#f5f5f7]">This desk is off-air right now</p>
+                      <p className="max-w-[240px] text-[11px] leading-relaxed text-[#8e8e93]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
                       <div className="mt-1 flex items-center gap-2">
                         <button onClick={() => { attemptsRef.current.clear(); setUseEndpoint(false); setAltHost(false); setYtError(false); setFrameLoaded(false); setYtRetry((n) => n + 1); }} className="min-h-[40px] rounded-xl border border-[#d4af37]/30 px-5 text-xs font-bold text-[#d4af37] transition hover:bg-[#d4af37]/10">
                           Try again
@@ -998,8 +1002,8 @@ export default function TvWidget() {
                           All channels
                         </button>
                       </div>
-                      <p className="max-w-[240px] text-[10px] leading-relaxed text-[#6a665a]">Tip: tap the bell in the guide — we&apos;ll ping you the moment a desk goes live.</p>
-                      <p className="text-[10px] uppercase tracking-wider text-[#6a665a]">Retrying automatically…</p>
+                      <p className="max-w-[240px] text-[10px] leading-relaxed text-[#6e6e73]">Tip: tap the bell in the guide — we&apos;ll ping you the moment a desk goes live.</p>
+                      <p className="text-[10px] uppercase tracking-wider text-[#6e6e73]">Retrying automatically…</p>
                     </div>
                   )}
                   {/* No-touch shield — always on from the first frame: no tap
@@ -1016,7 +1020,7 @@ export default function TvWidget() {
                   </div>
                   {/* Floating transport — auto-hides when idle, returns on activity */}
                   <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-2.5 pt-8 transition-all duration-500 ${ctlsHidden ? 'translate-y-3 opacity-0 [&_button]:pointer-events-none' : 'translate-y-0 opacity-100'}`}>
-                    <button onClick={() => zapChannel(-1)} className="pointer-events-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/60 text-[#e9e7df] backdrop-blur-md transition hover:text-[#d4af37]" aria-label="Previous channel" title="Previous channel">
+                    <button onClick={() => zapChannel(-1)} className="pointer-events-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/60 text-[#f5f5f7] backdrop-blur-md transition hover:text-[#d4af37]" aria-label="Previous channel" title="Previous channel">
                       <ChevronLeft className="h-4 w-4" />
                     </button>
                     {isYoutube && ytApi && !onTvPage && (
@@ -1025,7 +1029,7 @@ export default function TvWidget() {
                         {ytMuted ? 'Tap for sound' : 'Tap to play'}
                       </button>
                     )}
-                    <button onClick={() => zapChannel(1)} className="pointer-events-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/60 text-[#e9e7df] backdrop-blur-md transition hover:text-[#d4af37]" aria-label="Next channel" title="Next channel">
+                    <button onClick={() => zapChannel(1)} className="pointer-events-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/60 text-[#f5f5f7] backdrop-blur-md transition hover:text-[#d4af37]" aria-label="Next channel" title="Next channel">
                       <ChevronRight className="h-4 w-4" />
                     </button>
                     <button onClick={() => { const id = ordered[playing]?.id; setOpen(false); nav(id ? `/tv?channel=${encodeURIComponent(id)}` : '/tv'); }} className="pointer-events-auto flex shrink-0 items-center gap-1 rounded-full border border-[#d4af37]/40 bg-black/60 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[#d4af37] backdrop-blur-md transition hover:bg-[#d4af37]/15" aria-label="Open full TV page" title="Open full TV page">
@@ -1044,15 +1048,15 @@ export default function TvWidget() {
                 <div className="border-b border-[#d4af37]/10 px-2 pb-2 pt-2">
                   <div className="flex items-center gap-1.5">
                     <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-[#d4af37]/15 bg-white/[0.03] px-2 py-1.5">
-                      <Search className="h-3.5 w-3.5 shrink-0 text-[#6a665a]" />
+                      <Search className="h-3.5 w-3.5 shrink-0 text-[#6e6e73]" />
                       <input
                         value={guideQuery}
                         onChange={(e) => setGuideQuery(e.target.value)}
                         placeholder="Search desks…"
-                        className="min-w-0 flex-1 bg-transparent text-xs text-[#f0ecdd] placeholder:text-[#6a665a] focus:outline-none"
+                        className="min-w-0 flex-1 bg-transparent text-xs text-[#f5f5f7] placeholder:text-[#6e6e73] focus:outline-none"
                       />
                       {guideQuery && (
-                        <button onClick={() => setGuideQuery('')} aria-label="Clear search" className="text-[#6a665a] hover:text-[#f0ecdd]">
+                        <button onClick={() => setGuideQuery('')} aria-label="Clear search" className="text-[#6e6e73] hover:text-[#f5f5f7]">
                           <X className="h-3.5 w-3.5" />
                         </button>
                       )}
@@ -1062,21 +1066,21 @@ export default function TvWidget() {
                     </button>
                   </div>
                   {bell && (
-                    <p className="mt-1 px-1 text-[10px] leading-snug text-[#8a8577]">Alerts on — a toast (and a system ping, if allowed) the moment a desk goes live.</p>
+                    <p className="mt-1 px-1 text-[10px] leading-snug text-[#8e8e93]">Alerts on — a toast (and a system ping, if allowed) the moment a desk goes live.</p>
                   )}
                 </div>
                 <div className="no-scrollbar scroll-contain flex-1 space-y-3 overflow-y-auto p-2">
                   {guide.length === 0 && (
                     <div className="px-1 py-6 text-center">
-                      <p className="text-xs text-[#8a8577]">{guideQuery ? `No desks match “${guideQuery}”.` : 'No desks to show.'}</p>
+                      <p className="text-xs text-[#8e8e93]">{guideQuery ? `No desks match “${guideQuery}”.` : 'No desks to show.'}</p>
                       {!guideQuery && (
-                        <p className="mt-1 text-[11px] text-[#6a665a]">Turn on the bell above — we&apos;ll ping you the moment one starts.</p>
+                        <p className="mt-1 text-[11px] text-[#6e6e73]">Turn on the bell above — we&apos;ll ping you the moment one starts.</p>
                       )}
                     </div>
                   )}
                   {guide.map((section) => (
                     <div key={section.id}>
-                      <p className="flex items-center gap-1.5 px-1 pb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a8577]">
+                      <p className="flex items-center gap-1.5 px-1 pb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8e8e93]">
                         <span className={`h-1.5 w-1.5 rounded-full ${section.dot} ${section.id === 'live' ? 'animate-pulse' : ''}`} />
                         {section.label}
                       </p>
@@ -1098,17 +1102,17 @@ export default function TvWidget() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-1.5">
-                          <span className="block truncate text-[13px] font-semibold text-[#f0ecdd]">{c.title}</span>
+                          <span className="block truncate text-[13px] font-semibold text-[#f5f5f7]">{c.title}</span>
                           {st === true && <span className="shrink-0 rounded-full bg-[#e50914] px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-white">Live</span>}
-                          {st === false && <span className="shrink-0 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#8a8577]">Off-air</span>}
+                          {st === false && <span className="shrink-0 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#8e8e93]">Off-air</span>}
                           {watching && <span className="shrink-0 rounded-full bg-[#d4af37]/20 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#d4af37]">Watching</span>}
                           {c.isNew && <span className="shrink-0 rounded-full bg-[#d4af37] px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#0a0a0f]">New</span>}
                           {c.roundTheClock && st !== true && <span className="shrink-0 rounded-full bg-emerald-400/15 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-emerald-400">24/7</span>}
                           {locked && <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#d4af37]"><Crown className="h-2.5 w-2.5" />{c.plan}</span>}
                         </span>
-                        <span className="block truncate text-[11px] text-[#8a8577]" title={rowTitle || undefined}>{locked ? `${c.desk} · tap to upgrade` : rowTitle || (st === false ? `${c.desk} · tap to retry` : `${c.desk} · tap to watch`)}</span>
+                        <span className="block truncate text-[11px] text-[#8e8e93]" title={rowTitle || undefined}>{locked ? `${c.desk} · tap to upgrade` : rowTitle || (st === false ? `${c.desk} · tap to retry` : `${c.desk} · tap to watch`)}</span>
                         {!c.roundTheClock && c.hours && st !== true && (
-                          <span className="mt-0.5 flex items-center gap-1 text-[10px] text-[#6a665a]"><Clock className="h-2.5 w-2.5 shrink-0" /> Typically live: {localizeChannelHours(c)}</span>
+                          <span className="mt-0.5 flex items-center gap-1 text-[10px] text-[#6e6e73]"><Clock className="h-2.5 w-2.5 shrink-0" /> Typically live: {localizeChannelHours(c)}</span>
                         )}
                       </span>
                       <Play className="h-3.5 w-3.5 shrink-0 text-[#d4af37] transition group-hover:scale-110" />
@@ -1125,8 +1129,8 @@ export default function TvWidget() {
             {view === 'ads' && (
               !ad ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
-                  <MonitorPlay className="h-9 w-9 text-[#6a665a]" />
-                  <p className="text-sm text-[#8a8577]">{t('tv.noLive')}</p>
+                  <MonitorPlay className="h-9 w-9 text-[#6e6e73]" />
+                  <p className="text-sm text-[#8e8e93]">{t('tv.noLive')}</p>
                 </div>
               ) : (
                 <div key={ad.id} className="absolute inset-0">
@@ -1148,10 +1152,10 @@ export default function TvWidget() {
                     {ad.logoUrl && (
                       <img src={ad.logoUrl} alt="" className="h-9 w-9 rounded-lg bg-white/95 object-contain p-1 ring-1 ring-[#d4af37]/40" onError={e => { e.currentTarget.style.display = 'none'; }} />
                     )}
-                    <h2 className="text-lg font-bold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ color: ad.accent || '#f0ecdd' }}>
+                    <h2 className="text-lg font-bold leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ color: ad.accent || '#f5f5f7' }}>
                       {lad.title}
                     </h2>
-                    {lad.headline && <p className="line-clamp-2 text-xs leading-snug text-[#e9e7df] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">{lad.headline}</p>}
+                    {lad.headline && <p className="line-clamp-2 text-xs leading-snug text-[#f5f5f7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">{lad.headline}</p>}
                     {ad.linkUrl && (
                       <button
                         onClick={openAd}
@@ -1180,7 +1184,7 @@ export default function TvWidget() {
                 <button onClick={() => { setView('ads'); guardScroll(); }} className={iconBtn} aria-label="Back to broadcasts">
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="min-w-0 flex-1 truncate text-center text-[10px] uppercase tracking-wider text-[#8a8577]">
+                <span className="min-w-0 flex-1 truncate text-center text-[10px] uppercase tracking-wider text-[#8e8e93]">
                   Live channels
                 </span>
                 <button onClick={() => watchChannel(channelIndex)} className={iconBtn} aria-label="Resume watching" title="Resume watching">
@@ -1240,11 +1244,11 @@ export default function TvWidget() {
                 <Radio className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#f0ecdd]">
+                <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#f5f5f7]">
                   <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#e50914]" />
                   <span className="truncate">{toast.liveTitle || `${toast.title} is live`}</span>
                 </span>
-                <span className="block truncate text-[11px] text-[#8a8577]">{toast.liveTitle ? `${toast.title} · tap to watch now` : 'Tap to watch now on TradingBible TV'}</span>
+                <span className="block truncate text-[11px] text-[#8e8e93]">{toast.liveTitle ? `${toast.title} · tap to watch now` : 'Tap to watch now on TradingBible TV'}</span>
               </span>
               <Play className="h-4 w-4 shrink-0 text-[#d4af37]" />
             </button>

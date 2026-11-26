@@ -376,7 +376,7 @@ export const TBC_STATUS_TONES = {
   'phase-one': { label: 'Phase 1', className: 'border-[#d4af37]/30 bg-[#d4af37]/10 text-[#d4af37]' },
   gated: { label: 'Gated', className: 'border-amber-400/25 bg-amber-400/10 text-amber-400' },
   planned: { label: 'Planned', className: 'border-sky-400/25 bg-sky-400/10 text-sky-400' },
-  future: { label: 'Future', className: 'border-white/10 bg-white/5 text-[#8a8577]' },
+  future: { label: 'Future', className: 'border-white/10 bg-white/5 text-[#8e8e93]' },
   'in-progress': { label: 'In progress', className: 'border-[#d4af37]/30 bg-[#d4af37]/10 text-[#d4af37]' },
   available: { label: 'Available', className: 'border-emerald-400/25 bg-emerald-400/10 text-emerald-400' },
   'support-only': { label: 'Support open', className: 'border-emerald-400/25 bg-emerald-400/10 text-emerald-400' },

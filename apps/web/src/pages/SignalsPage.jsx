@@ -38,7 +38,7 @@ function SignalCard({ symbol, timeframe, onResult, onSave }) {
   }, [symbol, sig, status, candles.length, onResult]);
 
   if (status === 'loading' && !candles.length) {
-    return <Card className="flex h-40 items-center justify-center text-xs text-[#8a8577]"><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {symbol}</Card>;
+    return <Card className="flex h-40 items-center justify-center text-xs text-[#8e8e93]"><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {symbol}</Card>;
   }
   if (!sig) return null;
   const meta = SIGNAL_META[sig.signalType];
@@ -47,24 +47,24 @@ function SignalCard({ symbol, timeframe, onResult, onSave }) {
   return (
     <Card hover style={{ boxShadow: `inset 0 0 0 1px ${meta.color}22` }}>
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0"><div className="font-mono text-sm font-semibold text-[#f0ecdd]">{symbol}</div><div className="truncate text-[10px] text-[#8a8577]">{nameOf(symbol)} · {timeframe}</div></div>
+        <div className="min-w-0"><div className="font-mono text-sm font-semibold text-[#f5f5f7]">{symbol}</div><div className="truncate text-[10px] text-[#8e8e93]">{nameOf(symbol)} · {timeframe}</div></div>
         <span className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold" style={{ color: meta.color, background: meta.bg }}><DirIcon type={sig.signalType} className="h-3.5 w-3.5" />{t('sig.st_' + sig.signalType)}</span>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px]">
-        <span className="text-[#8a8577]">{t('sig.strength')} <span className="font-semibold text-[#e9e7df]">{t('sig.' + sig.strength, null, sig.strength)}</span></span>
-        <span className="text-[#8a8577]">{t('sig.confidence')} <span className="font-semibold text-[#e9e7df]">{t('sig.' + sig.confidence, null, sig.confidence)}</span></span>
+        <span className="text-[#8e8e93]">{t('sig.strength')} <span className="font-semibold text-[#f5f5f7]">{t('sig.' + sig.strength, null, sig.strength)}</span></span>
+        <span className="text-[#8e8e93]">{t('sig.confidence')} <span className="font-semibold text-[#f5f5f7]">{t('sig.' + sig.confidence, null, sig.confidence)}</span></span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/8">
         <div className="h-full rounded-full" style={{ width: `${Math.min(100, Math.abs(sig.score) * 50)}%`, background: meta.color }} />
       </div>
-      <p className="mt-3 text-xs text-[#c9c4b4]">{(sig.reasonKeys || []).map((k) => t('sig.r_' + k.key, null, k.label)).join(' · ') || t('sig.mixed')}</p>
+      <p className="mt-3 text-xs text-[#c7c7cc]">{(sig.reasonKeys || []).map((k) => t('sig.r_' + k.key, null, k.label)).join(' · ') || t('sig.mixed')}</p>
       <div className="mt-2 flex flex-wrap gap-1">
         {sig.reasons.filter((r) => r.dir !== 'neutral').slice(0, 4).map((r, i) => (
           <span key={i} className={`rounded-full px-2 py-0.5 text-[9px] ${r.dir === 'bull' ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400'}`}>{r.key ? t('sig.r_' + r.key, null, r.label) : r.label}</span>
         ))}
       </div>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/5 pt-3">
-        <span className="font-mono text-xs text-[#8a8577]">px {sig.price}</span>
+        <span className="font-mono text-xs text-[#8e8e93]">px {sig.price}</span>
         <div className="flex flex-wrap gap-2">
           <GhostButton to={`/app/terminal?symbol=${symbol}`} className="min-h-[36px] px-2.5 py-1 text-[11px]">{t('sig.chart')}</GhostButton>
           {side && <button onClick={() => onSave(symbol, timeframe, sig, planLevels(sig.price, candles), side)} className="flex min-h-[36px] items-center gap-1 rounded-xl bg-[#d4af37]/15 px-2.5 py-1 text-[11px] text-[#d4af37] hover:bg-[#d4af37]/25"><Save className="h-3 w-3" /> {t('c.add')}</button>}
@@ -274,7 +274,7 @@ export default function SignalsPage() {
           <Stat label={t('dash.winRate')} value={`${winRate}%`} tone="text-[#d4af37]" />
           <Stat label={t('sig.totalPnl')} value={`${totalPnl >= 0 ? '+' : ''}${totalPnl.toFixed(2)}%`} tone={totalPnl >= 0 ? 'text-emerald-400' : 'text-red-400'} />
         </StatGrid>
-        {tab === 'history' && <p className="text-xs text-[#8a8577]">{resolving ? t('sig.resolving', null, 'Checking open signals against market data…') : t('sig.autoNote')}</p>}
+        {tab === 'history' && <p className="text-xs text-[#8e8e93]">{resolving ? t('sig.resolving', null, 'Checking open signals against market data…') : t('sig.autoNote')}</p>}
 
         <Tabs
           tabs={[
@@ -287,18 +287,18 @@ export default function SignalsPage() {
         />
         {tab === 'live' && (
           <div className="tb-scroll-row">
-            <select value={timeframe} onChange={(e) => setTimeframe(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none">{TIMEFRAMES.map((tf) => <option key={tf} value={tf}>{t('sig.tf', { tf })}</option>)}</select>
-            <select value={fType} onChange={(e) => setFType(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none"><option value="all">{t('sig.allTypes')}</option>{Object.entries(SIGNAL_META).map(([k]) => <option key={k} value={k}>{t('sig.st_' + k)}</option>)}</select>
-            <select value={fStrength} onChange={(e) => setFStrength(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none"><option value="all">{t('sig.anyStrength')}</option><option value="weak">{t('sig.weak')}</option><option value="moderate">{t('sig.moderate')}</option><option value="strong">{t('sig.strong')}</option></select>
-            <select value={fConf} onChange={(e) => setFConf(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none"><option value="all">{t('sig.anyConf')}</option><option value="low">{t('sig.low')}</option><option value="medium">{t('sig.medium')}</option><option value="high">{t('sig.high')}</option></select>
+            <select value={timeframe} onChange={(e) => setTimeframe(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none">{TIMEFRAMES.map((tf) => <option key={tf} value={tf}>{t('sig.tf', { tf })}</option>)}</select>
+            <select value={fType} onChange={(e) => setFType(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none"><option value="all">{t('sig.allTypes')}</option>{Object.entries(SIGNAL_META).map(([k]) => <option key={k} value={k}>{t('sig.st_' + k)}</option>)}</select>
+            <select value={fStrength} onChange={(e) => setFStrength(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none"><option value="all">{t('sig.anyStrength')}</option><option value="weak">{t('sig.weak')}</option><option value="moderate">{t('sig.moderate')}</option><option value="strong">{t('sig.strong')}</option></select>
+            <select value={fConf} onChange={(e) => setFConf(e.target.value)} className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none"><option value="all">{t('sig.anyConf')}</option><option value="low">{t('sig.low')}</option><option value="medium">{t('sig.medium')}</option><option value="high">{t('sig.high')}</option></select>
           </div>
         )}
 
         {tab === 'market' ? (
           <>
             <Card className="flex flex-wrap items-center gap-3 p-4">
-              <div className="min-w-0 flex-1 text-sm text-[#c9c4b4]">Sell your own signals — set a monthly price (USD list, settled in TBC from subscriber tills).</div>
-              <input className="w-32 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50 min-h-[44px]" type="number" min="0" value={myPrice} onChange={(e) => setMyPrice(e.target.value)} placeholder="$/mo" />
+              <div className="min-w-0 flex-1 text-sm text-[#c7c7cc]">Sell your own signals — set a monthly price (USD list, settled in TBC from subscriber tills).</div>
+              <input className="w-32 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50 min-h-[44px]" type="number" min="0" value={myPrice} onChange={(e) => setMyPrice(e.target.value)} placeholder="$/mo" />
               <GoldButton disabled={marketBusy === 'price'} onClick={setMyMarketPrice} className="!px-3 !py-2 !text-xs">{marketBusy === 'price' ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Set my price'}</GoldButton>
             </Card>
             {marketSignals.length === 0 ? (
@@ -308,27 +308,27 @@ export default function SignalsPage() {
                 {marketSignals.map((ms) => (
                   <Card key={ms.id} className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-[#f0ecdd]">{ms.symbol}</span>
+                      <span className="font-mono text-sm font-bold text-[#f5f5f7]">{ms.symbol}</span>
                       <span className={`flex items-center gap-1 text-xs font-bold ${ms.side === 'long' ? 'text-emerald-400' : 'text-red-400'}`}>
                         {ms.side === 'long' ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}{ms.side}
                       </span>
                     </div>
-                    <div className="mt-1 text-xs text-[#8a8577]">by {ms.creator} · {ms.created ? new Date(ms.created).toLocaleDateString() : ''}</div>
+                    <div className="mt-1 text-xs text-[#8e8e93]">by {ms.creator} · {ms.created ? new Date(ms.created).toLocaleDateString() : ''}</div>
                     {ms.subscribed || ms.entry !== null ? (
                       <>
                         <div className="mt-3 grid grid-cols-3 gap-2 font-mono text-xs">
-                          <div><div className="text-[#6a665a]">Entry</div><div className="text-[#f0ecdd]">{ms.entry ?? '—'}</div></div>
-                          <div><div className="text-[#6a665a]">Target</div><div className="text-emerald-400">{ms.target ?? '—'}</div></div>
-                          <div><div className="text-[#6a665a]">Stop</div><div className="text-red-400">{ms.stop ?? '—'}</div></div>
+                          <div><div className="text-[#6e6e73]">Entry</div><div className="text-[#f5f5f7]">{ms.entry ?? '—'}</div></div>
+                          <div><div className="text-[#6e6e73]">Target</div><div className="text-emerald-400">{ms.target ?? '—'}</div></div>
+                          <div><div className="text-[#6e6e73]">Stop</div><div className="text-red-400">{ms.stop ?? '—'}</div></div>
                         </div>
                         {ms.subscribed && (
-                          <button onClick={() => marketUnsub(ms.creatorId, ms.creator)} className="mt-2 text-[11px] text-[#6a665a] hover:text-red-400 hover:underline">Cancel subscription</button>
+                          <button onClick={() => marketUnsub(ms.creatorId, ms.creator)} className="mt-2 text-[11px] text-[#6e6e73] hover:text-red-400 hover:underline">Cancel subscription</button>
                         )}
                       </>
                     ) : (
                       <div className="mt-3 rounded-lg border border-[#d4af37]/20 bg-[#d4af37]/[0.05] p-3 text-center">
                         <div className="text-[#d4af37]"><TbcMoney amount={tbcFor(ms.price)} /></div>
-                        <div className="font-mono text-[11px] text-[#8a8577]">${ms.price}/mo list · TBC only</div>
+                        <div className="font-mono text-[11px] text-[#8e8e93]">${ms.price}/mo list · TBC only</div>
                         <GhostButton disabled={marketBusy === `sub:${ms.creatorId}`} onClick={() => marketSubscribe(ms.creatorId, ms.creator, ms.price)} className="mt-2 !px-3 !py-1.5 !text-xs">
                           {marketBusy === `sub:${ms.creatorId}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Unlock entries'}
                         </GhostButton>
@@ -366,7 +366,7 @@ export default function SignalsPage() {
         ) : (
           <Card className="overflow-x-auto p-0">
             <table className="w-full min-w-[640px] text-sm">
-              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-[#8a8577]"><th className="p-3">{t('sig.thSymbol')}</th><th className="p-3">{t('sig.thSignal')}</th><th className="p-3">{t('sig.thStrength')}</th><th className="p-3">{t('sig.thEntry')}</th><th className="p-3">{t('sig.thDate')}</th><th className="p-3">{t('sig.thPnl')}</th><th className="p-3">{t('sig.thOutcome')}</th></tr></thead>
+              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-[#8e8e93]"><th className="p-3">{t('sig.thSymbol')}</th><th className="p-3">{t('sig.thSignal')}</th><th className="p-3">{t('sig.thStrength')}</th><th className="p-3">{t('sig.thEntry')}</th><th className="p-3">{t('sig.thDate')}</th><th className="p-3">{t('sig.thPnl')}</th><th className="p-3">{t('sig.thOutcome')}</th></tr></thead>
               <tbody>
                 {saved.map((s) => {
                   const meta = SIGNAL_META[s.signalType] || SIGNAL_META.hold;
@@ -376,22 +376,22 @@ export default function SignalsPage() {
                   const pnl = s.outcome === 'win' || s.outcome === 'loss' ? numOrNull(s.pnlPct) : numOrNull(live?.pnlPct);
                   return (
                     <tr key={s.id} className="border-t border-white/5">
-                      <td className="p-3"><div className="font-mono font-semibold text-[#f0ecdd]">{txt(s.symbol, '—')}</div><div className="text-[10px] text-[#8a8577]">{txt(s.timeframe, '')}</div></td>
+                      <td className="p-3"><div className="font-mono font-semibold text-[#f5f5f7]">{txt(s.symbol, '—')}</div><div className="text-[10px] text-[#8e8e93]">{txt(s.timeframe, '')}</div></td>
                       <td className="p-3"><span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ color: meta.color, background: meta.bg }}>{t('sig.st_' + (s.signalType || 'hold'))}</span></td>
-                      <td className="p-3 text-[#c9c4b4]">{t('sig.' + (txt(s.strength, 'weak') || 'weak'), null, txt(s.strength, ''))}</td>
-                      <td className="p-3 font-mono text-[#c9c4b4]">{txt(s.price, '—')}</td>
-                      <td className="p-3 text-[10px] text-[#8a8577]">{new Date(s.created).toLocaleDateString()}</td>
-                      <td className={`p-3 font-mono ${pnl == null ? 'text-[#6a665a]' : pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{pnl == null ? '—' : `${pnl >= 0 ? '+' : ''}${Number(pnl).toFixed(2)}%`}</td>
+                      <td className="p-3 text-[#c7c7cc]">{t('sig.' + (txt(s.strength, 'weak') || 'weak'), null, txt(s.strength, ''))}</td>
+                      <td className="p-3 font-mono text-[#c7c7cc]">{txt(s.price, '—')}</td>
+                      <td className="p-3 text-[10px] text-[#8e8e93]">{new Date(s.created).toLocaleDateString()}</td>
+                      <td className={`p-3 font-mono ${pnl == null ? 'text-[#6e6e73]' : pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{pnl == null ? '—' : `${pnl >= 0 ? '+' : ''}${Number(pnl).toFixed(2)}%`}</td>
                       <td className="p-3">
                         {s.outcome === 'win' || s.outcome === 'loss' ? (
                           <span className={`rounded-full px-2 py-0.5 text-[11px] ${s.outcome === 'win' ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400'}`}>{s.outcome === 'win' ? t('sig.win') : t('sig.loss')}</span>
                         ) : s.outcome === 'expired' ? (
-                          <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] text-[#8a8577]">{t('sig.expired')}</span>
+                          <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] text-[#8e8e93]">{t('sig.expired')}</span>
                         ) : (
                           <div className="flex items-center gap-2">
                             <span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[11px] text-[#d4af37]">{t('sig.open')}</span>
                             <button onClick={() => toggleList(s)} className="text-[10px] text-[#d4af37] hover:underline">{s?.meta?.marketplace ? 'Unlist' : 'List'}</button>
-                            <button onClick={() => removeSaved(s.id)} className="text-[10px] text-[#5f5b50] hover:text-red-400">{t('sig.del')}</button>
+                            <button onClick={() => removeSaved(s.id)} className="text-[10px] text-[#636366] hover:text-red-400">{t('sig.del')}</button>
                           </div>
                         )}
                       </td>

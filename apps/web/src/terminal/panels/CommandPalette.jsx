@@ -37,16 +37,16 @@ export default function CommandPalette({ open, onClose, onSymbol, onTimeframe, o
         <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
           <Search className="h-4 w-4 text-[#d4af37]" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Symbol, timeframe, desk, page…"
-            className="w-full bg-transparent text-sm text-[#f0ecdd] outline-none placeholder:text-[#5f5b50]" />
+            className="w-full bg-transparent text-sm text-[#f5f5f7] outline-none placeholder:text-[#636366]" />
         </div>
         <div className="max-h-72 overflow-y-auto p-1.5">
           {results.map((r, i) => (
             <button key={i} onClick={() => { r.run(); onClose(); setQ(''); }}
-              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-[#e9e7df] hover:bg-[#d4af37]/10">
-              <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#8a8577]">{r.kind}</span>{r.label}
+              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-[#f5f5f7] hover:bg-[#d4af37]/10">
+              <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#8e8e93]">{r.kind}</span>{r.label}
             </button>
           ))}
-          {q && !results.length && <p className="px-3 py-4 text-center text-xs text-[#5f5b50]">No matches</p>}
+          {q && !results.length && <p className="px-3 py-4 text-center text-xs text-[#636366]">No matches</p>}
         </div>
       </div>
     </div>

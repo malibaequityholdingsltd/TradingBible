@@ -39,13 +39,13 @@ export default function HeatmapsPage() {
             <Card>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-[#f0ecdd]">{selected.name} <span className="font-mono text-[#8a8577]">({selected.symbol})</span></h3>
+                  <h3 className="font-semibold text-[#f5f5f7]">{selected.name} <span className="font-mono text-[#8e8e93]">({selected.symbol})</span></h3>
                   <p className={`text-xs ${selected.changePercent >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{selected.changePercent >= 0 ? '+' : ''}{selected.changePercent}% · {period}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <AddToWatchlist symbol={selected.symbol} />
                   <GoldButton to={`/app/terminal?symbol=${encodeURIComponent(selected.symbol)}`} className="!min-h-[36px] !px-3 !py-1.5 !text-xs">{t('mkt.openFull')} <ArrowUpRight className="h-3.5 w-3.5" /></GoldButton>
-                  <button onClick={() => setSelected(null)} className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]"><X className="h-4 w-4" /></button>
+                  <button onClick={() => setSelected(null)} className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
                 </div>
               </div>
               <ChartPanel key={selected.symbol} initialSymbol={selected.symbol} initialTimeframe="1h" compact />

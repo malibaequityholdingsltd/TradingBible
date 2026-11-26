@@ -14,7 +14,7 @@ export default function AccountPanel({ accountId, onSelect }) {
   if (!all.length) {
     return (
       <div className="term-inset rounded-xl border border-[#d4af37]/20 p-4">
-        <p className="text-sm font-semibold text-[#e9e7df]">No account connected</p>
+        <p className="text-sm font-semibold text-[#f5f5f7]">No account connected</p>
         <p className="term-help term-muted mt-1">Connect a broker or enter a TradingBible Funded evaluation. Balances appear only from live feeds — nothing is typed in.</p>
         <Link to="/app/brokers" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#d4af37]/30 px-4 text-sm font-semibold text-[#d4af37]">
           <Plug className="h-4 w-4" /> Connect account
@@ -28,11 +28,11 @@ export default function AccountPanel({ accountId, onSelect }) {
       <div className="grid grid-cols-2 gap-2.5">
         <div className="term-inset rounded-xl border border-white/8 p-3">
           <div className="term-label term-faint">Brokers</div>
-          <div className="term-data mt-1 font-mono text-lg font-bold text-[#f0ecdd]">${liveTotal.toLocaleString()}</div>
+          <div className="term-data mt-1 font-mono text-lg font-bold text-[#f5f5f7]">${liveTotal.toLocaleString()}</div>
         </div>
         <div className="rounded-xl border border-[#d4af37]/25 bg-[#d4af37]/[0.05] p-3">
           <div className="term-label flex items-center gap-1 text-[#d4af37]"><ShieldCheck className="h-3.5 w-3.5" /> Funded</div>
-          <div className="term-data mt-1 font-mono text-lg font-bold text-[#f0ecdd]">${propTotal.toLocaleString()}</div>
+          <div className="term-data mt-1 font-mono text-lg font-bold text-[#f5f5f7]">${propTotal.toLocaleString()}</div>
         </div>
       </div>
       <div className="max-h-56 space-y-2 overflow-y-auto pr-0.5">
@@ -43,10 +43,10 @@ export default function AccountPanel({ accountId, onSelect }) {
               className={`term-row flex min-h-[56px] w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${active ? 'term-row-active border-[#d4af37]/55 bg-[#d4af37]/[0.08]' : 'border-white/8 bg-black/20 hover:border-[#d4af37]/30'}`}>
               <Landmark className="h-4 w-4 shrink-0 text-[#d4af37]" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-[#f0ecdd]">{a.broker || a.name || a.kind}</span>
+                <span className="block truncate text-sm font-semibold text-[#f5f5f7]">{a.broker || a.name || a.kind}</span>
                 <span className="term-faint block text-xs">{a.kind} · {(a.status || 'pending').toUpperCase()}</span>
               </span>
-              <span className="term-data shrink-0 font-mono text-sm font-semibold text-[#e9e7df]">${Number(a.balance || 0).toLocaleString()}</span>
+              <span className="term-data shrink-0 font-mono text-sm font-semibold text-[#f5f5f7]">${Number(a.balance || 0).toLocaleString()}</span>
             </button>
           );
         })}

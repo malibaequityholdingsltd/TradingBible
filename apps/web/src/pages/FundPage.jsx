@@ -61,8 +61,8 @@ export default function FundPage() {
             ['Investor access', FUND_ENTITY.investorAccess],
           ].map(([label, value]) => (
             <div key={label} className="rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2.5">
-              <div className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">{label}</div>
-              <div className="mt-1 text-xs font-semibold text-[#f0ecdd]">{value}</div>
+              <div className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">{label}</div>
+              <div className="mt-1 text-xs font-semibold text-[#f5f5f7]">{value}</div>
             </div>
           ))}
         </div>
@@ -70,7 +70,7 @@ export default function FundPage() {
 
       <div className="mx-auto w-full max-w-[110rem] px-5 pt-4 sm:px-8">
         <PublicNotice>
-          <span className="font-semibold text-[#e9e7df]">This is not an offering.</span>{' '}
+          <span className="font-semibold text-[#f5f5f7]">This is not an offering.</span>{' '}
           No fund interest, security, token, unit or investment product is being sold. No AUM, return, Sharpe, drawdown or track record is presented. Any future fund would require a separate legal entity, approved documents, independent administration and the applicable registrations or exemptions.
         </PublicNotice>
       </div>
@@ -80,10 +80,10 @@ export default function FundPage() {
           {FUND_STATUS.map((item) => (
             <Card key={item.label} className="rounded-xl p-5">
               <div className="flex items-start justify-between gap-2">
-                <span className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">{item.label}</span>
+                <span className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">{item.label}</span>
                 <StatusPill tone={item.tone}>{item.value}</StatusPill>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#8a8577]">{item.note}</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#8e8e93]">{item.note}</p>
             </Card>
           ))}
         </div>
@@ -96,8 +96,8 @@ export default function FundPage() {
               <div className="flex items-start gap-3">
                 <span className="font-mono text-[10px] font-bold text-[#d4af37]">0{index + 1}</span>
                 <div className="min-w-0">
-                  <h3 className="text-base font-semibold text-[#f0ecdd]">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#8a8577]">{item.body}</p>
+                  <h3 className="text-base font-semibold text-[#f5f5f7]">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#8e8e93]">{item.body}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span key={tag} className="rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.04] px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#d4af37]">{tag}</span>
@@ -123,8 +123,8 @@ export default function FundPage() {
                   <SectionIcon icon={Icon} seed={item.title} />
                   <StatusPill tone={item.tone}>{item.status}</StatusPill>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold text-[#f0ecdd]">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{item.body}</p>
+                <h3 className="mt-3 text-sm font-semibold text-[#f5f5f7]">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{item.body}</p>
               </Card>
             );
           })}
@@ -141,8 +141,8 @@ export default function FundPage() {
                   <div className="flex min-w-0 items-start gap-2.5">
                     {status === 'Built' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" /> : status === 'Designed' ? <Layers className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" /> : status === 'Not adopted' || status === 'Pending' ? <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c95a]" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />}
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#f0ecdd]">{title}</div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+                      <div className="text-sm font-semibold text-[#f5f5f7]">{title}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
                     </div>
                   </div>
                   <StatusPill tone={tone}>{status}</StatusPill>
@@ -158,8 +158,8 @@ export default function FundPage() {
           {FUND_GOVERNANCE.map((item) => (
             <Card key={item.title} className="rounded-xl p-5">
               <ShieldCheck className="h-4 w-4 text-[#d4af37]" />
-              <h3 className="mt-3 text-sm font-semibold text-[#f0ecdd]">{item.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{item.body}</p>
+              <h3 className="mt-3 text-sm font-semibold text-[#f5f5f7]">{item.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{item.body}</p>
             </Card>
           ))}
         </div>
@@ -170,16 +170,16 @@ export default function FundPage() {
           <Card className="rounded-xl p-5">
             <div className="flex items-center gap-2.5">
               <FileText className="h-4 w-4 text-[#d4af37]" />
-              <h3 className="text-base font-semibold text-[#f0ecdd]">Document library</h3>
+              <h3 className="text-base font-semibold text-[#f5f5f7]">Document library</h3>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">
+            <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">
               A fund document is published only after it is approved, versioned and linked to a source record. The platform does not show an unapproved working copy as if it were an executed instrument.
             </p>
             <div className="mt-4 space-y-2">
               {FUND_DOCUMENTS.map((doc) => (
                 <div key={doc.title} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
-                  <span className="text-xs text-[#c9c4b4]">{doc.title}</span>
-                  <span className="shrink-0 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8a8577]">{doc.status}</span>
+                  <span className="text-xs text-[#c7c7cc]">{doc.title}</span>
+                  <span className="shrink-0 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8e8e93]">{doc.status}</span>
                 </div>
               ))}
             </div>
@@ -187,9 +187,9 @@ export default function FundPage() {
           <Card className="rounded-xl p-5">
             <div className="flex items-center gap-2.5">
               <Lock className="h-4 w-4 text-[#d4af37]" />
-              <h3 className="text-base font-semibold text-[#f0ecdd]">Investor access</h3>
+              <h3 className="text-base font-semibold text-[#f5f5f7]">Investor access</h3>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">
+            <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">
               There is no fund subscription, capital call, investor portal or allocation. The existing investor-relations centre covers the proposed TB stock record; it is not a fund offering.
             </p>
             <div className="mt-4 space-y-2">
@@ -200,8 +200,8 @@ export default function FundPage() {
                 ['Regulatory status', FUND_ENTITY.regulator],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-start justify-between gap-3 border-b border-white/[0.05] py-2 last:border-0">
-                  <span className="text-[10px] text-[#8a8577]">{label}</span>
-                  <span className="max-w-[62%] text-right text-[10px] font-semibold text-[#c9c4b4]">{value}</span>
+                  <span className="text-[10px] text-[#8e8e93]">{label}</span>
+                  <span className="max-w-[62%] text-right text-[10px] font-semibold text-[#c7c7cc]">{value}</span>
                 </div>
               ))}
             </div>
@@ -213,8 +213,8 @@ export default function FundPage() {
         <div className="grid gap-3 lg:grid-cols-2">
           {FUND_FAQ.map((item) => (
             <Card key={item.q} className="rounded-xl p-5">
-              <h3 className="text-sm font-semibold text-[#f0ecdd]">{item.q}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#8a8577]">{item.a}</p>
+              <h3 className="text-sm font-semibold text-[#f5f5f7]">{item.q}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#8e8e93]">{item.a}</p>
             </Card>
           ))}
         </div>
@@ -229,8 +229,8 @@ export default function FundPage() {
           ].map(([Icon, title, body, to]) => (
             <Card key={title} className="rounded-xl p-5">
               <Icon className="h-4 w-4 text-[#d4af37]" />
-              <h3 className="mt-3 text-sm font-semibold text-[#f0ecdd]">{title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+              <h3 className="mt-3 text-sm font-semibold text-[#f5f5f7]">{title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
               <a href={to} className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">
                 Open <ArrowRight className="h-3 w-3" />
               </a>

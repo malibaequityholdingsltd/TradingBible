@@ -70,10 +70,10 @@ function pearson(a, b) {
 }
 
 function corrStyle(r) {
-	if (r === null) return 'text-[#5f5b50]';
+	if (r === null) return 'text-[#636366]';
 	if (r >= 0.7) return 'text-emerald-400';
 	if (r >= 0.3) return 'text-[#d4af37]';
-	if (r > -0.3) return 'text-[#8a8577]';
+	if (r > -0.3) return 'text-[#8e8e93]';
 	return 'text-red-400';
 }
 
@@ -200,7 +200,7 @@ export default function OrderFlowPage() {
 						value={pickerQ}
 						onChange={(e) => setPickerQ(e.target.value)}
 						placeholder={t('of.addPairPh')}
-						className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
+						className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
 					/>
 					<div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
 						{available.slice(0, 30).map((s) => (
@@ -208,12 +208,12 @@ export default function OrderFlowPage() {
 								key={s}
 								onClick={() => addPane(s)}
 								disabled={panes.length >= MAX_PANES}
-								className="flex shrink-0 items-center gap-1 rounded-lg border border-[#d4af37]/20 px-3 py-1.5 font-mono text-xs font-semibold text-[#8a8577] transition hover:text-[#d4af37] disabled:opacity-40"
+								className="flex shrink-0 items-center gap-1 rounded-lg border border-[#d4af37]/20 px-3 py-1.5 font-mono text-xs font-semibold text-[#8e8e93] transition hover:text-[#d4af37] disabled:opacity-40"
 							>
 								<Plus className="h-3 w-3" />{s.replace('USD', '')}
 							</button>
 						))}
-						{available.length === 0 && <span className="px-2 py-1.5 text-xs text-[#5f5b50]">{panes.length >= MAX_PANES ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allPairs')}</span>}
+						{available.length === 0 && <span className="px-2 py-1.5 text-xs text-[#636366]">{panes.length >= MAX_PANES ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allPairs')}</span>}
 					</div>
 				</div>
 				</>
@@ -244,23 +244,23 @@ export default function OrderFlowPage() {
 
 				{/* Shared heatmap settings (crypto depth panes) */}
 				{(market === 'crypto' || market === 'all') && (
-				<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#8a8577]">
+				<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#8e8e93]">
 					<span className="flex items-center gap-1.5">
 						<Timer className="h-3.5 w-3.5" />
 						{COL_SECS.map((s) => (
-							<button key={s} onClick={() => setColSecs(s)} className={`rounded-md px-2 py-1 font-mono transition ${colSecs === s ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#e9e7df]'}`}>{s}s</button>
+							<button key={s} onClick={() => setColSecs(s)} className={`rounded-md px-2 py-1 font-mono transition ${colSecs === s ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#f5f5f7]'}`}>{s}s</button>
 						))}
 					</span>
 					<span className="flex items-center gap-1.5">
 						<Layers className="h-3.5 w-3.5" />
 						{ROW_OPTS.map((r) => (
-							<button key={r} onClick={() => setRows(r)} className={`rounded-md px-2 py-1 font-mono transition ${rows === r ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#e9e7df]'}`}>{r}</button>
+							<button key={r} onClick={() => setRows(r)} className={`rounded-md px-2 py-1 font-mono transition ${rows === r ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#f5f5f7]'}`}>{r}</button>
 						))}
 					</span>
 					<span className="flex items-center gap-1.5">
 						<Filter className="h-3.5 w-3.5" />
 						{TRADE_FILTERS.map((f) => (
-							<button key={f} onClick={() => setMinTrade(f)} className={`rounded-md px-2 py-1 font-mono transition ${minTrade === f ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#e9e7df]'}`}>${f >= 1000 ? `${f / 1000}k` : f}</button>
+							<button key={f} onClick={() => setMinTrade(f)} className={`rounded-md px-2 py-1 font-mono transition ${minTrade === f ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#f5f5f7]'}`}>${f >= 1000 ? `${f / 1000}k` : f}</button>
 						))}
 					</span>
 					<label className="flex items-center gap-1.5">
@@ -270,7 +270,7 @@ export default function OrderFlowPage() {
 					<span className="flex items-center gap-1.5">
 						<CandlestickChart className="h-3.5 w-3.5" />
 						{CANDLE_TFS.map((c) => (
-							<button key={c.label} onClick={() => setCandleSecs(c.secs)} className={`rounded-md px-2 py-1 font-mono transition ${candleSecs === c.secs ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#e9e7df]'}`}>{c.label}</button>
+							<button key={c.label} onClick={() => setCandleSecs(c.secs)} className={`rounded-md px-2 py-1 font-mono transition ${candleSecs === c.secs ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'hover:text-[#f5f5f7]'}`}>{c.label}</button>
 						))}
 					</span>
 				</div>
@@ -330,7 +330,7 @@ export default function OrderFlowPage() {
 					<div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
 						{corr.map(({ a, b, r }) => (
 							<div key={`${a}-${b}`} className="flex items-center justify-between rounded-xl border border-[#d4af37]/10 bg-white/[0.02] px-3 py-2.5">
-								<span className="font-mono text-xs text-[#c9c4b4]">{a.replace('USD', '')} × {b.replace('USD', '')}</span>
+								<span className="font-mono text-xs text-[#c7c7cc]">{a.replace('USD', '')} × {b.replace('USD', '')}</span>
 								<span className={`font-mono text-sm font-bold ${corrStyle(r)}`}>{r === null ? '—' : `${r >= 0 ? '+' : ''}${(r * 100).toFixed(1)}%`}</span>
 							</div>
 						))}
@@ -361,7 +361,7 @@ function UnifiedPicker({ pickerQ, setPickerQ, panes, tapePanes, onAdd, atCap, t 
 				value={pickerQ}
 				onChange={(e) => setPickerQ(e.target.value)}
 				placeholder={t('of.addAnyPh')}
-				className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
+				className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
 			/>
 			<div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
 				{pool.slice(0, 30).map((s) => (
@@ -369,13 +369,13 @@ function UnifiedPicker({ pickerQ, setPickerQ, panes, tapePanes, onAdd, atCap, t 
 						key={s.symbol}
 						onClick={() => onAdd(s.symbol)}
 						disabled={atCap}
-						className={`flex shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold text-[#8a8577] transition disabled:opacity-40 ${s.depth ? 'border-[#d4af37]/20 hover:text-[#d4af37]' : 'border-[#38bdf8]/25 hover:text-[#38bdf8]'}`}
+						className={`flex shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold text-[#8e8e93] transition disabled:opacity-40 ${s.depth ? 'border-[#d4af37]/20 hover:text-[#d4af37]' : 'border-[#38bdf8]/25 hover:text-[#38bdf8]'}`}
 						title={s.name}
 					>
 						<Plus className="h-3 w-3" />{s.symbol}
 					</button>
 				))}
-				{pool.length === 0 && <span className="px-2 py-1.5 text-xs text-[#5f5b50]">{atCap ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allOnScreen')}</span>}
+				{pool.length === 0 && <span className="px-2 py-1.5 text-xs text-[#636366]">{atCap ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allOnScreen')}</span>}
 			</div>
 		</div>
 	);
@@ -394,7 +394,7 @@ function TapePicker({ market, tapePanes, pickerQ, setPickerQ, onAdd, t }) {
 				value={pickerQ}
 				onChange={(e) => setPickerQ(e.target.value)}
 				placeholder={t('of.addSymPh')}
-				className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
+				className="min-h-[42px] w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 sm:max-w-xs"
 			/>
 			<div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
 				{pool.slice(0, 30).map((s) => (
@@ -402,12 +402,12 @@ function TapePicker({ market, tapePanes, pickerQ, setPickerQ, onAdd, t }) {
 						key={s.symbol}
 						onClick={() => onAdd(s.symbol)}
 						disabled={tapePanes.length >= MAX_PANES}
-						className="flex shrink-0 items-center gap-1 rounded-lg border border-[#38bdf8]/25 px-3 py-1.5 font-mono text-xs font-semibold text-[#8a8577] transition hover:text-[#38bdf8] disabled:opacity-40"
+						className="flex shrink-0 items-center gap-1 rounded-lg border border-[#38bdf8]/25 px-3 py-1.5 font-mono text-xs font-semibold text-[#8e8e93] transition hover:text-[#38bdf8] disabled:opacity-40"
 					>
 						<Plus className="h-3 w-3" />{s.symbol}
 					</button>
 				))}
-				{pool.length === 0 && <span className="px-2 py-1.5 text-xs text-[#5f5b50]">{tapePanes.length >= MAX_PANES ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allSyms')}</span>}
+				{pool.length === 0 && <span className="px-2 py-1.5 text-xs text-[#636366]">{tapePanes.length >= MAX_PANES ? t('of.maxPanes', { n: MAX_PANES }) : t('of.allSyms')}</span>}
 			</div>
 		</div>
 	);

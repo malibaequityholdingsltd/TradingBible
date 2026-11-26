@@ -15,11 +15,11 @@ import AccountBalances from '@/components/AccountBalances';
 
 const Row = ({ icon: Icon, label, children }) => (
   <div>
-    <label className="mb-1.5 flex items-center gap-2 text-sm text-[#c9c4b4]"><Icon className="h-3.5 w-3.5 text-[#8a8577]" />{label}</label>
+    <label className="mb-1.5 flex items-center gap-2 text-sm text-[#c7c7cc]"><Icon className="h-3.5 w-3.5 text-[#8e8e93]" />{label}</label>
     {children}
   </div>
 );
-const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50';
+const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50';
 
 export default function ProfilePage() {
   const { user, updateProfile } = useAuth();
@@ -157,25 +157,25 @@ export default function ProfilePage() {
         <form onSubmit={saveProfile} className="tb-card lg:col-span-2">
           <SectionHead title={t('prof.details')} />
           {kycVerified ? (
-            <div className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.06] p-3 text-xs leading-relaxed text-[#c9c4b4]">
+            <div className="mb-4 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.06] p-3 text-xs leading-relaxed text-[#c7c7cc]">
               <span className="font-bold text-emerald-400">Verified — account details locked.</span>{' '}
               Your identity is verified for KYC and payouts, so no account details can be updated anymore.
             </div>
           ) : identityLocked ? (
-            <div className="mb-4 rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/[0.07] p-3 text-xs leading-relaxed text-[#c9c4b4]">
+            <div className="mb-4 rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/[0.07] p-3 text-xs leading-relaxed text-[#c7c7cc]">
               <span className="font-bold text-[#d4af37]">Identity locked for KYC verification.</span>{' '}
               Your name and date of birth match your government-issued ID and cannot be changed here.
               If they were entered incorrectly, you will need to open a new account.
             </div>
           ) : (
-            <div className="mb-4 rounded-xl border border-red-400/25 bg-red-400/[0.05] p-3 text-xs leading-relaxed text-[#c9c4b4]">
+            <div className="mb-4 rounded-xl border border-red-400/25 bg-red-400/[0.05] p-3 text-xs leading-relaxed text-[#c7c7cc]">
               <span className="font-bold text-red-400">Enter your real government identity.</span>{' '}
               First name, last name and date of birth must exactly match your government-issued ID —
               they are used for KYC verification and <span className="font-bold">cannot be changed after saving</span>.
               Any mistake means opening a new account, so check carefully before saving.
             </div>
           )}
-          <div className="mb-4 text-xs text-[#8a8577]">
+          <div className="mb-4 text-xs text-[#8e8e93]">
             {autosaveState === 'saving' && t('prof.saving')}
             {autosaveState === 'saved' && t('prof.saved')}
             {autosaveState === 'error' && t('prof.saveErr')}
@@ -192,7 +192,7 @@ export default function ProfilePage() {
               <Row icon={MapPin} label={t('prof.address', null, 'Residential address')}>
                 <input className={input} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder={t('prof.addressPh', null, 'Street, city, country — as on your ID')} autoComplete="street-address" />
               </Row>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-[#6a665a]">Only compulsory for withdrawals and identity (KYC) verification — otherwise optional.</p>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-[#6e6e73]">Only compulsory for withdrawals and identity (KYC) verification — otherwise optional.</p>
             </div>
             <Row icon={Crown} label={t('auth.primaryMarket')}><Select value={form.primaryMarket} onChange={(e) => setForm({ ...form, primaryMarket: e.target.value })} options={MARKETS} /></Row>
             <Row icon={Crown} label={t('auth.experience')}><Select value={form.experience} onChange={(e) => setForm({ ...form, experience: e.target.value })} options={EXPERIENCE} /></Row>
@@ -210,14 +210,14 @@ export default function ProfilePage() {
                 <button type="button" disabled={avatarBusy} onClick={() => fileRef.current?.click()} className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border border-[#0a0a0f] bg-[#d4af37] text-[#0a0a0f] transition hover:opacity-90 disabled:opacity-60" title={t('prof.changePic')}><Camera className="h-3.5 w-3.5" /></button>
                 <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { uploadAvatar(e.target.files?.[0]); e.target.value = ''; }} />
               </div>
-              <div className="min-w-0"><div className="font-semibold text-[#f0ecdd]">{displayName({ ...user, ...form })}</div><div className="truncate text-xs text-[#8a8577]">{form.email}</div>{avatar && <button type="button" onClick={removeAvatar} disabled={avatarBusy} className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#8a8577] transition hover:text-red-400"><Trash2 className="h-3 w-3" /> {t('prof.removePhoto')}</button>}</div>
+              <div className="min-w-0"><div className="font-semibold text-[#f5f5f7]">{displayName({ ...user, ...form })}</div><div className="truncate text-xs text-[#8e8e93]">{form.email}</div>{avatar && <button type="button" onClick={removeAvatar} disabled={avatarBusy} className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#8e8e93] transition hover:text-red-400"><Trash2 className="h-3 w-3" /> {t('prof.removePhoto')}</button>}</div>
             </div>
             <div className="mt-4 flex items-center gap-2 rounded-lg bg-[#d4af37]/8 px-3 py-2 text-sm text-[#d4af37]"><Crown className="h-4 w-4" /> {user?.plan ? user.plan.charAt(0).toUpperCase() + user.plan.slice(1) : t('bill.noPlan', null, 'No plan')} {user?.plan ? 'plan' : ''}</div>
           </Card>
 
           <Card>
             <SectionHead icon={KeyRound} title={t('prof.pwdless')} />
-            <p className="text-sm text-[#8a8577]">{t('prof.pwdlessBody')}</p>
+            <p className="text-sm text-[#8e8e93]">{t('prof.pwdlessBody')}</p>
           </Card>
         </div>
       </div>

@@ -10,12 +10,12 @@
   --tb-theme-glyph: var(--tb-gold);
   --tb-gold-hi: #f4e6a8;
   --tb-gold-deep: #a67c1e;
-  --tb-ink: #f0ecdd;
-  --tb-body: #c9c4b4;
-  --tb-muted: #8a8577;
-  --tb-faint: #5f5b50;
-  --tb-up: #34d399;
-  --tb-down: #fb7185;
+  --tb-ink: #f5f5f7;
+  --tb-body: #c7c7cc;
+  --tb-muted: #8e8e93;
+  --tb-faint: #636366;
+  --tb-up: #30d158;
+  --tb-down: #ff453a;
   --tb-info: #38bdf8;
   --tb-violet: #a78bfa;
   --tb-pink: #f472b6;
@@ -55,42 +55,42 @@
 
 html.light {
   --tb-theme-glyph: var(--tb-gold-deep);
-  --tb-ink: #232830;
-  --tb-body: #454d5c;
-  --tb-muted: #545a65;
-  --tb-faint: #5f646d;
-  --tb-gold-glow: rgba(15, 23, 42, 0.05);
-  --tb-shadow-card: 0 10px 30px -24px rgba(15, 23, 42, 0.20);
-  --tb-shadow-gold: 0 12px 32px -24px rgba(15, 23, 42, 0.18);
-  --tb-ring: 0 0 0 1px rgba(15, 23, 42, 0.10);
+  --tb-ink: #1d1d1f;
+  --tb-body: #3c3c43;
+  --tb-muted: #6e6e73;
+  --tb-faint: #8e8e93;
+  --tb-gold-glow: rgba(0, 0, 0, 0.05);
+  --tb-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --tb-shadow-gold: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --tb-ring: 0 0 0 1px rgba(60, 60, 67, 0.20);
 
-  --tb-nav-surface: #f1ede3;
+  --tb-nav-surface: #f2f2f7;
   --tb-nav-surface-hi: #ffffff;
   --tb-nav-active-surface: #ffffff;
-  --tb-nav-border: rgba(23, 24, 28, 0.14);
-  --tb-nav-glyph: #17181c;
-  --tb-nav-glyph-muted: rgba(23, 24, 28, 0.56);
-  --tb-nav-orbit: rgba(23, 24, 28, 0.20);
-  --tb-nav-halo: rgba(23, 24, 28, 0.08);
-  --tb-nav-ring: rgba(23, 24, 28, 0.82);
-  --tb-nav-glow: rgba(23, 24, 28, 0.12);
+  --tb-nav-border: rgba(60, 60, 67, 0.18);
+  --tb-nav-glyph: #1d1d1f;
+  --tb-nav-glyph-muted: rgba(60, 60, 67, 0.6);
+  --tb-nav-orbit: rgba(60, 60, 67, 0.2);
+  --tb-nav-halo: rgba(60, 60, 67, 0.08);
+  --tb-nav-ring: rgba(60, 60, 67, 0.82);
+  --tb-nav-glow: rgba(60, 60, 67, 0.12);
 }
 
 /* Brand wordmark: the "Trading" half follows the theme; "Bible" is always
    the fixed brand gold, never washed to white or black by a theme remap. */
 .brand-wordmark { white-space: nowrap; }
-.brand-wordmark__lead { color: #f0ecdd; }
+.brand-wordmark__lead { color: #f5f5f7; }
 .brand-wordmark__gold { color: #d4af37; }
-.brand-wordmark__tail { color: #8a8577; }
-html.light .brand-wordmark__lead { color: #232830; }
-html.light .brand-wordmark__tail { color: #545a65; }
-html.light [data-force-dark] .brand-wordmark__lead { color: #f0ecdd; }
-html.light [data-force-dark] .brand-wordmark__tail { color: #8a8577; }
+.brand-wordmark__tail { color: #8e8e93; }
+html.light .brand-wordmark__lead { color: #1d1d1f; }
+html.light .brand-wordmark__tail { color: #6e6e73; }
+html.light [data-force-dark] .brand-wordmark__lead { color: #f5f5f7; }
+html.light [data-force-dark] .brand-wordmark__tail { color: #8e8e93; }
 
 html.light .tb-hero {
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(15, 23, 42, 0.025), transparent 55%),
-    linear-gradient(135deg, #ffffff, #f7f8fa 60%, #f3f5f8);
+    linear-gradient(135deg, #ffffff, #f2f2f7 60%, #f3f5f8);
   border-color: #e4e7ec;
   box-shadow: 0 24px 60px -44px rgba(15, 23, 42, 0.28), inset 0 1px 0 #ffffff;
 }
@@ -172,7 +172,7 @@ html.light .ios-icon {
   --ios-bg: color-mix(in srgb, var(--ios-tint, #5B8DEF) 4%, #ffffff);
   --ios-line: color-mix(in srgb, var(--ios-tint, #5B8DEF) 16%, #e4e7ec);
   --ios-ink: color-mix(in srgb, var(--ios-tint, #5B8DEF) 60%, #15181d);
-  box-shadow: 0 1px 2px rgba(60, 55, 40, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(60, 60, 67, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 .ios-icon--2xs { --ios-size: 18px; border-radius: 6px; }
 .ios-icon--xs { --ios-size: 24px; border-radius: 7px; }
@@ -536,19 +536,19 @@ html.light .tb-card-hover:hover {
    (gold fills, hairlines, status colors) are untouched.
    Cinematic surfaces (TV portal, TV widget) and dark pills/scrims opt
    out via the keep-dark block below and keep their original palette. */
-html.light [class*="text-[#f0ecdd]"] { color: #20242c; }
-html.light [class*="text-[#e9e7df]"] { color: #262b34; }
-html.light [class*="text-[#c9c4b4]"] { color: #57503f; }
-html.light [class*="text-[#8a8577]"] { color: #5e594d; }
-html.light [class*="text-[#6a665a]"] { color: #55524a; }
-html.light [class*="text-[#5f5b50]"] { color: #4f4b43; }
-html.light [class*="text-[#b3ae9e]"] { color: #55503f; }
-html.light [class*="text-[#b8b3a3]"] { color: #55503f; }
+html.light [class*="text-[#f5f5f7]"] { color: #20242c; }
+html.light [class*="text-[#f5f5f7]"] { color: #262b34; }
+html.light [class*="text-[#c7c7cc]"] { color: #3c3c43; }
+html.light [class*="text-[#8e8e93]"] { color: #6e6e73; }
+html.light [class*="text-[#6e6e73]"] { color: #6e6e73; }
+html.light [class*="text-[#636366]"] { color: #636366; }
+html.light [class*="text-[#aeaeb2]"] { color: #55503f; }
+html.light [class*="text-[#aeaeb2]"] { color: #55503f; }
 html.light [class*="text-[#d4af37]"] { color: var(--tb-gold-deep); }
 html.light [class*="text-[#f0d675]"] { color: var(--tb-gold-deep); }
 html.light [class*="text-[#f4e6a8]"] { color: var(--tb-gold-deep); }
 html.light [class*="text-[#38bdf8]"] { color: #0369a1; }
-html.light [class*="text-white"] { color: #232830; }
+html.light [class*="text-white"] { color: #1d1d1f; }
 
 /* Gold gradient headlines wash out on ivory — run them deeper in light. */
 html.light .tb-gold-text {
@@ -562,11 +562,11 @@ html.light .tb-gold-text {
 }
 
 /* Solid dark surfaces become ivory/paper so layouts stop looking dark. */
-html.light [class*="bg-[#0a0a0f]"] { background-color: #f8f9fb; }
+html.light [class*="bg-[#0a0a0f]"] { background-color: #f2f2f7; }
 html.light [class*="bg-[#0c0c11]"] { background-color: #ffffff; }
-html.light [class*="bg-[#07070a]"] { background-color: #f4f1e8; }
+html.light [class*="bg-[#07070a]"] { background-color: #f2f2f7; }
 html.light [class*="bg-[#111113]"] { background-color: #ffffff; }
-html.light [class*="bg-[#0d0d12]"] { background-color: #f8f9fb; }
+html.light [class*="bg-[#0d0d12]"] { background-color: #f2f2f7; }
 html.light [class*="bg-[#0f0f14]"] { background-color: #ffffff; }
 html.light [class*="bg-black/20"] { background-color: rgba(60, 54, 38, 0.08); }
 html.light [class*="bg-black/30"] { background-color: rgba(60, 54, 38, 0.12); }
@@ -577,15 +577,15 @@ html.light [class*="bg-black/60"] { background-color: #e7e1d1; }
    them in --tw-gradient-* vars, not background-color). Remap the vars so
    gradient cards (TBC hero, account cards, plan highlights, dock fade)
    flip to ivory too. Gold stops are untouched. */
-html.light [class*="from-[#141309]"] { --tw-gradient-from: #f6f2e7 var(--tw-gradient-from-position); }
-html.light [class*="from-[#111116]"] { --tw-gradient-from: #f6f2e7 var(--tw-gradient-from-position); }
-html.light [class*="from-[#0a0a0f]"] { --tw-gradient-from: #f8f9fb var(--tw-gradient-from-position); }
-html.light [class*="from-[#07070a]"] { --tw-gradient-from: #f4f1e8 var(--tw-gradient-from-position); }
+html.light [class*="from-[#141309]"] { --tw-gradient-from: #f2f2f7 var(--tw-gradient-from-position); }
+html.light [class*="from-[#111116]"] { --tw-gradient-from: #f2f2f7 var(--tw-gradient-from-position); }
+html.light [class*="from-[#0a0a0f]"] { --tw-gradient-from: #f2f2f7 var(--tw-gradient-from-position); }
+html.light [class*="from-[#07070a]"] { --tw-gradient-from: #f2f2f7 var(--tw-gradient-from-position); }
 html.light [class*="via-[#0c0c11]"] { --tw-gradient-stops: var(--tw-gradient-from), #ffffff var(--tw-gradient-via-position), var(--tw-gradient-to); }
-html.light [class*="via-[#0a0a0f]"] { --tw-gradient-stops: var(--tw-gradient-from), #f8f9fb var(--tw-gradient-via-position), var(--tw-gradient-to); }
-html.light [class*="via-[#07070a]"] { --tw-gradient-stops: var(--tw-gradient-from), #f4f1e8 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html.light [class*="via-[#0a0a0f]"] { --tw-gradient-stops: var(--tw-gradient-from), #f2f2f7 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html.light [class*="via-[#07070a]"] { --tw-gradient-stops: var(--tw-gradient-from), #f2f2f7 var(--tw-gradient-via-position), var(--tw-gradient-to); }
 html.light [class*="to-[#0f0f14]"] { --tw-gradient-to: #ffffff var(--tw-gradient-to-position); }
-html.light [class*="to-[#07070a]"] { --tw-gradient-to: #f4f1e8 var(--tw-gradient-to-position); }
+html.light [class*="to-[#07070a]"] { --tw-gradient-to: #f2f2f7 var(--tw-gradient-to-position); }
 html.light [class*="to-black"] { --tw-gradient-to: #ece7d8 var(--tw-gradient-to-position); }
 
 /* White hairlines turn into ink hairlines. */
@@ -601,9 +601,9 @@ html.light [class*="border-white/15"], html.light [class*="border-white/20"] { b
 
 /* Redesign gold tint + warm grays wash out on ivory — deepen them. */
 html.light [class*="text-[#e8c95a]"] { color: var(--tb-gold-deep); }
-html.light [class*="text-[#a8a394]"] { color: #57503f; }
-html.light [class*="text-[#d8d3c3]"] { color: #57503f; }
-html.light [class*="text-[#b5b0a2]"] { color: #55503f; }
+html.light [class*="text-[#8e8e93]"] { color: #3c3c43; }
+html.light [class*="text-[#c7c7cc]"] { color: #3c3c43; }
+html.light [class*="text-[#aeaeb2]"] { color: #55503f; }
 html.light [class*="text-[#7dd3fc]"] { color: #0369a1; }
 html.light [class*="text-[#fdba74]"] { color: #c2410c; }
 html.light [class*="text-[#f472b6]"] { color: #be185d; }
@@ -621,7 +621,7 @@ html.light [class*="bg-black/25"] { background-color: rgba(60, 54, 38, 0.10); }
 html.light [class*="bg-black/10"] { background-color: rgba(60, 54, 38, 0.05); }
 
 /* Broken 3-stop gradients: dark middle/bottom stops that escape the remap. */
-html.light [class*="via-[#121209]"] { --tw-gradient-stops: var(--tw-gradient-from), #f6f2e7 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html.light [class*="via-[#121209]"] { --tw-gradient-stops: var(--tw-gradient-from), #f2f2f7 var(--tw-gradient-via-position), var(--tw-gradient-to); }
 html.light [class*="to-[#0c0c11]"] { --tw-gradient-to: #ffffff var(--tw-gradient-to-position); }
 
 /* ── Keep-dark contexts: [data-force-dark] subtrees (TV portal, TV
@@ -629,12 +629,12 @@ html.light [class*="to-[#0c0c11]"] { --tw-gradient-to: #ffffff var(--tw-gradient
    pills/scrims plus the red live badge keep light text on dark fills.
    Scrim *descendants* (dialog panels) are NOT pinned — panels carry
    their own flipped surfaces and their text must flip with them. */
-html.light :is([data-force-dark] [class*="text-[#f0ecdd]"],[data-force-dark][class*="text-[#f0ecdd]"],[class*="bg-black/70"][class*="text-[#f0ecdd]"],[class*="bg-black/80"][class*="text-[#f0ecdd]"],[class*="bg-[#e50914]"][class*="text-[#f0ecdd]"]) { color: #f0ecdd; }
-html.light :is([data-force-dark] [class*="text-[#e9e7df]"],[data-force-dark][class*="text-[#e9e7df]"],[class*="bg-black/70"][class*="text-[#e9e7df]"],[class*="bg-black/80"][class*="text-[#e9e7df]"],[class*="bg-[#e50914]"][class*="text-[#e9e7df]"]) { color: #e9e7df; }
-html.light :is([data-force-dark] [class*="text-[#c9c4b4]"],[data-force-dark][class*="text-[#c9c4b4]"],[class*="bg-black/70"][class*="text-[#c9c4b4]"],[class*="bg-black/80"][class*="text-[#c9c4b4]"],[class*="bg-[#e50914]"][class*="text-[#c9c4b4]"]) { color: #c9c4b4; }
-html.light :is([data-force-dark] [class*="text-[#8a8577]"],[data-force-dark][class*="text-[#8a8577]"],[class*="bg-black/70"][class*="text-[#8a8577]"],[class*="bg-black/80"][class*="text-[#8a8577]"],[class*="bg-[#e50914]"][class*="text-[#8a8577]"]) { color: #8a8577; }
-html.light :is([data-force-dark] [class*="text-[#6a665a]"],[data-force-dark][class*="text-[#6a665a]"],[class*="bg-black/70"][class*="text-[#6a665a]"],[class*="bg-black/80"][class*="text-[#6a665a]"],[class*="bg-[#e50914]"][class*="text-[#6a665a]"]) { color: #6a665a; }
-html.light :is([data-force-dark] [class*="text-[#5f5b50]"],[data-force-dark][class*="text-[#5f5b50]"],[class*="bg-black/70"][class*="text-[#5f5b50]"],[class*="bg-black/80"][class*="text-[#5f5b50]"],[class*="bg-[#e50914]"][class*="text-[#5f5b50]"]) { color: #5f5b50; }
+html.light :is([data-force-dark] [class*="text-[#f5f5f7]"],[data-force-dark][class*="text-[#f5f5f7]"],[class*="bg-black/70"][class*="text-[#f5f5f7]"],[class*="bg-black/80"][class*="text-[#f5f5f7]"],[class*="bg-[#e50914]"][class*="text-[#f5f5f7]"]) { color: #f5f5f7; }
+html.light :is([data-force-dark] [class*="text-[#f5f5f7]"],[data-force-dark][class*="text-[#f5f5f7]"],[class*="bg-black/70"][class*="text-[#f5f5f7]"],[class*="bg-black/80"][class*="text-[#f5f5f7]"],[class*="bg-[#e50914]"][class*="text-[#f5f5f7]"]) { color: #f5f5f7; }
+html.light :is([data-force-dark] [class*="text-[#c7c7cc]"],[data-force-dark][class*="text-[#c7c7cc]"],[class*="bg-black/70"][class*="text-[#c7c7cc]"],[class*="bg-black/80"][class*="text-[#c7c7cc]"],[class*="bg-[#e50914]"][class*="text-[#c7c7cc]"]) { color: #c7c7cc; }
+html.light :is([data-force-dark] [class*="text-[#8e8e93]"],[data-force-dark][class*="text-[#8e8e93]"],[class*="bg-black/70"][class*="text-[#8e8e93]"],[class*="bg-black/80"][class*="text-[#8e8e93]"],[class*="bg-[#e50914]"][class*="text-[#8e8e93]"]) { color: #8e8e93; }
+html.light :is([data-force-dark] [class*="text-[#6e6e73]"],[data-force-dark][class*="text-[#6e6e73]"],[class*="bg-black/70"][class*="text-[#6e6e73]"],[class*="bg-black/80"][class*="text-[#6e6e73]"],[class*="bg-[#e50914]"][class*="text-[#6e6e73]"]) { color: #6e6e73; }
+html.light :is([data-force-dark] [class*="text-[#636366]"],[data-force-dark][class*="text-[#636366]"],[class*="bg-black/70"][class*="text-[#636366]"],[class*="bg-black/80"][class*="text-[#636366]"],[class*="bg-[#e50914]"][class*="text-[#636366]"]) { color: #636366; }
 html.light :is([data-force-dark] [class*="text-[#d4af37]"],[data-force-dark][class*="text-[#d4af37]"],[class*="bg-black/70"][class*="text-[#d4af37]"],[class*="bg-black/80"][class*="text-[#d4af37]"],[class*="bg-[#e50914]"][class*="text-[#d4af37]"]) { color: var(--tb-gold, #d4af37); }
 html.light :is([data-force-dark] [class*="text-[#f0d675]"],[data-force-dark][class*="text-[#f0d675]"],[class*="bg-black/70"][class*="text-[#f0d675]"],[class*="bg-black/80"][class*="text-[#f0d675]"],[class*="bg-[#e50914]"][class*="text-[#f0d675]"]) { color: #f0d675; }
 html.light :is([data-force-dark] [class*="text-[#f4e6a8]"],[data-force-dark][class*="text-[#f4e6a8]"],[class*="bg-black/70"][class*="text-[#f4e6a8]"],[class*="bg-black/80"][class*="text-[#f4e6a8]"],[class*="bg-[#e50914]"][class*="text-[#f4e6a8]"]) { color: var(--tb-gold-hi, #f4e6a8); }
@@ -694,7 +694,7 @@ html.light [data-force-dark] .tb-gold-text, html.light [data-force-dark] * .tb-g
   border-color: var(--tb-nav-ring);
 }
 html.light .nav-medallion {
-  box-shadow: 0 3px 9px -6px rgba(60, 55, 40, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow: 0 3px 9px -6px rgba(60, 60, 67, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 html.light .app-nav-footer-link--active .nav-medallion,
 html.light .tb-dock .dock-tab[aria-current="page"] .nav-medallion,

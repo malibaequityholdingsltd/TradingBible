@@ -1002,7 +1002,7 @@ export function AdminUsers() {
         <div className="flex flex-1 min-w-[180px] items-center gap-2 rounded-xl border border-[var(--at-line-soft)] bg-[var(--at-panel-2)] px-3 py-2.5">
           <Search className="h-4 w-4 shrink-0 text-[var(--at-mut)]" />
           <input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search by email, name, or phone…"
-            className="w-full bg-transparent text-sm text-[var(--at-ink)] placeholder-[#6a665a] outline-none" />
+            className="w-full bg-transparent text-sm text-[var(--at-ink)] placeholder-[#6e6e73] outline-none" />
           {q && <button onClick={() => setQ('')}><X className="h-4 w-4 text-[var(--at-mut-2)] hover:text-[var(--at-ink-2)]" /></button>}
         </div>
         <select value={planFilter} onChange={e => { setPlanFilter(e.target.value); setPage(1); }}
@@ -1199,8 +1199,8 @@ export function AdminAnalytics() {
               <h3 className="mb-4 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--at-ink)]">New Registrations / Month</h3>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={monthlyNew} margin={{ left: -12 }}>
-                  <XAxis dataKey="m" tick={{ fill: '#6a665a', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: '#6a665a', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                  <XAxis dataKey="m" tick={{ fill: '#6e6e73', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: '#6e6e73', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
                   <Tooltip contentStyle={{ background: 'var(--at-panel-2)', border: '1px solid var(--at-line)', borderRadius: 8, fontSize: 12, color: 'var(--at-ink)' }} />
                   <Bar dataKey="new" name="New Users" fill={GOLD} radius={[4, 4, 0, 0]} />
                 </BarChart>
@@ -1237,8 +1237,8 @@ export function AdminAnalytics() {
             <Collapse title="Trade Volume by Market" defaultOpen={false}>
               <ResponsiveContainer width="100%" height={180}>
                 <BarChart data={tradesByMarket} layout="vertical" margin={{ left: 0, right: 30 }}>
-                  <XAxis type="number" tick={{ fill: '#6a665a', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="name" tick={{ fill: '#c9c4b4', fontSize: 12 }} axisLine={false} tickLine={false} width={65} />
+                  <XAxis type="number" tick={{ fill: '#6e6e73', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" tick={{ fill: '#c7c7cc', fontSize: 12 }} axisLine={false} tickLine={false} width={65} />
                   <Tooltip contentStyle={{ background: 'var(--at-panel-2)', border: '1px solid var(--at-line)', borderRadius: 8, fontSize: 12, color: 'var(--at-ink)' }} />
                   <Bar dataKey="value" name="Trades" fill={GOLD} radius={[0, 4, 4, 0]} />
                 </BarChart>
@@ -3433,7 +3433,7 @@ export function AdminJobs() {
             <h3 className="shrink-0 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--at-ink)]">Openings ({postings.length})</h3>
             <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-white/10 bg-black/20 px-2 py-1">
               <Search className="h-3 w-3 shrink-0 text-[var(--at-mut-2)]" />
-              <input value={postQ} onChange={(e) => setPostQ(e.target.value)} placeholder="Filter openings…" className="w-full min-w-0 bg-transparent text-[11px] text-[var(--at-ink)] outline-none placeholder:text-[#5f5b50]" />
+              <input value={postQ} onChange={(e) => setPostQ(e.target.value)} placeholder="Filter openings…" className="w-full min-w-0 bg-transparent text-[11px] text-[var(--at-ink)] outline-none placeholder:text-[#636366]" />
               {postQ && <button onClick={() => setPostQ('')}><X className="h-3 w-3 text-[var(--at-mut-2)]" /></button>}
             </div>
             {['all', 'open', 'closed'].map((s) => (
@@ -3444,7 +3444,7 @@ export function AdminJobs() {
             {filteredPostings.map((p) => (
               <div key={p.id} className={`rounded-[10px] border bg-[var(--at-panel-2)] px-2.5 py-2 ${p.status === 'open' ? 'border-[#d4af37]/20' : 'border-white/[0.07] opacity-70'}`}>
                 <div className="flex items-center gap-2">
-                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.status === 'open' ? 'bg-emerald-400' : 'bg-[#5f5b50]'}`} />
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.status === 'open' ? 'bg-emerald-400' : 'bg-[#636366]'}`} />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-semibold text-[var(--at-ink)]">{p.title}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] text-[var(--at-mut-2)]">
@@ -3517,7 +3517,7 @@ export function AdminJobs() {
           <div className="mt-3 overflow-x-auto -mx-2 px-2">
             <table className="w-full min-w-[560px] text-sm">
               <thead>
-                <tr className="text-left text-[10px] uppercase tracking-wider text-[#5f5b50]">
+                <tr className="text-left text-[10px] uppercase tracking-wider text-[#636366]">
                   <th className="pb-2 font-semibold">Candidate</th>
                   <th className="pb-2 font-semibold">Opening</th>
                   <th className="pb-2 font-semibold">Risk</th>
@@ -3594,7 +3594,7 @@ export function AdminJobs() {
                     <td className="whitespace-nowrap px-2 py-2.5">
                       {typeof a.checks?.risk_score === 'number'
                         ? <span className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${a.checks.risk_score >= 60 ? 'bg-red-400/10 text-red-300' : a.checks.risk_score >= 30 ? 'bg-[#d4af37]/10 text-[var(--at-gold)]' : 'bg-emerald-400/10 text-emerald-300'}`}>{a.checks.risk_score}</span>
-                        : <span className="font-mono text-[10px] text-[#5f5b50]">—</span>}
+                        : <span className="font-mono text-[10px] text-[#636366]">—</span>}
                     </td>
                     <td className="whitespace-nowrap px-2 py-2.5">
                       {a.status === 'hired'
@@ -3649,7 +3649,7 @@ export function AdminJobs() {
           <div className="overflow-x-auto -mx-2 px-2">
             <table className="tb-mobile-actions w-full min-w-[480px] text-sm">
               <thead>
-                <tr className="text-left text-[10px] uppercase tracking-wider text-[#5f5b50]">
+                <tr className="text-left text-[10px] uppercase tracking-wider text-[#636366]">
                   <th className="pb-2 font-semibold">Employee</th>
                   <th className="pb-2 font-semibold">Contract credit</th>
                   <th className="pb-2 text-right font-semibold">Allocate (credits)</th>
@@ -4253,7 +4253,7 @@ export function AdminTvAds() {
                     <td className="px-5 py-4"><span className={`rounded-full px-2.5 py-1 text-xs ${ch.enabled ? 'bg-emerald-400/10 text-emerald-400' : 'bg-white/8 text-[var(--at-mut)]'}`}>{ch.builtin ? 'Built-in' : ch.enabled ? 'Live' : 'Paused'}</span></td>
                     <td className="px-5 py-4">
                       {ch.builtin ? (
-                        <div className="flex justify-end"><span className="text-[11px] text-[#5f5b50]">Ships with the app</span></div>
+                        <div className="flex justify-end"><span className="text-[11px] text-[#636366]">Ships with the app</span></div>
                       ) : (
                       <div className="flex justify-end gap-2">
                         <button onClick={() => startChannelEdit(ch)} className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/20 text-[var(--at-gold)] hover:border-[#d4af37]/60" aria-label="Edit"><Edit2 className="h-3.5 w-3.5" /></button>

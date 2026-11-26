@@ -65,8 +65,8 @@ export default class ErrorBoundary extends React.Component {
       <div className="grid min-h-[60vh] place-items-center px-6">
         <div className="glass w-full max-w-md rounded-2xl p-8 text-center">
           <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#d4af37]/12 text-[#d4af37]"><AlertTriangle className="h-6 w-6" /></div>
-          <h3 className="mt-4 text-lg font-semibold text-[#f0ecdd]">{ebT('eb.title')}</h3>
-          <p className="mt-2 text-sm text-[#8a8577]">{ebT('eb.body')}</p>
+          <h3 className="mt-4 text-lg font-semibold text-[#f5f5f7]">{ebT('eb.title')}</h3>
+          <p className="mt-2 text-sm text-[#8e8e93]">{ebT('eb.body')}</p>
           <button
             onClick={() => {
               try {
@@ -90,7 +90,7 @@ export default class ErrorBoundary extends React.Component {
           >
             <RotateCcw className="h-4 w-4" /> {ebT('eb.reload')}
           </button>
-          {this.props.showDetails && <p className="mt-4 break-all rounded-lg bg-white/[0.03] p-2 text-left font-mono text-[10px] text-[#6a665a]">{String(error?.message || error)}</p>}
+          {this.props.showDetails && <p className="mt-4 break-all rounded-lg bg-white/[0.03] p-2 text-left font-mono text-[10px] text-[#6e6e73]">{String(error?.message || error)}</p>}
         </div>
       </div>
     );

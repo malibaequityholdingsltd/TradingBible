@@ -34,9 +34,9 @@ export default function AdvancedChart({
   const { theme } = useTheme();
   const { t } = useI18n();
   const isLight = theme === 'light';
-  const GRID = isLight ? '#e4ded0' : '#1c1c22';
-  const TXT = isLight ? '#565d68' : '#6a665a';
-  const BG = isLight ? '#fbf9f3' : '#0a0a0f';
+  const GRID = isLight ? '#e5e5ea' : '#2c2c2e';
+  const TXT = isLight ? '#6e6e73' : '#8e8e93';
+  const BG = isLight ? '#ffffff' : '#000000';
   const svgRef = useRef(null);
   const wrapRef = useRef(null);
   const [dims, setDims] = useState({ w: 800, h: compact ? 260 : 460 });
@@ -94,7 +94,7 @@ export default function AdvancedChart({
       const scale = 2;
       canvas.width = dims.w * scale; canvas.height = dims.h * scale;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = isLight ? '#fbf9f3' : '#0a0a0f'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = isLight ? '#ffffff' : '#0a0a0f'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.scale(scale, scale);
       ctx.drawImage(img, 0, 0);
       const a = document.createElement('a');
@@ -106,7 +106,7 @@ export default function AdvancedChart({
   }, [dims, symbol, timeframe, isLight]);
 
   if (!candles.length || !view) {
-    return <div ref={wrapRef} className="grid h-64 place-items-center text-sm text-[#8a8577]">{t('ch.loadingData')}</div>;
+    return <div ref={wrapRef} className="grid h-64 place-items-center text-sm text-[#8e8e93]">{t('ch.loadingData')}</div>;
   }
 
   const start = Math.max(0, Math.min(view.start, candles.length - 2));
@@ -229,32 +229,32 @@ export default function AdvancedChart({
       {showControls && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-[#f0ecdd]">{symbol}</span>
-            <span className="font-mono text-sm text-[#c9c4b4]">{fmt(last?.close)}</span>
+            <span className="font-mono text-sm font-semibold text-[#f5f5f7]">{symbol}</span>
+            <span className="font-mono text-sm text-[#c7c7cc]">{fmt(last?.close)}</span>
             <span className={`font-mono text-xs ${change >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{change >= 0 ? '+' : ''}{change.toFixed(2)}%</span>
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-1.5">
             <div className="flex overflow-hidden rounded-lg border border-[#d4af37]/15">
               {CHART_TYPES.map((ct) => (
                 <button key={ct.id} onClick={() => onChartType?.(ct.id)} title={t(ct.key)}
-                  className={`grid h-7 w-7 place-items-center transition ${chartType === ct.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                  className={`grid h-7 w-7 place-items-center transition ${chartType === ct.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                   <ct.icon className="h-3.5 w-3.5" />
                 </button>
               ))}
             </div>
             <select value={timeframe} onChange={(e) => onTimeframe?.(e.target.value)}
-              className="h-7 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-xs text-[#e9e7df] outline-none">
+              className="h-7 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-xs text-[#f5f5f7] outline-none">
               {TIMEFRAMES.map((tf) => <option key={tf} value={tf}>{tf}</option>)}
             </select>
             {onOpenIndicators && (
               <button onClick={onOpenIndicators} className="flex h-7 items-center gap-1 rounded-lg border border-[#d4af37]/15 px-2 text-xs text-[#d4af37] hover:border-[#d4af37]/40"><Plus className="h-3 w-3" /> {t('ch.indicators', { n: indicators.length })}</button>
             )}
-            <button onClick={() => zoom(0.7)} title={t('ch.zoomIn')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]"><ZoomIn className="h-3.5 w-3.5" /></button>
-            <button onClick={() => zoom(1.4)} title={t('ch.zoomOut')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]"><ZoomOut className="h-3.5 w-3.5" /></button>
-            <button onClick={reset} title={t('ch.reset')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]"><RotateCcw className="h-3.5 w-3.5" /></button>
-            <button onClick={exportPng} title={t('ch.exportPng')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]"><Download className="h-3.5 w-3.5" /></button>
+            <button onClick={() => zoom(0.7)} title={t('ch.zoomIn')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]"><ZoomIn className="h-3.5 w-3.5" /></button>
+            <button onClick={() => zoom(1.4)} title={t('ch.zoomOut')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]"><ZoomOut className="h-3.5 w-3.5" /></button>
+            <button onClick={reset} title={t('ch.reset')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]"><RotateCcw className="h-3.5 w-3.5" /></button>
+            <button onClick={exportPng} title={t('ch.exportPng')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]"><Download className="h-3.5 w-3.5" /></button>
             {onToggleFullscreen && (
-              <button onClick={onToggleFullscreen} title={t('ch.fullscreen')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]">{fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}</button>
+              <button onClick={onToggleFullscreen} title={t('ch.fullscreen')} className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]">{fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}</button>
             )}
           </div>
         </div>
@@ -392,12 +392,12 @@ export default function AdvancedChart({
       {/* OHLC readout */}
       {hovered && (
         <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 px-1 font-mono text-[11px]">
-          <span className="text-[#8a8577]">{new Date(hovered.time).toLocaleString()}</span>
-          <span className="text-[#c9c4b4]">O <span className="text-[#f0ecdd]">{fmt(hovered.open)}</span></span>
-          <span className="text-[#c9c4b4]">H <span className="text-emerald-400">{fmt(hovered.high)}</span></span>
-          <span className="text-[#c9c4b4]">L <span className="text-red-400">{fmt(hovered.low)}</span></span>
-          <span className="text-[#c9c4b4]">C <span className="text-[#f0ecdd]">{fmt(hovered.close)}</span></span>
-          <span className="text-[#c9c4b4]">V <span className="text-[#8a8577]">{hovered.volume.toLocaleString()}</span></span>
+          <span className="text-[#8e8e93]">{new Date(hovered.time).toLocaleString()}</span>
+          <span className="text-[#c7c7cc]">O <span className="text-[#f5f5f7]">{fmt(hovered.open)}</span></span>
+          <span className="text-[#c7c7cc]">H <span className="text-emerald-400">{fmt(hovered.high)}</span></span>
+          <span className="text-[#c7c7cc]">L <span className="text-red-400">{fmt(hovered.low)}</span></span>
+          <span className="text-[#c7c7cc]">C <span className="text-[#f5f5f7]">{fmt(hovered.close)}</span></span>
+          <span className="text-[#c7c7cc]">V <span className="text-[#8e8e93]">{hovered.volume.toLocaleString()}</span></span>
         </div>
       )}
     </div>

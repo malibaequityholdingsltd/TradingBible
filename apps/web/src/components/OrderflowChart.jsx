@@ -340,7 +340,7 @@ export default function OrderflowChart({
 
 		ctx.font = '10px "JetBrains Mono", monospace';
 		ctx.textBaseline = 'middle';
-		ctx.fillStyle = '#8a8577';
+		ctx.fillStyle = '#8e8e93';
 		ctx.textAlign = 'left';
 		if (b.anchor) {
 			for (let r = 0; r < rowsN; r += 10) {
@@ -468,7 +468,7 @@ export default function OrderflowChart({
 		return (
 			<div className="glass flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#d4af37]/15 p-6 text-center">
 				<span className="term-label text-[#d4af37]">Order flow · crypto book</span>
-				<p className="max-w-md text-sm text-[#c9c4b4]">
+				<p className="max-w-md text-sm text-[#c7c7cc]">
 					{symbol.replace('USD', '/USD')} has no public order book. Order Flow needs a crypto
 					market with a live Binance book.
 				</p>
@@ -480,7 +480,7 @@ export default function OrderflowChart({
 						Open BTC/USD order flow
 					</button>
 				) : (
-					<p className="text-xs text-[#8a8577]">Choose a crypto symbol to open its book.</p>
+					<p className="text-xs text-[#8e8e93]">Choose a crypto symbol to open its book.</p>
 				)}
 			</div>
 		);
@@ -492,7 +492,7 @@ export default function OrderflowChart({
 			<div className="flex items-center gap-2 border-b border-[#d4af37]/10 px-3 py-2">
 				<button onClick={onFocus} className="min-w-0 flex-1 text-left">
 					<span className="flex items-baseline gap-2">
-						<span className="font-mono text-sm font-bold text-[#f0ecdd]">{symbol.replace('USD', '/USD')}</span>
+						<span className="font-mono text-sm font-bold text-[#f5f5f7]">{symbol.replace('USD', '/USD')}</span>
 						<span className="truncate font-mono text-xs text-[#d4af37]">{fmtPrice(stats.last)}</span>
 						{stats.vwap > 0 && (
 							<span className={`truncate font-mono text-[10px] ${vwapDist >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
@@ -506,7 +506,7 @@ export default function OrderflowChart({
 					{t(`of.st${status.charAt(0).toUpperCase() + status.slice(1)}`, null, status)}
 				</span>
 				{canRemove && (
-					<button onClick={onRemove} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#8a8577] transition hover:bg-white/5 hover:text-red-400" aria-label={t('of.removeSym', { s: symbol })}>
+					<button onClick={onRemove} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#8e8e93] transition hover:bg-white/5 hover:text-red-400" aria-label={t('of.removeSym', { s: symbol })}>
 						<X className="h-3.5 w-3.5" />
 					</button>
 				)}
@@ -519,27 +519,27 @@ export default function OrderflowChart({
 								<div className="pointer-events-none absolute inset-0">
 									<div className="absolute inset-y-0 w-px bg-white/25" style={{ left: cross.x }} />
 									<div className="absolute inset-x-0 h-px bg-white/25" style={{ top: cross.y }} />
-									<div className="absolute rounded-md border border-[#d4af37]/40 bg-[#0a0a0f]/90 px-2 py-1 font-mono text-[10px] text-[#f0ecdd] backdrop-blur-md" style={{ left: Math.min(cross.x + 12, 180), top: Math.max(cross.y - 40, 4) }}>
+									<div className="absolute rounded-md border border-[#d4af37]/40 bg-[#0a0a0f]/90 px-2 py-1 font-mono text-[10px] text-[#f5f5f7] backdrop-blur-md" style={{ left: Math.min(cross.x + 12, 180), top: Math.max(cross.y - 40, 4) }}>
 										<div>{fmtPrice(cross.price)}</div>
-										{cross.t && <div className="text-[#8a8577]">{fmtClock(cross.t)}</div>}
+										{cross.t && <div className="text-[#8e8e93]">{fmtClock(cross.t)}</div>}
 									</div>
 								</div>
 							)}
 							{/* Docked DOM — current book, Bookmap Web style */}
 							<div className="absolute bottom-0 right-0 top-0 flex w-[104px] flex-col border-l border-[#d4af37]/15 bg-black/55 py-1 backdrop-blur-sm">
-								<div className="px-1.5 pb-1 text-center text-[9px] font-bold uppercase tracking-widest text-[#8a8577]">DOM</div>
+								<div className="px-1.5 pb-1 text-center text-[9px] font-bold uppercase tracking-widest text-[#8e8e93]">DOM</div>
 								<div className="no-scrollbar min-h-0 flex-1 space-y-px overflow-hidden px-1 font-mono text-[10px] leading-[1.55]">
 									{[...ladder.asks].reverse().map((a, i) => (
 										<div key={`da-${i}`} className="relative overflow-hidden rounded-sm bg-white/[0.03] px-1">
 											<div className="absolute inset-y-0 left-0 bg-[#fb923c]/25" style={{ width: `${Math.max(2, (a.cum / Math.max(1e-9, ...ladder.asks.map((x) => x.cum), ...ladder.bids.map((x) => x.cum))) * 100)}%` }} />
-											<div className="relative flex justify-between"><span className="text-[#fdba74]">{fmtPrice(a.p)}</span><span className="text-[#c9c4b4]">{fmtQty(a.q)}</span></div>
+											<div className="relative flex justify-between"><span className="text-[#fdba74]">{fmtPrice(a.p)}</span><span className="text-[#c7c7cc]">{fmtQty(a.q)}</span></div>
 										</div>
 									))}
 									<div className="rounded-sm bg-[#d4af37]/15 px-1 text-center font-bold text-[#d4af37]">{ladder.spread ? fmtPrice(ladder.spread) : '—'}</div>
 									{ladder.bids.map((b, i) => (
 										<div key={`db-${i}`} className="relative overflow-hidden rounded-sm bg-white/[0.03] px-1">
 											<div className="absolute inset-y-0 left-0 bg-[#38bdf8]/25" style={{ width: `${Math.max(2, (b.cum / Math.max(1e-9, ...ladder.asks.map((x) => x.cum), ...ladder.bids.map((x) => x.cum))) * 100)}%` }} />
-											<div className="relative flex justify-between"><span className="text-[#7dd3fc]">{fmtPrice(b.p)}</span><span className="text-[#c9c4b4]">{fmtQty(b.q)}</span></div>
+											<div className="relative flex justify-between"><span className="text-[#7dd3fc]">{fmtPrice(b.p)}</span><span className="text-[#c7c7cc]">{fmtQty(b.q)}</span></div>
 										</div>
 									))}
 								</div>
@@ -550,8 +550,8 @@ export default function OrderflowChart({
 			<div className="grid grid-cols-3 gap-1.5 border-t border-[#d4af37]/10 p-2.5 sm:grid-cols-5">
 				{[[t('of.vol'), fmtMoney(stats.vol)], [t('of.buyPct'), `${buyShare.toFixed(1)}%`], [t('of.prints'), stats.count.toLocaleString()], [t('of.biggest'), fmtMoney(stats.biggest)], [t('of.spread'), stats.spread ? fmtPrice(stats.spread) : '—']].map(([l, v]) => (
 					<div key={l} className="rounded-lg bg-white/[0.02] px-2 py-1.5">
-						<div className="text-[9px] uppercase tracking-wider text-[#8a8577]">{l}</div>
-						<div className="truncate font-mono text-xs font-semibold text-[#f0ecdd]">{v}</div>
+						<div className="text-[9px] uppercase tracking-wider text-[#8e8e93]">{l}</div>
+						<div className="truncate font-mono text-xs font-semibold text-[#f5f5f7]">{v}</div>
 					</div>
 				))}
 			</div>
@@ -565,7 +565,7 @@ export default function OrderflowChart({
 			{expanded && (
 				<div className="grid gap-2 border-t border-[#d4af37]/10 p-2.5 sm:grid-cols-2">
 					<div>
-						<h4 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8a8577]">{t('of.depthLadder')}</h4>
+						<h4 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8e8e93]">{t('of.depthLadder')}</h4>
 						<div className="space-y-[3px] font-mono text-[11px]">
 							{[...ladder.asks].reverse().map((a, i) => (
 								<LadderRow key={`a-${i}`} price={a.p} qty={a.q} cum={a.cum} max={Math.max(1e-9, ...ladder.asks.map((x) => x.cum), ...ladder.bids.map((x) => x.cum))} side="ask" />
@@ -576,19 +576,19 @@ export default function OrderflowChart({
 							{ladder.bids.map((b, i) => (
 								<LadderRow key={`b-${i}`} price={b.p} qty={b.q} cum={b.cum} max={Math.max(1e-9, ...ladder.asks.map((x) => x.cum), ...ladder.bids.map((x) => x.cum))} side="bid" />
 							))}
-							{!ladder.bids.length && <p className="py-2 text-center text-[11px] text-[#5f5b50]">{t('of.waitingBook')}</p>}
+							{!ladder.bids.length && <p className="py-2 text-center text-[11px] text-[#636366]">{t('of.waitingBook')}</p>}
 						</div>
 					</div>
 					<div>
-						<h4 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8a8577]">{t('of.bigTape')}</h4>
+						<h4 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8e8e93]">{t('of.bigTape')}</h4>
 						<div className="no-scrollbar max-h-72 space-y-1 overflow-y-auto font-mono text-[11px]">
-							{tape.length === 0 && <p className="py-2 text-center text-[11px] text-[#5f5b50]">{t('of.printsLive')}</p>}
+							{tape.length === 0 && <p className="py-2 text-center text-[11px] text-[#636366]">{t('of.printsLive')}</p>}
 							{tape.map((p) => (
 								<div key={p.id} className="flex items-center gap-2 rounded bg-white/[0.02] px-2 py-1">
 									<span className={`font-bold ${p.side === 'buy' ? 'text-emerald-400' : 'text-red-400'}`}>{p.side === 'buy' ? 'B' : 'S'}</span>
-									<span className="flex-1 truncate text-[#e9e7df]">{fmtPrice(p.price)}</span>
-									<span className="text-[#8a8577]">{fmtQty(p.qty)}</span>
-									<span className="hidden text-[#5f5b50] sm:inline">{fmtClock(p.ts)}</span>
+									<span className="flex-1 truncate text-[#f5f5f7]">{fmtPrice(p.price)}</span>
+									<span className="text-[#8e8e93]">{fmtQty(p.qty)}</span>
+									<span className="hidden text-[#636366] sm:inline">{fmtClock(p.ts)}</span>
 								</div>
 							))}
 						</div>
@@ -606,7 +606,7 @@ function LadderRow({ price, qty, cum, max, side }) {
 			<div className="absolute inset-y-0 left-0 opacity-25" style={{ width: `${w}%`, background: side === 'bid' ? 'rgb(56,189,248)' : 'rgb(251,146,60)' }} />
 			<div className="relative flex items-center justify-between">
 				<span className={side === 'bid' ? 'text-[#7dd3fc]' : 'text-[#fdba74]'}>{fmtPrice(price)}</span>
-				<span className="text-[#c9c4b4]">{fmtQty(qty)}</span>
+				<span className="text-[#c7c7cc]">{fmtQty(qty)}</span>
 			</div>
 		</div>
 	);

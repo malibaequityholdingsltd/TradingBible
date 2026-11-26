@@ -12,24 +12,24 @@
   background: rgba(10, 10, 15, 0.72);
 }
 .landing-nav-link {
-  color: #8a8577;
+  color: #8e8e93;
 }
 .landing-nav-link:hover {
-  color: #f0ecdd;
+  color: #f5f5f7;
 }
 .landing-word {
-  color: #e9e7df;
+  color: #f5f5f7;
 }
 .landing-menu {
   border-top: 1px solid rgba(212, 175, 55, 0.12);
   background: rgba(7, 7, 10, 0.98);
 }
 .landing-menu-link {
-  color: #b8b3a3;
+  color: #aeaeb2;
 }
 .landing-menu-link:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: #f0ecdd;
+  color: #f5f5f7;
 }
 .landing-menu-link--gold {
   color: #d4af37;
@@ -38,7 +38,7 @@
 html.light .landing-header {
   background: rgba(250, 248, 242, 0.94);
   border-bottom-color: rgba(166, 124, 30, 0.26);
-  box-shadow: 0 12px 30px -24px rgba(60, 55, 40, 0.38);
+  box-shadow: 0 12px 30px -24px rgba(60, 60, 67, 0.38);
 }
 html.light .landing-nav-pill {
   border-color: rgba(45, 52, 64, 0.11);
@@ -51,7 +51,7 @@ html.light .landing-nav-link:hover {
   color: #1d2024;
 }
 html.light .landing-word {
-  color: #232830;
+  color: #1d1d1f;
 }
 html.light .landing-menu {
   border-top-color: rgba(166, 124, 30, 0.2);
@@ -68,7 +68,7 @@ html.light .landing-menu-link--gold {
   color: #8d6918;
 }
 html.light .landing-header .landing-control {
-  color: #545a65;
+  color: #6e6e73;
 }
 html.light .landing-header .landing-control:hover {
   background: rgba(45, 52, 64, 0.06);
@@ -169,18 +169,18 @@ html.light .public-page-head__rail .pm-marquee {
 }
 :where(.landing-page, .public-site-shell) .landing-nav-link:hover,
 :where(.landing-page, .public-site-shell) .landing-menu-link:hover {
-  color: #fffaf0;
+  color: #ffffff;
 }
 :where(.landing-page, .public-site-shell) .tb-sub {
   color: #ded7c7;
 }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#8a8577]"] { color: #c4bdac !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#b8b3a3]"] { color: #ded7c7 !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#c9c4b4]"] { color: #ece6d6 !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#5f5b50]"] { color: #aaa392 !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#6a665a]"] { color: #b4ad9c !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#e9e7df]"] { color: #f5f1e8 !important; }
-html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#f0ecdd]"] { color: #fffaf0 !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#8e8e93]"] { color: #c4bdac !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#aeaeb2]"] { color: #ded7c7 !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#c7c7cc]"] { color: #ece6d6 !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#636366]"] { color: #aaa392 !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#6e6e73]"] { color: #b4ad9c !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#f5f5f7]"] { color: #f5f1e8 !important; }
+html:not(.light) :where(.landing-page, .public-site-shell) [class*="text-[#f5f5f7]"] { color: #ffffff !important; }
 
 html.light :where(.landing-page, .public-site-shell) .landing-nav-link,
 html.light :where(.landing-page, .public-site-shell) .landing-menu-link {
@@ -193,13 +193,13 @@ html.light :where(.landing-page, .public-site-shell) .landing-menu-link:hover {
 html.light :where(.landing-page, .public-site-shell) .tb-sub {
   color: #3f4b59;
 }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#8a8577]"] { color: #46515f !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#b8b3a3]"] { color: #3f4b59 !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#c9c4b4]"] { color: #35414f !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#5f5b50]"] { color: #596572 !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#6a665a]"] { color: #4c5865 !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#e9e7df]"] { color: #1b222b !important; }
-html.light :where(.landing-page, .public-site-shell) [class*="text-[#f0ecdd]"] { color: #141b24 !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#8e8e93]"] { color: #46515f !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#aeaeb2]"] { color: #3f4b59 !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#c7c7cc]"] { color: #35414f !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#636366]"] { color: #596572 !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#6e6e73]"] { color: #4c5865 !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#f5f5f7]"] { color: #1b222b !important; }
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#f5f5f7]"] { color: #141b24 !important; }
 
 /* Footer text and legal copy: lift the muted end of the ramp, not the
    brand accents. */

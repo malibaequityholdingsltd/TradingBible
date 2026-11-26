@@ -44,14 +44,14 @@ export default function DomPanel({ symbol, price, onPaperOrder, compact = false 
       <div className="mb-2.5 flex items-center gap-2.5">
         <label className="term-faint text-xs font-semibold">Size
           <input value={qty} onChange={(e) => setQty(e.target.value)} type="number" min="0" step="0.01"
-            className="ml-2 w-28 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50" />
+            className="ml-2 w-28 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50" />
         </label>
         {compact && <span className="term-faint ml-auto flex items-center gap-1 text-xs"><Lock className="h-3.5 w-3.5" /> indicative</span>}
       </div>
       <div className="term-data space-y-1 font-mono text-[13px]">
         {rows.length === 0 && <p className="term-help term-faint">Waiting for a live quote…</p>}
         {rows.map((r, i) => (
-          <div key={i} className={`relative flex min-h-[40px] items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-1.5 ${r.side === 'mid' ? 'bg-[#d4af37]/15 font-bold text-[#d4af37]' : 'text-[#c9c4b4]'}`}>
+          <div key={i} className={`relative flex min-h-[40px] items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-1.5 ${r.side === 'mid' ? 'bg-[#d4af37]/15 font-bold text-[#d4af37]' : 'text-[#c7c7cc]'}`}>
             <span className="absolute inset-y-0 left-0 opacity-20" style={{ width: `${r.depth}%`, background: r.side === 'ask' ? '#fb7185' : r.side === 'bid' ? '#34d399' : '#d4af37' }} />
             <span className="relative">{r.price.toFixed(2)}</span>
             <span className="relative">

@@ -45,7 +45,7 @@ export default function LeaderboardPage() {
           actions={<GoldButton onClick={() => setJoinOpen(true)} className="!px-4 !py-2 !text-xs">Join the board</GoldButton>}
         />
         {loading ? (
-          <p className="text-sm text-[#8a8577]">Loading…</p>
+          <p className="text-sm text-[#8e8e93]">Loading…</p>
         ) : rows.length === 0 ? (
           <EmptyState icon={Medal} title="No ranked traders yet" sub="Opt in and log 5+ trades to claim rank one." />
         ) : (
@@ -53,10 +53,10 @@ export default function LeaderboardPage() {
             <div className="divide-y divide-white/5">
               {rows.map((r) => (
                 <div key={`${txt(r.rank, '')}-${txt(r.name, '')}`} className="flex items-center gap-4 px-4 py-3">
-                  <span className={`w-8 shrink-0 text-center font-mono text-lg font-extrabold ${numOrNull(r.rank) != null && numOrNull(r.rank) <= 3 ? 'text-[#d4af37]' : 'text-[#6a665a]'}`}>{txt(r.rank, '—')}</span>
+                  <span className={`w-8 shrink-0 text-center font-mono text-lg font-extrabold ${numOrNull(r.rank) != null && numOrNull(r.rank) <= 3 ? 'text-[#d4af37]' : 'text-[#6e6e73]'}`}>{txt(r.rank, '—')}</span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-semibold text-[#f0ecdd]">{txt(r.name, '—')}</div>
-                    <div className="text-xs text-[#8a8577]">{txt(r.trades, '—')} trades · {txt(r.winRate, '—')}% win</div>
+                    <div className="truncate font-semibold text-[#f5f5f7]">{txt(r.name, '—')}</div>
+                    <div className="text-xs text-[#8e8e93]">{txt(r.trades, '—')} trades · {txt(r.winRate, '—')}% win</div>
                   </div>
                   <div className={`shrink-0 font-mono font-bold ${(numOrNull(r.netPnl) ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                     {(numOrNull(r.netPnl) ?? 0) >= 0 ? '+' : ''}${(numOrNull(r.netPnl) ?? 0).toLocaleString()}

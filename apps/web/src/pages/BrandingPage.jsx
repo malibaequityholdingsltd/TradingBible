@@ -12,13 +12,13 @@ import {
   loadAccountTheme, saveAccountTheme,
 } from '@/lib/whitelabel';
 
-const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
+const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
 
 function ColorField({ label, value, onChange }) {
   const v = /^#[0-9a-fA-F]{6}$/.test(value || '') ? value : '#000000';
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#8a8577]">{label}</label>
+      <label className="mb-1.5 block text-xs font-semibold text-[#8e8e93]">{label}</label>
       <div className="flex items-center gap-2">
         <input type="color" value={v} onChange={(e) => onChange(e.target.value)} aria-label={label}
           className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-white/10 bg-transparent p-1" />
@@ -31,7 +31,7 @@ function ColorField({ label, value, onChange }) {
 function TextField({ label, value, onChange, placeholder }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold text-[#8a8577]">{label}</label>
+      <label className="mb-1.5 block text-xs font-semibold text-[#8e8e93]">{label}</label>
       <input className={input} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
     </div>
   );
@@ -121,15 +121,15 @@ export default function BrandingPage() {
       <div className="tb-page">
         {/* ── Presets ── */}
         <div className="rounded-3xl border border-white/8 bg-black/20 p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#f0ecdd]"><Sparkles className="h-4 w-4 text-[#d4af37]" /> One-click themes</div>
+          <div className="flex items-center gap-2 text-sm font-bold text-[#f5f5f7]"><Sparkles className="h-4 w-4 text-[#d4af37]" /> One-click themes</div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
             {WL_PRESETS.map((p) => (
               <button key={p.id} onClick={() => pickPreset(p)}
                 className={`group flex min-h-[56px] items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-left transition hover:-translate-y-px active:scale-[0.98] ${activePreset === p.id ? 'border-[#d4af37]/60 bg-gradient-to-b from-[#d4af37]/[0.12] to-[#d4af37]/[0.03] shadow-[0_0_20px_-8px_rgba(212,175,55,0.6)]' : 'border-white/10 bg-white/[0.02] hover:border-[#d4af37]/35'}`}>
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-xs font-extrabold ring-1 ring-black/20" style={{ background: p.accentColor, color: p.primaryColor }}>Aa</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-xs font-bold text-[#f0ecdd]">{p.label}</span>
-                  <span className="block font-mono text-[10px] text-[#6a665a]">{p.accentColor}</span>
+                  <span className="block truncate text-xs font-bold text-[#f5f5f7]">{p.label}</span>
+                  <span className="block font-mono text-[10px] text-[#6e6e73]">{p.accentColor}</span>
                 </span>
                 {activePreset === p.id && <span className="ml-auto grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d4af37]"><Check className="h-3 w-3 text-[#0a0a0f]" strokeWidth={3} /></span>}
               </button>
@@ -150,7 +150,7 @@ export default function BrandingPage() {
                 <TextField label={t('brd.logoUrl')} value={form.logoUrl} onChange={set('logoUrl')} placeholder="https://…" />
                 <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-black/30 px-4 py-3">
                   <img src={logo} alt="logo" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                  <div className="min-w-0 text-xs text-[#8a8577]">Logo shows in the preview nav and across your seats once saved. Square art works best.</div>
+                  <div className="min-w-0 text-xs text-[#8e8e93]">Logo shows in the preview nav and across your seats once saved. Square art works best.</div>
                 </div>
               </div>
             </Card>
@@ -170,7 +170,7 @@ export default function BrandingPage() {
                 <ColorField label="Body text" value={form.bodyColor} onChange={set('bodyColor')} />
                 <ColorField label="Muted text" value={form.mutedColor} onChange={set('mutedColor')} />
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-[#6a665a]">Text colors apply live to every token-driven surface app-wide (cards, heroes, buttons) and to the preview. Hard-coded legacy hexes keep their color until migrated.</p>
+              <p className="mt-3 text-[11px] leading-relaxed text-[#6e6e73]">Text colors apply live to every token-driven surface app-wide (cards, heroes, buttons) and to the preview. Hard-coded legacy hexes keep their color until migrated.</p>
             </Card>
 
             <div className="flex flex-wrap gap-2">
@@ -210,13 +210,13 @@ export default function BrandingPage() {
                   </div>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-[#8a8577]">{t('brd.previewSub')}</p>
+              <p className="mt-3 text-xs text-[#8e8e93]">{t('brd.previewSub')}</p>
             </Card>
           </div>
         </div>
 
         <Note icon={Building2}>
-          <p className="text-sm leading-relaxed text-[#c9c4b4]">{t('brd.intro', { brand: 'TradingBible Holdings, Inc.' })}</p>
+          <p className="text-sm leading-relaxed text-[#c7c7cc]">{t('brd.intro', { brand: 'TradingBible Holdings, Inc.' })}</p>
         </Note>
       </div>
     </AppLayout>

@@ -12,7 +12,8 @@ import {
   Minimize2, PanelRight, Share2, Wallet, X,
 } from 'lucide-react';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
-import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import TerminalHeaderTools from '@/terminal/focus/TerminalHeaderTools';
 
 const QUICK_TFS = ['1m', '5m', '15m', '1h', '4h', '1d'];
 
@@ -70,7 +71,7 @@ export function FocusTopBar({
           </span>
         )}
         <div className="tb-focus-top__titles">
-          <span className="tb-focus-kicker">TRADINGBIBLE <b>TERMINAL</b></span>
+          <span className="tb-focus-kicker"><BrandName name="TradingBible" /> <b>TERMINAL</b></span>
           <div className="tb-focus-top__symbol-row">
             <SymbolSearchPicker
               value={symbol}
@@ -136,7 +137,9 @@ export function FocusTopBar({
             <Bell aria-hidden />
           </Link>
         ) : null}
-        <button type="button" className="tb-focus-tool tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen" aria-label="Exit fullscreen">
+        <span className="tb-focus-divider tb-focus-divider--tools" aria-hidden />
+        <TerminalHeaderTools className="tb-focus-account" />
+        <button type="button" className="tb-focus-tool tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen and show desk panels" aria-label="Exit fullscreen and show desk panels">
           <Minimize2 aria-hidden />
         </button>
         <button type="button" className="tb-focus-market-btn" onClick={onOpenMarket} aria-label="Open market and order panel">

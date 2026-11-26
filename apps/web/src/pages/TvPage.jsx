@@ -395,13 +395,13 @@ export default function TvPage() {
   }
 
   return (
-    <div data-force-dark className="tb-tv-stage tv-stage-text tb-enter relative flex h-[100dvh] flex-col overflow-hidden bg-[#0a0a0f] text-[#f0ecdd]" onClick={wakeUi}>
+    <div data-force-dark className="tb-tv-stage tv-stage-text tb-enter relative flex h-[100dvh] flex-col overflow-hidden bg-[#0a0a0f] text-[#f5f5f7]" onClick={wakeUi}>
       {/* ── Full-bleed stage: live channel or ads rotation ────────── */}
       {playChannel !== null ? (
         <ErrorBoundary
           fallback={
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#07070a] p-6 text-center">
-              <p className="font-semibold text-[#f0ecdd]">This player hit a snag</p>
+              <p className="font-semibold text-[#f5f5f7]">This player hit a snag</p>
               <button onClick={() => { setPlayChannel(null); openGuide('live'); }} className="min-h-[44px] rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f]">
                 Back to guide
               </button>
@@ -431,9 +431,9 @@ export default function TvPage() {
             />
             ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#07070a] p-6 text-center">
-              <Radio className="h-8 w-8 text-[#6a665a]" />
-              <p className="font-semibold text-[#f0ecdd]">This desk is off-air right now</p>
-              <p className="max-w-sm text-sm text-[#8a8577]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
+              <Radio className="h-8 w-8 text-[#6e6e73]" />
+              <p className="font-semibold text-[#f5f5f7]">This desk is off-air right now</p>
+              <p className="max-w-sm text-sm text-[#8e8e93]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
               <div className="mt-1 flex items-center gap-2">
                 <button onClick={() => openGuide('live')} className="min-h-[44px] rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90">
                   Back to guide
@@ -456,23 +456,23 @@ export default function TvPage() {
           )}
           {playIsYoutube && ytBlocked && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#07070a] p-6 text-center">
-              <WifiOff className="h-8 w-8 text-[#6a665a]" />
-              <p className="font-semibold text-[#f0ecdd]">Can't reach YouTube</p>
-              <p className="max-w-sm text-sm leading-relaxed text-[#8a8577]">Your network is blocking youtube.com — check connection, VPN, ad-blocker or region restrictions, then try again.</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#6a665a]">Retrying automatically…</p>
+              <WifiOff className="h-8 w-8 text-[#6e6e73]" />
+              <p className="font-semibold text-[#f5f5f7]">Can't reach YouTube</p>
+              <p className="max-w-sm text-sm leading-relaxed text-[#8e8e93]">Your network is blocking youtube.com — check connection, VPN, ad-blocker or region restrictions, then try again.</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#6e6e73]">Retrying automatically…</p>
               <button onClick={() => { attemptsRef.current.clear(); setUseEndpoint(false); setAltHost(false); setYtBlocked(false); setYtError(false); setFrameLoaded(false); setYtRetry((n) => n + 1); }} className="mt-1 min-h-[44px] rounded-xl border border-[#d4af37]/30 px-6 text-sm font-bold text-[#d4af37] transition hover:bg-[#d4af37]/10">
                 Try again
               </button>
-              <a href={liveChannels[playChannel]?.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#8a8577] hover:text-[#d4af37] hover:underline">
+              <a href={liveChannels[playChannel]?.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#8e8e93] hover:text-[#d4af37] hover:underline">
                 Open on YouTube instead
               </a>
             </div>
           )}
           {playIsYoutube && ytError && !ytBlocked && !ytStarted && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#07070a] p-6 text-center">
-              <Radio className="h-8 w-8 text-[#6a665a]" />
-              <p className="font-semibold text-[#f0ecdd]">This desk is off-air right now</p>
-              <p className="max-w-sm text-sm text-[#8a8577]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
+              <Radio className="h-8 w-8 text-[#6e6e73]" />
+              <p className="font-semibold text-[#f5f5f7]">This desk is off-air right now</p>
+              <p className="max-w-sm text-sm text-[#8e8e93]">Live shows run at set hours — pick a desk with a LIVE badge in the guide.</p>
               <div className="mt-1 flex items-center gap-2">
                 <button onClick={() => { attemptsRef.current.clear(); setUseEndpoint(false); setAltHost(false); setYtError(false); setFrameLoaded(false); setYtRetry((n) => n + 1); }} className="min-h-[44px] rounded-xl border border-[#d4af37]/30 px-6 text-sm font-bold text-[#d4af37] transition hover:bg-[#d4af37]/10">
                   Try again
@@ -481,8 +481,8 @@ export default function TvPage() {
                   All channels
                 </button>
               </div>
-              <p className="max-w-sm text-xs text-[#6a665a]">Tip: tap the bell in the guide — we'll ping you the moment a desk goes live.</p>
-              <p className="text-[10px] uppercase tracking-wider text-[#6a665a]">Retrying automatically…</p>
+              <p className="max-w-sm text-xs text-[#6e6e73]">Tip: tap the bell in the guide — we'll ping you the moment a desk goes live.</p>
+              <p className="text-[10px] uppercase tracking-wider text-[#6e6e73]">Retrying automatically…</p>
             </div>
           )}
           {/* No-touch shield — always on from the first frame: no tap on the
@@ -492,7 +492,7 @@ export default function TvPage() {
           {!ytBlocked && !ytError && <div aria-hidden className="absolute inset-0 bg-transparent" />}
           {/* Floating transport — sound centered, channel steppers by the sides */}
           <div className={`pointer-events-none absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-3 transition-all duration-500 ${uiHidden ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'}`}>
-            <button onClick={() => playLiveChannel((playChannel - 1 + liveChannels.length) % liveChannels.length)} className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-black/60 text-[#e9e7df] backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#d4af37]" aria-label="Previous channel" title="Previous channel">
+            <button onClick={() => playLiveChannel((playChannel - 1 + liveChannels.length) % liveChannels.length)} className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-black/60 text-[#f5f5f7] backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#d4af37]" aria-label="Previous channel" title="Previous channel">
               <ChevronLeft className="h-5 w-5" />
             </button>
             {playIsYoutube && ytApi && (
@@ -501,7 +501,7 @@ export default function TvPage() {
                 {ytMuted ? 'Tap for sound' : 'Tap to play'}
               </button>
             )}
-            <button onClick={() => playLiveChannel((playChannel + 1) % liveChannels.length)} className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-black/60 text-[#e9e7df] backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#d4af37]" aria-label="Next channel" title="Next channel">
+            <button onClick={() => playLiveChannel((playChannel + 1) % liveChannels.length)} className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-black/60 text-[#f5f5f7] backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#d4af37]" aria-label="Next channel" title="Next channel">
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
@@ -543,17 +543,17 @@ export default function TvPage() {
       <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+10px)] z-30 flex items-start justify-between gap-2 px-4">
         <button
           onClick={() => nav(isAuthed ? '/app' : '/')}
-          className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-black tracking-tight text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/50"
+          className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-black tracking-tight text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50"
           aria-label="TradingBible home"
           title="TradingBible home"
         >
           <img src={TRADINGBIBLE_LOGO} alt="" aria-hidden className="h-5 w-5 object-contain" onError={e => { e.currentTarget.style.display = 'none'; }} />
-          <span><BrandName name="TradingBible" /><span className="font-semibold text-[#8a8577]"> TV</span></span>
+          <span><BrandName name="TradingBible" /><span className="font-semibold text-[#8e8e93]"> TV</span></span>
         </button>
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             onClick={() => nav(isAuthed ? '/app' : '/')}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
+            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
             aria-label="Back to dashboard"
             title="Back to dashboard"
           >
@@ -564,7 +564,7 @@ export default function TvPage() {
             <>
               <button
                 onClick={() => openGuide('providers')}
-                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37] sm:pl-3.5 sm:pr-2.5"
+                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37] sm:pl-3.5 sm:pr-2.5"
                 aria-label="TV providers"
                 title="TV providers"
               >
@@ -573,7 +573,7 @@ export default function TvPage() {
               </button>
               <button
                 onClick={() => openGuide('live')}
-                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-3.5 pr-2.5 text-xs font-bold text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
+                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-3.5 pr-2.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
                 aria-label="All channels"
                 title="All channels"
               >
@@ -595,11 +595,11 @@ export default function TvPage() {
               )}
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#f0d675]">{ad.brand || t('tv.featured')}</span>
             </div>
-            <h1 className="mt-4 text-3xl font-bold leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] sm:text-5xl" style={{ color: ad.accent || '#f0ecdd' }}>
+            <h1 className="mt-4 text-3xl font-bold leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] sm:text-5xl" style={{ color: ad.accent || '#f5f5f7' }}>
               {lad.title}
             </h1>
             {lad.headline && (
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#e9e7df] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">{lad.headline}</p>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">{lad.headline}</p>
             )}
             {lad.snippet && (
               <>
@@ -607,7 +607,7 @@ export default function TvPage() {
                   {detailsOpen ? t('tv.hideDetails') : t('tv.showDetails')}
                 </button>
                 {detailsOpen && (
-                  <p className="mt-2 max-w-xl whitespace-pre-line rounded-xl bg-black/50 p-4 text-sm leading-relaxed text-[#c9c4b4] backdrop-blur-sm">{lad.snippet}</p>
+                  <p className="mt-2 max-w-xl whitespace-pre-line rounded-xl bg-black/50 p-4 text-sm leading-relaxed text-[#c7c7cc] backdrop-blur-sm">{lad.snippet}</p>
                 )}
               </>
             )}
@@ -631,10 +631,10 @@ export default function TvPage() {
                   {guideMode === 'live' ? <Radio className="h-3.5 w-3.5" /> : <ListVideo className="h-3.5 w-3.5" />}
                   {guideMode === 'live' ? 'Live TV guide' : 'TV directory'}
                 </div>
-                <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#f0ecdd] sm:text-3xl">
+                <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#f5f5f7] sm:text-3xl">
                   {guideMode === 'live' ? 'All channels' : t('tv.providersTitle', null, 'TV providers')}
                 </h2>
-                <p className="mt-1.5 text-xs text-[#8a8577]">
+                <p className="mt-1.5 text-xs text-[#8e8e93]">
                   {guideMode === 'live'
                     ? <>Plays right here on TradingBible TV · <span className="font-mono">↑↓←→</span> browse · <span className="font-mono">Enter</span> watch</>
                     : t('tv.providersSub', null, 'Satellite, digital, free-to-air and streaming services — availability varies by country, package and date.')}
@@ -642,11 +642,11 @@ export default function TvPage() {
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 {guideMode === 'live' && (
-                  <button onClick={toggleBell} title={bell ? 'Live alerts on — tap to mute' : 'Notify me when a desk goes live'} aria-label="Toggle go-live alerts" className={`grid h-10 w-10 place-items-center rounded-full backdrop-blur-sm transition-colors ${bell ? 'bg-[#d4af37] text-[#0a0a0f]' : 'bg-black/50 text-[#e9e7df] hover:bg-black/70'}`}>
+                  <button onClick={toggleBell} title={bell ? 'Live alerts on — tap to mute' : 'Notify me when a desk goes live'} aria-label="Toggle go-live alerts" className={`grid h-10 w-10 place-items-center rounded-full backdrop-blur-sm transition-colors ${bell ? 'bg-[#d4af37] text-[#0a0a0f]' : 'bg-black/50 text-[#f5f5f7] hover:bg-black/70'}`}>
                     {bell ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
                   </button>
                 )}
-                <button onClick={() => setChannelsOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-[#e9e7df] backdrop-blur-sm transition-colors hover:bg-black/70" aria-label="Close">
+                <button onClick={() => setChannelsOpen(false)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/50 text-[#f5f5f7] backdrop-blur-sm transition-colors hover:bg-black/70" aria-label="Close">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -656,21 +656,21 @@ export default function TvPage() {
               <button
                 onClick={() => setGuideMode('live')}
                 aria-pressed={guideMode === 'live'}
-                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[11px] font-bold transition-all ${guideMode === 'live' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[11px] font-bold transition-all ${guideMode === 'live' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
               >
                 <Radio className="h-3.5 w-3.5" /> {t('tv.liveDesks', null, 'Live desks')}
               </button>
               <button
                 onClick={() => setGuideMode('providers')}
                 aria-pressed={guideMode === 'providers'}
-                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[11px] font-bold transition-all ${guideMode === 'providers' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+                className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[11px] font-bold transition-all ${guideMode === 'providers' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
               >
                 <ListVideo className="h-3.5 w-3.5" /> {t('tv.providers', null, 'Providers & streaming')}
               </button>
             </div>
 
             {guideMode === 'live' && bell && (
-              <p className="mt-2 text-xs text-[#8a8577]">Alerts on — we'll ping you the moment an off-air desk goes live.</p>
+              <p className="mt-2 text-xs text-[#8e8e93]">Alerts on — we'll ping you the moment an off-air desk goes live.</p>
             )}
             {guideMode === 'live' ? (
             <div className="no-scrollbar scroll-contain mt-4 grid flex-1 content-start gap-2.5 overflow-y-auto pb-2 sm:grid-cols-2">
@@ -692,20 +692,20 @@ export default function TvPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
-                      <span className="block truncate text-[15px] font-bold text-[#f0ecdd]">{c.title}</span>
+                      <span className="block truncate text-[15px] font-bold text-[#f5f5f7]">{c.title}</span>
                       {st === true && <span className="shrink-0 rounded-full bg-[#e50914] px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-white">Live</span>}
-                      {st === false && <span className="shrink-0 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#8a8577]">Off-air</span>}
+                      {st === false && <span className="shrink-0 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#8e8e93]">Off-air</span>}
                       {c.isNew && <span className="shrink-0 rounded-full bg-[#d4af37] px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#0a0a0f]">New</span>}
                       {c.roundTheClock && st !== true && <span className="shrink-0 rounded-full bg-emerald-400/15 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-emerald-400">24/7</span>}
                       {locked && <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/8 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#d4af37]"><Crown className="h-2.5 w-2.5" />{c.plan}</span>}
                     </span>
-                    <span className="mt-0.5 block truncate text-xs text-[#8a8577]" title={liveTitle || undefined}>{locked ? (isAuthed ? 'Upgrade to unlock this desk' : 'Sign in to unlock this desk') : liveTitle || (st === false ? 'Off-air — tap to retry' : c.blurb)}</span>
+                    <span className="mt-0.5 block truncate text-xs text-[#8e8e93]" title={liveTitle || undefined}>{locked ? (isAuthed ? 'Upgrade to unlock this desk' : 'Sign in to unlock this desk') : liveTitle || (st === false ? 'Off-air — tap to retry' : c.blurb)}</span>
                     {!c.roundTheClock && c.hours && st !== true && (
-                      <span className="mt-0.5 flex items-center gap-1 text-[11px] text-[#6a665a]"><Clock className="h-3 w-3 shrink-0" /> Typically live: {localizeChannelHours(c)}</span>
+                      <span className="mt-0.5 flex items-center gap-1 text-[11px] text-[#6e6e73]"><Clock className="h-3 w-3 shrink-0" /> Typically live: {localizeChannelHours(c)}</span>
                     )}
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
-                    <span className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#c9c4b4]">{c.desk}</span>
+                    <span className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#c7c7cc]">{c.desk}</span>
                     <span className="grid h-8 w-8 place-items-center rounded-full bg-[#d4af37]/12 text-[#d4af37] transition group-hover:bg-[#d4af37] group-hover:text-[#0a0a0f]">
                       <Play className="h-3.5 w-3.5" />
                     </span>
@@ -734,7 +734,7 @@ export default function TvPage() {
             nav('/app');
           }}
           aria-label="Continue in TV widget zoomed big" title="TV widget — zoom big"
-          className="grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/30 bg-black/60 text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/60 hover:text-[#d4af37]"
+          className="grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/30 bg-black/60 text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/60 hover:text-[#d4af37]"
         >
           <Maximize className="h-5 w-5" />
         </button>
@@ -747,7 +747,7 @@ export default function TvPage() {
             nav('/app');
           }}
           aria-label="Continue in TV widget zoomed small" title="TV widget — zoom small"
-          className="grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/30 bg-black/60 text-[#e9e7df] backdrop-blur-md transition hover:border-[#d4af37]/60 hover:text-[#d4af37]"
+          className="grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/30 bg-black/60 text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/60 hover:text-[#d4af37]"
         >
           <Minimize className="h-5 w-5" />
         </button>
@@ -759,14 +759,14 @@ export default function TvPage() {
       >
         {playChannel !== null ? (
             <div className="mx-auto flex max-w-none items-center justify-center gap-3">
-              <span className="flex min-w-0 max-w-full items-center gap-2 truncate rounded-full border border-white/10 bg-black/60 px-4 py-2 text-[11px] font-semibold text-[#e9e7df] backdrop-blur-md">
+              <span className="flex min-w-0 max-w-full items-center gap-2 truncate rounded-full border border-white/10 bg-black/60 px-4 py-2 text-[11px] font-semibold text-[#f5f5f7] backdrop-blur-md">
                 <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#e50914]" />
                 <span className="truncate">LIVE TV · {liveChannels[playChannel].title}</span>
               </span>
             </div>
         ) : (
           <div className="mx-auto flex max-w-none flex-col gap-3">
-            <div className="flex items-center justify-between text-[11px] text-[#8a8577]">
+            <div className="flex items-center justify-between text-[11px] text-[#8e8e93]">
               <span className="truncate">{settings.footerText && settings.footerText !== 'Advertise with TradingBible' ? settings.footerText : t('tv.advertise')}</span>
               <span className="hidden rounded-md bg-black/50 px-2 py-1 font-mono text-[10px] tracking-widest text-[#d4af37] backdrop-blur-sm sm:inline">{index + 1} / {ads.length}</span>
             </div>

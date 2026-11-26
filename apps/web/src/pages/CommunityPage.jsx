@@ -17,7 +17,7 @@ function Avatar({ src, letter, className = 'h-10 w-10 text-sm' }) {
   );
 }
 
-const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50';
+const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50';
 const CATS = ['General', 'Strategies', 'Psychology', 'Crypto', 'Forex', 'Stocks', 'Wins'];
 
 function timeAgo(iso, t) {
@@ -61,20 +61,20 @@ function ThreadModal({ thread, onClose, onReplied }) {
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div className="tb-card max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
-          <div><span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#d4af37]">{t(`com.cat_${(thread.category || 'General').toLowerCase()}`, null, thread.category || 'General')}</span><h3 className="mt-2 text-lg font-semibold text-[#f0ecdd]">{thread.title}</h3></div>
-          <button onClick={onClose} className="text-[#8a8577] hover:text-[#e9e7df]"><X className="h-5 w-5" /></button>
+          <div><span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#d4af37]">{t(`com.cat_${(thread.category || 'General').toLowerCase()}`, null, thread.category || 'General')}</span><h3 className="mt-2 text-lg font-semibold text-[#f5f5f7]">{thread.title}</h3></div>
+          <button onClick={onClose} className="text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-5 w-5" /></button>
         </div>
-        <p className="mt-2 whitespace-pre-wrap text-sm text-[#c9c4b4]">{thread.body}</p>
-        <div className="mt-1 text-xs text-[#6a665a]">{t('com.by', { name: thread.authorName || t('com.trader') })} · {timeAgo(thread.created, t)}</div>
+        <p className="mt-2 whitespace-pre-wrap text-sm text-[#c7c7cc]">{thread.body}</p>
+        <div className="mt-1 text-xs text-[#6e6e73]">{t('com.by', { name: thread.authorName || t('com.trader') })} · {timeAgo(thread.created, t)}</div>
 
         <div className="mt-5 space-y-3 border-t border-white/8 pt-4">
-          {replies.length === 0 && <p className="text-sm text-[#8a8577]">{t('com.noReplies')}</p>}
+          {replies.length === 0 && <p className="text-sm text-[#8e8e93]">{t('com.noReplies')}</p>}
           {replies.map((r) => (
             <div key={r.id} className="flex gap-3 rounded-xl bg-white/[0.03] p-3">
               <Avatar src={r.authorAvatar} letter={r.authorName} className="h-8 w-8 text-xs" />
               <div className="min-w-0 flex-1">
-                <div className="mb-1 flex items-center gap-2 text-xs text-[#8a8577]"><span className="font-medium text-[#d4af37]">{r.authorName || t('com.trader')}</span> · {timeAgo(r.created, t)}</div>
-                <p className="whitespace-pre-wrap text-sm text-[#e9e7df]">{r.body}</p>
+                <div className="mb-1 flex items-center gap-2 text-xs text-[#8e8e93]"><span className="font-medium text-[#d4af37]">{r.authorName || t('com.trader')}</span> · {timeAgo(r.created, t)}</div>
+                <p className="whitespace-pre-wrap text-sm text-[#f5f5f7]">{r.body}</p>
               </div>
             </div>
           ))}
@@ -140,7 +140,7 @@ function Forum() {
         </form>
       )}
 
-      {loading ? <Card><p className="py-10 text-center text-sm text-[#8a8577]">{t('com.loadingDisc')}</p></Card> : threads.length === 0 ? (
+      {loading ? <Card><p className="py-10 text-center text-sm text-[#8e8e93]">{t('com.loadingDisc')}</p></Card> : threads.length === 0 ? (
         <EmptyState icon={MessageSquare} title={t('com.noThreads')} />
       ) : (
         <div className="space-y-3">
@@ -149,10 +149,10 @@ function Forum() {
               <Avatar src={th.authorAvatar} letter={th.authorName} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2"><span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#d4af37]">{t(`com.cat_${(th.category || 'General').toLowerCase()}`, null, th.category || 'General')}</span></div>
-                <div className="mt-1 truncate font-medium text-[#f0ecdd]">{th.title}</div>
-                <div className="truncate text-xs text-[#8a8577]">{th.authorName || t('com.trader')} · {timeAgo(th.created, t)}</div>
+                <div className="mt-1 truncate font-medium text-[#f5f5f7]">{th.title}</div>
+                <div className="truncate text-xs text-[#8e8e93]">{th.authorName || t('com.trader')} · {timeAgo(th.created, t)}</div>
               </div>
-              <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.06] px-2.5 py-1 text-xs text-[#c9c4b4]"><MessageSquare className="h-3.5 w-3.5 text-[#d4af37]" />{th.replyCount || 0}</div>
+              <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.06] px-2.5 py-1 text-xs text-[#c7c7cc]"><MessageSquare className="h-3.5 w-3.5 text-[#d4af37]" />{th.replyCount || 0}</div>
             </button>
           ))}
         </div>
@@ -194,7 +194,7 @@ function Leaderboard() {
     })();
   }, []);
 
-  if (loading) return <Card><p className="py-10 text-center text-sm text-[#8a8577]">{t('com.loadingLb')}</p></Card>;
+  if (loading) return <Card><p className="py-10 text-center text-sm text-[#8e8e93]">{t('com.loadingLb')}</p></Card>;
   if (rows.length === 0) {
     return (
       <EmptyState icon={Trophy} title={t('com.lbEmpty')} />
@@ -202,17 +202,17 @@ function Leaderboard() {
   }
   return (
     <div>
-      <p className="mb-4 text-xs text-[#6a665a]">{t('com.lbRanked')}</p>
+      <p className="mb-4 text-xs text-[#6e6e73]">{t('com.lbRanked')}</p>
       <div className="tb-card no-scrollbar overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
-          <thead><tr className="text-left text-xs uppercase tracking-wider text-[#8a8577]"><th className="p-3">#</th><th className="p-3">{t('com.thTrader')}</th><th className="p-3 text-right">{t('com.thThreads')}</th><th className="p-3 text-right">{t('com.thReplies')}</th><th className="p-3 text-right">{t('com.thContrib')}</th></tr></thead>
+          <thead><tr className="text-left text-xs uppercase tracking-wider text-[#8e8e93]"><th className="p-3">#</th><th className="p-3">{t('com.thTrader')}</th><th className="p-3 text-right">{t('com.thThreads')}</th><th className="p-3 text-right">{t('com.thReplies')}</th><th className="p-3 text-right">{t('com.thContrib')}</th></tr></thead>
           <tbody>
             {rows.map((t, i) => (
               <tr key={t.name} className="border-t border-white/5">
-                <td className="p-3"><span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${i === 0 ? 'bg-gradient-to-br from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : i === 1 ? 'bg-white/10 text-[#c9c4b4]' : i === 2 ? 'bg-[#a67c1e]/30 text-[#d4af37]' : 'text-[#8a8577]'}`}>{i + 1}</span></td>
-                <td className="p-3 font-medium text-[#f0ecdd]">@{t.name}</td>
-                <td className="p-3 text-right font-mono text-[#c9c4b4]">{t.threads}</td>
-                <td className="p-3 text-right font-mono text-[#c9c4b4]">{t.replies}</td>
+                <td className="p-3"><span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${i === 0 ? 'bg-gradient-to-br from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : i === 1 ? 'bg-white/10 text-[#c7c7cc]' : i === 2 ? 'bg-[#a67c1e]/30 text-[#d4af37]' : 'text-[#8e8e93]'}`}>{i + 1}</span></td>
+                <td className="p-3 font-medium text-[#f5f5f7]">@{t.name}</td>
+                <td className="p-3 text-right font-mono text-[#c7c7cc]">{t.threads}</td>
+                <td className="p-3 text-right font-mono text-[#c7c7cc]">{t.replies}</td>
                 <td className="p-3 text-right font-mono text-emerald-400">{t.contributions}</td>
               </tr>
             ))}

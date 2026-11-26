@@ -1,0 +1,959 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * iOS / macOS system appearance — final layer.
+ *
+ * Loaded after every legacy skin so a theme always resolves to the same
+ * system palette: grouped grey canvas, white cards, hairline separators,
+ * SF-blue controls, Apple market colours. Brand gold is retained only for
+ * the TradingBible mark and "Bible" wordmark; it is never a page wash.
+ *
+ * All rules are theme-scoped. Dark is explicit (html:not(.light)) rather
+ * than "default" so an OS-driven class change cannot leave stale warm ink
+ * on screen while React re-renders.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ios-blue: #0a84ff;
+  --ios-blue-2: #409cff;
+  --ios-blue-soft: rgba(10, 132, 255, 0.16);
+  --ios-green: #30d158;
+  --ios-red: #ff453a;
+  --ios-orange: #ff9f0a;
+  --ios-yellow: #ffd60a;
+  --ios-purple: #bf5af2;
+
+  --ios-bg: #000000;
+  --ios-surface: #1c1c1e;
+  --ios-surface-2: #2c2c2e;
+  --ios-surface-3: #3a3a3c;
+  --ios-label: #f5f5f7;
+  --ios-label-2: #c7c7cc;
+  --ios-label-3: #8e8e93;
+  --ios-separator: rgba(84, 84, 88, 0.55);
+  --ios-fill: rgba(120, 120, 128, 0.24);
+  --ios-fill-2: rgba(120, 120, 128, 0.16);
+  --ios-fill-3: rgba(120, 120, 128, 0.08);
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+html.light {
+  --ios-blue: #007aff;
+  --ios-blue-2: #0a84ff;
+  --ios-blue-soft: rgba(0, 122, 255, 0.10);
+  --ios-green: #34c759;
+  --ios-red: #ff3b30;
+  --ios-orange: #ff9500;
+  --ios-yellow: #ffcc00;
+  --ios-purple: #af52de;
+
+  --ios-bg: #f2f2f7;
+  --ios-surface: #ffffff;
+  --ios-surface-2: #f2f2f7;
+  --ios-surface-3: #e5e5ea;
+  --ios-label: #1d1d1f;
+  --ios-label-2: #3c3c43;
+  --ios-label-3: #6e6e73;
+  --ios-separator: rgba(60, 60, 67, 0.24);
+  --ios-fill: rgba(120, 120, 128, 0.16);
+  --ios-fill-2: rgba(120, 120, 128, 0.10);
+  --ios-fill-3: rgba(120, 120, 128, 0.06);
+  --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* The exchange shell is the member application's source of truth. The
+   accent is the system blue so every button, focus ring and active row
+   reads as an operating-system control, not a gold CTA. */
+html:not(.light) {
+  --ex-bg: #000000;
+  --ex-bg-2: #000000;
+  --ex-panel: #1c1c1e;
+  --ex-panel-2: #2c2c2e;
+  --ex-panel-3: #3a3a3c;
+  --ex-line: var(--ios-separator);
+  --ex-line-2: rgba(120, 120, 128, 0.46);
+  --ex-text: var(--ios-label);
+  --ex-text-2: var(--ios-label-2);
+  --ex-muted: var(--ios-label-3);
+  --ex-faint: #636366;
+  --ex-accent: var(--ios-blue);
+  --ex-accent-2: var(--ios-blue-2);
+  --ex-accent-ink: #ffffff;
+  --ex-up: var(--ios-green);
+  --ex-down: var(--ios-red);
+  --ex-info: var(--ios-blue);
+  --ex-warning: var(--ios-yellow);
+  --ex-shadow: 0 18px 44px -30px rgba(0, 0, 0, 0.9);
+}
+
+html.light {
+  --ex-bg: var(--ios-bg);
+  --ex-bg-2: var(--ios-bg);
+  --ex-panel: var(--ios-surface);
+  --ex-panel-2: var(--ios-surface-2);
+  --ex-panel-3: var(--ios-surface-3);
+  --ex-line: var(--ios-separator);
+  --ex-line-2: rgba(60, 60, 67, 0.38);
+  --ex-text: var(--ios-label);
+  --ex-text-2: var(--ios-label-2);
+  --ex-muted: var(--ios-label-3);
+  --ex-faint: #8e8e93;
+  --ex-accent: var(--ios-blue);
+  --ex-accent-2: var(--ios-blue-2);
+  --ex-accent-ink: #ffffff;
+  --ex-up: #0a7f4b;
+  --ex-down: #d70015;
+  --ex-info: var(--ios-blue);
+  --ex-warning: #8a5a00;
+  --ex-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.24);
+}
+
+/* ── Document canvas ─────────────────────────────────────────────────── */
+
+html,
+body {
+  background-color: var(--ios-bg) !important;
+  color: var(--ios-label);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:has(#app-bg),
+body:has(#app-bg) {
+  background-color: transparent !important;
+}
+
+/* The bull/bear artwork is a texture, not a colour field. It is desaturated
+   in both appearances and veiled with the system canvas so the old gold
+   wash can never tint a page again. */
+#app-bg {
+  filter: grayscale(1) contrast(0.98) !important;
+  opacity: 0.42;
+}
+
+#app-bg::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.72) 100%) !important;
+}
+
+html.light #app-bg {
+  filter: grayscale(1) contrast(0.94) brightness(1.06) !important;
+  opacity: 0.38;
+}
+
+html.light #app-bg::after {
+  background: linear-gradient(180deg, rgba(242, 242, 247, 0.84) 0%, rgba(242, 242, 247, 0.92) 100%) !important;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ios-blue) 36%, transparent);
+  color: var(--ios-label);
+}
+
+/* ── App shell / navigation ──────────────────────────────────────────── */
+
+.tb-app-shell,
+.ex-shell {
+  background: var(--ios-bg) !important;
+  color: var(--ios-label);
+}
+
+.ex-sidebar {
+  border-right-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+}
+
+.ex-topbar,
+.ex-mobile-bar {
+  border-bottom-color: var(--ios-separator) !important;
+  background: color-mix(in srgb, var(--ios-surface) 84%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.ex-sidebar__brand,
+.ex-sidebar__scroll {
+  border-color: var(--ios-separator) !important;
+}
+
+.ex-nav-item {
+  color: var(--ios-label-2);
+}
+
+.ex-nav-item:hover {
+  background: var(--ios-fill-3) !important;
+  color: var(--ios-label) !important;
+}
+
+html .ex-sidebar .ex-nav-item.is-active {
+  background: var(--ios-blue-soft) !important;
+  color: var(--ios-blue) !important;
+}
+
+html .ex-sidebar .ex-nav-item.is-active svg,
+html .ex-sidebar .ex-nav-item.is-active .ex-nav-item__icon {
+  color: var(--ios-blue) !important;
+}
+
+html .ex-sidebar .ex-nav-item.is-active::before,
+html .ex-sidebar .ex-nav-item.is-active::after {
+  background: var(--ios-blue) !important;
+}
+
+.ex-nav-group__label {
+  color: var(--ios-label-3) !important;
+}
+
+.ex-mobile-dock {
+  border-top-color: var(--ios-separator) !important;
+  background: color-mix(in srgb, var(--ios-surface) 90%, transparent) !important;
+}
+
+.ex-mobile-dock__item,
+.ex-mobile-dock__item.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ex-mobile-dock__item.is-active,
+.ex-mobile-dock__item.is-active svg,
+.ex-mobile-dock__item--hero {
+  color: var(--ios-blue) !important;
+}
+
+.ex-mobile-dock__item.is-active::before {
+  background: var(--ios-blue) !important;
+}
+
+.ex-icon-btn:hover,
+.ex-avatar:hover {
+  background: var(--ios-fill-3) !important;
+}
+
+/* The logo tile itself owns the black/white contrast. Remove the legacy
+   gold halo around its container so only the mark carries brand colour. */
+.ex-sidebar__mark,
+.ex-sidebar__mark:hover {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ── Controls ────────────────────────────────────────────────────────── */
+
+.ex-btn--primary,
+.ex-btn--primary:visited {
+  border-color: transparent !important;
+  background: var(--ios-blue) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.ex-btn--primary:hover {
+  background: var(--ios-blue-2) !important;
+}
+
+.ex-btn--secondary,
+.ex-btn--ghost,
+.ex-btn--quiet {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+  color: var(--ios-label) !important;
+  box-shadow: none !important;
+}
+
+.ex-btn--secondary:hover,
+.ex-btn--ghost:hover,
+.ex-btn--quiet:hover {
+  background: var(--ios-surface-2) !important;
+}
+
+.ex-btn--danger {
+  background: var(--ios-red) !important;
+  color: #ffffff !important;
+}
+
+.ex-input,
+.ex-select,
+.ex-textarea,
+.ex-search input {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+  color: var(--ios-label) !important;
+}
+
+.ex-input::placeholder,
+.ex-textarea::placeholder {
+  color: var(--ios-label-3) !important;
+}
+
+.ex-select option {
+  background: var(--ios-surface);
+  color: var(--ios-label);
+}
+
+.ex-card,
+.ex-panel,
+.ex-surface {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+  box-shadow: var(--ios-shadow);
+}
+
+.ex-table thead th {
+  color: var(--ios-label-3) !important;
+  border-color: var(--ios-separator) !important;
+}
+
+.ex-table tbody td {
+  border-color: var(--ios-separator) !important;
+}
+
+.ex-table tbody tr:hover {
+  background: var(--ios-fill-3) !important;
+}
+
+/* ── Legacy Tailwind literal colours ─────────────────────────────────── */
+
+/* Dark panels become white cards in light appearance. The substring match
+   intentionally catches opacity variants such as bg-[#0a0a0f]/95. */
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#07070a]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#08080b]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#08080d]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#09090d]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0a0a0f]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0a0a10]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0b0b10]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0b0e11]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0c0c11]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0d0d12]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0e1117]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#0f0f14]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#111113]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#11161c]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#12161c]"],
+html.light :is(div, section, article, aside, header, footer, main, nav, form, li, span, button, a, label, td, th, p)[class*="bg-[#171c24]"] {
+  background-color: var(--ios-surface) !important;
+}
+
+/* Literal warm/cream panels become the grouped system fill. */
+html.light [class*="bg-[#efe9da]"],
+html.light [class*="bg-[#e9e2cf]"],
+html.light [class*="bg-[#f7f1e4]"],
+html.light [class*="bg-[#f5efe2]"],
+html.light [class*="bg-[#f2efe6]"],
+html.light [class*="bg-[#fffdf6]"],
+html.light [class*="bg-[#fffaf0]"],
+html.light [class*="bg-[#fbf9f4]"] {
+  background-color: var(--ios-surface-2) !important;
+}
+
+/* Dark-panel gradients are stripped in light appearance. Gold gradients
+   are deliberately excluded: those are buttons and the brand mark. */
+html.light [class*="from-[#07070a]"],
+html.light [class*="from-[#08080d]"],
+html.light [class*="from-[#09090d]"],
+html.light [class*="from-[#0a0a0f]"],
+html.light [class*="from-[#0b0b10]"],
+html.light [class*="from-[#0c0c11]"],
+html.light [class*="from-[#0d0d12]"],
+html.light [class*="from-[#0e1117]"],
+html.light [class*="from-[#0f0f14]"],
+html.light [class*="from-[#111113]"],
+html.light [class*="from-[#1a1a1a]"],
+html.light [class*="to-[#07070a]"],
+html.light [class*="to-[#08080d]"],
+html.light [class*="to-[#09090d]"],
+html.light [class*="to-[#0a0a0f]"],
+html.light [class*="to-[#0b0b10]"],
+html.light [class*="to-[#0c0c11]"],
+html.light [class*="to-[#0d0d12]"],
+html.light [class*="to-[#0e1117]"],
+html.light [class*="to-[#0f0f14]"],
+html.light [class*="to-[#111113]"],
+html.light [class*="to-[#1a1a1a]"] {
+  background-image: none !important;
+}
+
+/* White ink and dark-theme muted ink in light appearance. Brand-coloured
+   buttons and explicit force-dark blocks keep their own labels. */
+html.light [class*="text-[#f5f5f7]"]:not([data-force-dark] *),
+html.light [class*="text-[#f0ecdd]"]:not([data-force-dark] *),
+html.light [class*="text-[#e9e7df]"]:not([data-force-dark] *),
+html.light [class*="text-[#eaecef]"]:not([data-force-dark] *),
+html.light [class*="text-[#e6dfcc]"]:not([data-force-dark] *),
+html.light [class*="text-[#d8d3c3]"]:not([data-force-dark] *),
+html.light [class*="text-[#ffffff]"]:not([data-force-dark] *),
+html.light .text-white:not([data-force-dark] *) {
+  color: var(--ios-label) !important;
+}
+
+html.light [class*="text-[#c7c7cc]"]:not([data-force-dark] *),
+html.light [class*="text-[#aeaeb2]"]:not([data-force-dark] *),
+html.light [class*="text-[#b7bdc6]"]:not([data-force-dark] *),
+html.light [class*="text-[#d1d1d6]"]:not([data-force-dark] *) {
+  color: var(--ios-label-2) !important;
+}
+
+html.light [class*="text-[#8e8e93]"]:not([data-force-dark] *),
+html.light [class*="text-[#8a8577]"]:not([data-force-dark] *),
+html.light [class*="text-[#848e9c]"]:not([data-force-dark] *),
+html.light [class*="text-[#6f6a5d]"]:not([data-force-dark] *) {
+  color: var(--ios-label-3) !important;
+}
+
+html.light [class*="text-[#636366]"]:not([data-force-dark] *),
+html.light [class*="text-[#6e6e73]"]:not([data-force-dark] *),
+html.light [class*="text-[#5f5b50]"]:not([data-force-dark] *) {
+  color: var(--ios-label-3) !important;
+}
+
+/* Keep labels on system-blue, red, green and gold buttons readable. */
+html.light :is(
+  .ex-btn--primary,
+  .ex-btn--danger,
+  [class*="bg-[#007aff]"],
+  [class*="bg-[#0a84ff]"],
+  [class*="bg-[#34c759]"],
+  [class*="bg-[#30d158]"],
+  [class*="bg-[#ff3b30]"],
+  [class*="bg-[#ff453a]"],
+  [class*="bg-[#e50914]"],
+  [class*="bg-[#5865F2]"]
+) :is(span, svg, b, strong, small, p, div),
+html.light :is(
+  .ex-btn--primary,
+  .ex-btn--danger,
+  [class*="bg-[#007aff]"],
+  [class*="bg-[#0a84ff]"],
+  [class*="bg-[#34c759]"],
+  [class*="bg-[#30d158]"],
+  [class*="bg-[#ff3b30]"],
+  [class*="bg-[#ff453a]"],
+  [class*="bg-[#e50914]"],
+  [class*="bg-[#5865F2]"]
+) {
+  color: #ffffff !important;
+}
+
+html.light [class*="border-white/"],
+html.light [class*="border-white/"]:hover {
+  border-color: var(--ios-separator) !important;
+}
+
+html.light [class*="divide-white/"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ios-separator) !important;
+}
+
+/* Tinted glass fills in light appearance are a quiet system grey, never a
+   cream veil. */
+html.light [class*="bg-white/[0.02]"],
+html.light [class*="bg-white/[0.03]"],
+html.light [class*="bg-white/[0.04]"],
+html.light [class*="bg-white/[0.05]"],
+html.light [class*="bg-white/[0.06]"],
+html.light [class*="bg-white/[0.07]"],
+html.light [class*="bg-white/[0.08]"],
+html.light [class*="bg-white/5"],
+html.light [class*="bg-white/10"] {
+  background-color: var(--ios-fill-3) !important;
+}
+
+html.light [class*="bg-black/5"],
+html.light [class*="bg-black/10"],
+html.light [class*="bg-black/15"],
+html.light [class*="bg-black/20"],
+html.light [class*="bg-black/25"],
+html.light [class*="bg-black/30"] {
+  background-color: var(--ios-fill-2) !important;
+}
+
+/* Modal/drawer scrims remain scrims in light appearance. */
+html.light [class*="bg-black/40"],
+html.light [class*="bg-black/50"],
+html.light [class*="bg-black/60"],
+html.light [class*="bg-black/70"],
+html.light [class*="bg-black/80"],
+html.light [class*="bg-black/90"],
+html.light [class*="bg-black/95"] {
+  background-color: rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Gold text is brand ink, not a surface. Deep gold reads on white while
+   the exact brand gold remains on dark. */
+html.light [class*="text-[#d4af37]"]:not([data-force-dark] *),
+html.light [class*="text-[#e8c95a]"]:not([data-force-dark] *) {
+  color: #8a6508 !important;
+}
+
+/* Small gold tints around icons are converted to the system fill in light
+   appearance. Solid gold buttons are excluded. */
+html.light [class*="bg-[#d4af37]/10"]:not([class*="text-"]),
+html.light [class*="bg-[#d4af37]/15"]:not([class*="text-"]),
+html.light [class*="bg-[#d4af37]/[0.06]"] {
+  background-color: var(--ios-fill-2) !important;
+}
+
+/* ── Terminal ────────────────────────────────────────────────────────── */
+
+html.light .tb-focus-root,
+html.light .tb-focus-chart,
+html.light .tb-focus-stage > .tb-focus-chart {
+  background: var(--ios-surface) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-focus-top,
+html.light .tb-focus-foot,
+html.light .tb-focus-tabs,
+html.light .tb-focus-status,
+html.light .tb-focus-rail,
+html.light .tb-focus-drawer,
+html.light .tb-focus-panel-overlay {
+  background: var(--ios-surface) !important;
+  border-color: var(--ios-separator) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-focus-status {
+  color: var(--ios-label-3) !important;
+}
+
+html.light .tb-focus-status__feed b,
+html.light .tb-focus-status__mid,
+html.light .tb-focus-status__workspace {
+  color: var(--ios-label-2) !important;
+}
+
+html.light .tb-focus-status__mid em,
+html.light .tb-focus-status__workspace {
+  color: var(--ios-blue) !important;
+}
+
+html.light .tb-focus-status__keys kbd {
+  border-color: var(--ios-separator) !important;
+  color: var(--ios-label-3) !important;
+}
+
+html.light .tb-focus-brand {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.light .tb-focus-brand img {
+  background-color: #000000 !important;
+}
+
+html.light .tb-focus-top__quote {
+  border-left-color: var(--ios-separator) !important;
+}
+
+html.light .tb-focus-divider {
+  background: var(--ios-separator) !important;
+}
+
+html.light .tb-focus-tool,
+html.light .tb-focus-tab,
+html.light .tb-desk-action {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+  color: var(--ios-label-2) !important;
+}
+
+html.light .tb-focus-tool:hover,
+html.light .tb-focus-tab:hover,
+html.light .tb-desk-action:hover {
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-focus-tab.is-active,
+html.light .tb-focus-tool.is-on,
+html.light .tb-desk-action.is-on {
+  border-color: transparent !important;
+  background: var(--ios-blue) !important;
+  color: #ffffff !important;
+}
+
+html.light .tb-focus-tfs {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface-2) !important;
+}
+
+html.light .tb-focus-tfs button {
+  color: var(--ios-label-3) !important;
+}
+
+html.light .tb-focus-tfs button.is-active {
+  background: var(--ios-surface) !important;
+  color: var(--ios-label) !important;
+  box-shadow: var(--ios-shadow);
+}
+
+/* Chart tool rail: the last dark slab in light appearance. */
+html.light .tb-chart-rail,
+html.light .tb-focus-tools {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+}
+
+html.light .tb-chart-rail button,
+html.light .tb-chart-rail a {
+  color: var(--ios-label-3) !important;
+}
+
+html.light .tb-chart-rail button:hover,
+html.light .tb-chart-rail a:hover {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-chart-rail [class*="bg-[#d4af37]/15"] {
+  border-color: transparent !important;
+  background: var(--ios-blue-soft) !important;
+  color: var(--ios-blue) !important;
+}
+
+html.light .tb-chart-rail [class*="text-[#d4af37]"] {
+  color: var(--ios-blue) !important;
+}
+
+html.light .tb-chart-rail [class*="border-[#d4af37]"] {
+  border-color: var(--ios-separator) !important;
+}
+
+html.light .tb-chart-rail :is([class*="bg-white/"], [class*="bg-white/[0.04]"]) {
+  background: var(--ios-separator) !important;
+}
+
+/* The chart surface itself is always pure white/black. */
+html.light [data-tb-chart-root] canvas {
+  background: transparent;
+}
+
+html.light [data-tb-chart-root] > .relative {
+  background: var(--ios-surface);
+}
+
+/* Public terminal. The page keeps its fixed full-viewport composition, but
+   the canvas, rails and tab bar follow the system palette. */
+html.light .tb-pub-term {
+  background: var(--ios-bg) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-pub-term > header,
+html.light .tb-pub-term__header,
+html.light .tb-pub-term__footer,
+html.light .tb-pub-term__tabbar,
+html.light .tb-pub-term__quote {
+  border-color: var(--ios-separator) !important;
+  background: color-mix(in srgb, var(--ios-surface) 94%, transparent) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-pub-term aside,
+html.light .tb-pub-term__desks {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+}
+
+html.light .tb-pub-term [class*="border-white/"] {
+  border-color: var(--ios-separator) !important;
+}
+
+html.light .tb-pub-term [class*="bg-[#07070a]"],
+html.light .tb-pub-term [class*="bg-[#0a0a0f]"] {
+  background-color: var(--ios-surface) !important;
+}
+
+html.light .tb-pub-term [class*="bg-[#d4af37]/10"],
+html.light .tb-pub-term [class*="bg-[#d4af37]/15"] {
+  background-color: var(--ios-blue-soft) !important;
+}
+
+html.light .tb-pub-term [class*="border-[#d4af37]"] {
+  border-color: color-mix(in srgb, var(--ios-blue) 34%, transparent) !important;
+}
+
+html.light .tb-pub-term [class*="text-[#d4af37]"],
+html.light .tb-pub-term [class*="text-[#e8c95a]"] {
+  color: var(--ios-blue) !important;
+}
+
+html.light .tb-pub-term [class*="text-[#f5f5f7]"] {
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-pub-term [class*="text-[#6f6a5e]"],
+html.light .tb-pub-term [class*="text-[#8e8e93]"] {
+  color: var(--ios-label-3) !important;
+}
+
+html.light .tb-pub-term .tb-chart-rail {
+  background: var(--ios-surface) !important;
+}
+
+/* In dark appearance selected public desks are iOS blue too, matching the
+   member terminal tabs. */
+html:not(.light) .tb-pub-term [class*="bg-[#d4af37]/10"],
+html:not(.light) .tb-pub-term [class*="bg-[#d4af37]/15"] {
+  background-color: var(--ios-blue-soft) !important;
+}
+
+html:not(.light) .tb-pub-term [class*="border-[#d4af37]"] {
+  border-color: color-mix(in srgb, var(--ios-blue) 38%, transparent) !important;
+}
+
+html:not(.light) .tb-pub-term [class*="text-[#d4af37]"],
+html:not(.light) .tb-pub-term [class*="text-[#e8c95a]"] {
+  color: var(--ios-blue-2) !important;
+}
+
+/* Terminal utilities (theme, language, profile). */
+html.light .tb-term-tool {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface) !important;
+  color: var(--ios-label-2) !important;
+}
+
+html.light .tb-term-tool:hover {
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-label) !important;
+}
+
+html.light .tb-term-avatar {
+  border-color: var(--ios-separator) !important;
+  background: var(--ios-surface-2) !important;
+  color: var(--ios-label) !important;
+}
+
+/* In desk mode the app top bar already carries appearance, language and
+   profile. The terminal's second copy is only needed on phone/tablet where
+   that top bar is reduced to search + avatar. */
+@media (min-width: 1024px) {
+  .tb-desk-header .tb-desk-account { display: none !important; }
+  .tb-desk-header__divider { display: none !important; }
+}
+
+/* ── Public company / auth / TBC surfaces ────────────────────────────── */
+
+html.light .landing-page,
+html.light .public-site-shell,
+html.light .auth-shell {
+  color: var(--ios-label);
+}
+
+html.light .landing-header {
+  border-bottom-color: var(--ios-separator) !important;
+  background: rgba(242, 242, 247, 0.82) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+html.light .landing-menu,
+html.light .landing-nav-pill {
+  border-color: var(--ios-separator) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 16px 40px -28px rgba(0, 0, 0, 0.28) !important;
+}
+
+html.light .landing-page [class*="bg-white/"],
+html.light .public-site-shell [class*="bg-white/"] {
+  background-color: var(--ios-fill-3) !important;
+}
+
+html.light .pm-backdrop,
+html.light .pm-arena,
+html.light .pm-backdrop__fade,
+html.light .pm-field__grid {
+  background-image: none !important;
+}
+
+html.light .pm-arena {
+  background-color: var(--ios-surface) !important;
+}
+
+html.light .pm-page {
+  --pm-ink: var(--ios-label);
+  --pm-muted: var(--ios-label-3);
+  --pm-panel: rgba(255, 255, 255, 0.88);
+  --pm-panel-strong: #ffffff;
+  --pm-line: var(--ios-separator);
+}
+
+html.light .pm-kicker {
+  color: #8a6508 !important;
+}
+
+html.light .tbc-public,
+html.light .ia-page {
+  color: var(--ios-label);
+}
+
+html.light .tbc-public [class*="bg-[#07070a]"],
+html.light .tbc-public [class*="bg-[#0a0a0f]"],
+html.light .tbc-public [class*="bg-[#0b0b10]"],
+html.light .tbc-public [class*="bg-[#0c0c11]"],
+html.light .ia-page [class*="bg-[#07070a]"],
+html.light .ia-page [class*="bg-[#0a0a0f]"] {
+  background-color: var(--ios-surface) !important;
+}
+
+/* Atelier public/admin shell: dark uses graphite, not blue-black or green. */
+html:not(.light) .at-shell,
+html:not(.light) .at-scope {
+  --at-bg0: #000000;
+  --at-bg1: #000000;
+  --at-panel: #1c1c1e;
+  --at-panel-2: #2c2c2e;
+  --at-ink: #f5f5f7;
+  --at-ink-2: #c7c7cc;
+  --at-mut: #8e8e93;
+  --at-mut-2: #636366;
+  --at-line: rgba(84, 84, 88, 0.55);
+  --at-line-soft: rgba(84, 84, 88, 0.38);
+  --at-soft: rgba(120, 120, 128, 0.14);
+  --at-soft-2: rgba(120, 120, 128, 0.22);
+  --at-rail-bg: linear-gradient(180deg, #1c1c1e, #1c1c1e);
+  --at-card-bg: linear-gradient(180deg, #1c1c1e, #1c1c1e);
+  --at-card-bg-hover: linear-gradient(180deg, #2c2c2e, #2c2c2e);
+  --at-hero-bg: linear-gradient(135deg, #1c1c1e 0%, #000000 100%);
+  --at-topbar-bg: rgba(28, 28, 30, 0.82);
+  --at-shadow: 0 26px 64px -44px rgba(0, 0, 0, 0.96);
+}
+
+html.light .at-shell,
+html.light .at-scope {
+  --at-bg0: var(--ios-bg);
+  --at-bg1: var(--ios-bg);
+  --at-panel: var(--ios-surface);
+  --at-panel-2: var(--ios-surface-2);
+  --at-ink: var(--ios-label);
+  --at-ink-2: var(--ios-label-2);
+  --at-mut: var(--ios-label-3);
+  --at-mut-2: #8e8e93;
+  --at-line: var(--ios-separator);
+  --at-line-soft: rgba(60, 60, 67, 0.14);
+  --at-soft: rgba(120, 120, 128, 0.08);
+  --at-soft-2: rgba(120, 120, 128, 0.14);
+  --at-rail-bg: linear-gradient(180deg, #ffffff, #f2f2f7);
+  --at-card-bg: linear-gradient(180deg, #ffffff, #ffffff);
+  --at-card-bg-hover: linear-gradient(180deg, #ffffff, #f2f2f7);
+  --at-hero-bg:
+    radial-gradient(100% 130% at 100% 0%, rgba(0, 122, 255, 0.06), transparent 54%),
+    linear-gradient(135deg, #ffffff 0%, #f2f2f7 55%, #f2f2f7 100%);
+  --at-topbar-bg: rgba(255, 255, 255, 0.86);
+  --at-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.2);
+}
+
+html.light .at-shell::before,
+html.light .at-shell::after {
+  background-image: none !important;
+}
+
+html.light .at-shell {
+  background: var(--ios-bg) !important;
+}
+
+/* Academy studio uses its own scoped tokens; keep the light canvas grouped
+   and the dark canvas graphite so the editorial pages match the app. */
+html:not(.light) .academy-studio {
+  --ac-bg: #000000;
+  --ac-panel: #1c1c1e;
+  --ac-panel-2: #2c2c2e;
+  --ac-panel-3: #3a3a3c;
+  --ac-ink: #f5f5f7;
+  --ac-muted: #8e8e93;
+  --ac-faint: #636366;
+  --ac-line: rgba(84, 84, 88, 0.55);
+}
+
+html.light .academy-studio {
+  --ac-bg: var(--ios-bg);
+  --ac-panel: var(--ios-surface);
+  --ac-panel-2: var(--ios-surface-2);
+  --ac-panel-3: var(--ios-surface-3);
+  --ac-ink: var(--ios-label);
+  --ac-muted: var(--ios-label-3);
+  --ac-faint: #8e8e93;
+  --ac-line: var(--ios-separator);
+}
+
+/* ── TradingBible mark ───────────────────────────────────────────────── */
+
+/* The image asset is transparent. It sits on a solid brand tile whose
+   value is the inverse of the page: black tile in light appearance, white
+   tile in dark appearance. The gold TB mark therefore reads on both. */
+img[src*="tradingbible-logo"] {
+  background-color: #ffffff !important;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+html.light img[src*="tradingbible-logo"] {
+  background-color: #000000 !important;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.26);
+}
+
+/* Inline SVG logo: its background rect flips with appearance. */
+html:not(.light) .tb-brand-svg svg > rect:first-of-type {
+  fill: #ffffff;
+}
+
+html.light .tb-brand-svg svg > rect:first-of-type {
+  fill: #000000;
+}
+
+/* "Bible" is always brand gold in every wordmark, on every page. The lead
+   "Trading" follows theme ink and the tail (product suffix) stays muted. */
+.brand-wordmark {
+  -webkit-text-fill-color: currentColor;
+}
+
+.brand-wordmark__lead {
+  color: #f5f5f7;
+  -webkit-text-fill-color: currentColor;
+}
+
+html.light .brand-wordmark__lead {
+  color: #1d1d1f;
+}
+
+.brand-wordmark__gold,
+.brand-wordmark__gold * {
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+}
+
+.brand-wordmark__tail {
+  color: #8e8e93;
+  -webkit-text-fill-color: currentColor;
+}
+
+html.light .brand-wordmark__tail {
+  color: #6e6e73;
+}
+
+/* Gold gradient text (.tb-gold-text / .gold-text) remains brand gold, but
+   never becomes a surface. It is scoped to text only. */
+html.light .tb-gold-text,
+html.light .gold-text {
+  color: #8a6508;
+}
+
+/* ── Motion / contrast accessibility ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  #app-bg {
+    transition: none !important;
+  }
+}
+
+/* Native form controls follow the appearance. */
+html {
+  accent-color: var(--ios-blue);
+  scrollbar-color: var(--ios-fill) transparent;
+}

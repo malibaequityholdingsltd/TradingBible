@@ -44,18 +44,18 @@ export default function OnboardingTutorial({ onClose, onComplete }) {
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4">
       <div className="tut-modal sheen-panel relative w-full max-w-lg animate-[floaty_0.4s_ease-out] overflow-hidden rounded-t-2xl border border-[#d4af37]/25 bg-[#0c0c11]/90 shadow-2xl backdrop-blur-xl sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-[#d4af37]/12 px-5 py-4">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a8577]">{t('guide.kicker')} · {i + 1}/{STEPS.length}</span>
-          <button onClick={onClose} aria-label={t('c.skipTour')} className="text-[#8a8577] transition hover:text-[#e9e7df]"><X className="h-5 w-5" /></button>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8e8e93]">{t('guide.kicker')} · {i + 1}/{STEPS.length}</span>
+          <button onClick={onClose} aria-label={t('c.skipTour')} className="text-[#8e8e93] transition hover:text-[#f5f5f7]"><X className="h-5 w-5" /></button>
         </div>
 
         <div className="px-6 py-7 sm:px-8">
           <div className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[#d4af37]/12 text-[#d4af37]"><Icon className="h-7 w-7" /></div>
-          <h3 className="text-xl font-semibold text-[#f0ecdd]">{t(step.titleKey)}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{t(step.bodyKey)}</p>
+          <h3 className="text-xl font-semibold text-[#f5f5f7]">{t(step.titleKey)}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{t(step.bodyKey)}</p>
           <button onClick={visit} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#d4af37] hover:underline">
             {t('c.takeMeThere')} <ArrowRight className="h-4 w-4" />
           </button>
-          <button onClick={() => { onClose?.(); nav('/app/guide'); }} className="mt-2 block text-sm text-[#8a8577] transition hover:text-[#e9e7df] hover:underline">
+          <button onClick={() => { onClose?.(); nav('/app/guide'); }} className="mt-2 block text-sm text-[#8e8e93] transition hover:text-[#f5f5f7] hover:underline">
             Open the full Pro Guide — 24 missions, tracked progress
           </button>
 
@@ -67,9 +67,9 @@ export default function OnboardingTutorial({ onClose, onComplete }) {
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-[#d4af37]/12 px-5 py-4">
-          <button onClick={onClose} className="text-sm text-[#8a8577] transition hover:text-[#e9e7df]">{t('c.skipTour')}</button>
+          <button onClick={onClose} className="text-sm text-[#8e8e93] transition hover:text-[#f5f5f7]">{t('c.skipTour')}</button>
           <div className="flex items-center gap-2">
-            <button onClick={() => go(-1)} disabled={i === 0} className="flex items-center gap-1.5 rounded-xl border border-[#d4af37]/25 px-4 py-2 text-sm font-medium text-[#e9e7df] transition hover:border-[#d4af37]/60 disabled:opacity-40">
+            <button onClick={() => go(-1)} disabled={i === 0} className="flex items-center gap-1.5 rounded-xl border border-[#d4af37]/25 px-4 py-2 text-sm font-medium text-[#f5f5f7] transition hover:border-[#d4af37]/60 disabled:opacity-40">
               <ArrowLeft className="h-4 w-4" /> {t('c.back')}
             </button>
             {last ? (

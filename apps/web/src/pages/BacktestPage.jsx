@@ -7,7 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import pb from '@/lib/pocketbaseClient';
 import { API_SERVER_URL } from '@/lib/apiServerClient';
 
-const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
+const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
 
 function sampleCloses(kind) {
   const out = [];
@@ -95,18 +95,18 @@ export default function BacktestPage() {
             <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
               {stats.map(([k, v]) => (
                 <Card key={k} className="p-4">
-                  <div className="text-[11px] uppercase tracking-wide text-[#8a8577]">{k}</div>
-                  <div className="mt-1 font-mono text-xl font-bold text-[#f0ecdd]">{v}</div>
+                  <div className="text-[11px] uppercase tracking-wide text-[#8e8e93]">{k}</div>
+                  <div className="mt-1 font-mono text-xl font-bold text-[#f5f5f7]">{v}</div>
                 </Card>
               ))}
             </div>
             <Card className="p-5">
-              <div className="mb-2 text-sm font-semibold text-[#f0ecdd]">Equity curve</div>
+              <div className="mb-2 text-sm font-semibold text-[#f5f5f7]">Equity curve</div>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={result.equity.filter((_, i) => i % 2 === 0)}>
                     <XAxis dataKey="i" hide />
-                    <YAxis domain={['auto', 'auto']} tick={{ fill: '#8a8577', fontSize: 11 }} width={70} />
+                    <YAxis domain={['auto', 'auto']} tick={{ fill: '#8e8e93', fontSize: 11 }} width={70} />
                     <Tooltip contentStyle={{ background: '#0f0f14', border: '1px solid rgba(212,175,55,0.25)', borderRadius: 12 }} />
                     <Area type="monotone" dataKey="equity" stroke="#d4af37" fill="#d4af37" fillOpacity={0.15} strokeWidth={2} />
                   </AreaChart>
@@ -114,11 +114,11 @@ export default function BacktestPage() {
               </div>
             </Card>
             <Card className="p-5">
-              <div className="mb-2 text-sm font-semibold text-[#f0ecdd]">Recent simulated trades</div>
+              <div className="mb-2 text-sm font-semibold text-[#f5f5f7]">Recent simulated trades</div>
               <div className="divide-y divide-white/5 font-mono text-xs">
                 {(result.lastTrades || []).map((t, i) => (
                   <div key={i} className="flex justify-between gap-3 py-2">
-                    <span className="text-[#8a8577]">in {Number(t.entry).toFixed(2)} → out {Number(t.exit).toFixed(2)}{t.open ? ' (open)' : ''}</span>
+                    <span className="text-[#8e8e93]">in {Number(t.entry).toFixed(2)} → out {Number(t.exit).toFixed(2)}{t.open ? ' (open)' : ''}</span>
                     <span className={t.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}>{t.pnl >= 0 ? '+' : ''}{t.pnl}</span>
                   </div>
                 ))}

@@ -9,18 +9,19 @@ import { displayName } from '@/lib/displayName';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { PageBar, SectionHead, StatGrid, EmptyState, GoldButton, GhostButton } from '@/components/ui-kit';
+import { BrandName } from '@/components/BrandLogo';
 
-const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50';
+const input = 'w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50';
 
-function StatTile({ icon: Icon, label, value, tone = 'text-[#f0ecdd]', sub }) {
+function StatTile({ icon: Icon, label, value, tone = 'text-[#f5f5f7]', sub }) {
   return (
     <div className="tb-card tb-card-hover group p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#8a8577]">{label}</span>
+        <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#8e8e93]">{label}</span>
         <Icon className="h-4 w-4 shrink-0 text-[#d4af37]/70 transition group-hover:text-[#d4af37]" />
       </div>
       <div className={`mt-2 truncate font-mono text-xl font-semibold sm:text-2xl ${tone}`}>{value}</div>
-      {sub && <div className="mt-1 truncate text-[11px] text-[#6a665a]">{sub}</div>}
+      {sub && <div className="mt-1 truncate text-[11px] text-[#6e6e73]">{sub}</div>}
     </div>
   );
 }
@@ -36,12 +37,12 @@ function ReportBody({ stats, user, t, generatedAt, pnlTone }) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
         <div className="min-w-0">
-          <h2 className="text-xl font-bold text-[#f0ecdd]">{t('rep.docTitle')}</h2>
-          <p className="mt-1 truncate text-xs text-[#8a8577]">{displayName(user)} · {t('rep.generated', { dt: generatedAt })}</p>
+          <h2 className="text-xl font-bold text-[#f5f5f7]">{t('rep.docTitle')}</h2>
+          <p className="mt-1 truncate text-xs text-[#8e8e93]">{displayName(user)} · {t('rep.generated', { dt: generatedAt })}</p>
         </div>
         <div className="shrink-0 text-right">
-          <div className="font-semibold text-[#d4af37]">TradingBible</div>
-          <div className="text-[10px] uppercase tracking-widest text-[#8a8577]">{t('rep.terminal')}</div>
+          <div className="font-semibold"><BrandName name="TradingBible" /></div>
+          <div className="text-[10px] uppercase tracking-widest text-[#8e8e93]">{t('rep.terminal')}</div>
         </div>
       </div>
 
@@ -61,10 +62,10 @@ function ReportBody({ stats, user, t, generatedAt, pnlTone }) {
       <div className="mt-8 mb-3"><SectionHead icon={CalendarClock} title={t('rep.monthlyAnalysis')} /></div>
       <div className="overflow-x-auto -mx-1 px-1">
         <table className="w-full min-w-[480px] text-sm">
-          <thead><tr className="whitespace-nowrap text-left text-xs uppercase tracking-wider text-[#8a8577]"><th className="py-2">{t('rep.thMonth')}</th><th className="py-2 text-right">{t('rep.thNetPnl')}</th><th className="py-2 text-right">{t('rep.thReturn')}</th></tr></thead>
+          <thead><tr className="whitespace-nowrap text-left text-xs uppercase tracking-wider text-[#8e8e93]"><th className="py-2">{t('rep.thMonth')}</th><th className="py-2 text-right">{t('rep.thNetPnl')}</th><th className="py-2 text-right">{t('rep.thReturn')}</th></tr></thead>
           <tbody>
             {stats.monthly.map((m) => (
-              <tr key={m.m} className="border-t border-white/8"><td className="py-2 text-[#e9e7df]">{m.m}</td><td className={`whitespace-nowrap py-2 text-right font-mono ${m.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{fmtMoney(m.pnl)}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#c9c4b4]">{((m.pnl / 100000) * 100).toFixed(2)}%</td></tr>
+              <tr key={m.m} className="border-t border-white/8"><td className="py-2 text-[#f5f5f7]">{m.m}</td><td className={`whitespace-nowrap py-2 text-right font-mono ${m.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{fmtMoney(m.pnl)}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#c7c7cc]">{((m.pnl / 100000) * 100).toFixed(2)}%</td></tr>
             ))}
           </tbody>
         </table>
@@ -73,15 +74,15 @@ function ReportBody({ stats, user, t, generatedAt, pnlTone }) {
       <div className="mt-8 mb-3"><SectionHead icon={Target} title={t('rep.stratPerf')} /></div>
       <div className="overflow-x-auto -mx-1 px-1">
         <table className="w-full min-w-[520px] text-sm">
-          <thead><tr className="whitespace-nowrap text-left text-xs uppercase tracking-wider text-[#8a8577]"><th className="py-2">{t('rep.thStrategy')}</th><th className="py-2 text-right">{t('rep.thTrades')}</th><th className="py-2 text-right">{t('rep.thWinRate')}</th><th className="py-2 text-right">{t('rep.thNetPnl')}</th></tr></thead>
+          <thead><tr className="whitespace-nowrap text-left text-xs uppercase tracking-wider text-[#8e8e93]"><th className="py-2">{t('rep.thStrategy')}</th><th className="py-2 text-right">{t('rep.thTrades')}</th><th className="py-2 text-right">{t('rep.thWinRate')}</th><th className="py-2 text-right">{t('rep.thNetPnl')}</th></tr></thead>
           <tbody>
             {stats.strategies.map((s) => (
-              <tr key={s.name} className="border-t border-white/8"><td className="max-w-[220px] truncate py-2 text-[#e9e7df]">{s.name}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#c9c4b4]">{s.trades}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#d4af37]">{s.winRate}%</td><td className={`whitespace-nowrap py-2 text-right font-mono ${s.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{fmtMoney(s.pnl)}</td></tr>
+              <tr key={s.name} className="border-t border-white/8"><td className="max-w-[220px] truncate py-2 text-[#f5f5f7]">{s.name}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#c7c7cc]">{s.trades}</td><td className="whitespace-nowrap py-2 text-right font-mono text-[#d4af37]">{s.winRate}%</td><td className={`whitespace-nowrap py-2 text-right font-mono ${s.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{fmtMoney(s.pnl)}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-8 text-[11px] text-[#8a8577]">{t('rep.disclaimer')}</p>
+      <p className="mt-8 text-[11px] text-[#8e8e93]">{t('rep.disclaimer')}</p>
     </>
   );
 }
@@ -128,12 +129,12 @@ const reportStyles = `
   }
   .report-doc [class*="bg-"] { background-color: transparent !important; background-image: none !important; }
   .report-doc [class*="border-"] { border-color: #ddd !important; }
-  .report-doc [class*="text-[#f0ecdd]"],
-  .report-doc [class*="text-[#e9e7df]"],
-  .report-doc [class*="text-[#c9c4b4]"] { color: #111 !important; }
-  .report-doc [class*="text-[#8a8577]"],
-  .report-doc [class*="text-[#6a665a]"],
-  .report-doc [class*="text-[#5f5b50]"] { color: #555 !important; }
+  .report-doc [class*="text-[#f5f5f7]"],
+  .report-doc [class*="text-[#f5f5f7]"],
+  .report-doc [class*="text-[#c7c7cc]"] { color: #111 !important; }
+  .report-doc [class*="text-[#8e8e93]"],
+  .report-doc [class*="text-[#6e6e73]"],
+  .report-doc [class*="text-[#636366]"] { color: #555 !important; }
   .report-doc [class*="text-emerald-400"] { color: #047857 !important; }
   .report-doc [class*="text-red-400"] { color: #b91c1c !important; }
   .report-doc [class*="text-[#d4af37]"] { color: #8a6500 !important; }
@@ -297,7 +298,7 @@ export default function ReportsPage() {
         />
 
         {loading ? (
-          <div className="tb-card no-print py-20 text-center text-sm text-[#8a8577]">{t('rep.loading')}</div>
+          <div className="tb-card no-print py-20 text-center text-sm text-[#8e8e93]">{t('rep.loading')}</div>
         ) : !stats ? (
           <EmptyState icon={FileBarChart} title={t('rep.noData')} sub={t('rep.connectSub')} />
         ) : (
@@ -309,15 +310,15 @@ export default function ReportsPage() {
             <form onSubmit={saveSchedule} className="no-print tb-card mt-5 p-6">
               <SectionHead icon={CalendarClock} title={t('rep.schedTitle')} />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8a8577]">{t('rep.freq')}</label>
+                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8e8e93]">{t('rep.freq')}</label>
                   <select className={input} value={sched.freq} onChange={(e) => setSched({ ...sched, freq: e.target.value })}>
                     {['daily', 'weekly', 'monthly'].map((o) => <option key={o} value={o} className="bg-[#0f0f14]">{t(`rep.freq_${o}`)}</option>)}
                   </select>
                 </div>
-                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8a8577]">{t('rep.format')}</label>
+                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8e8e93]">{t('rep.format')}</label>
                   <select className={input} value={sched.format} onChange={(e) => setSched({ ...sched, format: e.target.value })}>{['PDF', 'CSV', 'Summary'].map((o) => <option key={o} className="bg-[#0f0f14]">{o}</option>)}</select>
                 </div>
-                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8a8577]">{t('rep.sendTo')}</label><input className={input} type="email" value={sched.email} onChange={(e) => setSched({ ...sched, email: e.target.value })} placeholder="you@email.com" required /></div>
+                <div className="min-w-0"><label className="mb-1.5 block text-xs text-[#8e8e93]">{t('rep.sendTo')}</label><input className={input} type="email" value={sched.email} onChange={(e) => setSched({ ...sched, email: e.target.value })} placeholder="you@email.com" required /></div>
               </div>
               <div className="mt-4"><GoldButton><Mail className="h-4 w-4" /> {t('rep.saveSched')}</GoldButton></div>
             </form>

@@ -276,7 +276,7 @@ html.light .wv-card {
 
 .wv-btn--primary:hover:not(:disabled) { filter: brightness(1.07); }
 
-html.light .wv-btn--primary { color: #fffdf7; }
+html.light .wv-btn--primary { color: #ffffff; }
 
 .wv-btn--secondary {
   border-color: var(--at-line);
@@ -1764,7 +1764,7 @@ select.wv-field {
   white-space: nowrap;
 }
 
-.tb-card-preview__wordmark b span { color: #f4e6a8; }
+.tb-card-preview__wordmark b span { color: #d4af37; }
 
 .tb-card-preview__wordmark small {
   font-size: 7px;

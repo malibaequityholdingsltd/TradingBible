@@ -12,13 +12,13 @@ export const WL_DEFAULTS = {
   logoUrl: '',
   primaryColor: '#0a0a0f',
   accentColor: '#d4af37',
-  headingColor: '#f0ecdd',
-  bodyColor: '#c9c4b4',
-  mutedColor: '#8a8577',
+  headingColor: '#f5f5f7',
+  bodyColor: '#c7c7cc',
+  mutedColor: '#8e8e93',
 };
 
 export const WL_PRESETS = [
-  { id: 'tb-gold', label: 'TradingBible Gold', accentColor: '#d4af37', headingColor: '#f0ecdd', bodyColor: '#c9c4b4', mutedColor: '#8a8577', primaryColor: '#0a0a0f' },
+  { id: 'tb-gold', label: 'TradingBible Gold', accentColor: '#d4af37', headingColor: '#f5f5f7', bodyColor: '#c7c7cc', mutedColor: '#8e8e93', primaryColor: '#0a0a0f' },
   { id: 'midnight', label: 'Midnight Blue', accentColor: '#38bdf8', headingColor: '#eef4ff', bodyColor: '#b9c6dd', mutedColor: '#7c8aa0', primaryColor: '#070b14' },
   { id: 'emerald', label: 'Emerald Desk', accentColor: '#34d399', headingColor: '#ecfdf5', bodyColor: '#b8d4c7', mutedColor: '#759084', primaryColor: '#07110d' },
   { id: 'crimson', label: 'Crimson Bull', accentColor: '#fb7185', headingColor: '#fff1f2', bodyColor: '#d8b9be', mutedColor: '#93737b', primaryColor: '#120709' },
@@ -86,7 +86,7 @@ function applyAccentOverride() {
     ['[0.09]', 9], ['[0.095]', 9.5], ['[0.1]', 10], ['[0.11]', 11], ['[0.12]', 12],
     ['[0.15]', 15], ['[0.18]', 18], ['[0.2]', 20], ['[0.25]', 25], ['[0.3]', 30],
   ];
-  let css = ':root:not(.light){--tb-ink:var(--wl-ink,#f0ecdd);--tb-body:var(--wl-body,#c9c4b4);--tb-muted:var(--wl-muted,#8a8577);}\n';
+  let css = ':root:not(.light){--tb-ink:var(--wl-ink,#f5f5f7);--tb-body:var(--wl-body,#c7c7cc);--tb-muted:var(--wl-muted,#8e8e93);}\n';
   // Solid gold text → accent (dark) / deep (light for contrast)
   for (const hex of ['#d4af37', '#c99a25', '#a67c1e']) {
     // Solid text only. A class such as text-[#d4af37]/[0.045] must stay a
@@ -164,7 +164,7 @@ function applyAccentOverride() {
   }
   // Terminal segmented tabs: active segment follows the theme too
   css += `.tb-term-tab--active{color:var(--tb-gold) !important;background:linear-gradient(180deg,color-mix(in srgb,var(--tb-gold) 24%,transparent),color-mix(in srgb,var(--tb-gold) 12%,transparent)) !important;border-color:color-mix(in srgb,var(--tb-gold) 50%,transparent) !important;box-shadow:0 2px 10px -2px var(--tb-gold-glow),inset 0 1px 0 rgba(255,255,255,0.2) !important;}\n`;
-  css += `html.light .tb-term-tab--active{color:#fffdf8 !important;background:linear-gradient(180deg,var(--tb-gold-deep),var(--tb-gold)) !important;border-color:var(--tb-gold-deep) !important;}\n`;
+  css += `html.light .tb-term-tab--active{color:#ffffff !important;background:linear-gradient(180deg,var(--tb-gold-deep),var(--tb-gold)) !important;border-color:var(--tb-gold-deep) !important;}\n`;
   // Gold rings
   css += `[class*="ring-[#d4af37]"]{--tw-ring-color:var(--tb-gold) !important;}\n`;
   for (const o of [25, 30, 40, 50]) {

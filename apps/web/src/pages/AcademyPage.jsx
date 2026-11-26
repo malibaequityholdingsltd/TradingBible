@@ -115,18 +115,18 @@ function Markdown({ text }) {
 		const lines = String(text || '').split('\n');
 		const out = [];
 		let list = null;
-		const flushList = () => { if (list) { out.push(<ul key={out.length} className="my-2 list-disc space-y-1 pl-5">{list.map((li, i) => <li key={i} className="text-sm leading-relaxed text-[#c9c4b4] [html.light_&]:text-[#4a4a42]" dangerouslySetInnerHTML={{ __html: inlineMarkdown(li) }} />)}</ul>); list = null; } };
+		const flushList = () => { if (list) { out.push(<ul key={out.length} className="my-2 list-disc space-y-1 pl-5">{list.map((li, i) => <li key={i} className="text-sm leading-relaxed text-[#c7c7cc] [html.light_&]:text-[#4a4a42]" dangerouslySetInnerHTML={{ __html: inlineMarkdown(li) }} />)}</ul>); list = null; } };
 		for (const raw of lines) {
 			const line = raw.trimEnd();
 			if (!line.trim()) { flushList(); continue; }
 			if (line.startsWith('### ')) { flushList(); out.push(<h4 key={out.length} className="mt-4 text-sm font-bold uppercase tracking-wide text-[#d4af37]">{line.slice(4)}</h4>); continue; }
-			if (line.startsWith('## ')) { flushList(); out.push(<h3 key={out.length} className="mt-5 text-lg font-bold text-[#f0ecdd] [html.light_&]:text-[#1a1d21]">{line.slice(3)}</h3>); continue; }
-			if (line.startsWith('# ')) { flushList(); out.push(<h2 key={out.length} className="mt-5 text-xl font-bold text-[#f0ecdd] [html.light_&]:text-[#1a1d21]">{line.slice(2)}</h2>); continue; }
+			if (line.startsWith('## ')) { flushList(); out.push(<h3 key={out.length} className="mt-5 text-lg font-bold text-[#f5f5f7] [html.light_&]:text-[#1a1d21]">{line.slice(3)}</h3>); continue; }
+			if (line.startsWith('# ')) { flushList(); out.push(<h2 key={out.length} className="mt-5 text-xl font-bold text-[#f5f5f7] [html.light_&]:text-[#1a1d21]">{line.slice(2)}</h2>); continue; }
 			if (/^[-*]\s+/.test(line)) { (list || (list = [])).push(line.replace(/^[-*]\s+/, '')); continue; }
 			if (/^\d+\.\s+/.test(line)) { (list || (list = [])).push(line.replace(/^\d+\.\s+/, '')); continue; }
 			if (/^[-*_]{3,}$/.test(line.trim())) { flushList(); out.push(<hr key={out.length} className="ac-rule" />); continue; }
 			flushList();
-			out.push(<p key={out.length} className="my-2 text-sm leading-relaxed text-[#c9c4b4] [html.light_&]:text-[#4a4a42]" dangerouslySetInnerHTML={{ __html: inlineMarkdown(line) }} />);
+			out.push(<p key={out.length} className="my-2 text-sm leading-relaxed text-[#c7c7cc] [html.light_&]:text-[#4a4a42]" dangerouslySetInnerHTML={{ __html: inlineMarkdown(line) }} />);
 		}
 		flushList();
 		return out;
@@ -212,19 +212,19 @@ function AIChat({ endpoint, buildBody, placeholder, accent = '#d4af37' }) {
 	};
 
 	return (
-		<div className="flex h-[380px] flex-col overflow-hidden rounded-2xl border border-[#d4af37]/15 bg-[#0d0d12]/60 backdrop-blur-xl [html.light_&]:border-[#8a6418]/20 [html.light_&]:bg-[#fffdf6]/80">
+		<div className="flex h-[380px] flex-col overflow-hidden rounded-2xl border border-[#d4af37]/15 bg-[#0d0d12]/60 backdrop-blur-xl [html.light_&]:border-[#8a6418]/20 [html.light_&]:bg-[#ffffff]/80">
 			<div className="flex items-center gap-2 border-b border-[#d4af37]/10 px-4 py-3 [html.light_&]:border-[#8a6418]/15">
 				<Bot className="h-4 w-4" style={{ color: accent }} />
-				<span className="text-sm font-semibold text-[#f0ecdd] [html.light_&]:text-[#1a1d21]">{placeholder}</span>
+				<span className="text-sm font-semibold text-[#f5f5f7] [html.light_&]:text-[#1a1d21]">{placeholder}</span>
 				{streaming && <Loader2 className="ml-auto h-4 w-4 animate-spin text-[#d4af37] [html.light_&]:text-[#8a6418]" />}
 			</div>
 			<div ref={scrollRef} className="no-scrollbar flex-1 space-y-3 overflow-y-auto px-4 py-4">
 				{messages.length === 0 && (
-					<p className="text-xs leading-relaxed text-[#6a665a] [html.light_&]:text-[#7e786a]">{t('aca.askAnything')}</p>
+					<p className="text-xs leading-relaxed text-[#6e6e73] [html.light_&]:text-[#7e786a]">{t('aca.askAnything')}</p>
 				)}
 				{messages.map((m, i) => (
 					<div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-						<div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed backdrop-blur-md ${m.role === 'user' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border border-[#d4af37]/12 bg-[#111113]/85 text-[#c9c4b4] [html.light_&]:border-[#8a6418]/15 [html.light_&]:bg-[#f7f1e4] [html.light_&]:text-[#4a4a42]'}`}>
+						<div className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed backdrop-blur-md ${m.role === 'user' ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border border-[#d4af37]/12 bg-[#111113]/85 text-[#c7c7cc] [html.light_&]:border-[#8a6418]/15 [html.light_&]:bg-[#f2f2f7] [html.light_&]:text-[#4a4a42]'}`}>
 							{m.role === 'assistant' ? <Markdown text={m.content} /> : m.content}
 						</div>
 					</div>
@@ -237,7 +237,7 @@ function AIChat({ endpoint, buildBody, placeholder, accent = '#d4af37' }) {
 					onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send(input)}
 					disabled={streaming}
 					placeholder={streaming ? t('aca.typing') : t('aca.askTutorPh')}
-					className="min-h-[42px] flex-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 disabled:opacity-60 [html.light_&]:border-[#8a6418]/20 [html.light_&]:bg-white [html.light_&]:text-[#1a1d21] [html.light_&]:placeholder:text-[#8a8577] [html.light_&]:focus:border-[#8a6418]/50"
+					className="min-h-[42px] flex-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 disabled:opacity-60 [html.light_&]:border-[#8a6418]/20 [html.light_&]:bg-white [html.light_&]:text-[#1a1d21] [html.light_&]:placeholder:text-[#8e8e93] [html.light_&]:focus:border-[#8a6418]/50"
 				/>
 				<button
 					onClick={() => send(input)}
@@ -337,7 +337,7 @@ function Paywall({ onPurchased }) {
 			<div className="mx-auto w-full max-w-6xl text-center">
 				<div className="mt-4 flex flex-wrap justify-center gap-2">
 					{['Forex: pairs → prop firms', 'Crypto: wallets → perps → on-chain', 'Risk, psychology & playbooks'].map((s) => (
-						<span key={s} className="rounded-full border border-[#d4af37]/20 px-3 py-1 text-xs text-[#c9c4b4] backdrop-blur-md [html.light_&]:border-[#8a6418]/25 [html.light_&]:text-[#4a4a42]">{s}</span>
+						<span key={s} className="rounded-full border border-[#d4af37]/20 px-3 py-1 text-xs text-[#c7c7cc] backdrop-blur-md [html.light_&]:border-[#8a6418]/25 [html.light_&]:text-[#4a4a42]">{s}</span>
 					))}
 				</div>
 
@@ -350,10 +350,10 @@ function Paywall({ onPurchased }) {
 								{tier.badge && <span className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#0a0a0f]">{tier.badge}</span>}
 								<div className="flex items-center gap-2.5 pr-12">
 									<span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${tier.featured ? 'border-[#d4af37]/35 bg-[#d4af37]/15 text-[#e8c95a]' : 'border-white/10 bg-white/[0.04] text-[#d4af37]'} [html.light_&]:border-[#8a6418]/25 [html.light_&]:bg-[#d4af37]/10 [html.light_&]:text-[#8a6418]`}><Icon className="h-5 w-5" /></span>
-									<div className="min-w-0"><h3 className="text-base font-bold tracking-tight text-[#f0ecdd] [html.light_&]:text-[#1a1d21]">{tier.name}</h3><p className="text-[11px] leading-snug text-[#8a8577] [html.light_&]:text-[#6b675c]">{tier.tagline}</p></div>
+									<div className="min-w-0"><h3 className="text-base font-bold tracking-tight text-[#f5f5f7] [html.light_&]:text-[#1a1d21]">{tier.name}</h3><p className="text-[11px] leading-snug text-[#8e8e93] [html.light_&]:text-[#6b675c]">{tier.tagline}</p></div>
 								</div>
-								<div className="mt-4 flex items-end gap-1"><span className="font-mono text-4xl font-bold text-[#e8c95a] [html.light_&]:text-[#8a6418]">${tier.price}</span><span className="mb-1 text-xs text-[#8a8577] [html.light_&]:text-[#6b675c]">one-time</span></div>
-								<ul className="mt-4 flex-1 space-y-2 text-xs text-[#b3ae9e] [html.light_&]:text-[#4a4a42]">
+								<div className="mt-4 flex items-end gap-1"><span className="font-mono text-4xl font-bold text-[#e8c95a] [html.light_&]:text-[#8a6418]">${tier.price}</span><span className="mb-1 text-xs text-[#8e8e93] [html.light_&]:text-[#6b675c]">one-time</span></div>
+								<ul className="mt-4 flex-1 space-y-2 text-xs text-[#aeaeb2] [html.light_&]:text-[#4a4a42]">
 									{tier.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34d399]" /><span className="leading-snug">{f}</span></li>)}
 								</ul>
 								<div className="mt-5 space-y-2">
@@ -368,23 +368,23 @@ function Paywall({ onPurchased }) {
 				</div>
 
 				<div className="mx-auto mt-5 w-full max-w-2xl rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-left [html.light_&]:border-black/10 [html.light_&]:bg-white">
-					<div className="flex items-center gap-2 text-sm font-semibold text-[#f0ecdd] [html.light_&]:text-[#1a1d21]"><KeyRound className="h-4 w-4 text-[#d4af37] [html.light_&]:text-[#8a6418]" /> Have a family or team code?</div>
+					<div className="flex items-center gap-2 text-sm font-semibold text-[#f5f5f7] [html.light_&]:text-[#1a1d21]"><KeyRound className="h-4 w-4 text-[#d4af37] [html.light_&]:text-[#8a6418]" /> Have a family or team code?</div>
 					<form onSubmit={redeem} className="mt-3 flex flex-col gap-2 sm:flex-row">
-						<input value={familyCode} onChange={(e) => setFamilyCode(e.target.value.toUpperCase())} placeholder="TB-FAM-… / TB-TEAM-…" autoComplete="off" spellCheck={false} className="min-h-[42px] min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 font-mono text-sm tracking-wider text-[#f0ecdd] outline-none placeholder:text-[#6a665a] focus:border-[#d4af37]/50 [html.light_&]:border-black/10 [html.light_&]:bg-white [html.light_&]:text-[#1a1d21] [html.light_&]:placeholder:text-[#8a8577] [html.light_&]:focus:border-[#8a6418]/50" />
+						<input value={familyCode} onChange={(e) => setFamilyCode(e.target.value.toUpperCase())} placeholder="TB-FAM-… / TB-TEAM-…" autoComplete="off" spellCheck={false} className="min-h-[42px] min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 font-mono text-sm tracking-wider text-[#f5f5f7] outline-none placeholder:text-[#6e6e73] focus:border-[#d4af37]/50 [html.light_&]:border-black/10 [html.light_&]:bg-white [html.light_&]:text-[#1a1d21] [html.light_&]:placeholder:text-[#8e8e93] [html.light_&]:focus:border-[#8a6418]/50" />
 						<button type="submit" disabled={redeeming || !familyCode.trim()} className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#d4af37]/35 px-4 text-xs font-semibold text-[#e8c95a] transition hover:border-[#d4af37]/60 hover:bg-[#d4af37]/10 disabled:cursor-not-allowed disabled:opacity-40 [html.light_&]:border-[#8a6418]/35 [html.light_&]:text-[#8a6418]">
 							{redeeming ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />} Redeem
 						</button>
 					</form>
-					<p className="mt-2 text-[11px] leading-relaxed text-[#6a665a] [html.light_&]:text-[#7e786a]">Your account joins the pass instantly. The owner keeps the code; seats cannot be transferred after use.</p>
+					<p className="mt-2 text-[11px] leading-relaxed text-[#6e6e73] [html.light_&]:text-[#7e786a]">Your account joins the pass instantly. The owner keeps the code; seats cannot be transferred after use.</p>
 				</div>
-				<p className="mt-3 text-xs text-[#6a665a] [html.light_&]:text-[#7e786a]">{t('aca.guarantee')}</p>
+				<p className="mt-3 text-xs text-[#6e6e73] [html.light_&]:text-[#7e786a]">{t('aca.guarantee')}</p>
 			</div>
 
 			<div className="mt-8 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">
 				{features.map((f) => (
 					<Card key={f.text} className="flex items-start gap-3 rounded-xl p-4">
 						<f.icon className="mt-0.5 h-5 w-5 shrink-0 text-[#d4af37]" />
-						<span className="text-sm text-[#c9c4b4] [html.light_&]:text-[#4a4a42]">{f.text}</span>
+						<span className="text-sm text-[#c7c7cc] [html.light_&]:text-[#4a4a42]">{f.text}</span>
 					</Card>
 				))}
 			</div>

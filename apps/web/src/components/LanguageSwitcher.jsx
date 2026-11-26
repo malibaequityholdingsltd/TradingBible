@@ -27,8 +27,8 @@ export default function LanguageSwitcher({ className = '' }) {
           <IosIcon icon={Languages} size="sm" tone="gray" glyph="contrast" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="z-[80] max-h-[70vh] w-44 overflow-y-auto border-[#d4af37]/15 bg-[#111113] text-[#e9e7df]">
-        <DropdownMenuLabel className="px-3 py-2 text-xs uppercase tracking-[0.18em] text-[#8a8577]">{t('lang.switcher')}</DropdownMenuLabel>
+      <DropdownMenuContent align="end" sideOffset={8} className="z-[80] max-h-[70vh] w-44 overflow-y-auto border-[#d4af37]/15 bg-[#111113] text-[#f5f5f7]">
+        <DropdownMenuLabel className="px-3 py-2 text-xs uppercase tracking-[0.18em] text-[#8e8e93]">{t('lang.switcher')}</DropdownMenuLabel>
         <DropdownMenuSeparator className="bg-white/5" />
         <DropdownMenuItem
           onClick={() => setLang('auto')}

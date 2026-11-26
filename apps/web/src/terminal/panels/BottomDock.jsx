@@ -62,7 +62,7 @@ export default function BottomDock({ symbol, accountId, logLines = [] }) {
           : <Rows items={events} render={(e) => `${e.date} · ${e.name} (${e.currency}) · ${e.importance}`} />)}
         {tab === 'logs' && (logLines.length === 0
           ? <p className="term-data term-faint font-mono text-[13px]">terminal ready · workspace autosaves locally · cloud backup best-effort</p>
-          : <div className="term-data space-y-1.5 font-mono text-[13px] text-[#8a8577]">{logLines.slice(-30).map((l, i) => <p key={i}>{l}</p>)}</div>)}
+          : <div className="term-data space-y-1.5 font-mono text-[13px] text-[#8e8e93]">{logLines.slice(-30).map((l, i) => <p key={i}>{l}</p>)}</div>)}
       </div>
     </div>
   );
@@ -71,7 +71,7 @@ export default function BottomDock({ symbol, accountId, logLines = [] }) {
 function Rows({ items, render }) {
   return (
     <div className="space-y-1.5">
-      {items.map((it, i) => <p key={it.id || i} className="term-data min-h-[28px] truncate font-mono text-[13px] leading-7 text-[#c9c4b4]">{render(it)}</p>)}
+      {items.map((it, i) => <p key={it.id || i} className="term-data min-h-[28px] truncate font-mono text-[13px] leading-7 text-[#c7c7cc]">{render(it)}</p>)}
     </div>
   );
 }

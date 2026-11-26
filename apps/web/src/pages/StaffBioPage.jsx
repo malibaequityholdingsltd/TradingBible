@@ -33,7 +33,7 @@ function fmtDate(v) {
 function Fact({ label, value, mono = false }) {
   return (
     <div className="min-w-0">
-      <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#6a665a]">{label}</div>
+      <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#6e6e73]">{label}</div>
       <div className={`mt-0.5 truncate text-[12.5px] font-semibold text-[#e6e1d2] ${mono ? 'font-mono tracking-tight' : ''}`}>{value}</div>
     </div>
   );
@@ -42,7 +42,7 @@ function Fact({ label, value, mono = false }) {
 function Panel({ title, children, className = '' }) {
   return (
     <section className={`rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6 ${className}`}>
-      <h2 className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a8577]">
+      <h2 className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8e8e93]">
         <span className="h-1 w-1 rounded-full bg-[#d4af37]" /> {title}
       </h2>
       <div className="mt-3">{children}</div>
@@ -73,7 +73,7 @@ function VirtualCard({ staff }) {
             <img src={brandLogo.url} alt="TradingBible" className="h-11 w-11 shrink-0 object-contain" />
             <div className="min-w-0">
               <div className="font-display text-xl font-extrabold leading-none tracking-tight sm:text-2xl">
-                <span className="text-[#f4f1e6]">TRADING</span>
+                <span className="text-[#f5f5f7]">TRADING</span>
                 <span className="text-[#d4af37]">BIBLE</span>
               </div>
               <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-[#d6c47a] sm:text-[10px]">
@@ -91,7 +91,7 @@ function VirtualCard({ staff }) {
 
       <div className="grid gap-5 px-4 py-5 sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-6 sm:px-6 sm:py-6">
         <div className="mx-auto w-[124px] sm:mx-0">
-          <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#e9e2cf]">
+          <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#e5e5ea]">
             {staff.photoUrl ? (
               <img src={staff.photoUrl} alt={staff.name} className="h-full w-full object-cover" />
             ) : (
@@ -100,16 +100,16 @@ function VirtualCard({ staff }) {
               </div>
             )}
           </div>
-          <div className="mt-2 flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#6a665a]">
+          <div className="mt-2 flex items-center justify-center gap-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#6e6e73]">
             <Fingerprint className="h-3 w-3 text-[#d4af37]" /> Staff photo
           </div>
         </div>
 
         <div className="min-w-0 text-center sm:text-left">
-          <div className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#6a665a]">Name</div>
+          <div className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#6e6e73]">Name</div>
           <h1 className="mt-0.5 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{staff.name}</h1>
           <div className="mt-1 text-base font-semibold text-[#d4af37]">{staff.title || 'TradingBible team'}</div>
-          <div className="mt-0.5 text-xs text-[#8a8577]">{staff.department ? `${staff.department} · ` : ''}TradingBible Holdings. Inc.</div>
+          <div className="mt-0.5 text-xs text-[#8e8e93]">{staff.department ? `${staff.department} · ` : ''}TradingBible Holdings. Inc.</div>
 
           <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-left sm:grid-cols-4">
             <Fact label="Employee no." value={staff.employeeId || '—'} mono />
@@ -183,7 +183,7 @@ export default function StaffBioPage() {
   const socialEntries = socials ? Object.entries(socials).filter(([, url]) => Boolean(url)) : [];
 
   return (
-    <div className="tb-bio min-h-screen bg-[#08080d] text-[#f0ecdd]">
+    <div className="tb-bio min-h-screen bg-[#08080d] text-[#f5f5f7]">
       {/* The public credential is standalone — never let the market ticker
           sit over this header, even if the route matcher above misses. */}
       <style>{'#tb-ticker{display:none!important}'}</style>
@@ -200,7 +200,7 @@ export default function StaffBioPage() {
               <span className="font-display block truncate text-lg font-extrabold leading-none tracking-tight">
                 TRADING<span className="text-[#d4af37]">BIBLE</span>
               </span>
-              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.22em] text-[#8a8577]">
+              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.22em] text-[#8e8e93]">
                 Official employee profile
               </span>
             </span>
@@ -214,7 +214,7 @@ export default function StaffBioPage() {
       <main className="relative z-10 mx-auto max-w-4xl px-4 py-7 sm:px-6 sm:py-10">
         {loading && (
           <div className="grid min-h-[50vh] place-items-center">
-            <div className="flex items-center gap-3 text-[#8a8577]">
+            <div className="flex items-center gap-3 text-[#8e8e93]">
               <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#d4af37]/40 border-t-[#d4af37]" />
               Loading staff profile…
             </div>
@@ -231,7 +231,7 @@ export default function StaffBioPage() {
                 <Shield className="h-8 w-8 text-[#d4af37]/60" />
               </div>
               <h2 className="mt-4 font-display text-xl font-extrabold">Profile unavailable</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{error || 'This staff member does not have a public profile yet.'}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{error || 'This staff member does not have a public profile yet.'}</p>
               <p className="mt-3 text-xs leading-relaxed text-[#5c584c]">
                 If you scanned a printed ID card, ask the card holder to have their profile completed in the admin portal.
               </p>
@@ -297,8 +297,8 @@ export default function StaffBioPage() {
 
             <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a8577]">Questions about this profile?</p>
-                <p className="mt-1 text-sm text-[#c9c4b4]">Contact the TradingBible people team.</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8e8e93]">Questions about this profile?</p>
+                <p className="mt-1 text-sm text-[#c7c7cc]">Contact the TradingBible people team.</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <a
@@ -309,7 +309,7 @@ export default function StaffBioPage() {
                 </a>
                 <a
                   href="/"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3.5 py-2 text-sm font-semibold text-[#c9c4b4] transition hover:bg-white/5 hover:text-[#e8c95a]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3.5 py-2 text-sm font-semibold text-[#c7c7cc] transition hover:bg-white/5 hover:text-[#e8c95a]"
                 >
                   <Globe className="h-4 w-4" /> tradingbible.app
                 </a>

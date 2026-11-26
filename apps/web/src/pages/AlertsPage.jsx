@@ -39,29 +39,29 @@ function CreateAlert({ onCreate, onClose, initialSymbol = 'BTCUSD' }) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 pt-20 backdrop-blur-sm" onClick={onClose}>
       <div className="tb-card max-h-[85dvh] w-full max-w-md overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-4 flex items-center justify-between"><h3 className="font-semibold text-[#f0ecdd]">{t('al.newAlert')}</h3><button onClick={onClose} className="text-[#8a8577]"><X className="h-5 w-5" /></button></div>
-        <label className="mb-1 block text-xs text-[#8a8577]">{t('al.symbol')}</label>
+        <div className="mb-4 flex items-center justify-between"><h3 className="font-semibold text-[#f5f5f7]">{t('al.newAlert')}</h3><button onClick={onClose} className="text-[#8e8e93]"><X className="h-5 w-5" /></button></div>
+        <label className="mb-1 block text-xs text-[#8e8e93]">{t('al.symbol')}</label>
         <div className="mb-3"><SymbolSearchPicker value={symbol} onChange={setSymbol} buttonClassName="w-full justify-between px-3 py-2 text-sm" /></div>
-        {cur && <div className="mb-3 text-xs text-[#8a8577]">{t('al.currentPrice')}: <span className="font-mono text-[#d4af37]">{cur.price}</span> ({cur.changePercent >= 0 ? '+' : ''}{cur.changePercent}%)</div>}
-        <label className="mb-1 block text-xs text-[#8a8577]">{t('al.condition')}</label>
+        {cur && <div className="mb-3 text-xs text-[#8e8e93]">{t('al.currentPrice')}: <span className="font-mono text-[#d4af37]">{cur.price}</span> ({cur.changePercent >= 0 ? '+' : ''}{cur.changePercent}%)</div>}
+        <label className="mb-1 block text-xs text-[#8e8e93]">{t('al.condition')}</label>
         <div className="mb-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {Object.entries(TYPE_META).map(([k, m]) => (
-            <button key={k} onClick={() => setAlertType(k)} className={`rounded-lg border px-2 py-1.5 text-xs transition ${alertType === k ? 'border-[#d4af37]/50 bg-[#d4af37]/12 text-[#f0ecdd]' : 'border-[#d4af37]/12 text-[#8a8577]'}`}>{t(m.key)}</button>
+            <button key={k} onClick={() => setAlertType(k)} className={`rounded-lg border px-2 py-1.5 text-xs transition ${alertType === k ? 'border-[#d4af37]/50 bg-[#d4af37]/12 text-[#f5f5f7]' : 'border-[#d4af37]/12 text-[#8e8e93]'}`}>{t(m.key)}</button>
           ))}
         </div>
-        <label className="mb-1 block text-xs text-[#8a8577]">{alertType.startsWith('pct') ? t('al.targetPct') : t('al.targetPrice')}</label>
-        <input type="number" value={target} onChange={(e) => setTarget(e.target.value)} placeholder={alertType.startsWith('pct') ? 'e.g. 5' : 'e.g. 70000'} className="mb-3 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#e9e7df] outline-none" />
-        <label className="mb-1 block text-xs text-[#8a8577]">{t('al.freq')}</label>
-        <select value={frequency} onChange={(e) => setFrequency(e.target.value)} className="mb-3 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#e9e7df] outline-none">
+        <label className="mb-1 block text-xs text-[#8e8e93]">{alertType.startsWith('pct') ? t('al.targetPct') : t('al.targetPrice')}</label>
+        <input type="number" value={target} onChange={(e) => setTarget(e.target.value)} placeholder={alertType.startsWith('pct') ? 'e.g. 5' : 'e.g. 70000'} className="mb-3 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none" />
+        <label className="mb-1 block text-xs text-[#8e8e93]">{t('al.freq')}</label>
+        <select value={frequency} onChange={(e) => setFrequency(e.target.value)} className="mb-3 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none">
           <option value="once">{t('al.once')}</option><option value="daily">{t('al.daily')}</option><option value="weekly">{t('al.weekly')}</option>
         </select>
-        <label className="mb-1 block text-xs text-[#8a8577]">{t('al.notifyVia')}</label>
+        <label className="mb-1 block text-xs text-[#8e8e93]">{t('al.notifyVia')}</label>
         <div className="mb-3 flex flex-col gap-1.5 sm:flex-row">
           {[{ k: 'in_app', i: Bell, l: t('al.inapp') }, { k: 'email', i: Mail, l: t('al.email') }, { k: 'sms', i: Smartphone, l: t('al.sms') }].map(({ k, i: I, l }) => (
-            <button key={k} onClick={() => toggleCh(k)} className={`flex flex-1 items-center justify-center gap-1 rounded-lg border py-1.5 text-xs transition ${channels.includes(k) ? 'border-[#d4af37]/50 bg-[#d4af37]/12 text-[#f0ecdd]' : 'border-[#d4af37]/12 text-[#8a8577]'}`}><I className="h-3.5 w-3.5" />{l}</button>
+            <button key={k} onClick={() => toggleCh(k)} className={`flex flex-1 items-center justify-center gap-1 rounded-lg border py-1.5 text-xs transition ${channels.includes(k) ? 'border-[#d4af37]/50 bg-[#d4af37]/12 text-[#f5f5f7]' : 'border-[#d4af37]/12 text-[#8e8e93]'}`}><I className="h-3.5 w-3.5" />{l}</button>
           ))}
         </div>
-        <label className="mb-4 flex items-center gap-2 text-xs text-[#c9c4b4]"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="accent-[#d4af37]" /><Volume2 className="h-3.5 w-3.5" /> {t('al.sound')}</label>
+        <label className="mb-4 flex items-center gap-2 text-xs text-[#c7c7cc]"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="accent-[#d4af37]" /><Volume2 className="h-3.5 w-3.5" /> {t('al.sound')}</label>
         <GoldButton onClick={submit} className="w-full">{t('al.create')}</GoldButton>
       </div>
     </div>
@@ -127,16 +127,16 @@ export default function AlertsPage() {
                   <Card key={a.id}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-mono text-sm font-semibold text-[#f0ecdd]">{sym || '—'}</div>
-                        <div className="truncate text-[10px] text-[#8a8577]">{txt(nameOf(sym), '')}</div>
+                        <div className="font-mono text-sm font-semibold text-[#f5f5f7]">{sym || '—'}</div>
+                        <div className="truncate text-[10px] text-[#8e8e93]">{txt(nameOf(sym), '')}</div>
                       </div>
                       <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] ${a.status === 'active' ? 'bg-emerald-400/10 text-emerald-400' : a.status === 'paused' ? 'bg-[#d4af37]/10 text-[#d4af37]' : 'bg-blue-400/10 text-blue-400'}`}>{txt(a.status, '')}</span>
                     </div>
-                    <div className={`mt-3 flex items-center gap-1.5 text-sm ${M.color}`}><Icon className="h-4 w-4" />{typeLabel} <span className="font-mono font-semibold text-[#f0ecdd]">{isPct ? `${txt(a.target, '—')}%` : txt(a.target, '—')}</span></div>
-                    {q && <div className="mt-1 text-xs text-[#8a8577]">{t('al.now')}: <span className="font-mono text-[#c9c4b4]">{qp == null ? '—' : qp}</span> ({qc == null ? '—' : `${qc >= 0 ? '+' : ''}${qc}%`})</div>}
+                    <div className={`mt-3 flex items-center gap-1.5 text-sm ${M.color}`}><Icon className="h-4 w-4" />{typeLabel} <span className="font-mono font-semibold text-[#f5f5f7]">{isPct ? `${txt(a.target, '—')}%` : txt(a.target, '—')}</span></div>
+                    {q && <div className="mt-1 text-xs text-[#8e8e93]">{t('al.now')}: <span className="font-mono text-[#c7c7cc]">{qp == null ? '—' : qp}</span> ({qc == null ? '—' : `${qc >= 0 ? '+' : ''}${qc}%`})</div>}
                     <div className="mt-2 flex flex-wrap gap-1">
-                      <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-[#8a8577]">{txt(a.frequency, '')}</span>
-                      {(a.channels || []).map((c, ci) => <span key={ci} className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-[#8a8577]">{txt(c, '').replace('_', '-')}</span>)}
+                      <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-[#8e8e93]">{txt(a.frequency, '')}</span>
+                      {(a.channels || []).map((c, ci) => <span key={ci} className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-[#8e8e93]">{txt(c, '').replace('_', '-')}</span>)}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2 border-t border-white/5 pt-3">
                       {a.status !== 'triggered' && (
@@ -159,7 +159,7 @@ export default function AlertsPage() {
               {history.map((h) => (
                 <div key={h.id} className="flex items-center gap-3 border-b border-white/5 px-4 py-3 last:border-0">
                   <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#d4af37]/12 text-[#d4af37]"><Bell className="h-4 w-4" /></div>
-                  <div className="min-w-0 flex-1"><div className="truncate text-sm text-[#e9e7df]">{h.message}</div><div className="text-[10px] text-[#8a8577]">{new Date(h.created).toLocaleString()}</div></div>
+                  <div className="min-w-0 flex-1"><div className="truncate text-sm text-[#f5f5f7]">{h.message}</div><div className="text-[10px] text-[#8e8e93]">{new Date(h.created).toLocaleString()}</div></div>
                 </div>
               ))}
             </Card>

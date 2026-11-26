@@ -35,6 +35,7 @@ import ReplayPanel from '@/terminal/panels/ReplayPanel';
 import BottomDock from '@/terminal/panels/BottomDock';
 import CommandPalette from '@/terminal/panels/CommandPalette';
 import PromptDialog from '@/components/PromptDialog';
+import TerminalHeaderTools from '@/terminal/focus/TerminalHeaderTools';
 
 const CENTER_TABS = [
   { id: 'chart', label: 'Chart', icon: CandlestickChart, feature: 'charts' },
@@ -136,10 +137,10 @@ export default function TerminalPremiumPage() {
   const quadPanes = panes.slice(0, 4);
   const [verOpen, setVerOpen] = useState(false);
   const [saveVerOpen, setSaveVerOpen] = useState(false);
-  const [watchlistOpen, setWatchlistOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1280));
-  // Both desk sidebars belong on a desktop terminal. Below xl they become
-  // drawers, so they start closed to keep the chart full-width on tablets.
-  const [ticketOpen, setTicketOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1280));
+  const [watchlistOpen, setWatchlistOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1024));
+  // Both desk sidebars belong on a desktop terminal. From 1024px they stay
+  // inline; below that they become drawers so the chart keeps the viewport.
+  const [ticketOpen, setTicketOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1024));
   // The fullscreen desk has its own active view so switching tabs never
   // unmounts the chart (and never leaves the immersive URL).
   const [focusTab, setFocusTab] = useState('chart');
@@ -412,8 +413,12 @@ export default function TerminalPremiumPage() {
   const needsTF = TF_TABS.includes(centerTab);
   const bareCluster = !needsSymbol && !needsTF;
   const deskColumns = ticketOpen
-    ? (watchlistOpen ? 'xl:grid-cols-[15rem_minmax(0,1fr)_17rem]' : 'xl:grid-cols-[minmax(0,1fr)_17rem]')
-    : (watchlistOpen ? 'xl:grid-cols-[15rem_minmax(0,1fr)]' : 'xl:grid-cols-[minmax(0,1fr)]');
+    ? (watchlistOpen
+      ? 'lg:grid-cols-[13.5rem_minmax(0,1fr)_15.5rem] xl:grid-cols-[15rem_minmax(0,1fr)_17rem]'
+      : 'lg:grid-cols-[minmax(0,1fr)_15.5rem] xl:grid-cols-[minmax(0,1fr)_17rem]')
+    : (watchlistOpen
+      ? 'lg:grid-cols-[13.5rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]'
+      : 'lg:grid-cols-[minmax(0,1fr)]');
 
   // Shared state for the fullscreen Terminal 2.0 rail. The chart owns the
   // presentation; the page owns the watchlist and paper-account actions.
@@ -571,6 +576,8 @@ export default function TerminalPremiumPage() {
               >
                 <SlidersHorizontal aria-hidden />
               </button>
+              <span className="tb-desk-header__divider" aria-hidden />
+              <TerminalHeaderTools className="tb-desk-account" />
             </div>
 
             {panelMenuOpen && <button type="button" aria-label="Close terminal panels menu" onClick={() => setPanelMenuOpen(false)} className="tb-desk-menu-backdrop" />}
@@ -588,10 +595,10 @@ export default function TerminalPremiumPage() {
           <div className={`tb-term__grid tb-desk-grid grid grid-cols-1 items-start gap-4 ${deskColumns}`}>
             {/* Left instrument rail — inline on wide desks, a drawer on phones/tablets. */}
             {watchlistOpen && (
-            <div className="tb-term__rail tb-desk-rail tb-desk-rail--left grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-              <div className="col-span-full flex items-center justify-between gap-2 xl:hidden">
-                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a8577]">Watchlist & risk</span>
-                <button type="button" onClick={() => setWatchlistOpen(false)} aria-label="Close watchlist" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8a8577] hover:text-[#e9e7df]"><X className="h-4 w-4" /></button>
+            <div className="tb-term__rail tb-desk-rail tb-desk-rail--left grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="col-span-full flex items-center justify-between gap-2 lg:hidden">
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]">Watchlist & risk</span>
+                <button type="button" onClick={() => setWatchlistOpen(false)} aria-label="Close watchlist" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
               </div>
               <Card className="term-panel min-w-0 !p-3">
                 <SectionTitle right={<Link to="/app/watchlists" className="text-xs font-semibold text-[#d4af37] hover:underline">Manage</Link>}>
@@ -607,17 +614,17 @@ export default function TerminalPremiumPage() {
                         <button onClick={() => patch({ symbol: s })} className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5 py-1 text-left">
                           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl font-mono text-sm font-extrabold shadow-[0_2px_8px_rgba(0,0,0,0.35)]" style={{ background: tileOf(s).bg, color: tileOf(s).fg }}>{glyphOf(s)}</span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-mono text-[13px] font-bold leading-tight text-[#f0ecdd]">{s}</span>
-                            <span className="block truncate text-[10px] leading-tight text-[#8a8577]">{nameOf(s) || baseOf(s)}</span>
+                            <span className="block truncate font-mono text-[13px] font-bold leading-tight text-[#f5f5f7]">{s}</span>
+                            <span className="block truncate text-[10px] leading-tight text-[#8e8e93]">{nameOf(s) || baseOf(s)}</span>
                           </span>
                           <span className="term-data shrink-0 text-right">
-                            <span className="block font-mono text-xs text-[#e9e7df]">{q ? fmtPx(q.price) : '—'}</span>
+                            <span className="block font-mono text-xs text-[#f5f5f7]">{q ? fmtPx(q.price) : '—'}</span>
                             <span className={`mt-0.5 inline-block rounded-full px-1.5 py-px font-mono text-[10px] font-bold ${qUp ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400'}`}>{(() => { const c = numOrNull(q?.changePercent); return c == null ? '···' : `${c >= 0 ? '+' : ''}${c.toFixed(2)}%`; })()}</span>
                           </span>
-                          <span className="shrink-0 font-mono text-sm text-[#5f5b50]">›</span>
+                          <span className="shrink-0 font-mono text-sm text-[#636366]">›</span>
                         </button>
                         {stripSyms.length > 1 && (
-                          <button aria-label={`Remove ${s}`} onClick={() => removeFromStrip(s)} className="hidden shrink-0 rounded-md p-1 text-[#8a8577] hover:text-red-400 group-hover:block">
+                          <button aria-label={`Remove ${s}`} onClick={() => removeFromStrip(s)} className="hidden shrink-0 rounded-md p-1 text-[#8e8e93] hover:text-red-400 group-hover:block">
                             <X className="h-3.5 w-3.5" />
                           </button>
                         )}
@@ -626,7 +633,7 @@ export default function TerminalPremiumPage() {
                   })}
                 </div>
                 <div className="mt-2.5 flex items-center gap-2">
-                  <div className="min-w-0 flex-1"><SymbolSearchPicker value="Add pair…" onChange={addToStrip} buttonClassName="w-full justify-between !py-2 text-[#8a8577]" /></div>
+                  <div className="min-w-0 flex-1"><SymbolSearchPicker value="Add pair…" onChange={addToStrip} buttonClassName="w-full justify-between !py-2 text-[#8e8e93]" /></div>
                 </div>
                 <p className="term-help term-faint mt-2">{cloudStatus === 'synced' ? 'Workspace saved ✓' : cloudStatus === 'syncing' ? 'Saving workspace…' : 'Workspace autosaves on this device'}</p>
               </Card>
@@ -644,7 +651,7 @@ export default function TerminalPremiumPage() {
             )}
 
             {/* Center stage — first on phones so the chart fills the viewport */}
-            <div className="tb-term__center tb-desk-center order-first min-w-0 space-y-4 xl:order-none">
+            <div className="tb-term__center tb-desk-center order-first min-w-0 space-y-4 lg:order-none">
               <Card className="tb-term__stage-card tb-desk-stage term-panel !p-3 sm:!p-4">
                 <div className="tb-term-tabs" role="tablist" aria-label="Terminal views">
                   {visibleTabs.map((t) => (
@@ -660,11 +667,11 @@ export default function TerminalPremiumPage() {
                 <div ref={stageRef} style={isPhone && centerTab === 'chart' && chartLayout === 'single' ? { height: 'var(--term-stage-h, 430px)' } : undefined} className={`tb-term-stage ${centerTab === 'chart' ? 'tb-term-stage--chart' : 'tb-term-stage--tool'} relative mt-3 overflow-hidden rounded-xl border border-white/8 bg-black/30 ${centerTab === 'chart' && chartLayout === 'single' ? 'h-[max(430px,min(640px,calc(100dvh_-_300px)))] sm:h-[max(560px,min(900px,calc(100dvh_-_250px)))]' : 'min-h-[380px] sm:min-h-[420px]'}`}>
                   {centerTab === 'chart' && chartLayout !== 'single' && (
                     <div className="flex items-center justify-between gap-2 border-b border-white/5 px-2 py-1.5">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8577]">Chart layout</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8e8e93]">Chart layout</span>
                       <div className="flex items-center gap-0.5 rounded-xl border border-white/10 p-0.5" role="group" aria-label="Chart layout">
                         {CHART_LAYOUTS.map((l) => (
                           <button key={l.id} title={`${l.id} layout`} onClick={() => setChartLayout(l.id)}
-                            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${chartLayout === l.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${chartLayout === l.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                             <l.icon className="h-3.5 w-3.5" /> <span className="capitalize">{l.id}</span>
                           </button>
                         ))}
@@ -709,7 +716,7 @@ export default function TerminalPremiumPage() {
                               <div className="mb-1.5 flex items-center gap-1.5">
                                 <div className="min-w-0 flex-1"><SymbolSearchPicker value={pn.symbol} onChange={(s) => setPane(i, { symbol: s })} buttonClassName="w-full justify-between !py-1 !text-[11px]" /></div>
                                 <select value={pn.tf} onChange={(e) => setPane(i, { tf: e.target.value })} aria-label="Pane timeframe"
-                                  className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-1.5 py-1 font-mono text-[11px] text-[#e9e7df] outline-none">
+                                  className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-1.5 py-1 font-mono text-[11px] text-[#f5f5f7] outline-none">
                                   {TIMEFRAMES.map((tf) => <option key={tf} value={tf} className="bg-[#0f0f14]">{tf}</option>)}
                                 </select>
                               </div>
@@ -746,7 +753,7 @@ export default function TerminalPremiumPage() {
                       <div className="flex items-center gap-0.5 rounded-xl border border-white/10 p-0.5">
                         {TFS.map((tf) => (
                           <button key={tf} onClick={() => patch({ timeframe: tf })}
-                            className={`rounded-lg px-2 py-1.5 font-mono text-[11px] font-semibold ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>{tf}</button>
+                            className={`rounded-lg px-2 py-1.5 font-mono text-[11px] font-semibold ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>{tf}</button>
                         ))}
                       </div>
                       )}
@@ -757,12 +764,12 @@ export default function TerminalPremiumPage() {
                       {snapFlash && <span className="px-1 text-xs font-bold text-emerald-400">Saved ✓</span>}
                       {bareCluster && (
                         <button onClick={shareView} title="Share this view"
-                          className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8a8577] hover:border-[#d4af37]/40 hover:text-[#e9e7df]">
+                          className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
                           <Share2 className="h-4 w-4" />
                         </button>
                       )}
                       {!bareCluster && centerTab !== 'chart' && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8a8577] hover:border-[#d4af37]/40 hover:text-[#e9e7df]" title="Full view">
+                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]" title="Full view">
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       )}
@@ -778,14 +785,14 @@ export default function TerminalPremiumPage() {
                     <div className="flex flex-wrap items-center gap-1">
                       {needsTF && TFS.map((tf) => (
                         <button key={tf} onClick={() => patch({ timeframe: tf })}
-                          className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3 font-mono text-xs font-bold ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577]'}`}>{tf}</button>
+                          className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3 font-mono text-xs font-bold ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93]'}`}>{tf}</button>
                       ))}
                       <button onClick={snapJournal} disabled={snapBusy} title="Snapshot to journal"
                         className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#d4af37]/30 text-[#d4af37] disabled:opacity-50">
                         <Camera className={`h-4 w-4 ${snapBusy ? 'animate-pulse' : ''}`} />
                       </button>
                       {!bareCluster && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8a8577]" title="Full view">
+                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8e8e93]" title="Full view">
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       )}
@@ -799,31 +806,31 @@ export default function TerminalPremiumPage() {
 
             {/* Right order rail — opt-in so the chart owns the first screen. */}
             {ticketOpen && (
-            <aside className="tb-term__ticket tb-desk-rail tb-desk-rail--right grid min-w-0 gap-3 sm:grid-cols-2 xl:block xl:space-y-3">
-              <div className="col-span-full flex items-center justify-between gap-2 xl:hidden">
-                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a8577]">Order ticket</span>
-                <button type="button" onClick={() => setTicketOpen(false)} aria-label="Close order ticket" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8a8577] hover:text-[#e9e7df]"><X className="h-4 w-4" /></button>
+            <aside className="tb-term__ticket tb-desk-rail tb-desk-rail--right grid min-w-0 gap-3 sm:grid-cols-2 lg:block lg:space-y-3">
+              <div className="col-span-full flex items-center justify-between gap-2 lg:hidden">
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]">Order ticket</span>
+                <button type="button" onClick={() => setTicketOpen(false)} aria-label="Close order ticket" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
               </div>
               <Card className="term-panel min-w-0 !p-3">
-                <SectionTitle right={<span className={`font-mono text-[10px] ${status === 'live' ? 'text-emerald-400' : 'text-[#8a8577]'}`}>{status === 'live' ? 'LIVE' : String(status || '').toUpperCase()}</span>}>
+                <SectionTitle right={<span className={`font-mono text-[10px] ${status === 'live' ? 'text-emerald-400' : 'text-[#8e8e93]'}`}>{status === 'live' ? 'LIVE' : String(status || '').toUpperCase()}</span>}>
                   Order ticket
                 </SectionTitle>
                 <div className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.04] p-2.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-sm font-bold text-[#f0ecdd]">{symbol}</span>
+                    <span className="font-mono text-sm font-bold text-[#f5f5f7]">{symbol}</span>
                     <span className={`font-mono text-lg font-extrabold ${up ? 'text-emerald-400' : 'text-red-400'}`}>{fmtPx(price)}</span>
                   </div>
-                  <div className="mt-0.5 flex items-center justify-between text-[10px] text-[#8a8577]">
+                  <div className="mt-0.5 flex items-center justify-between text-[10px] text-[#8e8e93]">
                     <span>{nameOf(symbol) || baseOf(symbol)}</span>
                     <span className={up ? 'text-emerald-400' : 'text-red-400'}>{liveChg != null ? `${up ? '+' : ''}${liveChg.toFixed(2)}%` : '—'}</span>
                   </div>
                 </div>
-                <label className="mt-3 block text-[9px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+                <label className="mt-3 block text-[9px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                   Paper account
                   <select
                     value={tradeAccountId}
                     onChange={(event) => setTradeAccountId(event.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-[11px] text-[#e9e7df] outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-[11px] text-[#f5f5f7] outline-none"
                   >
                     <option value="">Select account…</option>
                     {paperAccounts.map((account) => (
@@ -833,7 +840,7 @@ export default function TerminalPremiumPage() {
                     ))}
                   </select>
                 </label>
-                <label className="mt-2 block text-[9px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+                <label className="mt-2 block text-[9px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                   Quantity
                   <input
                     value={tradeQty}
@@ -841,7 +848,7 @@ export default function TerminalPremiumPage() {
                     type="number"
                     min="0"
                     step="0.01"
-                    className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 font-mono text-[12px] text-[#e9e7df] outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 font-mono text-[12px] text-[#f5f5f7] outline-none"
                   />
                 </label>
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -867,8 +874,8 @@ export default function TerminalPremiumPage() {
                     Get a challenge account →
                   </Link>
                 )}
-                {tradeMsg && <p className="mt-2 text-[10px] leading-relaxed text-[#8a8577]">{tradeMsg}</p>}
-                <p className="mt-2 border-t border-white/5 pt-2 text-[9.5px] leading-relaxed text-[#5f5b50]">
+                {tradeMsg && <p className="mt-2 text-[10px] leading-relaxed text-[#8e8e93]">{tradeMsg}</p>}
+                <p className="mt-2 border-t border-white/5 pt-2 text-[9.5px] leading-relaxed text-[#636366]">
                   Paper/challenge orders only. Live brokerage execution is not connected in this workspace.
                 </p>
               </Card>
@@ -884,8 +891,8 @@ export default function TerminalPremiumPage() {
                       return (
                         <div key={trade.id} className="flex items-center justify-between gap-2 rounded-lg border border-white/5 bg-black/20 px-2 py-1.5">
                           <div className="min-w-0">
-                            <div className="truncate font-mono text-[11px] font-bold text-[#e9e7df]">{trade.symbol}</div>
-                            <div className="text-[9px] uppercase text-[#8a8577]">{trade.direction || 'long'} · {trade.size ?? '—'}</div>
+                            <div className="truncate font-mono text-[11px] font-bold text-[#f5f5f7]">{trade.symbol}</div>
+                            <div className="text-[9px] uppercase text-[#8e8e93]">{trade.direction || 'long'} · {trade.size ?? '—'}</div>
                           </div>
                           <span className={`font-mono text-[11px] font-semibold ${pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{pnl >= 0 ? '+' : ''}{pnl.toFixed(2)}</span>
                         </div>
@@ -893,18 +900,18 @@ export default function TerminalPremiumPage() {
                     })}
                   </div>
                 ) : (
-                  <p className="py-4 text-center text-[10.5px] text-[#8a8577]">No open positions on the selected account.</p>
+                  <p className="py-4 text-center text-[10.5px] text-[#8e8e93]">No open positions on the selected account.</p>
                 )}
               </Card>
 
               <Card className="term-panel min-w-0 !p-3">
                 <SectionTitle>Session</SectionTitle>
                 <div className="space-y-1.5 text-[10.5px]">
-                  <div className="flex items-center justify-between gap-2"><span className="text-[#8a8577]">Feed</span><span className="font-mono text-[#e9e7df]">{live?.source || '—'}</span></div>
-                  <div className="flex items-center justify-between gap-2"><span className="text-[#8a8577]">Timeframe</span><span className="font-mono text-[#e9e7df]">{timeframe}</span></div>
-                  <div className="flex items-center justify-between gap-2"><span className="text-[#8a8577]">Chart</span><span className="font-mono text-[#e9e7df]">{chartType}</span></div>
-                  <div className="flex items-center justify-between gap-2"><span className="text-[#8a8577]">Workspace</span><span className="font-mono text-[#e9e7df]">{cloudStatus}</span></div>
-                  {activeAttempt && <div className="flex items-center justify-between gap-2"><span className="text-[#8a8577]">Challenge</span><span className="truncate font-mono text-[#e9e7df]">{String(activeAttempt.product_name || activeAttempt.product_key || '').slice(0, 32)}</span></div>}
+                  <div className="flex items-center justify-between gap-2"><span className="text-[#8e8e93]">Feed</span><span className="font-mono text-[#f5f5f7]">{live?.source || '—'}</span></div>
+                  <div className="flex items-center justify-between gap-2"><span className="text-[#8e8e93]">Timeframe</span><span className="font-mono text-[#f5f5f7]">{timeframe}</span></div>
+                  <div className="flex items-center justify-between gap-2"><span className="text-[#8e8e93]">Chart</span><span className="font-mono text-[#f5f5f7]">{chartType}</span></div>
+                  <div className="flex items-center justify-between gap-2"><span className="text-[#8e8e93]">Workspace</span><span className="font-mono text-[#f5f5f7]">{cloudStatus}</span></div>
+                  {activeAttempt && <div className="flex items-center justify-between gap-2"><span className="text-[#8e8e93]">Challenge</span><span className="truncate font-mono text-[#f5f5f7]">{String(activeAttempt.product_name || activeAttempt.product_key || '').slice(0, 32)}</span></div>}
                 </div>
               </Card>
             </aside>
@@ -933,9 +940,9 @@ export default function TerminalPremiumPage() {
                 <div className="tb-term-data__head">
                   <div>
                     <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">Desk data</span>
-                    <span className="mt-0.5 block text-[10px] text-[#8a8577]">Positions · orders · trades · journal · alerts · news · calendar · logs</span>
+                    <span className="mt-0.5 block text-[10px] text-[#8e8e93]">Positions · orders · trades · journal · alerts · news · calendar · logs</span>
                   </div>
-                  <button type="button" onClick={() => setDataOpen(false)} aria-label="Close market data" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8a8577] hover:text-[#e9e7df]"><X className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => setDataOpen(false)} aria-label="Close market data" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
                 </div>
                 <div className="tb-term-data__body">
                   <BottomDock symbol={symbol} accountId={workspace.risk.accountId} logLines={logs} />

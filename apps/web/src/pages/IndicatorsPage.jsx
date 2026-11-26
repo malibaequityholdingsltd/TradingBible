@@ -69,7 +69,7 @@ export default function IndicatorsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <SymbolSearchPicker value={symbol} onChange={setSymbol} buttonClassName="px-3 py-1.5 text-sm" />
             <AddToWatchlist symbol={symbol} />
-            <span className="ml-auto hidden text-[10px] uppercase tracking-wider text-[#5f5b50] sm:inline">{symbol} · synced</span>
+            <span className="ml-auto hidden text-[10px] uppercase tracking-wider text-[#636366] sm:inline">{symbol} · synced</span>
           </div>
           <div className="mt-3 border-t border-[#d4af37]/10 pt-3">
             <WatchlistStrip bare active={symbol} onSelect={setSymbol} />
@@ -88,20 +88,20 @@ export default function IndicatorsPage() {
           <Card className="p-4 sm:p-5">
             <SectionHead title={t('ind.liveValues')} />
             <div className="space-y-3">
-              {liveValues.length === 0 && <p className="text-xs text-[#8a8577]">{t('ind.addForValues')}</p>}
+              {liveValues.length === 0 && <p className="text-xs text-[#8e8e93]">{t('ind.addForValues')}</p>}
               {liveValues.map(({ ind, def, values }) => (
                 <div key={ind.id} className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: ind.color || def.color }} />
-                    <span className="text-sm font-medium text-[#f0ecdd]">{def.label}</span>
-                    <span className="ml-auto text-[10px] text-[#8a8577]">{Object.entries(ind.params).map(([k, v]) => `${k} ${v}`).join(' · ')}</span>
+                    <span className="text-sm font-medium text-[#f5f5f7]">{def.label}</span>
+                    <span className="ml-auto text-[10px] text-[#8e8e93]">{Object.entries(ind.params).map(([k, v]) => `${k} ${v}`).join(' · ')}</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
                     {values.map((v) => (
-                      <span key={v.key} className="text-[#8a8577]">{v.key} <span className="text-[#e9e7df]">{v.value != null ? v.value.toLocaleString() : '—'}</span></span>
+                      <span key={v.key} className="text-[#8e8e93]">{v.key} <span className="text-[#f5f5f7]">{v.value != null ? v.value.toLocaleString() : '—'}</span></span>
                     ))}
                   </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-[#8a8577]">{t(DESC_KEYS[ind.type] || 'ind.title')}</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#8e8e93]">{t(DESC_KEYS[ind.type] || 'ind.title')}</p>
                 </div>
               ))}
             </div>
@@ -114,10 +114,10 @@ export default function IndicatorsPage() {
             {Object.entries(INDICATOR_DEFS).map(([type, def]) => (
               <div key={type} className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#f0ecdd]">{def.label}</span>
-                  <span className="rounded-full bg-white/5 px-2 py-0.5 text-[9px] uppercase text-[#8a8577]">{def.pane === 'price' ? t('ind.overlay') : t('ind.panel')}</span>
+                  <span className="text-sm font-medium text-[#f5f5f7]">{def.label}</span>
+                  <span className="rounded-full bg-white/5 px-2 py-0.5 text-[9px] uppercase text-[#8e8e93]">{def.pane === 'price' ? t('ind.overlay') : t('ind.panel')}</span>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#8a8577]">{t(DESC_KEYS[type] || 'ind.title')}</p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{t(DESC_KEYS[type] || 'ind.title')}</p>
               </div>
             ))}
           </div>

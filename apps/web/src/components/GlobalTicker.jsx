@@ -78,10 +78,10 @@ export default function GlobalTicker() {
                 const chg = numOrNull(t.changePercent);
                 return (
                   <span key={`${copy}-${t.symbol}-${i}`} className={`flex items-center gap-1 ${(chg ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                    <span className="tk-sym text-[#c9c4b4]">{t.symbol}</span>
-                    <span className="tk-px text-[#f0ecdd]">{fmtPrice(t.price)}</span>
+                    <span className="tk-sym text-[#c7c7cc]">{t.symbol}</span>
+                    <span className="tk-px text-[#f5f5f7]">{fmtPrice(t.price)}</span>
                     {chg == null
-                      ? <span className="text-[#5f5b50]">···</span>
+                      ? <span className="text-[#636366]">···</span>
                       : <span>{chg >= 0 ? '+' : ''}{chg.toFixed(2)}%</span>}
                     <span aria-hidden className="pl-1 text-[#3a372f]">•</span>
                   </span>

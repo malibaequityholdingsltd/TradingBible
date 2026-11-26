@@ -813,7 +813,7 @@
 html.light .ir-hero {
   background:
     radial-gradient(900px 500px at 85% -20%, color-mix(in srgb, var(--tb-gold-deep, #a67c1e) 9%, transparent), transparent 64%),
-    linear-gradient(135deg, #ffffff, #f6f7f9 72%, #f1f3f6);
+    linear-gradient(135deg, #ffffff, #f2f2f7 72%, #f1f3f6);
   box-shadow: 0 24px 60px -42px rgba(15, 23, 42, .28);
 }
 html.light .ir-hero::after { opacity: .22; }

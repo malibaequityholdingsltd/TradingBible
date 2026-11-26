@@ -4,7 +4,7 @@ import { TV_PROVIDERS, TV_PROVIDER_STATUS, TV_STREAMING_SERVICES } from '@/lib/t
 import { useI18n } from '@/lib/i18n';
 
 const STATUS_STYLES = {
-  inactive: 'border-white/10 bg-white/[0.04] text-[#8a8577]',
+  inactive: 'border-white/10 bg-white/[0.04] text-[#8e8e93]',
   uncertain: 'border-amber-400/25 bg-amber-400/10 text-amber-300',
   restricted: 'border-[#38bdf8]/25 bg-[#38bdf8]/10 text-[#38bdf8]',
 };
@@ -72,12 +72,12 @@ function ProviderCard({ item, t, streaming = false }) {
           {initials(item.name)}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[12px] font-semibold leading-tight text-[#f0ecdd]">{item.name}</h3>
-          <p className="mt-1 truncate text-[10px] leading-snug text-[#8a8577]">{item.type}</p>
+          <h3 className="truncate text-[12px] font-semibold leading-tight text-[#f5f5f7]">{item.name}</h3>
+          <p className="mt-1 truncate text-[10px] leading-snug text-[#8e8e93]">{item.type}</p>
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-[0.14em] text-[#6a665a]">
+        <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-[0.14em] text-[#6e6e73]">
           <Icon className="h-3 w-3" aria-hidden />
           {streaming ? t('tv.streaming', null, 'Streaming') : t('tv.liveTv', null, 'TV')}
         </span>
@@ -106,16 +106,16 @@ export default function TvProviderGuide() {
     <div className="mt-4 flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 flex-wrap items-center gap-2">
         <label className="tv-guide-search flex min-w-[12rem] flex-1 items-center gap-2 rounded-xl border border-white/[0.08] bg-black/30 px-3 py-2">
-          <Search className="h-3.5 w-3.5 shrink-0 text-[#8a8577]" aria-hidden />
+          <Search className="h-3.5 w-3.5 shrink-0 text-[#8e8e93]" aria-hidden />
           <span className="sr-only">{t('tv.searchProviders', null, 'Search providers or types')}</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('tv.searchProviders', null, 'Search providers or types…')}
-            className="w-full bg-transparent text-[12px] text-[#f0ecdd] outline-none placeholder:text-[#8a8577]"
+            className="w-full bg-transparent text-[12px] text-[#f5f5f7] outline-none placeholder:text-[#8e8e93]"
           />
         </label>
-        <span className="shrink-0 rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.06] px-2.5 py-1.5 text-[10px] font-semibold text-[#c9c4b4]">
+        <span className="shrink-0 rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.06] px-2.5 py-1.5 text-[10px] font-semibold text-[#c7c7cc]">
           {t('tv.serviceCount', { n: total }, `${total} services`)}
         </span>
       </div>
@@ -126,7 +126,7 @@ export default function TvProviderGuide() {
             <div className="mb-2 flex items-center gap-2 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">
               <Radio className="h-3.5 w-3.5" aria-hidden />
               {t('tv.tvProviders', null, 'TV providers')}
-              <span className="font-mono text-[9px] tracking-normal text-[#6a665a]">{providers.length}</span>
+              <span className="font-mono text-[9px] tracking-normal text-[#6e6e73]">{providers.length}</span>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {providers.map((item) => <ProviderCard key={`tv-${item.no}`} item={item} t={t} />)}
@@ -139,7 +139,7 @@ export default function TvProviderGuide() {
             <div className="mb-2 flex items-center gap-2 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">
               <Clapperboard className="h-3.5 w-3.5" aria-hidden />
               {t('tv.streamingServices', null, 'Streaming services')}
-              <span className="font-mono text-[9px] tracking-normal text-[#6a665a]">{streaming.length}</span>
+              <span className="font-mono text-[9px] tracking-normal text-[#6e6e73]">{streaming.length}</span>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {streaming.map((item) => <ProviderCard key={`stream-${item.no}`} item={item} t={t} streaming />)}
@@ -148,10 +148,10 @@ export default function TvProviderGuide() {
         )}
 
         {total === 0 && (
-          <p className="px-2 py-8 text-center text-xs text-[#8a8577]">{t('tv.noProviders', null, 'No providers match your search.')}</p>
+          <p className="px-2 py-8 text-center text-xs text-[#8e8e93]">{t('tv.noProviders', null, 'No providers match your search.')}</p>
         )}
 
-        <p className="px-1 pb-1 pt-1 text-[10px] leading-relaxed text-[#6a665a]">
+        <p className="px-1 pb-1 pt-1 text-[10px] leading-relaxed text-[#6e6e73]">
           {t('tv.providerDisclaimer', null, 'Availability and channel line-ups are controlled by each provider and vary by country, package and date. TradingBible does not rebroadcast or sell these services.')}
         </p>
       </div>

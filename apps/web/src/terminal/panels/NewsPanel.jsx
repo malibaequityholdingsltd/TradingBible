@@ -53,8 +53,8 @@ export default function NewsPanel({ symbol, headlineLimit = 6, channelLimit = 8 
             <div className="space-y-1">
               {highImpact.map((e) => (
                 <div key={e.id} className="flex items-center justify-between gap-3 rounded-lg border border-red-400/15 bg-red-400/[0.04] px-2.5 py-1.5">
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#e9e7df]">{e.name} <span className="text-[#8a8577]">({e.currency})</span></span>
-                  <span className="shrink-0 font-mono text-[11px] text-[#8a8577]">
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#f5f5f7]">{e.name} <span className="text-[#8e8e93]">({e.currency})</span></span>
+                  <span className="shrink-0 font-mono text-[11px] text-[#8e8e93]">
                     {new Date(e.time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
@@ -73,8 +73,8 @@ export default function NewsPanel({ symbol, headlineLimit = 6, channelLimit = 8 
             <div className="space-y-1.5">
               {headlines.slice(0, headlineLimit).map((h, i) => (
                 <a key={i} href={h.link} target="_blank" rel="noreferrer" className="group flex items-start justify-between gap-3 rounded-lg px-1 py-1 hover:bg-white/[0.03]">
-                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#c9c4b4] group-hover:text-[#f0ecdd]">{h.title}</span>
-                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-[#5f5b50]">
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[#c7c7cc] group-hover:text-[#f5f5f7]">{h.title}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-[#636366]">
                     {h.pubDate ? new Date(h.pubDate).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}
                     <ExternalLink className="h-3 w-3" />
                   </span>
@@ -95,10 +95,10 @@ export default function NewsPanel({ symbol, headlineLimit = 6, channelLimit = 8 
           {newsChannels.map((c) => (
             <Link key={c.id} to="/tv" className="group rounded-lg border border-white/8 bg-black/20 px-2.5 py-2 hover:border-[#d4af37]/30">
               <span className="flex items-center gap-2">
-                <span className="truncate text-[13px] font-semibold text-[#f0ecdd] group-hover:text-[#d4af37]">{c.title}</span>
+                <span className="truncate text-[13px] font-semibold text-[#f5f5f7] group-hover:text-[#d4af37]">{c.title}</span>
                 <span className="ml-auto shrink-0 rounded bg-[#d4af37]/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#d4af37]">{c.desk}</span>
               </span>
-              {c.blurb ? <span className="mt-0.5 block truncate text-xs text-[#8a8577]">{c.blurb}</span> : null}
+              {c.blurb ? <span className="mt-0.5 block truncate text-xs text-[#8e8e93]">{c.blurb}</span> : null}
             </Link>
           ))}
         </div>

@@ -302,7 +302,7 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
   return (
     <div ref={rootRef} className="relative mx-auto w-full max-w-md">
       <div
-        className="app-search-trigger flex h-9 w-full min-w-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[#8a8577] transition focus-within:border-[#d4af37]/60 hover:border-[#d4af37]/40 hover:text-[#d4af37]"
+        className="app-search-trigger flex h-9 w-full min-w-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[#8e8e93] transition focus-within:border-[#d4af37]/60 hover:border-[#d4af37]/40 hover:text-[#d4af37]"
       >
         <Search className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />
         <input
@@ -314,10 +314,10 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
           onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.blur(); } }}
           placeholder={t('nav.search', null, 'Search anything…')}
           aria-label={t('nav.search', null, 'Search')}
-          className="w-full min-w-0 bg-transparent text-xs text-[#e9e7df] outline-none placeholder:text-[#8a8577]"
+          className="w-full min-w-0 bg-transparent text-xs text-[#f5f5f7] outline-none placeholder:text-[#8e8e93]"
         />
-        {!q && <kbd className="ml-auto hidden shrink-0 rounded-md border border-white/10 bg-white/5 px-1.5 py-px font-mono text-[10px] text-[#8a8577] lg:inline">⌘K</kbd>}
-        {!!q && <button onClick={() => setQ('')} className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/5 text-[#8a8577] hover:text-[#e9e7df]" aria-label="Clear"><X className="h-3 w-3" /></button>}
+        {!q && <kbd className="ml-auto hidden shrink-0 rounded-md border border-white/10 bg-white/5 px-1.5 py-px font-mono text-[10px] text-[#8e8e93] lg:inline">⌘K</kbd>}
+        {!!q && <button onClick={() => setQ('')} className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/5 text-[#8e8e93] hover:text-[#f5f5f7]" aria-label="Clear"><X className="h-3 w-3" /></button>}
       </div>
 
       {open && (
@@ -327,11 +327,11 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
             <div ref={listRef} className="relative max-h-[48vh] overflow-y-auto p-3 no-scrollbar scroll-contain sm:p-4">
               {results.length === 0 && (
                 <div className="flex flex-col items-center px-3 py-12 text-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-3xl border border-dashed border-[#d4af37]/25 bg-[#d4af37]/[0.04] text-[#6a665a]">
+                  <span className="grid h-14 w-14 place-items-center rounded-3xl border border-dashed border-[#d4af37]/25 bg-[#d4af37]/[0.04] text-[#6e6e73]">
                     <Search className="h-6 w-6" />
                   </span>
-                  <p className="mt-4 text-[15px] font-semibold text-[#e9e7df]">{t('c.noResults', null, 'Nothing found. Try different words.')}</p>
-                  <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#6a665a]">{t('sr.hint')}</p>
+                  <p className="mt-4 text-[15px] font-semibold text-[#f5f5f7]">{t('c.noResults', null, 'Nothing found. Try different words.')}</p>
+                  <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#6e6e73]">{t('sr.hint')}</p>
                 </div>
               )}
               {results.map((it, i) => {
@@ -344,25 +344,25 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
                       <div className="flex items-center gap-2.5 px-2 pb-2 pt-4 first:pt-1">
                         <span className="rounded-md bg-[#d4af37]/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">{header}</span>
                         <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/25 to-transparent" />
-                        <span className="font-mono text-[10px] text-[#5f5b50]">{groupCount}</span>
+                        <span className="font-mono text-[10px] text-[#636366]">{groupCount}</span>
                       </div>
                     )}
                     <button
                       data-idx={i}
                       onClick={() => run(it)}
                       onMouseEnter={() => setActive(i)}
-                      className={`group relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-150 ${i === active ? 'border-[#d4af37]/50 bg-gradient-to-r from-[#d4af37]/[0.14] to-[#d4af37]/[0.03] text-[#f0ecdd] shadow-[0_8px_32px_-12px_rgba(212,175,55,0.5)]' : 'border-transparent text-[#c9c4b4] hover:bg-white/[0.03]'}`}
+                      className={`group relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-150 ${i === active ? 'border-[#d4af37]/50 bg-gradient-to-r from-[#d4af37]/[0.14] to-[#d4af37]/[0.03] text-[#f5f5f7] shadow-[0_8px_32px_-12px_rgba(212,175,55,0.5)]' : 'border-transparent text-[#c7c7cc] hover:bg-white/[0.03]'}`}
                     >
                       {i === active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-gradient-to-b from-[#f4e6a8] to-[#c99a25]" />}
-                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors ${i === active ? 'bg-[#d4af37]/20 text-[#f0d675]' : 'bg-white/[0.04] text-[#8a8577]'}`}>
+                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors ${i === active ? 'bg-[#d4af37]/20 text-[#f0d675]' : 'bg-white/[0.04] text-[#8e8e93]'}`}>
                         <it.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15px] font-semibold">{it.title}</span>
-                        {it.kind !== 'action' && it.to && <span className="mt-0.5 block truncate font-mono text-[11px] text-[#6a665a]">{it.to}</span>}
+                        {it.kind !== 'action' && it.to && <span className="mt-0.5 block truncate font-mono text-[11px] text-[#6e6e73]">{it.to}</span>}
                       </span>
-                      {it.kind === 'support' && <HelpCircle className="h-4 w-4 shrink-0 text-[#8a8577]" />}
-                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-all ${i === active ? 'bg-[#d4af37] text-[#0a0a0f]' : 'bg-white/[0.04] text-[#5f5b50]'}`}>
+                      {it.kind === 'support' && <HelpCircle className="h-4 w-4 shrink-0 text-[#8e8e93]" />}
+                      <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-all ${i === active ? 'bg-[#d4af37] text-[#0a0a0f]' : 'bg-white/[0.04] text-[#636366]'}`}>
                         <span className="font-mono text-[11px]">↵</span>
                       </span>
                     </button>
@@ -370,12 +370,12 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
                 );
               })}
             </div>
-            <div className="relative flex items-center gap-5 border-t border-white/[0.07] bg-black/30 px-5 py-3 text-[11px] text-[#6a665a] sm:px-6">
+            <div className="relative flex items-center gap-5 border-t border-white/[0.07] bg-black/30 px-5 py-3 text-[11px] text-[#6e6e73] sm:px-6">
               <span className="flex items-center gap-1.5"><kbd className="rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono">↑↓</kbd> navigate</span>
               <span className="flex items-center gap-1.5"><kbd className="rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono">↵</kbd> open</span>
               <span className="flex items-center gap-1.5"><kbd className="rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono">esc</kbd> close</span>
               {!query && history.length > 0 ? (
-                <button onClick={clearHistory} className="ml-auto hidden items-center gap-1.5 rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-[#8a8577] transition hover:border-red-400/40 hover:text-red-400 sm:flex">Clear history</button>
+                <button onClick={clearHistory} className="ml-auto hidden items-center gap-1.5 rounded-md border border-white/10 px-2 py-0.5 text-[10px] text-[#8e8e93] transition hover:border-red-400/40 hover:text-red-400 sm:flex">Clear history</button>
               ) : (
                 <span className="ml-auto hidden items-center gap-1.5 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />{results.length} results</span>
               )}

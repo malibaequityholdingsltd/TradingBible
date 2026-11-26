@@ -155,7 +155,7 @@ export default function FlowTapePane({ symbol, name, onRemove, canRemove, onSamp
 			// Axes.
 			ctx.font = '9px "JetBrains Mono", monospace';
 			ctx.textBaseline = 'middle';
-			ctx.fillStyle = '#8a8577';
+			ctx.fillStyle = '#8e8e93';
 			ctx.textAlign = 'left';
 			if (b.anchor) {
 				for (let r = 0; r < ROWS; r += 10) {
@@ -212,15 +212,15 @@ export default function FlowTapePane({ symbol, name, onRemove, canRemove, onSamp
 					<Radio className="h-3.5 w-3.5" />
 				</span>
 				<div className="min-w-0 flex-1">
-					<div className="truncate font-mono text-sm font-bold text-[#f0ecdd]">{symbol} <span className="font-sans text-[10px] font-normal text-[#8a8577]">{name}</span></div>
+					<div className="truncate font-mono text-sm font-bold text-[#f5f5f7]">{symbol} <span className="font-sans text-[10px] font-normal text-[#8e8e93]">{name}</span></div>
 					<div className="font-mono text-xs text-[#d4af37]">{Number.isFinite(last) ? fmtPrice(last) : '—'}</div>
 				</div>
-				<span className={`flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase ${idle ? 'text-[#8a8577]' : status === 'live' ? 'text-emerald-400' : 'text-[#d4af37]'}`}>
+				<span className={`flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase ${idle ? 'text-[#8e8e93]' : status === 'live' ? 'text-emerald-400' : 'text-[#d4af37]'}`}>
 					<span className={`h-1.5 w-1.5 rounded-full ${!idle && status === 'live' ? 'animate-pulse bg-emerald-400' : 'bg-current'}`} />
 					{idle ? t('of.idle') : status === 'live' ? t('of.liveWord') : t(`of.st${String(status).charAt(0).toUpperCase() + String(status).slice(1)}`, null, status)}
 				</span>
 				{canRemove && (
-					<button onClick={onRemove} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#8a8577] transition hover:bg-white/5 hover:text-red-400" aria-label={`Remove ${symbol}`}>
+					<button onClick={onRemove} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#8e8e93] transition hover:bg-white/5 hover:text-red-400" aria-label={`Remove ${symbol}`}>
 						<X className="h-3.5 w-3.5" />
 					</button>
 				)}
@@ -230,7 +230,7 @@ export default function FlowTapePane({ symbol, name, onRemove, canRemove, onSamp
 			<div ref={wrapRef} className="relative h-[280px] min-h-[240px] w-full select-none">
 				<canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 				{!buf.current.anchor && (
-					<div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center text-[11px] leading-relaxed text-[#5f5b50]">
+					<div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center text-[11px] leading-relaxed text-[#636366]">
 						{idle && prints.length === 0 ? t('of.idleMsg') : t('of.waitingPrints')}
 					</div>
 				)}
@@ -242,19 +242,19 @@ export default function FlowTapePane({ symbol, name, onRemove, canRemove, onSamp
 					{prints.slice(0, 16).map((p) => (
 						<div key={p.id} className="flex items-center gap-2 rounded bg-white/[0.02] px-2 py-0.5">
 							<span className={`font-bold ${p.side === 'buy' ? 'text-emerald-400' : 'text-red-400'}`}>{p.side === 'buy' ? 'B' : 'S'}</span>
-							<span className="flex-1 text-[#e9e7df]">{fmtPrice(p.price)}</span>
-							<span className="text-[#5f5b50]">{fmtClock(p.ts)}</span>
+							<span className="flex-1 text-[#f5f5f7]">{fmtPrice(p.price)}</span>
+							<span className="text-[#636366]">{fmtClock(p.ts)}</span>
 						</div>
 					))}
-					{prints.length === 0 && <p className="py-1 text-center text-[11px] text-[#5f5b50]">{t('of.tapeLive')}</p>}
+					{prints.length === 0 && <p className="py-1 text-center text-[11px] text-[#636366]">{t('of.tapeLive')}</p>}
 				</div>
 				<div className="mt-2">
 					<div className="flex h-1.5 overflow-hidden rounded-full bg-[#fb7185]/25">
 						<div className="h-full bg-[#34d399]" style={{ width: `${buyShare}%` }} />
 					</div>
-					<div className="mt-1 flex justify-between text-[10px] text-[#8a8577]">
+					<div className="mt-1 flex justify-between text-[10px] text-[#8e8e93]">
 						<span>{buys} {t('of.buys')}</span>
-						<span className="text-[#5f5b50]">{t('of.noDepthNote')}</span>
+						<span className="text-[#636366]">{t('of.noDepthNote')}</span>
 						<span>{sells} {t('of.sells')}</span>
 					</div>
 				</div>

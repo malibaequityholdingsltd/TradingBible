@@ -24,15 +24,15 @@ export default function FreeWelcomePage() {
           <div aria-hidden className="pointer-events-none absolute inset-0 tb-art-halo" style={{ background: 'radial-gradient(ellipse at top right, color-mix(in srgb, var(--tb-gold, #d4af37) 14%, transparent), transparent 58%)' }} />
           <div className="relative">
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">Free account</div>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#f0ecdd] sm:text-3xl">Welcome, {name}.</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#b8b3a3]">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#f5f5f7] sm:text-3xl">Welcome, {name}.</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#aeaeb2]">
               Your free account is active. Explore the Academy catalogue, community, paper trading and challenges. TradingBible Premium unlocks the terminal, journal, analytics, SI coach, reports, signals and broker sync for $19.99/month.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <GoldButton to="/pricing" className="px-5 py-3">See Premium <ArrowRight className="h-4 w-4" /></GoldButton>
-              <Link to="/app/profile" className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#e9e7df] hover:border-[#d4af37]/40">Complete your profile</Link>
+              <Link to="/app/profile" className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#f5f5f7] hover:border-[#d4af37]/40">Complete your profile</Link>
             </div>
-            <p className="mt-4 flex items-center gap-1.5 text-[11px] text-[#8a8577]"><ShieldCheck className="h-3.5 w-3.5 text-[#d4af37]" /> No card required for a free account. Premium is billed separately and can be cancelled from Billing.</p>
+            <p className="mt-4 flex items-center gap-1.5 text-[11px] text-[#8e8e93]"><ShieldCheck className="h-3.5 w-3.5 text-[#d4af37]" /> No card required for a free account. Premium is billed separately and can be cancelled from Billing.</p>
           </div>
         </Card>
 
@@ -42,16 +42,16 @@ export default function FreeWelcomePage() {
               <Card className="flex h-full gap-3 rounded-xl p-4 transition group-hover:-translate-y-0.5 group-hover:border-[#d4af37]/30 sm:p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/10 text-[#d4af37]"><Icon className="h-5 w-5" /></span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#f0ecdd]">{title}</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#8a8577]">{body}</span>
+                  <span className="block text-sm font-semibold text-[#f5f5f7]">{title}</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-[#8e8e93]">{body}</span>
                 </span>
               </Card>
             </Link>
           ))}
         </div>
 
-        <Card className="rounded-xl p-4 text-xs leading-relaxed text-[#8a8577] sm:p-5">
-          <span className="font-semibold text-[#e9e7df]">What Premium adds:</span> the live terminal, unlimited journal, analytics, SI coach and reports, signals, alerts, heatmaps, broker sync and risk tools. Enterprise API, webhooks and white-label licensing are quoted separately.
+        <Card className="rounded-xl p-4 text-xs leading-relaxed text-[#8e8e93] sm:p-5">
+          <span className="font-semibold text-[#f5f5f7]">What Premium adds:</span> the live terminal, unlimited journal, analytics, SI coach and reports, signals, alerts, heatmaps, broker sync and risk tools. Enterprise API, webhooks and white-label licensing are quoted separately.
         </Card>
       </div>
     </AppLayout>

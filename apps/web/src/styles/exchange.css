@@ -44,7 +44,7 @@ html.light {
   --ex-bg: #f5f7fa;
   --ex-bg-2: #eef1f5;
   --ex-panel: #ffffff;
-  --ex-panel-2: #f7f8fa;
+  --ex-panel-2: #f2f2f7;
   --ex-panel-3: #eef1f5;
   --ex-line: #e4e7eb;
   --ex-line-2: #d3d8df;
@@ -153,7 +153,7 @@ html:has(#app-bg) #root { position: relative; z-index: 0; }
   white-space: nowrap;
 }
 
-.ex-sidebar__brand-text span {
+.ex-sidebar__brand-text > span {
   display: block;
   margin-top: 3px;
   color: var(--ex-muted);
@@ -1761,10 +1761,10 @@ html:has(#app-bg) #root { position: relative; z-index: 0; }
   border: 0;
   background: rgba(0, 0, 0, 0.55);
 }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .tb-term-rail-backdrop { display: none; }
 }
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .tb-app-shell .tb-term--fixed .tb-term__rail,
   .tb-app-shell .tb-term--fixed .tb-term__ticket {
     position: fixed;
@@ -2413,17 +2413,17 @@ html.light {
 }
 .adm-console .tbl-row--active::before { background: var(--ex-accent); }
 .adm-console .tbl-row--active .at-navlink-icon { color: var(--ex-text) !important; }
-.adm-console [class*="text-[#e9e7df]"] { color: var(--ex-text) !important; }
-.adm-console [class*="text-[#8a8577]"] { color: var(--ex-muted) !important; }
-.adm-console [class*="text-[#f0ecdd]"] { color: var(--ex-text) !important; }
+.adm-console [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
+.adm-console [class*="text-[#8e8e93]"] { color: var(--ex-muted) !important; }
+.adm-console [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
 .adm-console [class*="bg-[#0f0f14]"] { background-color: var(--ex-panel-2) !important; }
 .adm-console [class*="border-white/"] { border-color: var(--ex-line) !important; }
 
 /* Terminal hard-coded neutrals follow the active light/dark theme. */
-.tb-app-shell .tb-term [class*="text-[#e9e7df]"] { color: var(--ex-text) !important; }
-.tb-app-shell .tb-term [class*="text-[#f0ecdd]"] { color: var(--ex-text) !important; }
-.tb-app-shell .tb-term [class*="text-[#8a8577]"] { color: var(--ex-muted) !important; }
-.tb-app-shell .tb-term [class*="text-[#5f5b50]"] { color: var(--ex-faint) !important; }
+.tb-app-shell .tb-term [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
+.tb-app-shell .tb-term [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
+.tb-app-shell .tb-term [class*="text-[#8e8e93]"] { color: var(--ex-muted) !important; }
+.tb-app-shell .tb-term [class*="text-[#636366]"] { color: var(--ex-faint) !important; }
 .tb-app-shell .tb-term [class*="bg-[#0f0f14]"] { background-color: var(--ex-panel-2) !important; }
 .tb-app-shell .tb-term [class*="border-white/"] { border-color: var(--ex-line) !important; }
 
@@ -2502,10 +2502,10 @@ html.light {
 html.light {
   /* True neutral paper: no gold mixed into the canvas, panels or lines.
      Gold is applied through --ex-accent and interactive states only. */
-  --ex-bg: #f6f7f9;
+  --ex-bg: #f2f2f7;
   --ex-bg-2: #eef1f5;
   --ex-panel: #ffffff;
-  --ex-panel-2: #f7f8fa;
+  --ex-panel-2: #f2f2f7;
   --ex-panel-3: #eef1f5;
   --ex-line: #e4e7ec;
   --ex-line-2: #cfd6df;
@@ -2518,12 +2518,12 @@ html:has(#app-bg) body,
 html:has(#app-bg) #root { background: transparent !important; }
 #app-bg { z-index: -1 !important; }
 html.light .landing-page { color: #1c2430; }
-html.light .landing-page [class*="text-[#e9e7df]"],
-html.light .landing-page [class*="text-[#f0ecdd]"] { color: #111820 !important; }
-html.light .landing-page [class*="text-[#c9c4b4]"],
-html.light .landing-page [class*="text-[#b8b3a3]"],
-html.light .landing-page [class*="text-[#d8d3c3]"] { color: #3b4655 !important; }
-html.light .landing-page [class*="text-[#8a8577]"] { color: #65707e !important; }
+html.light .landing-page [class*="text-[#f5f5f7]"],
+html.light .landing-page [class*="text-[#f5f5f7]"] { color: #111820 !important; }
+html.light .landing-page [class*="text-[#c7c7cc]"],
+html.light .landing-page [class*="text-[#aeaeb2]"],
+html.light .landing-page [class*="text-[#c7c7cc]"] { color: #3b4655 !important; }
+html.light .landing-page [class*="text-[#8e8e93]"] { color: #65707e !important; }
 html.light .landing-page [class*="border-white/"] { border-color: rgba(48, 60, 76, 0.16) !important; }
 html.light .landing-page [class*="bg-white/"] { background-color: rgba(255, 255, 255, 0.42) !important; }
 html.light .landing-page .landing-header { background: rgba(248, 249, 251, 0.78); }
@@ -2719,9 +2719,9 @@ html.light .landing-page .landing-header { background: rgba(248, 249, 251, 0.78)
   background: var(--ex-panel) !important;
   border-color: var(--ex-line) !important;
 }
-.tb-admin-shell [class*="text-[#e9e7df]"] { color: var(--ex-text) !important; }
-.tb-admin-shell [class*="text-[#8a8577]"] { color: var(--ex-muted) !important; }
-.tb-admin-shell [class*="text-[#f0ecdd]"] { color: var(--ex-text) !important; }
+.tb-admin-shell [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
+.tb-admin-shell [class*="text-[#8e8e93]"] { color: var(--ex-muted) !important; }
+.tb-admin-shell [class*="text-[#f5f5f7]"] { color: var(--ex-text) !important; }
 .tb-admin-shell [class*="bg-[#0f0f14]"] { background-color: var(--ex-panel-2) !important; }
 .tb-admin-shell [class*="bg-[#0a0a0f]"] { background-color: var(--ex-bg) !important; }
 
@@ -2826,12 +2826,12 @@ html.light :is(.tb-app-shell, .at-shell.tb-admin-shell) :is(
   [class*="text-[#f4e6a8]"]
 ) { color: var(--ex-accent) !important; }
 html.light :is(.tb-app-shell, .at-shell.tb-admin-shell) :is(
-  [class*="text-[#e9e7df]"], [class*="text-[#f0ecdd]"], [class*="text-[#e8e4d8]"],
-  [class*="text-[#d8d3c3]"]
+  [class*="text-[#f5f5f7]"], [class*="text-[#f5f5f7]"], [class*="text-[#e8e4d8]"],
+  [class*="text-[#c7c7cc]"]
 ) { color: var(--ex-text) !important; }
 html.light :is(.tb-app-shell, .at-shell.tb-admin-shell) :is(
-  [class*="text-[#8a8577]"], [class*="text-[#a8a394]"], [class*="text-[#b3ae9e]"],
-  [class*="text-[#b8b3a3]"]
+  [class*="text-[#8e8e93]"], [class*="text-[#8e8e93]"], [class*="text-[#aeaeb2]"],
+  [class*="text-[#aeaeb2]"]
 ) { color: var(--ex-muted) !important; }
 html.light :is(.tb-app-shell, .at-shell.tb-admin-shell) :is(
   [class*="border-[#d4af37]"], [class*="border-white/"], [class*="border-white/8"]

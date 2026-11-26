@@ -1,0 +1,658 @@
+{
+  "memberEntry": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYCHARTWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": {
+      "w": 54,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 7,
+    "docOverflow": 0,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  },
+  "orderflow": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYORDER FLOWWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": null,
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": {
+      "w": 1142,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "overlayText": "XAU/USD0.00000idleDOM—Vol$0Buy %50.0%Prints0Biggest$0Spread—Pro dark stage · calibrated for microstructure contrastChart by TradingBible",
+    "chartCanvas": 7,
+    "docOverflow": 0
+  },
+  "news": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYNEWSWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": null,
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": {
+      "w": 1142,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "overlayText": "High-impact · XAUUSDFull calendarNon-Farm Payrolls (USD)Nov 27, 10:30 AMHeadlines · XAUUSDLoading XAUUSD headlines… News TVWatch liveBloomberg News LiveNewsBloo",
+    "chartCanvas": 7,
+    "docOverflow": 0
+  },
+  "backChart": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYCHARTWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": {
+      "w": 54,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 7,
+    "docOverflow": 0
+  },
+  "deskAfterExit": {
+    "path": "/app/terminal",
+    "search": "?desk=1",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": false,
+    "focusRoot": null,
+    "publicTerm": false,
+    "login": false,
+    "tabs": [],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "",
+    "bars": "",
+    "rightRail": null,
+    "toolRail": null,
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 0,
+    "docOverflow": -9,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  },
+  "deskReload": {
+    "path": "/app/terminal",
+    "search": "?desk=1",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": false,
+    "focusRoot": null,
+    "publicTerm": false,
+    "login": false,
+    "tabs": [],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "",
+    "bars": "",
+    "rightRail": null,
+    "toolRail": null,
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 0,
+    "docOverflow": -9,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  },
+  "navReenter": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYCHARTWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": {
+      "w": 54,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 7,
+    "docOverflow": 0,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  },
+  "legacy": {
+    "path": "/app/terminal",
+    "search": "?fullscreen=1",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 1440,
+      "h": 960,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYCHARTWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 298,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "toolRail": {
+      "w": 54,
+      "h": 832,
+      "display": "flex",
+      "visible": true
+    },
+    "leftDesk": {
+      "w": 240,
+      "h": 677,
+      "display": "grid",
+      "visible": true
+    },
+    "rightDesk": {
+      "w": 272,
+      "h": 677,
+      "display": "block",
+      "visible": true
+    },
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 7,
+    "docOverflow": 0,
+    "errors": [
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  },
+  "guest": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": false,
+    "focusRoot": null,
+    "publicTerm": true,
+    "login": false,
+    "tabs": [],
+    "deskTabs": [],
+    "status": "",
+    "bars": "",
+    "rightRail": null,
+    "toolRail": null,
+    "leftDesk": null,
+    "rightDesk": null,
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 0,
+    "docOverflow": -9,
+    "errors": []
+  },
+  "publicAlias": {
+    "path": "/app/terminal",
+    "search": "?symbol=EURUSD",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": false,
+    "focusRoot": null,
+    "publicTerm": true,
+    "login": false,
+    "tabs": [],
+    "deskTabs": [],
+    "status": "",
+    "bars": "",
+    "rightRail": null,
+    "toolRail": null,
+    "leftDesk": null,
+    "rightDesk": null,
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 0,
+    "docOverflow": -9,
+    "errors": []
+  },
+  "mobileEntry": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 390,
+      "h": 844,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYCHARTWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visible": false
+    },
+    "toolRail": null,
+    "leftDesk": null,
+    "rightDesk": null,
+    "overlay": null,
+    "overlayText": "",
+    "chartCanvas": 7,
+    "docOverflow": 0,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ],
+    "tabScroll": {
+      "scrollWidth": 684,
+      "clientWidth": 390
+    }
+  },
+  "mobileDom": {
+    "path": "/app/terminal",
+    "search": "",
+    "title": "TradingBible · Trading journal, charting terminal and Academy",
+    "focus": true,
+    "focusRoot": {
+      "w": 390,
+      "h": 844,
+      "display": "flex",
+      "visible": true
+    },
+    "publicTerm": false,
+    "login": false,
+    "tabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Replay",
+      "Indicators",
+      "News"
+    ],
+    "status": "READYYahoo Finance5754 bars7 objectsPAPER DESK · MARKET DATA ONLYDOMWORKSPACE SAVED⌘K",
+    "bars": "5754",
+    "rightRail": {
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "visible": false
+    },
+    "toolRail": null,
+    "leftDesk": null,
+    "rightDesk": null,
+    "overlay": {
+      "w": 390,
+      "h": 630,
+      "display": "flex",
+      "visible": true
+    },
+    "overlayText": "DOM · XAUUSD L1 quote · ladder indicativeSize3545.49SELL3525.49SELL3505.49SELL3485.49SELL3465.49SELL3445.49MID3425.49BUY3405.49BUY3385.49BUY3365.49BUY3345.49BUY",
+    "chartCanvas": 7,
+    "docOverflow": 0,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 409 ()",
+      "console: Fetch error from https://yxuzrishocchfbofqazt.supabase.co/rest/v1/users?select=*: {\"code\":\"23505\",\"details\":null,\"hint\":null,\"message\":\"duplicate key value violates unique constraint \\\"users_pkey\\\"\"}",
+      "console: WebSocket connection to 'wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/solusdt@ticker/bnbusdt@ticker/xrpusdt@ticker/adausdt@ticker/dogeusdt@ticker/avaxusdt@ticker' failed:"
+    ]
+  }
+}

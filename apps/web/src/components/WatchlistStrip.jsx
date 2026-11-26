@@ -24,26 +24,26 @@ export default function WatchlistStrip({ active, onSelect, bare }) {
   const body = (
     <>
       <div className="mb-2.5 flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8a8577]">
+        <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8e8e93]">
           <Star className="h-3.5 w-3.5 text-[#d4af37]" /> {t('nav.watchlists')}
         </span>
         {(lists || []).length > 1 && (
           <select
             value={list?.id || ''}
             onChange={(e) => setListId(e.target.value)}
-            className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-1 text-xs text-[#e9e7df] outline-none"
+            className="rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-1 text-xs text-[#f5f5f7] outline-none"
           >
             {(lists || []).map((l) => <option key={l.id} value={l.id} className="bg-[#0f0f14]">{l.name}</option>)}
           </select>
         )}
-        <span className="ml-auto text-[10px] text-[#5f5b50]">{syms.length > 0 ? `${syms.length} symbols · tap to chart` : ''}</span>
+        <span className="ml-auto text-[10px] text-[#636366]">{syms.length > 0 ? `${syms.length} symbols · tap to chart` : ''}</span>
       </div>
 
       {loading ? (
-        <p className="py-3 text-center text-xs text-[#8a8577]">{t('c.loading')}</p>
+        <p className="py-3 text-center text-xs text-[#8e8e93]">{t('c.loading')}</p>
       ) : syms.length === 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs text-[#8a8577]">{t('wl.noSymbols')}</p>
+          <p className="text-xs text-[#8e8e93]">{t('wl.noSymbols')}</p>
           <button onClick={ensureList} className="flex items-center gap-1 rounded-lg border border-[#d4af37]/25 px-2.5 py-1.5 text-xs text-[#d4af37] transition hover:bg-[#d4af37]/10">
             <Plus className="h-3.5 w-3.5" /> {t('wl.createNew')}
           </button>
@@ -60,15 +60,15 @@ export default function WatchlistStrip({ active, onSelect, bare }) {
                 onClick={() => onSelect(s)}
                 className={`min-w-[118px] shrink-0 rounded-xl border px-3 py-2 text-left transition ${isActive ? 'border-[#d4af37]/60 bg-[#d4af37]/10' : 'border-[#d4af37]/12 bg-white/[0.02] hover:border-[#d4af37]/40'}`}
               >
-                <span className={`flex items-center gap-1.5 truncate font-mono text-xs font-bold ${isActive ? 'text-[#d4af37]' : 'text-[#f0ecdd]'}`}>
+                <span className={`flex items-center gap-1.5 truncate font-mono text-xs font-bold ${isActive ? 'text-[#d4af37]' : 'text-[#f5f5f7]'}`}>
                   <span className="truncate">{s}</span>
                   {q && (
-                    <span title={q.source === 'synthetic' ? 'Simulated price — no live feed for this symbol yet' : `Live via ${q.source}`} className={`shrink-0 rounded px-1 font-sans text-[9px] font-bold ${q.source === 'synthetic' ? 'bg-white/10 text-[#8a8577]' : 'bg-emerald-500/15 text-emerald-400'}`}>
+                    <span title={q.source === 'synthetic' ? 'Simulated price — no live feed for this symbol yet' : `Live via ${q.source}`} className={`shrink-0 rounded px-1 font-sans text-[9px] font-bold ${q.source === 'synthetic' ? 'bg-white/10 text-[#8e8e93]' : 'bg-emerald-500/15 text-emerald-400'}`}>
                       {q.source === 'synthetic' ? 'SIM' : 'LIVE'}
                     </span>
                   )}
                 </span>
-                <span className="mt-0.5 block font-mono text-[11px] text-[#e9e7df]">
+                <span className="mt-0.5 block font-mono text-[11px] text-[#f5f5f7]">
                   {q?.price != null ? q.price : '—'}{' '}
                   <span className={up ? 'text-emerald-400' : 'text-red-400'}>
                     {q?.changePercent != null ? `${up ? '+' : ''}${q.changePercent}%` : ''}

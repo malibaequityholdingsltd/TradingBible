@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { calcRisk, checkAccountRules } from '@/terminal/riskEngine';
 
-const input = 'mt-1 w-full min-w-0 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50';
+const input = 'mt-1 w-full min-w-0 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50';
 const lab = 'term-faint min-w-0 text-xs font-semibold';
 
 export default function RiskPanel({ price, balance = 0 }) {
@@ -18,12 +18,12 @@ export default function RiskPanel({ price, balance = 0 }) {
 
   const warnings = checkAccountRules({ riskPct, qty: r.qty, balance, rules: { maxRiskPct: 2 } });
   const cells = [
-    ['Position size', r.qty || '—', 'text-[#f0ecdd]'],
+    ['Position size', r.qty || '—', 'text-[#f5f5f7]'],
     ['Reward : risk', r.rr || '—', 'text-[#d4af37]'],
     ['Risk amount', `-$${r.riskMoney}`, 'text-red-400'],
     ['Max loss', `-$${r.maxLoss}`, 'text-red-400'],
     ['Max gain', `+$${r.maxGain}`, 'text-emerald-400'],
-    ['Stop distance', r.slDist || '—', 'text-[#e9e7df]'],
+    ['Stop distance', r.slDist || '—', 'text-[#f5f5f7]'],
   ];
 
   return (

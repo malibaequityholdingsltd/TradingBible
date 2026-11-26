@@ -140,7 +140,7 @@ const StaffIdCardsPage = lazy(() => import('./pages/StaffIdCardsPage'));
 // Legacy routes merged into Terminal Pro (?symbol= is preserved).
 function PageFallback() {
     return (
-        <div className="grid min-h-screen place-items-center bg-transparent text-sm text-[#8a8577]">
+        <div className="grid min-h-screen place-items-center bg-transparent text-sm text-[#8e8e93]">
             <div className="flex items-center gap-2">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d4af37]/40 border-t-[#d4af37]" />
                 Loading…
@@ -301,8 +301,8 @@ function FeatureGate({ feature, children }) {
                 <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/25 text-[#d4af37]">
                     <Lock className="h-5 w-5" />
                 </div>
-                <h2 className="mb-2 text-lg font-semibold text-[#f0ecdd]">This feature is currently unavailable</h2>
-                <p className="text-sm leading-relaxed text-[#8a8577]">
+                <h2 className="mb-2 text-lg font-semibold text-[#f5f5f7]">This feature is currently unavailable</h2>
+                <p className="text-sm leading-relaxed text-[#8e8e93]">
                     The platform admin has temporarily disabled it. Please check back soon or contact support if you believe this is an error.
                 </p>
             </div>
@@ -320,8 +320,8 @@ function MaintenanceGate({ children }) {
             <div className="grid min-h-screen place-items-center px-6">
                 <div className="glass w-full max-w-md rounded-2xl p-8 text-center">
                     <img src={TRADINGBIBLE_LOGO} alt={`${settings.platformName} logo`} className="mx-auto mb-5 h-14 w-14 rounded-xl object-contain gold-glow" />
-                    <h1 className="mb-2 text-xl font-bold text-[#f0ecdd]">We&apos;ll be right back</h1>
-                    <p className="text-sm leading-relaxed text-[#8a8577]">
+                    <h1 className="mb-2 text-xl font-bold text-[#f5f5f7]">We&apos;ll be right back</h1>
+                    <p className="text-sm leading-relaxed text-[#8e8e93]">
                         {settings.platformName} is undergoing scheduled maintenance. Please check back shortly.
                     </p>
                     {settings.supportEmail && (

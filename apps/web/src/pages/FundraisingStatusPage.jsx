@@ -39,7 +39,7 @@ const NOT_THIS = [
 function Pill({ children, tone = 'amber' }) {
   const cls = tone === 'amber'
     ? 'border-[#d4af37]/25 bg-[#d4af37]/[0.08] text-[#e8c95a]'
-    : 'border-white/10 bg-white/[0.04] text-[#b8b3a3]';
+    : 'border-white/10 bg-white/[0.04] text-[#aeaeb2]';
   return <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 font-mono text-[8.5px] font-bold uppercase tracking-[0.1em] ${cls}`}>{children}</span>;
 }
 
@@ -49,8 +49,8 @@ function Panel({ title, sub, action, children, className = '' }) {
       {(title || sub || action) && (
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            {title && <h3 className="text-sm font-bold tracking-tight text-[#f0ecdd]">{title}</h3>}
-            {sub && <p className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{sub}</p>}
+            {title && <h3 className="text-sm font-bold tracking-tight text-[#f5f5f7]">{title}</h3>}
+            {sub && <p className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{sub}</p>}
           </div>
           {action}
         </div>
@@ -71,7 +71,7 @@ export default function FundraisingStatusPage() {
       >
         <div className="mt-6 max-w-3xl">
           <PublicNotice tone="amber">
-            <b className="text-[#f0ecdd]">Do not send funds.</b>{' '}
+            <b className="text-[#f5f5f7]">Do not send funds.</b>{' '}
             Nothing on this page is an offer, solicitation, subscription instruction or investment contract.
             Any request for money that claims to be from TradingBible should be treated as unauthorised until it appears in an official company document issued after written board and counsel approval.
           </PublicNotice>
@@ -89,8 +89,8 @@ export default function FundraisingStatusPage() {
               {STATUS_ROWS.map((row) => (
                 <div key={row.label} className="flex flex-wrap items-start justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-[#e9e7df]">{row.label}</div>
-                    <div className="mt-0.5 text-[10px] text-[#8a8577]">{row.note}</div>
+                    <div className="text-[11px] font-semibold text-[#f5f5f7]">{row.label}</div>
+                    <div className="mt-0.5 text-[10px] text-[#8e8e93]">{row.note}</div>
                   </div>
                   <Pill tone={row.tone}>{row.value}</Pill>
                 </div>
@@ -112,16 +112,16 @@ export default function FundraisingStatusPage() {
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold text-[#e9e7df]">{title}</div>
-                      <div className="mt-0.5 text-[10px] leading-relaxed text-[#8a8577]">{note}</div>
+                      <div className="text-[11px] font-semibold text-[#f5f5f7]">{title}</div>
+                      <div className="mt-0.5 text-[10px] leading-relaxed text-[#8e8e93]">{note}</div>
                     </div>
                   </div>
                 ))}
               </div>
             </Panel>
-            <div className="flex gap-2.5 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4 text-[11px] leading-relaxed text-[#c9c4b4]">
+            <div className="flex gap-2.5 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4 text-[11px] leading-relaxed text-[#c7c7cc]">
               <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c95a]" />
-              <div><b className="text-[#f0ecdd]">No timeline is promised.</b> A future offering may never occur. If the board decides not to proceed, no offering will be made and no funds will be accepted.</div>
+              <div><b className="text-[#f5f5f7]">No timeline is promised.</b> A future offering may never occur. If the board decides not to proceed, no offering will be made and no funds will be accepted.</div>
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function FundraisingStatusPage() {
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/[0.08] font-mono text-[10px] font-bold text-[#e8c95a]">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <p className="pt-1 text-[11px] leading-relaxed text-[#c9c4b4]">{item}</p>
+              <p className="pt-1 text-[11px] leading-relaxed text-[#c7c7cc]">{item}</p>
             </div>
           ))}
         </div>
@@ -153,7 +153,7 @@ export default function FundraisingStatusPage() {
           <Panel title="No solicitation" sub="Plain-language limits.">
             <ul className="space-y-2">
               {NOT_THIS.map((item) => (
-                <li key={item} className="flex gap-2.5 text-[11px] leading-relaxed text-[#c9c4b4]">
+                <li key={item} className="flex gap-2.5 text-[11px] leading-relaxed text-[#c7c7cc]">
                   <Ban className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c95a]" />
                   {item}
                 </li>
@@ -166,25 +166,25 @@ export default function FundraisingStatusPage() {
               <div className="flex gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
                 <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c95a]" />
                 <div>
-                  <div className="text-[11px] font-semibold text-[#e9e7df]">Company website</div>
-                  <p className="mt-0.5 text-[10px] leading-relaxed text-[#8a8577]">This page and the investor relations section are the only public status locations.</p>
+                  <div className="text-[11px] font-semibold text-[#f5f5f7]">Company website</div>
+                  <p className="mt-0.5 text-[10px] leading-relaxed text-[#8e8e93]">This page and the investor relations section are the only public status locations.</p>
                 </div>
               </div>
               <div className="flex gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c95a]" />
                 <div>
-                  <div className="text-[11px] font-semibold text-[#e9e7df]">Legal contact</div>
-                  <p className="mt-0.5 text-[10px] leading-relaxed text-[#8a8577]">
+                  <div className="text-[11px] font-semibold text-[#f5f5f7]">Legal contact</div>
+                  <p className="mt-0.5 text-[10px] leading-relaxed text-[#8e8e93]">
                     <a href="mailto:legal@tradingbible.app" className="text-[#e8c95a] hover:underline">legal@tradingbible.app</a>{' '}
                     for company or securities-status questions. Do not send account numbers, funds or identity documents.
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
-                <Link to="/about" className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c9c4b4] transition hover:border-[#d4af37]/30 hover:text-[#f0ecdd]">
+                <Link to="/about" className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/30 hover:text-[#f5f5f7]">
                   Company overview <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <Link to="/investors" className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c9c4b4] transition hover:border-[#d4af37]/30 hover:text-[#f0ecdd]">
+                <Link to="/investors" className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/30 hover:text-[#f5f5f7]">
                   Investor relations <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -200,8 +200,8 @@ export default function FundraisingStatusPage() {
               </span>
               <div>
                 <div className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#e8c95a]">Issuer record</div>
-                <div className="mt-1 text-sm font-semibold text-[#f0ecdd]">TradingBible Holdings. Inc.</div>
-                <p className="mt-1 max-w-2xl text-[10px] leading-relaxed text-[#8a8577]">
+                <div className="mt-1 text-sm font-semibold text-[#f5f5f7]">TradingBible Holdings. Inc.</div>
+                <p className="mt-1 max-w-2xl text-[10px] leading-relaxed text-[#8e8e93]">
                   Filed name of the Delaware stock corporation formed 28 October 2026 (file no. 10821679; good standing 3 November 2026). The intended commercial form is TradingBible Holdings, Inc.; a certificate of correction is pending. EIN not yet issued. Private company; not publicly traded. TB is a proposed ticker, not a listed security. TBC is a proposed token, not issued or for sale. Product launch is planned for 25 December 2026; a product launch is not a securities offering.
                 </p>
               </div>
@@ -212,12 +212,12 @@ export default function FundraisingStatusPage() {
 
         <div className="mt-5">
           <PublicNotice>
-            <b className="text-[#f0ecdd]">Status changes will be published here.</b>{' '}
+            <b className="text-[#f5f5f7]">Status changes will be published here.</b>{' '}
             This page will be updated if an offering is authorised. Until then, no person is authorised to accept an investment, subscription or transfer on the company&apos;s behalf.
           </PublicNotice>
         </div>
 
-        <p className="mt-4 flex items-start gap-2 text-[10px] leading-relaxed text-[#6a665a]">
+        <p className="mt-4 flex items-start gap-2 text-[10px] leading-relaxed text-[#6e6e73]">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           This status record is maintained by the company. It is not legal advice, an SEC filing, a qualification, a FINRA approval or a substitute for official offering documents.
         </p>

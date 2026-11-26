@@ -93,44 +93,44 @@ function Inner() {
               </span>
               <div className="min-w-0 flex-1 leading-tight">
                 <div className="gold-text truncate text-[15px] font-extrabold">Company Bible</div>
-                <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[#8a8577]">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[#8e8e93]">
                   <span className={`h-1.5 w-1.5 rounded-full ${loading ? 'animate-pulse bg-[#d4af37]' : stored ? 'bg-emerald-400' : 'bg-white/20'}`} />
                   {loading ? 'loading…' : stored ? `stored · via ${source} · ${totals.pct}% filled` : 'defaults · not yet stored'}
                 </div>
               </div>
-              <button onClick={reload} title="Reload from server" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8a8577] transition hover:text-[#f0ecdd]"><RefreshCw className="h-3.5 w-3.5" /></button>
-              <button onClick={copyBrief} title="Copy SI brief" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8a8577] transition hover:text-[#f0ecdd]">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}</button>
+              <button onClick={reload} title="Reload from server" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8e8e93] transition hover:text-[#f5f5f7]"><RefreshCw className="h-3.5 w-3.5" /></button>
+              <button onClick={copyBrief} title="Copy SI brief" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8e8e93] transition hover:text-[#f5f5f7]">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}</button>
               <Link to="/admin/company" title="Open full page" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#d4af37] transition hover:bg-[#d4af37]/20"><Pencil className="h-3.5 w-3.5" /></Link>
-              <button onClick={() => setOpen(false)} aria-label="Close" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8a8577] transition hover:text-[#f0ecdd]"><X className="h-4 w-4" /></button>
+              <button onClick={() => setOpen(false)} aria-label="Close" className="grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8e8e93] transition hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
             </div>
             {/* TB / TBC strip */}
             <div className="mt-2.5 grid grid-cols-2 gap-1.5">
               <div className="rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/[0.06] px-2.5 py-1.5">
                 <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#d4af37]">Stock</span>
-                <span className="ml-1.5 font-mono text-sm font-black text-[#f0ecdd]">{holdings.ticker || 'TB'}</span>
+                <span className="ml-1.5 font-mono text-sm font-black text-[#f5f5f7]">{holdings.ticker || 'TB'}</span>
               </div>
               <div className="rounded-lg border border-violet-400/25 bg-violet-400/[0.05] px-2.5 py-1.5">
                 <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-violet-300">Coin</span>
-                <span className="ml-1.5 font-mono text-sm font-black text-[#f0ecdd]">{holdings.coin || 'TBC'}</span>
+                <span className="ml-1.5 font-mono text-sm font-black text-[#f5f5f7]">{holdings.coin || 'TBC'}</span>
               </div>
             </div>
             <div className="mt-2">
               <div className="flex items-center gap-2 rounded-xl border border-[#d4af37]/20 bg-[#0f0f14]/90 px-3 py-1.5">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search A–Z…" className="w-full bg-transparent py-0.5 text-[13px] text-[#e9e7df] placeholder-[#6a665a] outline-none" />
-                {q && <button onClick={() => setQ('')} className="shrink-0 text-[10px] font-bold text-[#8a8577] hover:text-[#e9e7df]">Clear</button>}
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search A–Z…" className="w-full bg-transparent py-0.5 text-[13px] text-[#f5f5f7] placeholder-[#6e6e73] outline-none" />
+                {q && <button onClick={() => setQ('')} className="shrink-0 text-[10px] font-bold text-[#8e8e93] hover:text-[#f5f5f7]">Clear</button>}
               </div>
             </div>
           </div>
 
           {results ? (
             <div className="flex-1 space-y-2 overflow-y-auto p-3.5">
-              {results.length === 0 && <p className="py-3 text-center text-xs text-[#8a8577]">No matches. Clear search to browse.</p>}
+              {results.length === 0 && <p className="py-3 text-center text-xs text-[#8e8e93]">No matches. Clear search to browse.</p>}
               {results.map((h, i) => (
                 <button key={i} onClick={() => { setSection(h.sec); setQ(''); }}
                   className="block w-full rounded-xl border border-white/[0.06] bg-black/25 p-3 text-left transition hover:border-[#d4af37]/35">
                   <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#d4af37]">{h.section} · {pretty(h.key)}</div>
-                  <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#c9c4b4]">{h.value}</p>
+                  <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#c7c7cc]">{h.value}</p>
                 </button>
               ))}
             </div>
@@ -144,16 +144,16 @@ function Inner() {
                   const total = Object.keys(profile[s.id] || {}).length;
                   return (
                     <button key={s.id} onClick={() => setSection(s.id)} title={`${s.label} · ${n}/${total}`}
-                      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold transition ${active ? 'border-[#d4af37]/60 bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border-white/[0.07] text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold transition ${active ? 'border-[#d4af37]/60 bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border-white/[0.07] text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                       <SIcon className="h-3 w-3" />{s.label}
-                      <span className={`font-mono text-[9px] ${active ? 'text-[#0a0a0f]/70' : 'text-[#6a665a]'}`}>{n}/{total}</span>
+                      <span className={`font-mono text-[9px] ${active ? 'text-[#0a0a0f]/70' : 'text-[#6e6e73]'}`}>{n}/{total}</span>
                     </button>
                   );
                 })}
               </div>
               <div className="flex items-center gap-2 px-4 pb-1 pt-2.5">
                 <Icon className="h-3.5 w-3.5 text-[#d4af37]" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#f0ecdd]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#f5f5f7]">
                   {COMPANY_SECTIONS.find((s) => s.id === section)?.label}
                 </span>
               </div>
@@ -165,15 +165,15 @@ function Inner() {
                     <div key={k} className="rounded-xl border border-[#d4af37]/12 bg-[#0a0a0f]/60 p-3">
                       <div className="flex items-center gap-2">
                         <div className="min-w-0 flex-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#d4af37]">{pretty(k)}</div>
-                        {href && <a href={href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-[#8a8577] hover:text-[#d4af37]">open <ExternalLink className="h-2.5 w-2.5" /></a>}
+                        {href && <a href={href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-[#8e8e93] hover:text-[#d4af37]">open <ExternalLink className="h-2.5 w-2.5" /></a>}
                       </div>
-                      <p className="mt-1 text-[12px] leading-relaxed text-[#c9c4b4]">{String(v)}</p>
+                      <p className="mt-1 text-[12px] leading-relaxed text-[#c7c7cc]">{String(v)}</p>
                       {sw.length > 0 && (
                         <div className="mt-1.5 flex flex-wrap gap-1">
                           {sw.map((hex, i) => (
                             <span key={i} className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/40 py-px pl-px pr-1.5">
                               <span className="h-3.5 w-3.5 rounded-full border border-white/20" style={{ background: hex }} />
-                              <span className="font-mono text-[9px] text-[#c9c4b4]">{hex}</span>
+                              <span className="font-mono text-[9px] text-[#c7c7cc]">{hex}</span>
                             </span>
                           ))}
                         </div>

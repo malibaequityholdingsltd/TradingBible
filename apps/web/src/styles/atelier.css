@@ -48,10 +48,10 @@
 
 html.light .at-shell,
 html.light .at-scope {
-  --at-bg0: #f4f5f7;
-  --at-bg1: #f6f7f9;
+  --at-bg0: #f2f2f7;
+  --at-bg1: #f2f2f7;
   --at-panel: #ffffff;
-  --at-panel-2: #f8f9fb;
+  --at-panel-2: #f2f2f7;
   --at-ink: #1d2024;
   --at-ink-2: #3e4245;
   --at-mut: #666860;
@@ -71,13 +71,13 @@ html.light .at-scope {
   --at-soft: rgba(20, 24, 30, 0.028);
   --at-soft-2: rgba(20, 24, 30, 0.055);
   --at-gold-soft: color-mix(in srgb, var(--at-accent) 9%, transparent);
-  --at-rail-bg: linear-gradient(180deg, #ffffff, #f6f7f9);
+  --at-rail-bg: linear-gradient(180deg, #ffffff, #f2f2f7);
   --at-card-bg: linear-gradient(180deg, #ffffff, #fbfcfd);
   --at-card-bg-hover: linear-gradient(180deg, #ffffff, #f6f8fa);
   --at-hero-bg:
     radial-gradient(100% 130% at 100% 0%, color-mix(in srgb, var(--tb-gold-deep, #a67c1e) 9%, transparent), transparent 54%),
     radial-gradient(80% 120% at 0% 100%, rgba(124, 140, 168, 0.08), transparent 58%),
-    linear-gradient(135deg, #ffffff 0%, #f6f7f9 55%, #f1f3f6 100%);
+    linear-gradient(135deg, #ffffff 0%, #f2f2f7 55%, #f1f3f6 100%);
   --at-topbar-bg: rgba(255, 255, 255, 0.9);
   --at-shadow: 0 30px 70px -52px rgba(15, 23, 42, 0.35);
 }
@@ -574,7 +574,7 @@ html.light .at-card { box-shadow: 0 16px 46px -38px rgba(61, 48, 17, 0.5), inset
 }
 .at-btn--quiet:hover { border-color: var(--at-line-strong); color: var(--at-ink); background: color-mix(in srgb, var(--at-accent) 7%, var(--at-panel-2)); }
 html.light .at-btn--quiet { background: #ffffff; }
-html.light .at-btn--quiet:hover { background: #f5efe2; }
+html.light .at-btn--quiet:hover { background: #e5e5ea; }
 html.light .at-btn--outline { background: #ffffff; }
 html.light .at-btn--outline:hover { background: #f1f3f6; }
 .at-btn--danger {
@@ -1203,12 +1203,12 @@ html.light .at-scope textarea {
 }
 /* Legacy admin markup still carries a few fixed dark-theme colour utilities.
  * Remap the neutral ones so opted-in surfaces remain legible in light mode. */
-.at-scope [class*="text-[#f0ecdd]"],
-.at-scope [class*="text-[#e9e7df]"],
-.at-scope [class*="text-[#c9c4b4]"] { color: var(--at-ink) !important; }
-.at-scope [class*="text-[#8a8577]"] { color: var(--at-mut) !important; }
-.at-scope [class*="text-[#6a665a]"],
-.at-scope [class*="text-[#5f5b50]"] { color: var(--at-mut-2) !important; }
+.at-scope [class*="text-[#f5f5f7]"],
+.at-scope [class*="text-[#f5f5f7]"],
+.at-scope [class*="text-[#c7c7cc]"] { color: var(--at-ink) !important; }
+.at-scope [class*="text-[#8e8e93]"] { color: var(--at-mut) !important; }
+.at-scope [class*="text-[#6e6e73]"],
+.at-scope [class*="text-[#636366]"] { color: var(--at-mut-2) !important; }
 .at-scope [class*="bg-[#0f0f14]"],
 .at-scope [class*="bg-black/25"],
 .at-scope [class*="bg-black/30"],

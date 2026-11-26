@@ -9,12 +9,12 @@ import {
   delegate, undelegate, unbondingCountdown,
 } from '@/lib/staking';
 
-const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
+const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
 
-function Stat({ label, value, tone = 'text-[#f0ecdd]' }) {
+function Stat({ label, value, tone = 'text-[#f5f5f7]' }) {
   return (
     <div className="rounded-2xl border border-white/5 bg-black/30 px-4 py-3">
-      <div className="text-[10px] font-bold uppercase tracking-wider text-[#5f5b50]">{label}</div>
+      <div className="text-[10px] font-bold uppercase tracking-wider text-[#636366]">{label}</div>
       <div className={`mt-1 font-mono text-xl font-extrabold ${tone}`}>{value}</div>
     </div>
   );
@@ -65,16 +65,16 @@ export default function StakingPage() {
         {/* Unbonding countdown */}
         {account.unbonding.length > 0 && (
           <Card className="mt-4 p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#f0ecdd]"><Timer className="h-4 w-4 text-[#d4af37]" /> Unbonding · {STAKING_PARAMS.unbondingDays}-day release</div>
+            <div className="flex items-center gap-2 text-sm font-bold text-[#f5f5f7]"><Timer className="h-4 w-4 text-[#d4af37]" /> Unbonding · {STAKING_PARAMS.unbondingDays}-day release</div>
             <div className="mt-3 space-y-2">
               {account.unbonding.map((u) => {
                 const c = unbondingCountdown(u.releaseAt);
                 const v = validators.find((x) => x.id === u.validatorId);
                 return (
                   <div key={u.id} className="flex flex-wrap items-center gap-2 text-sm">
-                    <Lock className="h-3.5 w-3.5 text-[#8a8577]" />
-                    <span className="font-mono font-bold text-[#f0ecdd]">{u.amount.toLocaleString()} TBC</span>
-                    <span className="text-xs text-[#8a8577]">from {v?.name || u.validatorId}</span>
+                    <Lock className="h-3.5 w-3.5 text-[#8e8e93]" />
+                    <span className="font-mono font-bold text-[#f5f5f7]">{u.amount.toLocaleString()} TBC</span>
+                    <span className="text-xs text-[#8e8e93]">from {v?.name || u.validatorId}</span>
                     <span className="ml-auto font-mono text-xs text-[#d4af37]">{c.text}</span>
                   </div>
                 );
@@ -92,8 +92,8 @@ export default function StakingPage() {
             ['Active set', `${STAKING_PARAMS.activeSetCap} validators`],
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl border border-white/5 bg-black/30 px-3 py-2.5">
-              <div className="font-bold uppercase tracking-wider text-[#5f5b50]">{k}</div>
-              <div className="mt-0.5 font-mono text-[13px] font-bold text-[#f0ecdd]">{v}</div>
+              <div className="font-bold uppercase tracking-wider text-[#636366]">{k}</div>
+              <div className="mt-0.5 font-mono text-[13px] font-bold text-[#f5f5f7]">{v}</div>
             </div>
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function StakingPage() {
         {/* Validators */}
         <Card className="mt-4 !p-0 overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 p-4 sm:p-5">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-[#f0ecdd]">Validators</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wide text-[#f5f5f7]">Validators</h3>
             <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{validators.length}</span>
             <div className="ml-auto flex w-full max-w-xs items-center gap-2">
               <input className={input} type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="TBC amount" aria-label="Stake amount" />
@@ -110,7 +110,7 @@ export default function StakingPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-y border-white/5 text-[11px] uppercase tracking-wider text-[#6a665a] [&_th]:whitespace-nowrap">
+                <tr className="border-y border-white/5 text-[11px] uppercase tracking-wider text-[#6e6e73] [&_th]:whitespace-nowrap">
                   <th className="px-5 py-3 font-medium">Validator</th>
                   <th className="px-5 py-3 font-medium">Power</th>
                   <th className="px-5 py-3 font-medium">Commission</th>
@@ -126,14 +126,14 @@ export default function StakingPage() {
                   return (
                     <tr key={v.id} className="transition hover:bg-[#d4af37]/[0.04]">
                       <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-2 font-bold text-[#f0ecdd]"><ShieldCheck className="h-4 w-4 shrink-0 text-[#d4af37]" />{v.name}</div>
-                        <div className="mt-0.5 font-mono text-[11px] text-[#5f5b50]">{v.status === 'active' ? 'accepting' : 'candidate'} · self-bond {v.selfBond.toLocaleString()}</div>
+                        <div className="flex items-center gap-2 font-bold text-[#f5f5f7]"><ShieldCheck className="h-4 w-4 shrink-0 text-[#d4af37]" />{v.name}</div>
+                        <div className="mt-0.5 font-mono text-[11px] text-[#636366]">{v.status === 'active' ? 'accepting' : 'candidate'} · self-bond {v.selfBond.toLocaleString()}</div>
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-[#c9c4b4]">{v.votingPower.toLocaleString()}</td>
-                      <td className="px-5 py-3.5 font-mono text-[#c9c4b4]">{(v.commission * 100).toFixed(0)}%</td>
-                      <td className="px-5 py-3.5 font-mono text-[#c9c4b4]">{v.uptime.toFixed(1)}%</td>
+                      <td className="px-5 py-3.5 font-mono text-[#c7c7cc]">{v.votingPower.toLocaleString()}</td>
+                      <td className="px-5 py-3.5 font-mono text-[#c7c7cc]">{(v.commission * 100).toFixed(0)}%</td>
+                      <td className="px-5 py-3.5 font-mono text-[#c7c7cc]">{v.uptime.toFixed(1)}%</td>
                       <td className="px-5 py-3.5 font-mono font-bold text-emerald-400">{v.apr.toFixed(1)}%</td>
-                      <td className="px-5 py-3.5 font-mono font-bold text-[#f0ecdd]">{mine > 0 ? mine.toLocaleString() : '—'}</td>
+                      <td className="px-5 py-3.5 font-mono font-bold text-[#f5f5f7]">{mine > 0 ? mine.toLocaleString() : '—'}</td>
                       <td className="px-5 py-3.5">
                         <div className="flex gap-1.5">
                           <GoldButton disabled={busy === `del:${v.id}` || v.status !== 'active'} onClick={() => doDelegate(v.id, v.name)} className="!min-h-[40px] !px-4 !py-1.5 !text-xs">
@@ -156,7 +156,7 @@ export default function StakingPage() {
           Testnet preview — validators, APRs and rewards are illustrative scenario figures (capped at the 8% subsidy envelope, never promised returns). Real delegation, slashing and 21-day unbonding activate with the network; this interface points at RPC then, no redesign needed.
         </Note>
 
-        <div className="mt-3 flex items-center gap-2 text-xs text-[#8a8577]">
+        <div className="mt-3 flex items-center gap-2 text-xs text-[#8e8e93]">
           <Users className="h-3.5 w-3.5" /> Double-sign slashes {(STAKING_PARAMS.slashDoubleSign * 100).toFixed(0)}% plus tombstoning · downtime slashes {(STAKING_PARAMS.slashDowntime * 100).toFixed(2)}% plus jail · <Percent className="h-3.5 w-3.5" /> commission changes capped at {STAKING_PARAMS.commissionChangeMaxPerDay * 100}pp daily.
         </div>
       </div>

@@ -4,15 +4,23 @@ const ThemeContext = createContext({ theme: 'dark', setTheme: () => {}, toggleTh
 
 const STORAGE_KEY = 'tb-theme';
 
-function getInitialTheme() {
-    if (typeof window === 'undefined') return 'dark';
+function getSavedTheme() {
+    if (typeof window === 'undefined') return null;
     try {
         const saved = window.localStorage.getItem(STORAGE_KEY);
         if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) { /* ignore */ }
-    // Dark-first brand (matte-black + gold): never auto-switch to light
-    // based on OS preference. Light is explicit opt-in via the toggle.
-    return 'dark';
+    return null;
+}
+
+function getSystemTheme() {
+    if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getInitialTheme() {
+    // Appearance follows the OS until the member makes an explicit choice.
+    return getSavedTheme() || getSystemTheme();
 }
 
 function applyThemeClass(theme) {
@@ -42,8 +50,20 @@ export function ThemeProvider({ children }) {
         });
     }, []);
 
-    // No auto-follow of OS theme: light mode is explicit opt-in only,
-    // so users never land in light unexpectedly. Listener removed.
+    // Until the member explicitly picks light or dark, keep following the
+    // system appearance live (including macOS/iOS automatic day-night
+    // switching). A saved preference always wins.
+    useEffect(() => {
+        if (typeof window === 'undefined' || !window.matchMedia || getSavedTheme()) return undefined;
+        const query = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (event) => setThemeState(event.matches ? 'dark' : 'light');
+        if (query.addEventListener) query.addEventListener('change', onChange);
+        else query.addListener(onChange);
+        return () => {
+            if (query.removeEventListener) query.removeEventListener('change', onChange);
+            else query.removeListener(onChange);
+        };
+    }, []);
 
     return (
         <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>

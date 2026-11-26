@@ -72,7 +72,7 @@ export default function LaunchPublicPage() {
                   <GoldButton to="/signup" className="justify-center px-6 py-3.5">
                     Create a free account <ArrowRight className="h-4 w-4" />
                   </GoldButton>
-                  <GhostButton href="#what-launches" className="justify-center border px-6 py-3.5 text-[#e9e7df]">
+                  <GhostButton href="#what-launches" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">
                     What launches
                   </GhostButton>
                 </div>
@@ -141,8 +141,8 @@ export default function LaunchPublicPage() {
                     <Icon className="h-4 w-4 text-[#7d9cff]" />
                     <span className="rounded-full border border-[#7d9cff]/25 bg-[#7d9cff]/10 px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#a8b8ff]">Launch target</span>
                   </div>
-                  <h3 className="mt-3 text-sm font-bold text-[#f0ecdd]">{title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+                  <h3 className="mt-3 text-sm font-bold text-[#f5f5f7]">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
                 </Card>
               </StaggerItem>
             ))}
@@ -157,12 +157,12 @@ export default function LaunchPublicPage() {
                 <h2 className="mt-3 max-w-lg text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[2.7rem]">
                   What does <span className="tb-gold-text">not launch</span> on 25 December.
                 </h2>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8a8577]">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8e8e93]">
                   These are not footnotes. They are separate businesses and regulated activities. The platform launch does not create them, and this page will not pretend otherwise.
                 </p>
                 <div className="mt-5">
                   <PublicNotice>
-                    <span className="font-semibold text-[#e9e7df]">No token sale. No share sale. No fund. No card.</span>{' '}
+                    <span className="font-semibold text-[#f5f5f7]">No token sale. No share sale. No fund. No card.</span>{' '}
                     TBC credits are existing platform utility credits. The proposed TBC token and TB equity are separate, unissued or unlisted assets.
                   </PublicNotice>
                 </div>
@@ -172,8 +172,8 @@ export default function LaunchPublicPage() {
                   <Reveal key={title} delay={index * 0.03}>
                     <Card className="h-full rounded-xl border-dashed p-4">
                       <Lock className="h-4 w-4 text-[#6f6a5d]" />
-                      <h3 className="mt-2 text-sm font-bold text-[#f0ecdd]">{title}</h3>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#8a8577]">{body}</p>
+                      <h3 className="mt-2 text-sm font-bold text-[#f5f5f7]">{title}</h3>
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{body}</p>
                     </Card>
                   </Reveal>
                 ))}
@@ -233,14 +233,14 @@ export default function LaunchPublicPage() {
               <div>
                 <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#a8b8ff]"><CalendarDays className="h-3.5 w-3.5" /> 25 December 2026 · Christmas Day</div>
                 <h2 className="mt-3 max-w-2xl text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-4xl">Open the record on launch day. <span className="tb-gold-text">Bring the questions.</span></h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">Create a free account now, explore the platform and Academy, and read the company record before the public launch date.</p>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">Create a free account now, explore the platform and Academy, and read the company record before the public launch date.</p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
                 <GoldButton to="/signup" className="justify-center px-6 py-3.5">Create a free account <ArrowRight className="h-4 w-4" /></GoldButton>
-                <GhostButton to="/about" className="justify-center border px-6 py-3.5 text-[#e9e7df]">Read the company record</GhostButton>
+                <GhostButton to="/about" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">Read the company record</GhostButton>
               </div>
             </div>
-            <p className="relative mt-6 border-t border-white/[0.07] pt-3 text-[9px] leading-relaxed text-[#5f5b50]">
+            <p className="relative mt-6 border-t border-white/[0.07] pt-3 text-[9px] leading-relaxed text-[#636366]">
               The 25 December 2026 date is a company launch target, not a regulatory approval, listing, funding or token issuance. Regulated services remain subject to separate legal and operational gates.
             </p>
           </Card>

@@ -8,8 +8,8 @@ import SymbolSearchPicker from '@/components/SymbolSearchPicker';
 import { useQuotes } from '@/hooks/useQuotes';
 import { useTrades, computeStats } from '@/hooks/useTrades';
 
-const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
-const lab = 'mb-1.5 block text-xs font-semibold text-[#8a8577]';
+const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
+const lab = 'mb-1.5 block text-xs font-semibold text-[#8e8e93]';
 const money = (n, d = 2) => `$${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 })}`;
 
 function Field({ text, children }) {
@@ -21,7 +21,7 @@ function Section({ icon: Icon, title, sub, children }) {
     <Card className="p-4 sm:p-5">
       <div className="mb-5 flex items-start gap-3">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><Icon className="h-5 w-5" /></div>
-        <div className="min-w-0"><h3 className="text-base font-semibold text-[#f0ecdd]">{title}</h3><p className="mt-0.5 text-[13px] leading-relaxed text-[#8a8577]">{sub}</p></div>
+        <div className="min-w-0"><h3 className="text-base font-semibold text-[#f5f5f7]">{title}</h3><p className="mt-0.5 text-[13px] leading-relaxed text-[#8e8e93]">{sub}</p></div>
       </div>
       {children}
     </Card>
@@ -31,7 +31,7 @@ function Section({ icon: Icon, title, sub, children }) {
 function Result({ l, v, tone }) {
   return (
     <div className="min-w-0 rounded-xl bg-[#d4af37]/[0.06] p-3 text-center">
-      <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-[#8a8577]">{l}</div>
+      <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-[#8e8e93]">{l}</div>
       <div className={`mt-1 truncate font-mono text-sm font-bold sm:text-base ${tone || 'text-[#d4af37]'}`}>{v}</div>
     </div>
   );
@@ -84,11 +84,11 @@ function PositionSizer() {
         <Result l={t('risk.rRiskAmt')} v={money(r.riskAmt)} />
         <Result l={t('risk.rRiskUnit')} v={money(r.perUnit)} />
         <Result l={t('risk.rPosSize')} v={`${r.units.toLocaleString(undefined, { maximumFractionDigits: 2 })} u`} />
-        <Result l={t('risk.rNotional')} v={money(r.notional, 0)} tone="text-[#f0ecdd]" />
-        <Result l="Est. margin" v={money(r.margin)} tone="text-[#f0ecdd]" />
-        <Result l="Stop distance" v={`${r.stopDistPct.toFixed(2)}%`} tone="text-[#f0ecdd]" />
+        <Result l={t('risk.rNotional')} v={money(r.notional, 0)} tone="text-[#f5f5f7]" />
+        <Result l="Est. margin" v={money(r.margin)} tone="text-[#f5f5f7]" />
+        <Result l="Stop distance" v={`${r.stopDistPct.toFixed(2)}%`} tone="text-[#f5f5f7]" />
       </div>
-      {r.rr > 0 && <p className="mt-3 text-[13px] text-[#8a8577]">Payoff on this setup: <span className="font-mono font-bold text-[#d4af37]">1 : {r.rr.toFixed(2)}</span></p>}
+      {r.rr > 0 && <p className="mt-3 text-[13px] text-[#8e8e93]">Payoff on this setup: <span className="font-mono font-bold text-[#d4af37]">1 : {r.rr.toFixed(2)}</span></p>}
     </Section>
   );
 }
@@ -140,7 +140,7 @@ function TradeEvaluator({ actuals }) {
       </div>
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 border-[#d4af37]/30">
-          <div className="text-center"><div className="font-mono text-2xl font-bold text-[#d4af37]">{r.rr.toFixed(2)}</div><div className="text-[10px] font-semibold text-[#8a8577]">R:R</div></div>
+          <div className="text-center"><div className="font-mono text-2xl font-bold text-[#d4af37]">{r.rr.toFixed(2)}</div><div className="text-[10px] font-semibold text-[#8e8e93]">R:R</div></div>
         </div>
         <div className="grid flex-1 grid-cols-2 gap-2.5 min-[480px]:grid-cols-4">
           <Result l={t('risk.potLoss')} v={`-${money(r.potLoss, 0)}`} tone="text-red-400" />
@@ -150,7 +150,7 @@ function TradeEvaluator({ actuals }) {
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-white/8 bg-black/20 px-4 py-3">
-        <span className="text-[13px] text-[#8a8577]">Ruin estimate at 1% risk/trade <span className="text-[#6a665a]">(educational — assumes fixed size & win rate)</span></span>
+        <span className="text-[13px] text-[#8e8e93]">Ruin estimate at 1% risk/trade <span className="text-[#6e6e73]">(educational — assumes fixed size & win rate)</span></span>
         <span className={`ml-auto font-mono text-base font-bold ${r.ruin < 1 ? 'text-emerald-400' : r.ruin < 10 ? 'text-[#d4af37]' : 'text-red-400'}`}>{r.ruin < 0.05 ? '<0.05' : r.ruin.toFixed(1)}%</span>
       </div>
       {actuals && r.winRate < r.breakeven && (
@@ -175,7 +175,7 @@ function DrawdownGuard() {
     const roomDaily = day0 * (maxD / 100) - (day0 - eq);
     return { ddPct, dayLossPct, roomTotal, roomDaily };
   }, [v]);
-  const tone = (used, max) => (max <= 0 ? 'text-[#8a8577]' : used / max >= 0.9 ? 'text-red-400' : used / max >= 0.7 ? 'text-[#d4af37]' : 'text-emerald-400');
+  const tone = (used, max) => (max <= 0 ? 'text-[#8e8e93]' : used / max >= 0.9 ? 'text-red-400' : used / max >= 0.7 ? 'text-[#d4af37]' : 'text-emerald-400');
 
   return (
     <Section icon={ShieldCheck} title={t('risk.guardTitle', null, 'Drawdown Guard')} sub={t('risk.guardSub', null, 'How much room is left before the rails — personal or funded')}>
@@ -190,10 +190,10 @@ function DrawdownGuard() {
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         <Result l="Drawdown used" v={`${Math.max(0, r.ddPct).toFixed(2)}%`} tone={tone(r.ddPct, parseFloat(v.maxTotal) || 0)} />
         <Result l="Daily loss used" v={`${Math.max(0, r.dayLossPct).toFixed(2)}%`} tone={tone(r.dayLossPct, parseFloat(v.maxDaily) || 0)} />
-        <Result l="Room to max loss" v={money(Math.max(0, r.roomTotal), 0)} tone="text-[#f0ecdd]" />
-        <Result l="Room today" v={money(Math.max(0, r.roomDaily), 0)} tone="text-[#f0ecdd]" />
+        <Result l="Room to max loss" v={money(Math.max(0, r.roomTotal), 0)} tone="text-[#f5f5f7]" />
+        <Result l="Room today" v={money(Math.max(0, r.roomDaily), 0)} tone="text-[#f5f5f7]" />
       </div>
-      <p className="mt-3 text-[13px] text-[#8a8577]">Funded rails preset: 5% daily / 10% total. Set both to your own numbers for personal accounts.</p>
+      <p className="mt-3 text-[13px] text-[#8e8e93]">Funded rails preset: 5% daily / 10% total. Set both to your own numbers for personal accounts.</p>
     </Section>
   );
 }
@@ -213,7 +213,7 @@ function PortfolioHeat() {
   const level = total <= 4 ? { t: t('risk.healthy'), c: '#34d399' } : total <= 7 ? { t: t('risk.elevated'), c: '#d4af37' } : { t: t('risk.overexposed'), c: '#e06666' };
   return (
     <Section icon={Flame} title={t('risk.heatTitle')} sub={t('risk.heatSub')}>
-      <div className="mb-2 grid grid-cols-[7rem_1fr_5.5rem_2.75rem] items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#8a8577] sm:grid-cols-[9rem_1fr_6.5rem_2.75rem]">
+      <div className="mb-2 grid grid-cols-[7rem_1fr_5.5rem_2.75rem] items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#8e8e93] sm:grid-cols-[9rem_1fr_6.5rem_2.75rem]">
         <span>Symbol</span><span>Exposure</span><span className="text-right">Risk %</span><span />
       </div>
       <div className="space-y-2">
@@ -229,10 +229,10 @@ function PortfolioHeat() {
                 <span className="shrink-0 font-mono text-xs font-bold" style={{ color: barColor(v) }}>{v.toFixed(1)}%</span>
               </div>
               <div className="flex items-center gap-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 focus-within:border-[#d4af37]/50">
-                <input aria-label="Risk percent" className="w-full bg-transparent py-2.5 font-mono text-sm text-[#e9e7df] outline-none" type="number" min="0" max="100" step="0.1" value={r.risk} onChange={(e) => update(i, 'risk', e.target.value)} />
-                <span className="shrink-0 font-mono text-xs text-[#8a8577]">%</span>
+                <input aria-label="Risk percent" className="w-full bg-transparent py-2.5 font-mono text-sm text-[#f5f5f7] outline-none" type="number" min="0" max="100" step="0.1" value={r.risk} onChange={(e) => update(i, 'risk', e.target.value)} />
+                <span className="shrink-0 font-mono text-xs text-[#8e8e93]">%</span>
               </div>
-              <button aria-label="Remove row" onClick={() => setRows(rows.filter((_, idx) => idx !== i))} className="grid h-11 w-11 place-items-center rounded-xl text-[#8a8577] hover:text-red-400"><Trash2 className="h-4 w-4" /></button>
+              <button aria-label="Remove row" onClick={() => setRows(rows.filter((_, idx) => idx !== i))} className="grid h-11 w-11 place-items-center rounded-xl text-[#8e8e93] hover:text-red-400"><Trash2 className="h-4 w-4" /></button>
             </div>
           );
         })}
@@ -241,10 +241,10 @@ function PortfolioHeat() {
         <Plus className="h-4 w-4" /> Add position
       </button>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.05] px-4 py-3.5">
-        <div className="flex items-center gap-2 text-sm text-[#c9c4b4]"><Target className="h-4 w-4 shrink-0 text-[#d4af37]" /> {t('risk.totalHeat')}</div>
-        <div className="flex items-center gap-3"><span className="font-mono text-xl font-bold text-[#f0ecdd]">{total.toFixed(1)}%</span><span className="whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold" style={{ background: `${level.c}22`, color: level.c }}>{level.t}</span></div>
+        <div className="flex items-center gap-2 text-sm text-[#c7c7cc]"><Target className="h-4 w-4 shrink-0 text-[#d4af37]" /> {t('risk.totalHeat')}</div>
+        <div className="flex items-center gap-3"><span className="font-mono text-xl font-bold text-[#f5f5f7]">{total.toFixed(1)}%</span><span className="whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold" style={{ background: `${level.c}22`, color: level.c }}>{level.t}</span></div>
       </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-[#8a8577]">Rule of thumb: keep total heat under 4%. Correlated pairs (two JPY longs, two tech stocks) share the same risk — count them once, not twice.</p>
+      <p className="mt-3 text-[13px] leading-relaxed text-[#8e8e93]">Rule of thumb: keep total heat under 4%. Correlated pairs (two JPY longs, two tech stocks) share the same risk — count them once, not twice.</p>
     </Section>
   );
 }
@@ -273,7 +273,7 @@ export default function RiskToolsPage() {
         <Note icon={Wallet}>
           Calculators only — nothing here places orders. Live prices come from the same feeds as your charts; sizing math runs 100% in your browser and never leaves the page.
         </Note>
-        <p className="text-center text-xs text-[#6a665a]">Evaluating for TradingBible Funded? The guard rails match the <Link to="/app/challenges" className="font-semibold text-[#d4af37] hover:underline">program rulebook</Link>.</p>
+        <p className="text-center text-xs text-[#6e6e73]">Evaluating for TradingBible Funded? The guard rails match the <Link to="/app/challenges" className="font-semibold text-[#d4af37] hover:underline">program rulebook</Link>.</p>
       </div>
     </AppLayout>
   );

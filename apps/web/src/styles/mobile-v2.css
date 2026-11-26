@@ -121,7 +121,7 @@
   html.light {
     --m-line: rgba(15, 23, 42, 0.1);
     --m-surface: #ffffff;
-    --m-surface-2: #f6f7f9;
+    --m-surface-2: #f2f2f7;
   }
 
   /* Touch targets that are icon-only should never be smaller than a thumb. */
@@ -443,7 +443,7 @@
 
   html.light .tb-app-shell,
   html.light .tb-admin-shell {
-    background: #f6f7f9 !important;
+    background: #f2f2f7 !important;
   }
 
   .ex-mobile-bar {

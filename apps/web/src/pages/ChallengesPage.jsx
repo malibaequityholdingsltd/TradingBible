@@ -216,10 +216,10 @@ export default function ChallengesPage() {
             <p className="relative flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#d4af37]">
               <Trophy className="h-4 w-4" /> TradingBible Funded · Evaluations
             </p>
-            <h1 className="relative mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] text-[#f0ecdd] sm:text-5xl">
+            <h1 className="relative mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] text-[#f5f5f7] sm:text-5xl">
               Earn the seat.<br /><span className="text-[#d4af37]">Keep the split.</span>
             </h1>
-            <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">
+            <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
               Two-step CFD, one-step CFD or dollar-ruled futures — traded and evaluated inside TradingBible on live prices, paid to your TBC credit wallet.
             </p>
             <div className="relative mt-5 flex flex-wrap gap-2.5">
@@ -232,8 +232,8 @@ export default function ChallengesPage() {
               <div className="relative mt-6 flex divide-x divide-white/8 border-t border-white/8 pt-4">
                 {heroStats.map((st) => (
                   <div key={st.sub} className="flex-1 px-4 first:pl-0">
-                    <div className="font-mono text-lg font-extrabold text-[#f0ecdd] sm:text-xl">{st.top}</div>
-                    <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#5f5b50]">{st.sub}</div>
+                    <div className="font-mono text-lg font-extrabold text-[#f5f5f7] sm:text-xl">{st.top}</div>
+                    <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#636366]">{st.sub}</div>
                   </div>
                 ))}
               </div>
@@ -264,7 +264,7 @@ export default function ChallengesPage() {
               );
             })()
           ) : (
-            <div className="grid place-items-center rounded-3xl border border-dashed border-[#d4af37]/30 p-6 text-center text-sm text-[#8a8577]">
+            <div className="grid place-items-center rounded-3xl border border-dashed border-[#d4af37]/30 p-6 text-center text-sm text-[#8e8e93]">
               {loading ? 'Loading programs…' : 'Featured seat appears here once the desk publishes programs.'}
             </div>
           )}
@@ -275,8 +275,8 @@ export default function ChallengesPage() {
             {STEPS.map((st) => (
               <div key={st.n} className="bg-[#0c0c11] px-5 py-4">
                 <span className="font-mono text-[11px] font-bold tracking-widest text-[#d4af37]/70">{st.n}</span>
-                <span className="mt-0.5 block text-sm font-bold text-[#f0ecdd]">{st.t}</span>
-                <span className="mt-0.5 block text-xs text-[#8a8577]">{st.s}</span>
+                <span className="mt-0.5 block text-sm font-bold text-[#f5f5f7]">{st.t}</span>
+                <span className="mt-0.5 block text-xs text-[#8e8e93]">{st.s}</span>
               </div>
             ))}
           </div>
@@ -288,13 +288,13 @@ export default function ChallengesPage() {
             <div className="grid w-fit max-w-full grid-cols-3 gap-1.5 rounded-[10px] border border-white/10 bg-black/30 p-1.5">
               {lines.map((l) => (
                 <button key={l.id} onClick={() => setLine(l.id)}
-                  className={`flex min-w-0 flex-col items-start gap-0.5 whitespace-nowrap rounded-[8px] px-3 py-2 text-left transition ${line === l.id ? 'bg-gradient-to-b from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_4px_16px_-6px_rgba(212,175,55,0.6)]' : 'text-[#8a8577] hover:bg-white/5 hover:text-[#e9e7df]'}`}>
+                  className={`flex min-w-0 flex-col items-start gap-0.5 whitespace-nowrap rounded-[8px] px-3 py-2 text-left transition ${line === l.id ? 'bg-gradient-to-b from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_4px_16px_-6px_rgba(212,175,55,0.6)]' : 'text-[#8e8e93] hover:bg-white/5 hover:text-[#f5f5f7]'}`}>
                   <span className="text-xs font-extrabold">{l.label}</span>
-                  <span className={`hidden font-mono text-[10px] sm:inline ${line === l.id ? 'text-[#0a0a0f]/70' : 'text-[#5f5b50]'}`}>{l.hint}</span>
+                  <span className={`hidden font-mono text-[10px] sm:inline ${line === l.id ? 'text-[#0a0a0f]/70' : 'text-[#636366]'}`}>{l.hint}</span>
                 </button>
               ))}
             </div>
-            <span className="hidden text-center font-mono text-[11px] text-[#5f5b50] lg:inline">One live seat per size · payouts to TBC credit wallet</span>
+            <span className="hidden text-center font-mono text-[11px] text-[#636366] lg:inline">One live seat per size · payouts to TBC credit wallet</span>
           </div>
         )}
 
@@ -302,8 +302,8 @@ export default function ChallengesPage() {
         {line !== 'futures' && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/8 bg-black/20 px-5 py-3.5">
             <div className="min-w-0">
-              <span className="text-sm font-bold text-[#f0ecdd]">{acctType === 'swing' ? 'Swing' : 'Standard'}</span>
-              <span className="ml-2 text-xs text-[#8a8577]">
+              <span className="text-sm font-bold text-[#f5f5f7]">{acctType === 'swing' ? 'Swing' : 'Standard'}</span>
+              <span className="ml-2 text-xs text-[#8e8e93]">
                 {acctType === 'swing'
                   ? 'Overnight + weekends, no news blackouts · 1:30'
                   : 'Full 1:100 · NO news · NO weekends — flat by close'}
@@ -311,7 +311,7 @@ export default function ChallengesPage() {
             </div>
             <div className="flex overflow-hidden rounded-xl border border-[#d4af37]/25 text-xs font-bold">
               {['standard', 'swing'].map((id) => (
-                <button key={id} onClick={() => setAcctType(id)} className={`whitespace-nowrap px-5 py-2.5 ${acctType === id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                <button key={id} onClick={() => setAcctType(id)} className={`whitespace-nowrap px-5 py-2.5 ${acctType === id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                   {id === 'standard' ? 'Standard' : 'Swing'}
                 </button>
               ))}
@@ -321,7 +321,7 @@ export default function ChallengesPage() {
 
         {/* ── Tickets ── */}
         <div id="tickets" className="mt-4 flex scroll-mt-24 items-center gap-3">
-          <h3 className="flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f0ecdd]">
+          <h3 className="flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]">
             <Zap className="h-4 w-4 text-[#d4af37]" />
             {lines.find((l) => l.id === line)?.label || 'Evaluation programs'}
           </h3>
@@ -329,18 +329,18 @@ export default function ChallengesPage() {
           <button onClick={() => document.getElementById('objectives')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="shrink-0 text-xs font-semibold text-[#d4af37] hover:underline">Full rules & pricing</button>
         </div>
         {loading ? (
-          <p className="mt-3 text-sm text-[#8a8577]">Loading programs…</p>
+          <p className="mt-3 text-sm text-[#8e8e93]">Loading programs…</p>
         ) : products.length === 0 ? (
           <div className="mt-3"><EmptyState icon={Trophy} title="Programs opening soon" sub="The desk publishes evaluations here — check back soon." /></div>
         ) : lineGroups.length === 0 ? (
-          <p className="mt-3 text-sm text-[#8a8577]">No programs on this line right now.</p>
+          <p className="mt-3 text-sm text-[#8e8e93]">No programs on this line right now.</p>
         ) : (
           <div className="mt-4 overflow-hidden rounded-[10px] border border-white/10 bg-[#0c0c11]/95">
             <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#f0ecdd]">{line === 'futures' ? 'Futures programs' : line === 'one-step' ? 'One-Step programs' : 'Two-Step programs'}</span>
-                <span className="font-mono text-[10px] text-[#5f5b50]">{line === 'futures' ? 'Dollar rails → Funded' : line === 'one-step' ? 'Single phase → Funded' : 'Phase 1 → Verification → Funded'}</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#f5f5f7]">{line === 'futures' ? 'Futures programs' : line === 'one-step' ? 'One-Step programs' : 'Two-Step programs'}</span>
+                <span className="font-mono text-[10px] text-[#636366]">{line === 'futures' ? 'Dollar rails → Funded' : line === 'one-step' ? 'Single phase → Funded' : 'Phase 1 → Verification → Funded'}</span>
                 {line !== 'futures' && <span className="rounded-md bg-[#d4af37]/12 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#d4af37]">{acctType === 'swing' ? 'Swing · 1:30' : 'Standard · 1:100'}</span>}
-                <span className="ml-auto font-mono text-[10px] text-[#5f5b50]">{lineGroups.reduce((n, g) => n + g.items.length, 0)} sizes</span>
+                <span className="ml-auto font-mono text-[10px] text-[#636366]">{lineGroups.reduce((n, g) => n + g.items.length, 0)} sizes</span>
               </div>
               <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
                     {lineGroups.flatMap((g) => g.items).map((p) => {
@@ -358,22 +358,22 @@ export default function ChallengesPage() {
                         <div key={p.key} className={`relative overflow-hidden rounded-[10px] border bg-black/20 p-3 transition hover:-translate-y-px ${popular ? 'border-[#d4af37]/60 shadow-[0_0_28px_-10px_rgba(212,175,55,0.55)]' : 'border-white/10 hover:border-[#d4af37]/40'}`}>
                           {popular && <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#f4e6a8] via-[#d4af37] to-[#c99a25]" />}
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xl font-extrabold tabular-nums text-[#f0ecdd]">${Number(p.accountSize).toLocaleString()}</span>
+                            <span className="font-mono text-xl font-extrabold tabular-nums text-[#f5f5f7]">${Number(p.accountSize).toLocaleString()}</span>
                             {popular && <span className="rounded bg-[#d4af37] px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wide text-[#0a0a0f]">Popular</span>}
                           </div>
-                          <div className="mt-0.5 truncate text-[11px] text-[#8a8577]">{shortName(p)}</div>
+                          <div className="mt-0.5 truncate text-[11px] text-[#8e8e93]">{shortName(p)}</div>
                           <div className="mt-2 grid grid-cols-3 gap-1">
                             {rails.map(([k, v]) => (
                               <div key={k} className="rounded-md border border-white/[0.06] bg-white/[0.02] px-1.5 py-1">
-                                <div className="text-[9px] font-bold uppercase tracking-wider text-[#5f5b50]">{k}</div>
-                                <div className={`mt-0.5 truncate font-mono text-[11px] font-bold tabular-nums ${k === 'Split' ? 'text-emerald-400' : 'text-[#e9e7df]'}`}>{v}</div>
+                                <div className="text-[9px] font-bold uppercase tracking-wider text-[#636366]">{k}</div>
+                                <div className={`mt-0.5 truncate font-mono text-[11px] font-bold tabular-nums ${k === 'Split' ? 'text-emerald-400' : 'text-[#f5f5f7]'}`}>{v}</div>
                               </div>
                             ))}
                           </div>
                           <div className="mt-2 flex items-center gap-2">
                             <div className="grid flex-1 grid-cols-2 items-center gap-1 rounded-[8px] border border-[#d4af37]/20 bg-[#d4af37]/[0.05] px-2 py-1.5">
                               <span className="font-mono text-sm font-extrabold tabular-nums text-[#d4af37]"><TbcMoney amount={tbcFor(fee)} /></span>
-                              <span className="text-right font-mono text-[10px] tabular-nums text-[#6a665a]">${fee.toLocaleString()}</span>
+                              <span className="text-right font-mono text-[10px] tabular-nums text-[#6e6e73]">${fee.toLocaleString()}</span>
                             </div>
                             <button disabled={busy === `buy:${p.key}`} onClick={() => buy(p.key, p.accountTypes)}
                               className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-4 text-xs font-bold text-[#0a0a0f] transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50">
@@ -383,7 +383,7 @@ export default function ChallengesPage() {
                       );
                   })}
               </div>
-              <div className="border-t border-white/[0.07] bg-white/[0.02] px-4 py-1.5 text-[10px] text-[#6a665a]">Entry fees in TBC only · $ list price · refunded at first payout{line !== 'futures' && (acctType === 'swing' ? ' · News, overnight + weekends allowed' : ' · No news · no overnight / weekends')}</div>
+              <div className="border-t border-white/[0.07] bg-white/[0.02] px-4 py-1.5 text-[10px] text-[#6e6e73]">Entry fees in TBC only · $ list price · refunded at first payout{line !== 'futures' && (acctType === 'swing' ? ' · News, overnight + weekends allowed' : ' · No news · no overnight / weekends')}</div>
             </div>
         )}
 
@@ -394,30 +394,30 @@ export default function ChallengesPage() {
         {/* ── Trading objectives — full rulebook for the active line ── */}
         <Card id="objectives" className="!p-0 mt-4 scroll-mt-24 overflow-hidden">
           <div className="border-b border-[#d4af37]/12 px-5 py-4 sm:px-7">
-            <h3 className="font-semibold text-[#f0ecdd]">Trading objectives — {line === 'two-step' ? 'CFD 2-Step' : line === 'one-step' ? 'CFD 1-Step' : 'Futures (Growth & Pro)'}{line !== 'futures' ? ` · ${acctType === 'swing' ? 'Swing' : 'Standard'}` : ''}</h3>
-            <p className="mt-0.5 text-xs text-[#8a8577]">{line === 'futures' ? 'Dollar-based rails. Growth has no daily limit; Pro enforces a hard daily. Trading day: 6pm–4:10pm ET.' : 'Identical rails on all sizes. Targets are measured on closed balance; loss rails watch equity intraday.'}</p>
+            <h3 className="font-semibold text-[#f5f5f7]">Trading objectives — {line === 'two-step' ? 'CFD 2-Step' : line === 'one-step' ? 'CFD 1-Step' : 'Futures (Growth & Pro)'}{line !== 'futures' ? ` · ${acctType === 'swing' ? 'Swing' : 'Standard'}` : ''}</h3>
+            <p className="mt-0.5 text-xs text-[#8e8e93]">{line === 'futures' ? 'Dollar-based rails. Growth has no daily limit; Pro enforces a hard daily. Trading day: 6pm–4:10pm ET.' : 'Identical rails on all sizes. Targets are measured on closed balance; loss rails watch equity intraday.'}</p>
           </div>
           <div className="overflow-x-auto">
             {line === 'two-step' && (
               <table className="w-full min-w-[640px] text-sm">
                 <thead className="sticky top-0 z-10">
                   <tr className="bg-[#0c0c11] text-left text-[11px] uppercase tracking-wider">
-                    <th className="px-5 py-3.5 font-semibold text-[#8a8577] sm:px-7">Objective</th>
+                    <th className="px-5 py-3.5 font-semibold text-[#8e8e93] sm:px-7">Objective</th>
                     <th className="px-5 py-3.5 font-semibold"><span className="inline-flex items-center gap-1.5 text-[#d4af37]"><span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />Phase 1 · Evaluation</span></th>
                     <th className="px-5 py-3.5 font-semibold"><span className="inline-flex items-center gap-1.5 text-[#38bdf8]"><span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8]" />Phase 2 · Verification</span></th>
                     <th className="px-5 py-3.5 font-semibold"><span className="inline-flex items-center gap-1.5 text-emerald-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Funded account</span></th>
                   </tr>
                 </thead>
-                <tbody className="[&_td]:px-5 [&_td]:py-3.5 [&_td:first-child]:font-semibold [&_td:first-child]:text-[#c9c4b4] [&_tr]:border-b [&_tr]:border-white/5 [&_tr]:transition-colors [&_tr:hover]:bg-white/[0.02] [&_tr:last-child]:border-b-0">
-                  <tr><td className="text-[#8a8577]">Profit target</td><td className="font-mono font-bold text-[#f0ecdd]">{hr.targetPct ?? 10}%</td><td className="font-mono font-bold text-[#f0ecdd]">{hr.target2Pct ?? 5}%</td><td className="text-[#8a8577]">No target — just grow</td></tr>
-                  <tr><td className="text-[#8a8577]">Maximum daily loss</td><td className="font-mono text-[#e9e7df]">{hr.dailyLossPct ?? 5}% of start, off day-start equity</td><td className="font-mono text-[#e9e7df]">{hr.dailyLossPct ?? 5}%</td><td className="font-mono text-[#e9e7df]">{hr.dailyLossPct ?? 5}%</td></tr>
-                  <tr><td className="text-[#8a8577]">Maximum loss</td><td className="font-mono text-[#e9e7df]">{hr.maxDrawdownPct ?? 10}% static</td><td className="font-mono text-[#e9e7df]">{hr.maxDrawdownPct ?? 10}% static</td><td className="font-mono text-[#e9e7df]">{hr.maxDrawdownPct ?? 10}% static</td></tr>
-                  <tr><td className="text-[#8a8577]">Minimum trading days</td><td className="font-mono text-[#e9e7df]">{hr.minDays ?? 4} days</td><td className="font-mono text-[#e9e7df]">{hr.minDays ?? 4} days</td><td className="text-[#8a8577]">—</td></tr>
-                  <tr><td className="text-[#8a8577]">Account type</td><td className="font-mono text-[#e9e7df]" colSpan={3}>{heroType.label || 'Standard'} · leverage {heroType.leverage || '1:100'}</td></tr>
-                  <tr><td className="text-[#8a8577]">Overnight + weekends</td><td className="text-[#e9e7df]" colSpan={3}>{heroType.holding || '—'}</td></tr>
-                  <tr><td className="text-[#8a8577]">News trading</td><td className="text-[#e9e7df]" colSpan={3}>{heroType.news || '—'}</td></tr>
-                  <tr><td className="text-[#8a8577]">EAs + copiers</td><td className="text-emerald-400" colSpan={3}>Allowed on your own accounts</td></tr>
-                  <tr><td className="text-[#8a8577]">Profit split</td><td className="text-[#8a8577]">—</td><td className="text-[#8a8577]">—</td><td className="font-mono font-bold text-[#d4af37]">{heroSplit}% → 90%</td></tr>
+                <tbody className="[&_td]:px-5 [&_td]:py-3.5 [&_td:first-child]:font-semibold [&_td:first-child]:text-[#c7c7cc] [&_tr]:border-b [&_tr]:border-white/5 [&_tr]:transition-colors [&_tr:hover]:bg-white/[0.02] [&_tr:last-child]:border-b-0">
+                  <tr><td className="text-[#8e8e93]">Profit target</td><td className="font-mono font-bold text-[#f5f5f7]">{hr.targetPct ?? 10}%</td><td className="font-mono font-bold text-[#f5f5f7]">{hr.target2Pct ?? 5}%</td><td className="text-[#8e8e93]">No target — just grow</td></tr>
+                  <tr><td className="text-[#8e8e93]">Maximum daily loss</td><td className="font-mono text-[#f5f5f7]">{hr.dailyLossPct ?? 5}% of start, off day-start equity</td><td className="font-mono text-[#f5f5f7]">{hr.dailyLossPct ?? 5}%</td><td className="font-mono text-[#f5f5f7]">{hr.dailyLossPct ?? 5}%</td></tr>
+                  <tr><td className="text-[#8e8e93]">Maximum loss</td><td className="font-mono text-[#f5f5f7]">{hr.maxDrawdownPct ?? 10}% static</td><td className="font-mono text-[#f5f5f7]">{hr.maxDrawdownPct ?? 10}% static</td><td className="font-mono text-[#f5f5f7]">{hr.maxDrawdownPct ?? 10}% static</td></tr>
+                  <tr><td className="text-[#8e8e93]">Minimum trading days</td><td className="font-mono text-[#f5f5f7]">{hr.minDays ?? 4} days</td><td className="font-mono text-[#f5f5f7]">{hr.minDays ?? 4} days</td><td className="text-[#8e8e93]">—</td></tr>
+                  <tr><td className="text-[#8e8e93]">Account type</td><td className="font-mono text-[#f5f5f7]" colSpan={3}>{heroType.label || 'Standard'} · leverage {heroType.leverage || '1:100'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">Overnight + weekends</td><td className="text-[#f5f5f7]" colSpan={3}>{heroType.holding || '—'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">News trading</td><td className="text-[#f5f5f7]" colSpan={3}>{heroType.news || '—'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">EAs + copiers</td><td className="text-emerald-400" colSpan={3}>Allowed on your own accounts</td></tr>
+                  <tr><td className="text-[#8e8e93]">Profit split</td><td className="text-[#8e8e93]">—</td><td className="text-[#8e8e93]">—</td><td className="font-mono font-bold text-[#d4af37]">{heroSplit}% → 90%</td></tr>
                 </tbody>
               </table>
             )}
@@ -425,22 +425,22 @@ export default function ChallengesPage() {
               <table className="w-full min-w-[640px] text-sm">
                 <thead className="sticky top-0 z-10">
                   <tr className="bg-[#0c0c11] text-left text-[11px] uppercase tracking-wider">
-                    <th className="px-5 py-3.5 font-semibold text-[#8a8577] sm:px-7">Objective</th>
+                    <th className="px-5 py-3.5 font-semibold text-[#8e8e93] sm:px-7">Objective</th>
                     <th className="px-5 py-3.5 font-semibold"><span className="inline-flex items-center gap-1.5 text-[#d4af37]"><span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />Evaluation · single phase</span></th>
                     <th className="px-5 py-3.5 font-semibold"><span className="inline-flex items-center gap-1.5 text-emerald-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Funded account</span></th>
                   </tr>
                 </thead>
-                <tbody className="[&_td]:px-5 [&_td]:py-3.5 [&_td:first-child]:font-semibold [&_td:first-child]:text-[#c9c4b4] [&_tr]:border-b [&_tr]:border-white/5 [&_tr]:transition-colors [&_tr:hover]:bg-white/[0.02] [&_tr:last-child]:border-b-0">
-                  <tr><td className="text-[#8a8577]">Profit target</td><td className="font-mono font-bold text-[#f0ecdd]">{hr.targetPct ?? 10}%</td><td className="text-[#8a8577]">No target — just grow</td></tr>
-                  <tr><td className="text-[#8a8577]">Maximum daily loss</td><td className="font-mono text-[#e9e7df]">{hr.dailyLossPct ?? 3}% of start, off day-start equity</td><td className="font-mono text-[#e9e7df]">{hr.dailyLossPct ?? 3}%</td></tr>
-                  <tr><td className="text-[#8a8577]">Maximum loss</td><td className="font-mono text-[#e9e7df]">{hr.maxDrawdownPct ?? 10}% EOD-trailing — locks at start once reached</td><td className="font-mono text-[#e9e7df]">{hr.maxDrawdownPct ?? 10}% EOD-trailing</td></tr>
-                  <tr><td className="text-[#8a8577]">Best-Day gate</td><td className="font-mono text-[#e9e7df]">Best day ≤ {hr.bestDayMaxPct ?? 50}% of winning days <span className="text-[#8a8577]">(gate, never a breach)</span></td><td className="font-mono text-[#e9e7df]">Best day ≤ {hr.bestDayMaxPct ?? 50}% for payouts</td></tr>
-                  <tr><td className="text-[#8a8577]">Minimum trading days</td><td className="font-mono text-[#e9e7df]">{hr.minDays ?? 4} days</td><td className="text-[#8a8577]">—</td></tr>
-                  <tr><td className="text-[#8a8577]">Account type</td><td className="font-mono text-[#e9e7df]" colSpan={2}>{heroType.label || 'Standard'} · leverage {heroType.leverage || '1:100'}</td></tr>
-                  <tr><td className="text-[#8a8577]">Overnight + weekends</td><td className="text-[#e9e7df]" colSpan={2}>{heroType.holding || '—'}</td></tr>
-                  <tr><td className="text-[#8a8577]">News trading</td><td className="text-[#e9e7df]" colSpan={2}>{heroType.news || '—'}</td></tr>
-                  <tr><td className="text-[#8a8577]">EAs + copiers</td><td className="text-emerald-400" colSpan={2}>Allowed on your own accounts</td></tr>
-                  <tr><td className="text-[#8a8577]">Profit split</td><td className="text-[#8a8577]">—</td><td className="font-mono font-bold text-[#d4af37]">Fixed {heroSplit}%</td></tr>
+                <tbody className="[&_td]:px-5 [&_td]:py-3.5 [&_td:first-child]:font-semibold [&_td:first-child]:text-[#c7c7cc] [&_tr]:border-b [&_tr]:border-white/5 [&_tr]:transition-colors [&_tr:hover]:bg-white/[0.02] [&_tr:last-child]:border-b-0">
+                  <tr><td className="text-[#8e8e93]">Profit target</td><td className="font-mono font-bold text-[#f5f5f7]">{hr.targetPct ?? 10}%</td><td className="text-[#8e8e93]">No target — just grow</td></tr>
+                  <tr><td className="text-[#8e8e93]">Maximum daily loss</td><td className="font-mono text-[#f5f5f7]">{hr.dailyLossPct ?? 3}% of start, off day-start equity</td><td className="font-mono text-[#f5f5f7]">{hr.dailyLossPct ?? 3}%</td></tr>
+                  <tr><td className="text-[#8e8e93]">Maximum loss</td><td className="font-mono text-[#f5f5f7]">{hr.maxDrawdownPct ?? 10}% EOD-trailing — locks at start once reached</td><td className="font-mono text-[#f5f5f7]">{hr.maxDrawdownPct ?? 10}% EOD-trailing</td></tr>
+                  <tr><td className="text-[#8e8e93]">Best-Day gate</td><td className="font-mono text-[#f5f5f7]">Best day ≤ {hr.bestDayMaxPct ?? 50}% of winning days <span className="text-[#8e8e93]">(gate, never a breach)</span></td><td className="font-mono text-[#f5f5f7]">Best day ≤ {hr.bestDayMaxPct ?? 50}% for payouts</td></tr>
+                  <tr><td className="text-[#8e8e93]">Minimum trading days</td><td className="font-mono text-[#f5f5f7]">{hr.minDays ?? 4} days</td><td className="text-[#8e8e93]">—</td></tr>
+                  <tr><td className="text-[#8e8e93]">Account type</td><td className="font-mono text-[#f5f5f7]" colSpan={2}>{heroType.label || 'Standard'} · leverage {heroType.leverage || '1:100'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">Overnight + weekends</td><td className="text-[#f5f5f7]" colSpan={2}>{heroType.holding || '—'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">News trading</td><td className="text-[#f5f5f7]" colSpan={2}>{heroType.news || '—'}</td></tr>
+                  <tr><td className="text-[#8e8e93]">EAs + copiers</td><td className="text-emerald-400" colSpan={2}>Allowed on your own accounts</td></tr>
+                  <tr><td className="text-[#8e8e93]">Profit split</td><td className="text-[#8e8e93]">—</td><td className="font-mono font-bold text-[#d4af37]">Fixed {heroSplit}%</td></tr>
                 </tbody>
               </table>
             )}
@@ -456,8 +456,8 @@ export default function ChallengesPage() {
                     <div className="divide-y divide-white/5">
                       {col.rows.map(([k, v]) => (
                         <div key={k} className="px-3 py-2">
-                          <div className="text-[9px] font-bold uppercase tracking-wider text-[#5f5b50]">{k}</div>
-                          <div className={`mt-0.5 text-xs font-semibold leading-relaxed ${k === 'Profit split' && v !== '—' ? 'font-mono text-[#d4af37]' : 'text-[#e9e7df]'}`}>{v}</div>
+                          <div className="text-[9px] font-bold uppercase tracking-wider text-[#636366]">{k}</div>
+                          <div className={`mt-0.5 text-xs font-semibold leading-relaxed ${k === 'Profit split' && v !== '—' ? 'font-mono text-[#d4af37]' : 'text-[#f5f5f7]'}`}>{v}</div>
                         </div>
                       ))}
                     </div>
@@ -466,7 +466,7 @@ export default function ChallengesPage() {
               </div>
             )}
             {line === 'futures' && (
-              <div className="border-t border-white/[0.07] bg-white/[0.02] px-4 py-1.5 font-mono text-[10px] tabular-nums text-[#6a665a]">Trading day 6:00pm ET → 4:10pm ET next day</div>
+              <div className="border-t border-white/[0.07] bg-white/[0.02] px-4 py-1.5 font-mono text-[10px] tabular-nums text-[#6e6e73]">Trading day 6:00pm ET → 4:10pm ET next day</div>
             )}
           </div>
         </Card>
@@ -481,8 +481,8 @@ export default function ChallengesPage() {
             <div key={b.t} className="flex gap-3.5 p-6">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#d4af37]/12 text-[#d4af37]"><b.icon className="h-5 w-5" /></span>
               <span>
-                <span className="block font-semibold text-[#f0ecdd]">{b.t}</span>
-                <span className="mt-1 block text-[13px] leading-relaxed text-[#8a8577]">{b.s}</span>
+                <span className="block font-semibold text-[#f5f5f7]">{b.t}</span>
+                <span className="mt-1 block text-[13px] leading-relaxed text-[#8e8e93]">{b.s}</span>
               </span>
             </div>
           ))}
@@ -495,7 +495,7 @@ export default function ChallengesPage() {
               <h3 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.18em] text-emerald-400"><CheckCircle2 className="h-4 w-4" /> Always allowed</h3>
               <ul className="mt-3 space-y-2.5">
                 {RULES_OK.map((r, i) => (
-                  <li key={r} className="flex items-start gap-3 text-sm text-[#c9c4b4]">
+                  <li key={r} className="flex items-start gap-3 text-sm text-[#c7c7cc]">
                     <span className="w-6 shrink-0 whitespace-nowrap font-mono text-xs font-extrabold tabular-nums text-emerald-400">{String(i + 1).padStart(2, '0')}</span>
                     <span className="min-w-0">{r}</span>
                   </li>
@@ -506,7 +506,7 @@ export default function ChallengesPage() {
               <h3 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.18em] text-red-400"><XCircle className="h-4 w-4" /> Ends an attempt</h3>
               <ul className="mt-3 space-y-2.5">
                 {RULES_NO.map((r, i) => (
-                  <li key={r} className="flex items-start gap-3 text-sm text-[#c9c4b4]">
+                  <li key={r} className="flex items-start gap-3 text-sm text-[#c7c7cc]">
                     <span className="w-6 shrink-0 whitespace-nowrap font-mono text-xs font-extrabold tabular-nums text-red-400">{String(i + 1).padStart(2, '0')}</span>
                     <span className="min-w-0">{r}</span>
                   </li>
@@ -522,16 +522,16 @@ export default function ChallengesPage() {
 
         {/* ── FAQ index ── */}
         <div className="mt-2">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-[#f0ecdd]">Questions, answered <span className="ml-2 font-mono text-[11px] font-normal text-[#5f5b50]">{FAQ.length}</span></h3>
+          <h3 className="text-sm font-bold uppercase tracking-wide text-[#f5f5f7]">Questions, answered <span className="ml-2 font-mono text-[11px] font-normal text-[#636366]">{FAQ.length}</span></h3>
           <div className="mt-2 divide-y divide-white/5 rounded-2xl border border-white/8 bg-black/20 px-5">
             {FAQ.map((f, i) => (
               <div key={f.q}>
                 <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center gap-4 py-3.5 text-left">
-                  <span className="font-mono text-[11px] text-[#5f5b50]">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#f0ecdd] sm:whitespace-normal">{f.q}</span>
+                  <span className="font-mono text-[11px] text-[#636366]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#f5f5f7] sm:whitespace-normal">{f.q}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-[#d4af37] transition ${faqOpen === i ? 'rotate-180' : ''}`} />
                 </button>
-                {faqOpen === i && <p className="pb-4 pl-9 pr-2 text-sm leading-relaxed text-[#8a8577]">{f.a}</p>}
+                {faqOpen === i && <p className="pb-4 pl-9 pr-2 text-sm leading-relaxed text-[#8e8e93]">{f.a}</p>}
               </div>
             ))}
           </div>
@@ -558,18 +558,18 @@ export default function ChallengesPage() {
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[#d4af37]/25 bg-[#d4af37]/[0.05] px-4 py-3.5">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#d4af37]/15 text-[#d4af37]"><Trophy className="h-5 w-5" /></span>
           <div className="min-w-0 flex-1 basis-48">
-            <div className="text-sm font-bold text-[#f0ecdd]">My evaluations · {attempts.length}</div>
-            <div className="text-xs text-[#8a8577]">{attempts.length === 0 ? 'No evaluations yet — pick a ticket above to start. Tracking lives in your journal.' : 'Active seats track in your Trading Journal — evaluate, pass and request payouts there.'}</div>
+            <div className="text-sm font-bold text-[#f5f5f7]">My evaluations · {attempts.length}</div>
+            <div className="text-xs text-[#8e8e93]">{attempts.length === 0 ? 'No evaluations yet — pick a ticket above to start. Tracking lives in your journal.' : 'Active seats track in your Trading Journal — evaluate, pass and request payouts there.'}</div>
           </div>
           <GoldButton to="/app/journal#evaluations" className="!px-4 !py-2 !text-xs">Open journal <ArrowRight className="h-4 w-4" /></GoldButton>
         </div>
-        <p className="mt-4 text-center text-xs text-[#6a665a]">Full objectives, payout rhythm and house rules tabled above — your seats track in the journal.</p>
+        <p className="mt-4 text-center text-xs text-[#6e6e73]">Full objectives, payout rhythm and house rules tabled above — your seats track in the journal.</p>
 
         {/* ── Payout history ── */}
         {payouts.length > 0 && (
           <div className="mt-6">
             <div className="flex items-center gap-3">
-              <h3 className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f0ecdd]">Payouts</h3>
+              <h3 className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]">Payouts</h3>
               <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
               <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{payouts.length}</span>
             </div>
@@ -579,8 +579,8 @@ export default function ChallengesPage() {
                   <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${p.kind === 'refund' ? 'bg-[#d4af37]/15 text-[#d4af37]' : p.status === 'pending' ? 'bg-[#d4af37]/15 text-[#d4af37]' : 'bg-emerald-400/15 text-emerald-400'}`}>
                     {p.kind === 'refund' ? 'fee refund' : p.kind === 'payout_request' ? 'requested' : 'paid'}
                   </span>
-                  <span className="font-mono font-bold text-[#f0ecdd]">{txt(p.asset, '') === 'TBC' ? `${(numOrNull(p.amount) ?? 0).toLocaleString()} TBC` : `$${(numOrNull(p.amount) ?? 0).toLocaleString()}`}</span>
-                  <span className="ml-auto font-mono text-[11px] text-[#5f5b50]">{p.created ? new Date(p.created).toLocaleDateString() : ''}</span>
+                  <span className="font-mono font-bold text-[#f5f5f7]">{txt(p.asset, '') === 'TBC' ? `${(numOrNull(p.amount) ?? 0).toLocaleString()} TBC` : `$${(numOrNull(p.amount) ?? 0).toLocaleString()}`}</span>
+                  <span className="ml-auto font-mono text-[11px] text-[#636366]">{p.created ? new Date(p.created).toLocaleDateString() : ''}</span>
                 </div>
               ))}
             </div>

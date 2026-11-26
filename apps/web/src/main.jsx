@@ -12,6 +12,7 @@ import '@/styles/exchange.css';
 import '@/styles/mobile-v2.css';
 import '@/styles/apple-ui.css';
 import '@/styles/terminal-v2.css';
+import '@/styles/ios-system.css';
 import { bootWhiteLabel } from '@/lib/whitelabel';
 
 // Apply saved white-label theme (accent + text colors) before first paint.

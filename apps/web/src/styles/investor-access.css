@@ -621,7 +621,7 @@
 html.light .ia-hero {
   background:
     radial-gradient(900px 480px at 88% -22%, color-mix(in srgb, var(--tb-gold-deep, #a67c1e) 8%, transparent), transparent 65%),
-    linear-gradient(135deg, #ffffff 0%, #f6f7f9 58%, #f1f3f6 100%);
+    linear-gradient(135deg, #ffffff 0%, #f2f2f7 58%, #f1f3f6 100%);
   box-shadow: 0 24px 60px -44px rgba(15, 23, 42, .28);
 }
 html.light .ia-hero::after { opacity: .22; }

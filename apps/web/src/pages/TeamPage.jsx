@@ -67,7 +67,7 @@ function TeamClock() {
         <span className="pm-clock__hand pm-clock__hand--minute" aria-hidden />
         <span className="pm-clock__center">24/7</span>
       </div>
-      <p className="absolute bottom-4 left-4 right-4 text-center font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">
+      <p className="absolute bottom-4 left-4 right-4 text-center font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">
         Market sessions, not office locations
       </p>
     </div>
@@ -128,7 +128,7 @@ export default function TeamPage() {
                   <GoldButton to="/careers" className="justify-center px-6 py-3.5">
                     See open roles <ArrowRight className="h-4 w-4" />
                   </GoldButton>
-                  <GhostButton href="#priority-seats" className="justify-center border px-6 py-3.5 text-[#e9e7df]">
+                  <GhostButton href="#priority-seats" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">
                     Priority seats
                   </GhostButton>
                 </div>
@@ -188,7 +188,7 @@ export default function TeamPage() {
           <Reveal delay={0.08}>
             <div className="mt-4">
               <PublicNotice>
-                <span className="font-semibold text-[#e9e7df]">Maliba SI is an AI research function.</span>{' '}
+                <span className="font-semibold text-[#f5f5f7]">Maliba SI is an AI research function.</span>{' '}
                 It is not a human officer, director or employee. The role is shown because the SI review and education function is part of the product, not because a person has been appointed.
               </PublicNotice>
             </div>
@@ -204,7 +204,7 @@ export default function TeamPage() {
                   <h2 className="tb-h2 text-[1.8rem] leading-[1.04] tracking-[-0.035em] sm:text-[2.5rem]">Priority seats.</h2>
                   <p className="tb-sub mt-2">These are hiring priorities, not appointments. Each seat has a written mandate and will be published as filled only after the appointment is recorded.</p>
                 </div>
-                <GhostButton to="/careers" className="border px-5 py-3 text-[#e9e7df]">See all open roles</GhostButton>
+                <GhostButton to="/careers" className="border px-5 py-3 text-[#f5f5f7]">See all open roles</GhostButton>
               </div>
             </Reveal>
             <Stagger className="pm-priority-grid mt-6">
@@ -235,7 +235,7 @@ export default function TeamPage() {
               <h2 className="mt-3 max-w-lg text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[2.7rem]">
                 The org map should be <span className="tb-gold-text">as honest as the journal.</span>
               </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8a8577]">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8e8e93]">
                 TradingBible is a private, pre-IPO company. The public team page is a record, not a recruitment brochure. When a seat is filled, the role and the company record change together.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -266,7 +266,7 @@ export default function TeamPage() {
                 <h2 className="mt-3 max-w-2xl text-balance text-[1.8rem] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[2.5rem]">
                   The board is recorded. The rest is still open.
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
                   TradingBible Holdings, Inc. is the intended commercial name of the Delaware stock corporation formed 28 October 2026 (file no. 10821679; good standing 3 November 2026). The certificate prints TradingBible Holdings. Inc.; a correction is pending. The incorporator’s initial resolutions record Malik Nlem as President, Treasurer and Director, a Secretary whose name is held in the controlled corporate record and is published only with consent, and Victor Okechukwu as Director. Committee charters, independence determinations and CEO/CFO/COO/VP appointments are not recorded.
                 </p>
               </Reveal>
@@ -280,8 +280,8 @@ export default function TeamPage() {
                   <StaggerItem key={title}>
                     <Card className="h-full rounded-xl p-4">
                       <Icon className="h-4 w-4 text-[#d4af37]" />
-                      <div className="mt-2 text-sm font-bold text-[#f0ecdd]">{title}</div>
-                      <div className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{body}</div>
+                      <div className="mt-2 text-sm font-bold text-[#f5f5f7]">{title}</div>
+                      <div className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{body}</div>
                     </Card>
                   </StaggerItem>
                 ))}

@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AreaChart as AreaIcon,
   ArrowUpRight,
@@ -76,6 +76,7 @@ import { TIMEFRAME_GROUPS, isKnownTimeframe, timeframeMinutes } from '@/lib/char
 import { ALL_SYMBOLS } from '@/lib/symbols';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
 import IndicatorPicker from '@/components/IndicatorPicker';
+import ChartReplayBar from '@/components/ChartReplayBar';
 import TradingViewChart from '@/components/TradingViewChart';
 import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { DrawingPrimitive } from '@/chart/drawing/DrawingPrimitive';
@@ -140,6 +141,7 @@ const SETTINGS_KEY = 'tb:chart-settings:v1';
 const TOOL_STYLE_KEY = 'tb:chart-tool-styles:v1';
 const COMPARE_KEY = 'tb:chart-compare:v1';
 const COMPARE_MAP_KEY = 'tb:chart-compare-map:v1';
+const REPLAY_JOURNAL_KEY = 'tb:replay-journal:v1';
 
 function readJson(key, fallback) {
   try {
@@ -172,6 +174,11 @@ function readIndicators(symbol) {
 function readCompareMap() {
   const saved = readJson(COMPARE_MAP_KEY, {});
   return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+}
+
+function readReplayJournal() {
+  const saved = readJson(REPLAY_JOURNAL_KEY, []);
+  return Array.isArray(saved) ? saved : [];
 }
 
 function writeIndicators(symbol, indicators) {
@@ -286,8 +293,8 @@ function Modal({ title, onClose, children, wide = false }) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-          <h3 className="text-sm font-bold text-[#f0ecdd]">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1 text-[#8a8577] hover:text-[#e9e7df]">
+          <h3 className="text-sm font-bold text-[#f5f5f7]">{title}</h3>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1 text-[#8e8e93] hover:text-[#f5f5f7]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -301,9 +308,9 @@ function Modal({ title, onClose, children, wide = false }) {
 function SettingRow({ label, hint, checked, onChange }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2">
-      <span className="min-w-0 text-xs text-[#e9e7df]">
+      <span className="min-w-0 text-xs text-[#f5f5f7]">
         {label}
-        {hint ? <span className="mt-0.5 block text-[10px] leading-relaxed text-[#5f5b50]">{hint}</span> : null}
+        {hint ? <span className="mt-0.5 block text-[10px] leading-relaxed text-[#636366]">{hint}</span> : null}
       </span>
       <button
         type="button"
@@ -334,7 +341,7 @@ export default function TradingBibleChart({
   onChartTypeChange,
   onSnapshot,
   onShare,
-  onOpenReplay,
+  replaySignal = 0,
   layout = 'single',
   onLayoutChange,
   className = '',
@@ -350,7 +357,6 @@ export default function TradingBibleChart({
 }) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
-  const navigate = useNavigate();
 
   const [localSymbol, setLocalSymbol] = useState(symbol);
   const [localTimeframe, setLocalTimeframe] = useState(timeframe);
@@ -442,6 +448,16 @@ export default function TradingBibleChart({
   const [chartEpoch, setChartEpoch] = useState(0);
   const [toolStyles, setToolStyles] = useState(readToolStyles);
   const [railPanel, setRailPanel] = useState(null);
+  const [replayActive, setReplayActive] = useState(false);
+  const [replayCursor, setReplayCursor] = useState(0);
+  const [replayPlaying, setReplayPlaying] = useState(false);
+  const [replaySpeed, setReplaySpeed] = useState(1);
+  const [replayJournal, setReplayJournal] = useState(readReplayJournal);
+  const visibleCandles = useMemo(() => {
+    if (!replayActive) return candles;
+    const cursor = replayCursor > 0 ? replayCursor : candles.length;
+    return candles.slice(0, Math.max(1, Math.min(cursor, candles.length)));
+  }, [candles, replayActive, replayCursor]);
   const selectedDrawing = selected ? dz.drawings.find((drawing) => drawing.id === selected) : null;
   const activeToolStyle = styleForTool(toolStyles, tool);
   const selectedToolStyle = selectedDrawing
@@ -542,7 +558,7 @@ export default function TradingBibleChart({
       autoSize: true,
       layout: {
         background: { color: 'transparent' },
-        textColor: isLight ? '#5b6270' : '#8d94a1',
+        textColor: isLight ? '#6e6e73' : '#8e8e93',
         fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
         // The library's TradingView attribution mark is not shown on the
         // terminal. Its required NOTICE attribution and TradingView link are
@@ -550,15 +566,15 @@ export default function TradingBibleChart({
         attributionLogo: false,
       },
       grid: {
-        vertLines: { color: isLight ? 'rgba(35,45,60,0.055)' : 'rgba(255,255,255,0.035)' },
-        horzLines: { color: isLight ? 'rgba(35,45,60,0.055)' : 'rgba(255,255,255,0.035)' },
+        vertLines: { color: isLight ? 'rgba(60,60,67,0.08)' : 'rgba(255,255,255,0.055)' },
+        horzLines: { color: isLight ? 'rgba(60,60,67,0.08)' : 'rgba(255,255,255,0.055)' },
       },
       rightPriceScale: {
-        borderColor: isLight ? 'rgba(35,45,60,0.14)' : 'rgba(255,255,255,0.08)',
+        borderColor: isLight ? 'rgba(60,60,67,0.20)' : 'rgba(84,84,88,0.58)',
         scaleMargins: { top: 0.10, bottom: 0.16 },
       },
       timeScale: {
-        borderColor: isLight ? 'rgba(35,45,60,0.14)' : 'rgba(255,255,255,0.08)',
+        borderColor: isLight ? 'rgba(60,60,67,0.20)' : 'rgba(84,84,88,0.58)',
         timeVisible: true,
         secondsVisible: false,
         rightOffset: 6,
@@ -1168,10 +1184,139 @@ export default function TradingBibleChart({
     }
   }, [onShare, activeSymbol, publicMode]);
 
-  const handleReplay = useCallback(() => {
-    if (onOpenReplay) onOpenReplay();
-    else navigate(`/app/backtest?symbol=${encodeURIComponent(activeSymbol)}`);
-  }, [onOpenReplay, navigate, activeSymbol]);
+  // ── In-chart replay ───────────────────────────────────────────────────
+  // Replay is a chart mode. The feed is sliced to the cursor, so the future
+  // never leaks into the canvas, indicators, drawings or the last-price line.
+  const defaultReplayCursor = useCallback((total) => (
+    Math.max(2, total - Math.min(300, Math.max(80, Math.floor(total * 0.2))))
+  ), []);
+
+  const startReplay = useCallback(() => {
+    const total = candles.length;
+    if (!total) return;
+    lastView.current = '';
+    setReplayCursor((current) => (current > 1 && current < total ? current : defaultReplayCursor(total)));
+    setReplayActive(true);
+    setReplayPlaying(false);
+    setActionsOpen(false);
+    setRailPanel(null);
+    setPickerOpen(false);
+    setSettingsOpen(false);
+  }, [candles.length, defaultReplayCursor]);
+
+  const exitReplay = useCallback(() => {
+    lastView.current = '';
+    setReplayPlaying(false);
+    setReplayActive(false);
+  }, []);
+
+  const toggleReplay = useCallback(() => {
+    if (replayActive) exitReplay();
+    else startReplay();
+  }, [replayActive, exitReplay, startReplay]);
+
+  const stepReplay = useCallback((delta) => {
+    setReplayPlaying(false);
+    setReplayCursor((current) => {
+      const value = current > 1 ? current : candles.length;
+      return Math.max(2, Math.min(candles.length, value + delta));
+    });
+  }, [candles.length]);
+
+  const seekReplay = useCallback((value) => {
+    if (!Number.isFinite(value)) return;
+    setReplayPlaying(false);
+    setReplayCursor(Math.max(2, Math.min(candles.length, Math.round(value))));
+  }, [candles.length]);
+
+  const restartReplay = useCallback(() => {
+    if (!candles.length) return;
+    setReplayPlaying(false);
+    setReplayCursor(defaultReplayCursor(candles.length));
+  }, [candles.length, defaultReplayCursor]);
+
+  const toggleReplayPlay = useCallback(() => {
+    if (!replayActive) {
+      startReplay();
+      return;
+    }
+    if (replayPlaying) {
+      setReplayPlaying(false);
+      return;
+    }
+    if (replayCursor >= candles.length) setReplayCursor(defaultReplayCursor(candles.length));
+    setReplayPlaying(true);
+  }, [replayActive, replayPlaying, replayCursor, candles.length, startReplay, defaultReplayCursor]);
+
+  const simReplayTrade = useCallback((side) => {
+    const last = visibleCandles[visibleCandles.length - 1];
+    if (!last) return;
+    const entry = {
+      id: `${Date.now()}`,
+      symbol: activeSymbol,
+      timeframe: activeTimeframe,
+      side,
+      price: Number(last.close),
+      time: last.time || Date.now(),
+      practice: true,
+    };
+    setReplayJournal((previous) => {
+      const next = [entry, ...(Array.isArray(previous) ? previous : [])].slice(0, 100);
+      try { localStorage.setItem(REPLAY_JOURNAL_KEY, JSON.stringify(next)); } catch { /* storage is best-effort */ }
+      return next;
+    });
+  }, [visibleCandles, activeSymbol, activeTimeframe]);
+
+  const clearReplayJournal = useCallback(() => {
+    setReplayJournal([]);
+    try { localStorage.removeItem(REPLAY_JOURNAL_KEY); } catch { /* ignore */ }
+  }, []);
+
+  useEffect(() => {
+    if (!replayActive || !replayPlaying || !candles.length) return undefined;
+    const delay = Math.max(160, Math.round(820 / replaySpeed));
+    const id = window.setInterval(() => {
+      setReplayCursor((current) => Math.min(candles.length, current + 1));
+    }, delay);
+    return () => window.clearInterval(id);
+  }, [replayActive, replayPlaying, replaySpeed, candles.length]);
+
+  useEffect(() => {
+    if (replayActive && replayCursor >= candles.length) setReplayPlaying(false);
+  }, [replayActive, replayCursor, candles.length]);
+
+  useEffect(() => {
+    setReplayActive(false);
+    setReplayPlaying(false);
+    setReplayCursor(0);
+  }, [activeSymbol, activeTimeframe]);
+
+  // Deep links such as /app/terminal?view=replay open the chart in replay mode
+  // once the feed has candles. The signal is consumed once per navigation.
+  const handledReplaySignal = useRef(0);
+  useEffect(() => {
+    if (!replaySignal || replaySignal === handledReplaySignal.current || !candles.length) return;
+    handledReplaySignal.current = replaySignal;
+    startReplay();
+  }, [replaySignal, candles.length, startReplay]);
+
+  // Keep the replay playhead at the right edge while the user steps through
+  // candles. This is scoped to replay so live-chart zoom is never disturbed.
+  useEffect(() => {
+    if (!replayActive || !visibleCandles.length) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const chart = chartApi.current;
+      if (!chart) return;
+      const width = Math.max(30, Math.min(150, visibleCandles.length));
+      try {
+        chart.timeScale().setVisibleLogicalRange({
+          from: Math.max(0, visibleCandles.length - width),
+          to: visibleCandles.length + 4,
+        });
+      } catch { /* the chart may still be rebuilding */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [replayActive, replayCursor, visibleCandles.length]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -1244,17 +1389,17 @@ export default function TradingBibleChart({
         <SettingRow label="Volume" hint="Show the volume histogram under price." checked={settings.showVolume} onChange={(value) => setSettings((current) => ({ ...current, showVolume: value }))} />
         <SettingRow label="Watermark" hint="Show the TradingBible watermark behind the chart." checked={settings.showWatermark} onChange={(value) => setSettings((current) => ({ ...current, showWatermark: value }))} />
         <SettingRow label="Last price line" hint="Show the dashed last-price marker and axis label." checked={settings.showLastPrice} onChange={(value) => setSettings((current) => ({ ...current, showLastPrice: value }))} />
-        <label className="block text-xs text-[#8a8577]">
+        <label className="block text-xs text-[#8e8e93]">
           Price scale
-          <select value={settings.scale} onChange={(event) => setSettings((current) => ({ ...current, scale: event.target.value }))} className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none">
+          <select value={settings.scale} onChange={(event) => setSettings((current) => ({ ...current, scale: event.target.value }))} className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none">
             <option value="normal">Normal</option>
             <option value="log">Logarithmic</option>
             <option value="percent">Percentage</option>
           </select>
         </label>
-        <label className="block text-xs text-[#8a8577]">
+        <label className="block text-xs text-[#8e8e93]">
           Crosshair
-          <select value={settings.crosshair} onChange={(event) => setSettings((current) => ({ ...current, crosshair: event.target.value }))} className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none">
+          <select value={settings.crosshair} onChange={(event) => setSettings((current) => ({ ...current, crosshair: event.target.value }))} className="mt-1 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none">
             <option value="magnet">Magnet</option>
             <option value="normal">Normal</option>
           </select>
@@ -1265,13 +1410,13 @@ export default function TradingBibleChart({
             ['downColor', 'Down'],
             ['lineColor', 'Line'],
           ].map(([key, label]) => (
-            <label key={key} className="text-[10px] uppercase tracking-wide text-[#5f5b50]">
+            <label key={key} className="text-[10px] uppercase tracking-wide text-[#636366]">
               {label}
               <input type="color" value={settings[key]} onChange={(event) => setSettings((current) => ({ ...current, [key]: event.target.value }))} className="mt-1 h-8 w-full cursor-pointer rounded border border-white/10 bg-transparent" />
             </label>
           ))}
         </div>
-        <button type="button" onClick={() => setSettings(DEFAULT_SETTINGS)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-[#c9c4b4] hover:text-[#e9e7df]">
+        <button type="button" onClick={() => setSettings(DEFAULT_SETTINGS)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-[#c7c7cc] hover:text-[#f5f5f7]">
           <RotateCcw className="h-3.5 w-3.5" /> Reset to defaults
         </button>
       </div>
@@ -1281,14 +1426,14 @@ export default function TradingBibleChart({
   const objectsModal = objectsOpen ? (
     <Modal title="Chart objects" onClose={() => setObjectsOpen(false)}>
       {dz.drawings.length === 0 ? (
-        <p className="py-4 text-center text-xs text-[#8a8577]">No drawings on {activeSymbol} yet.</p>
+        <p className="py-4 text-center text-xs text-[#8e8e93]">No drawings on {activeSymbol} yet.</p>
       ) : (
         <div className="space-y-1.5">
           {dz.drawings.map((drawing) => (
             <div key={drawing.id} className="flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.02] px-2 py-1.5">
               <button type="button" onClick={() => { setSelected(drawing.id); setObjectsOpen(false); }} className="min-w-0 flex-1 text-left">
-                <span className="font-mono text-[11px] text-[#e9e7df]">{drawing.type}</span>
-                <span className="ml-2 text-[10px] text-[#8a8577]">
+                <span className="font-mono text-[11px] text-[#f5f5f7]">{drawing.type}</span>
+                <span className="ml-2 text-[10px] text-[#8e8e93]">
                   {drawing.text || (drawing.points?.[0]?.price != null ? fmtPrice(drawing.points[0].price) : '')}
                 </span>
               </button>
@@ -1312,13 +1457,13 @@ export default function TradingBibleChart({
         <Save className="h-3.5 w-3.5" /> Save current drawings as template
       </button>
       <div className="mt-3 space-y-1.5">
-        {dz.templates.length === 0 && <p className="py-3 text-center text-xs text-[#8a8577]">No templates for {activeSymbol} yet.</p>}
+        {dz.templates.length === 0 && <p className="py-3 text-center text-xs text-[#8e8e93]">No templates for {activeSymbol} yet.</p>}
         {dz.templates.map((template) => (
           <div key={template.id} className="flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.02] px-2 py-1.5">
-            <button type="button" onClick={() => { dz.applyTemplate(template); setTemplatesOpen(false); }} className="min-w-0 flex-1 text-left text-xs text-[#e9e7df]">
+            <button type="button" onClick={() => { dz.applyTemplate(template); setTemplatesOpen(false); }} className="min-w-0 flex-1 text-left text-xs text-[#f5f5f7]">
               {template.name} {template.shared ? <span className="text-[9px] text-emerald-400">shared</span> : null}
             </button>
-            <button type="button" onClick={() => dz.deleteTemplate(template.id)} aria-label={`Delete ${template.name}`} className="rounded p-1 text-[#5f5b50] hover:text-red-400">
+            <button type="button" onClick={() => dz.deleteTemplate(template.id)} aria-label={`Delete ${template.name}`} className="rounded p-1 text-[#636366] hover:text-red-400">
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -1335,22 +1480,22 @@ export default function TradingBibleChart({
         onChange={(event) => setTextPrompt((current) => ({ ...current, value: event.target.value }))}
         onKeyDown={(event) => { if (event.key === 'Enter') submitText(); }}
         placeholder="Label text"
-        className="w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#e9e7df] outline-none"
+        className="w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none"
       />
       <div className="mt-3 flex justify-end gap-2">
-        <button type="button" onClick={() => { setTextPrompt(null); setTool('cursor'); }} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#8a8577]">Cancel</button>
+        <button type="button" onClick={() => { setTextPrompt(null); setTool('cursor'); }} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#8e8e93]">Cancel</button>
         <button type="button" onClick={submitText} className="rounded-lg bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-3 py-1.5 text-xs font-bold text-[#0a0a0f]">Add label</button>
       </div>
     </Modal>
   ) : null;
 
-  const actionButton = 'flex min-h-[42px] items-center justify-start gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-left text-[11px] font-semibold text-[#c9c4b4] transition hover:border-[#d4af37]/40 hover:text-[#f0ecdd]';
+  const actionButton = 'flex min-h-[42px] items-center justify-start gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-left text-[11px] font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/40 hover:text-[#f5f5f7]';
   const actionsModal = actionsOpen ? (
     <Modal title="Chart actions" onClose={() => setActionsOpen(false)}>
       <div className="space-y-4">
         {!isTv && (
           <div>
-            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Compare</p>
+            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Compare</p>
             <SymbolSearchPicker
               value={compareSymbol || 'Add compare…'}
               onChange={(next) => setCompareSymbol(next)}
@@ -1362,7 +1507,7 @@ export default function TradingBibleChart({
                 <X className="h-3 w-3" /> Clear compare
               </button>
             )}
-            <p className="mt-1.5 text-[10px] leading-relaxed text-[#5f5b50]">Compare is normalized to the first loaded close so both lines share one scale.</p>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-[#636366]">Compare is normalized to the first loaded close so both lines share one scale.</p>
           </div>
         )}
         <div className="grid grid-cols-2 gap-1.5">
@@ -1395,10 +1540,10 @@ export default function TradingBibleChart({
         </div>
         {onLayoutChange && (
           <div>
-            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Chart layout</p>
+            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Chart layout</p>
             <div className="flex items-center gap-1 rounded-lg border border-[#d4af37]/15 p-1" role="group" aria-label="Chart layout">
               {LAYOUTS.map((item) => (
-                <button key={item.id} type="button" onClick={() => { onLayoutChange(item.id); setActionsOpen(false); }} className={`flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-md text-[10px] font-semibold ${layout === item.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                <button key={item.id} type="button" onClick={() => { onLayoutChange(item.id); setActionsOpen(false); }} className={`flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-md text-[10px] font-semibold ${layout === item.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                   <item.icon className="h-3.5 w-3.5" /> {item.label}
                 </button>
               ))}
@@ -1407,7 +1552,7 @@ export default function TradingBibleChart({
         )}
         {!isTv && (
           <div className="border-t border-white/5 pt-3">
-            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Drawings · {dz.drawings.length}</p>
+            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Drawings · {dz.drawings.length}</p>
             <div className="grid grid-cols-2 gap-1.5">
               <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); setObjectsOpen(true); }}>
                 <List className="h-3.5 w-3.5 text-[#d4af37]" /> Objects
@@ -1444,30 +1589,30 @@ export default function TradingBibleChart({
 
   const railIconClass = (active) => `grid h-8 w-8 shrink-0 place-items-center rounded-md border transition ${active
     ? 'border-[#d4af37]/55 bg-[#d4af37]/15 text-[#d4af37]'
-    : 'border-transparent text-[#8a8577] hover:border-[#d4af37]/20 hover:bg-white/[0.04] hover:text-[#e9e7df]'}`;
+    : 'border-transparent text-[#8e8e93] hover:border-[#d4af37]/20 hover:bg-white/[0.04] hover:text-[#f5f5f7]'}`;
 
   const railPanelNode = railPanel && useLeftRail ? (
     <div className="absolute left-0 top-0 z-40 flex max-h-full w-[min(18.5rem,calc(100vw-6rem))] flex-col overflow-hidden border-b border-r border-[#d4af37]/20 bg-[#0b0b10]/[0.98] shadow-[18px_24px_60px_-30px_rgba(0,0,0,0.95)] backdrop-blur-xl">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/8 px-3 py-2.5">
         <div>
           <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">{railPanelTitles[railPanel]}</div>
-          <div className="mt-0.5 text-[10px] text-[#8a8577]">{activeSymbol} · {activeTimeframe}</div>
+          <div className="mt-0.5 text-[10px] text-[#8e8e93]">{activeSymbol} · {activeTimeframe}</div>
         </div>
-        <button type="button" onClick={() => setRailPanel(null)} aria-label="Close chart panel" className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-[#8a8577] hover:text-[#e9e7df]">
+        <button type="button" onClick={() => setRailPanel(null)} aria-label="Close chart panel" className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]">
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
         {railPanel === 'market' && (
           <div className="space-y-3">
-            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
               Symbol
               <div className="mt-1"><SymbolSearchPicker value={activeSymbol} onChange={changeSymbol} buttonClassName="w-full justify-between !py-2" dropdownClassName={fullscreen ? '!z-[160]' : ''} /></div>
             </label>
             <div className="grid grid-cols-2 gap-2">
-              <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                 Timeframe
-                <select value={activeTimeframe} onChange={(event) => changeTimeframe(event.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 font-mono text-[11px] text-[#e9e7df] outline-none">
+                <select value={activeTimeframe} onChange={(event) => changeTimeframe(event.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 font-mono text-[11px] text-[#f5f5f7] outline-none">
                   {TIMEFRAME_GROUPS.map((group) => (
                     <optgroup key={group.label} label={group.label}>
                       {group.options.map((option) => <option key={option} value={option}>{option}</option>)}
@@ -1475,29 +1620,29 @@ export default function TradingBibleChart({
                   ))}
                 </select>
               </label>
-              <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                 Chart
-                <select value={effectiveType} onChange={(event) => changeChartType(event.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#e9e7df] outline-none">
+                <select value={effectiveType} onChange={(event) => changeChartType(event.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#f5f5f7] outline-none">
                   {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
                 </select>
               </label>
             </div>
-            <button type="button" onClick={() => setPickerOpen(true)} className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40 hover:text-[#f0ecdd]">
+            <button type="button" onClick={() => setPickerOpen(true)} className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
               <span className="flex items-center gap-2"><Layers className="h-3.5 w-3.5 text-[#d4af37]" /> Indicators</span>
               <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px]">{indicators.length}</span>
             </button>
-            <button type="button" onClick={() => setSettingsOpen(true)} className="flex min-h-[38px] w-full items-center gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40 hover:text-[#f0ecdd]">
+            <button type="button" onClick={() => setSettingsOpen(true)} className="flex min-h-[38px] w-full items-center gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
               <Settings2 className="h-3.5 w-3.5 text-[#d4af37]" /> Chart settings
             </button>
-            <button type="button" onClick={() => setActionsOpen(true)} className="flex min-h-[38px] w-full items-center gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40 hover:text-[#f0ecdd]">
+            <button type="button" onClick={() => setActionsOpen(true)} className="flex min-h-[38px] w-full items-center gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
               <Ellipsis className="h-3.5 w-3.5 text-[#d4af37]" /> Compare & actions
             </button>
             {onLayoutChange && (
               <div>
-                <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">Layout</div>
+                <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Layout</div>
                 <div className="flex gap-1 rounded-lg border border-[#d4af37]/15 p-1">
                   {LAYOUTS.map((item) => (
-                    <button key={item.id} type="button" onClick={() => onLayoutChange(item.id)} title={item.label} className={`flex min-h-[32px] flex-1 items-center justify-center rounded-md ${layout === item.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                    <button key={item.id} type="button" onClick={() => onLayoutChange(item.id)} title={item.label} className={`flex min-h-[32px] flex-1 items-center justify-center rounded-md ${layout === item.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                       <item.icon className="h-3.5 w-3.5" />
                     </button>
                   ))}
@@ -1510,81 +1655,81 @@ export default function TradingBibleChart({
         {railPanel === 'style' && (
           <div className="space-y-3">
             <div className="rounded-lg border border-[#d4af37]/20 bg-[#d4af37]/[0.05] px-2.5 py-2">
-              <div className="text-[11px] font-bold text-[#f0ecdd]">{styleTargetLabel}</div>
-              <div className="mt-0.5 text-[10px] leading-relaxed text-[#8a8577]">
+              <div className="text-[11px] font-bold text-[#f5f5f7]">{styleTargetLabel}</div>
+              <div className="mt-0.5 text-[10px] leading-relaxed text-[#8e8e93]">
                 {selectedDrawing ? 'Changes apply to the selected object on the chart.' : 'Changes apply to the next object you draw.'}
               </div>
             </div>
-            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
               Colour
               <div className="mt-1 flex items-center gap-2 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-1.5">
                 <input type="color" value={styleTarget.color || '#d4af37'} onChange={(event) => updateDrawingStyle({ color: event.target.value })} className="h-7 w-10 cursor-pointer rounded border border-white/10 bg-transparent" />
-                <input value={styleTarget.color || '#d4af37'} onChange={(event) => updateDrawingStyle({ color: event.target.value })} aria-label="Drawing colour hex value" className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-[#e9e7df] outline-none" />
+                <input value={styleTarget.color || '#d4af37'} onChange={(event) => updateDrawingStyle({ color: event.target.value })} aria-label="Drawing colour hex value" className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-[#f5f5f7] outline-none" />
               </div>
             </label>
             <div>
-              <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">Line width</div>
+              <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Line width</div>
               <div className="flex items-center gap-1 rounded-lg border border-[#d4af37]/15 p-1">
                 {[1, 1.5, 2, 3].map((width) => (
-                  <button key={width} type="button" onClick={() => updateDrawingStyle({ lineWidth: width })} className={`min-h-[30px] flex-1 rounded-md font-mono text-[10px] ${Number(styleTarget.lineWidth) === width ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>{width}</button>
+                  <button key={width} type="button" onClick={() => updateDrawingStyle({ lineWidth: width })} className={`min-h-[30px] flex-1 rounded-md font-mono text-[10px] ${Number(styleTarget.lineWidth) === width ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>{width}</button>
                 ))}
               </div>
             </div>
-            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
               Line style
-              <select value={styleTarget.lineStyle || 'solid'} onChange={(event) => updateDrawingStyle({ lineStyle: event.target.value })} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#e9e7df] outline-none">
+              <select value={styleTarget.lineStyle || 'solid'} onChange={(event) => updateDrawingStyle({ lineStyle: event.target.value })} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#f5f5f7] outline-none">
                 <option value="solid">Solid</option>
                 <option value="dashed">Dashed</option>
                 <option value="dotted">Dotted</option>
               </select>
             </label>
-            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+            <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
               Fill opacity <span className="ml-1 font-mono text-[10px] text-[#d4af37]">{Math.round((Number(styleTarget.fillOpacity) || 0) * 100)}%</span>
               <input type="range" min="0" max="0.4" step="0.01" value={Number(styleTarget.fillOpacity) || 0} onChange={(event) => updateDrawingStyle({ fillOpacity: Number(event.target.value) })} className="mt-1 w-full accent-[#d4af37]" />
             </label>
             {(selectedDrawing?.type === 'text' || (!selectedDrawing && tool === 'text')) && (
               <>
-                <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+                <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                   Font size <span className="ml-1 font-mono text-[10px] text-[#d4af37]">{Number(styleTarget.fontSize) || 12}px</span>
                   <input type="range" min="9" max="28" step="1" value={Number(styleTarget.fontSize) || 12} onChange={(event) => updateDrawingStyle({ fontSize: Number(event.target.value) })} className="mt-1 w-full accent-[#d4af37]" />
                 </label>
                 {selectedDrawing?.type === 'text' && (
-                  <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">
+                  <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                     Text
-                    <input value={selectedDrawing.text || ''} onChange={(event) => updateDrawingStyle({ text: event.target.value })} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#e9e7df] outline-none" />
+                    <input value={selectedDrawing.text || ''} onChange={(event) => updateDrawingStyle({ text: event.target.value })} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#f5f5f7] outline-none" />
                   </label>
                 )}
               </>
             )}
             {selectedDrawing && (
               <div className="grid grid-cols-2 gap-1.5">
-                <button type="button" onClick={duplicateSelected} className="flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40"><Copy className="h-3.5 w-3.5" /> Duplicate</button>
-                <button type="button" onClick={() => moveSelectedLayer('front')} className="flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40"><ArrowUpRight className="h-3.5 w-3.5" /> Front</button>
+                <button type="button" onClick={duplicateSelected} className="flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40"><Copy className="h-3.5 w-3.5" /> Duplicate</button>
+                <button type="button" onClick={() => moveSelectedLayer('front')} className="flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40"><ArrowUpRight className="h-3.5 w-3.5" /> Front</button>
                 <button type="button" onClick={useSelectedAsDefault} className="col-span-2 flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/[0.06] text-[10px] font-semibold text-[#d4af37] hover:border-[#d4af37]/50"><Check className="h-3.5 w-3.5" /> Use style for new {selectedDrawing.type}</button>
               </div>
             )}
-            <button type="button" onClick={resetDrawingStyle} className="flex min-h-[34px] w-full items-center justify-center gap-2 rounded-lg border border-white/10 text-[10px] font-semibold text-[#8a8577] hover:text-[#e9e7df]">
+            <button type="button" onClick={resetDrawingStyle} className="flex min-h-[34px] w-full items-center justify-center gap-2 rounded-lg border border-white/10 text-[10px] font-semibold text-[#8e8e93] hover:text-[#f5f5f7]">
               <RotateCcw className="h-3.5 w-3.5" /> Reset {selectedDrawing ? 'object' : 'tool'} style
             </button>
-            <p className="text-[10px] leading-relaxed text-[#5f5b50]">Tip: select an object with the cursor, then use this panel to change colour, line weight, dash, fill, text and font size.</p>
+            <p className="text-[10px] leading-relaxed text-[#636366]">Tip: select an object with the cursor, then use this panel to change colour, line weight, dash, fill, text and font size.</p>
           </div>
         )}
 
         {railPanel === 'objects' && (
           <div className="space-y-2">
             {dz.drawings.length === 0 ? (
-              <p className="py-5 text-center text-xs text-[#8a8577]">No drawings on {activeSymbol} yet.</p>
+              <p className="py-5 text-center text-xs text-[#8e8e93]">No drawings on {activeSymbol} yet.</p>
             ) : dz.drawings.slice().reverse().map((drawing) => (
               <div key={drawing.id} className={`flex items-center gap-1.5 rounded-lg border px-1.5 py-1 ${selected === drawing.id ? 'border-[#d4af37]/40 bg-[#d4af37]/[0.06]' : 'border-white/5 bg-white/[0.02]'}`}>
                 <button type="button" onClick={() => { setSelected(drawing.id); setTool('cursor'); }} className="min-w-0 flex-1 text-left">
-                  <span className="block truncate font-mono text-[10px] text-[#e9e7df]">{drawing.type}</span>
-                  <span className="block truncate text-[9px] text-[#8a8577]">{drawing.text || (drawing.points?.[0]?.price != null ? fmtPrice(drawing.points[0].price) : '')}</span>
+                  <span className="block truncate font-mono text-[10px] text-[#f5f5f7]">{drawing.type}</span>
+                  <span className="block truncate text-[9px] text-[#8e8e93]">{drawing.text || (drawing.points?.[0]?.price != null ? fmtPrice(drawing.points[0].price) : '')}</span>
                 </button>
                 <button type="button" onClick={() => dz.update((previous) => previous.filter((item) => item.id !== drawing.id))} aria-label={`Delete ${drawing.type}`} className="grid h-7 w-7 place-items-center rounded text-red-400/70 hover:bg-red-400/10 hover:text-red-400"><Trash2 className="h-3.5 w-3.5" /></button>
               </div>
             ))}
             <div className="grid grid-cols-2 gap-1.5 border-t border-white/5 pt-2">
-              <button type="button" onClick={() => setObjectsOpen(true)} className="min-h-[34px] rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c9c4b4]">All objects</button>
+              <button type="button" onClick={() => setObjectsOpen(true)} className="min-h-[34px] rounded-lg border border-[#d4af37]/15 text-[10px] font-semibold text-[#c7c7cc]">All objects</button>
               <button type="button" onClick={clearAll} disabled={!dz.drawings.length} className="min-h-[34px] rounded-lg border border-red-400/20 text-[10px] font-semibold text-red-400 disabled:opacity-40">Clear all</button>
             </div>
           </div>
@@ -1601,7 +1746,7 @@ export default function TradingBibleChart({
         </Link>
       )}
       {!fullscreen && (
-        <button type="button" onClick={toggleFullscreen} title="Fullscreen" aria-label="Fullscreen" className="mx-auto mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] transition hover:border-[#d4af37]/40 hover:text-[#e9e7df]">
+        <button type="button" onClick={toggleFullscreen} title="Fullscreen" aria-label="Fullscreen" className="mx-auto mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] transition hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
           <Maximize2 className="h-4 w-4" />
         </button>
       )}
@@ -1685,7 +1830,7 @@ export default function TradingBibleChart({
         </Link>
       )}
       {compact && fullscreen && (
-        <span className="shrink-0 font-mono text-[11px] font-bold text-[#f0ecdd]" title={symbolName(activeSymbol)}>
+        <span className="shrink-0 font-mono text-[11px] font-bold text-[#f5f5f7]" title={symbolName(activeSymbol)}>
           {activeSymbol}
         </span>
       )}
@@ -1701,10 +1846,10 @@ export default function TradingBibleChart({
               />
             </div>
           ) : (
-            <span className="font-mono text-xs font-bold text-[#f0ecdd]">{activeSymbol}</span>
+            <span className="font-mono text-xs font-bold text-[#f5f5f7]">{activeSymbol}</span>
           )}
-          <span className="max-w-[8rem] shrink-0 truncate text-[10px] text-[#8a8577]">{symbolName(activeSymbol)}</span>
-          <span className="shrink-0 font-mono text-sm font-bold text-[#f0ecdd]">{fmtPrice(displayPrice)}</span>
+          <span className="max-w-[8rem] shrink-0 truncate text-[10px] text-[#8e8e93]">{symbolName(activeSymbol)}</span>
+          <span className="shrink-0 font-mono text-sm font-bold text-[#f5f5f7]">{fmtPrice(displayPrice)}</span>
           <span className={`shrink-0 font-mono text-[11px] font-semibold ${up ? 'text-emerald-400' : 'text-red-400'}`}>
             {displayChange == null ? '—' : `${up ? '+' : ''}${Number(displayChange).toFixed(2)}%`}
           </span>
@@ -1717,7 +1862,7 @@ export default function TradingBibleChart({
           value={activeTimeframe}
           onChange={(event) => changeTimeframe(event.target.value)}
           aria-label="Chart timeframe"
-          className="h-7 w-16 shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-1.5 font-mono text-[11px] text-[#e9e7df] outline-none sm:w-auto"
+          className="h-7 w-16 shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-1.5 font-mono text-[11px] text-[#f5f5f7] outline-none sm:w-auto"
         >
           {TIMEFRAME_GROUPS.map((group) => (
             <optgroup key={group.label} label={group.label}>
@@ -1729,7 +1874,7 @@ export default function TradingBibleChart({
           value={effectiveType}
           onChange={(event) => changeChartType(event.target.value)}
           aria-label="Chart type"
-          className="h-7 w-[7.75rem] shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] pl-1.5 pr-5 text-[10px] text-[#e9e7df] outline-none sm:w-auto sm:px-1.5 sm:text-[11px]"
+          className="h-7 w-[7.75rem] shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] pl-1.5 pr-5 text-[10px] text-[#f5f5f7] outline-none sm:w-auto sm:px-1.5 sm:text-[11px]"
         >
           {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
         </select>
@@ -1745,14 +1890,14 @@ export default function TradingBibleChart({
             <button type="button" onClick={handleSnapshot} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/30 text-[#d4af37] hover:bg-[#d4af37]/10" title="Snapshot to journal and download PNG">
               <Camera className="h-3.5 w-3.5" />
             </button>
-            <button type="button" onClick={() => setActionsOpen(true)} className={`relative grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 hover:text-[#e9e7df] ${compareSymbol ? 'text-[#60a5fa]' : 'text-[#8a8577]'}`} title="More chart actions" aria-label="More chart actions">
+            <button type="button" onClick={() => setActionsOpen(true)} className={`relative grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 hover:text-[#f5f5f7] ${compareSymbol ? 'text-[#60a5fa]' : 'text-[#8e8e93]'}`} title="More chart actions" aria-label="More chart actions">
               <Ellipsis className="h-3.5 w-3.5" />
               {(compareSymbol || dz.drawings.length > 0) && <span aria-hidden className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#d4af37]" />}
             </button>
           </>
         )}
         {!fullscreen && (
-          <button type="button" onClick={toggleFullscreen} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]" title="Fullscreen" aria-label="Fullscreen">
+          <button type="button" onClick={toggleFullscreen} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]" title="Fullscreen" aria-label="Fullscreen">
             <Maximize2 className="h-3.5 w-3.5" />
           </button>
         )}
@@ -1771,25 +1916,25 @@ export default function TradingBibleChart({
           aria-label={item.label}
           aria-pressed={tool === item.id}
           disabled={locked}
-          className={`shrink-0 rounded-lg border p-1.5 transition ${tool === item.id ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'} disabled:opacity-40`}
+          className={`shrink-0 rounded-lg border p-1.5 transition ${tool === item.id ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'} disabled:opacity-40`}
         >
           <item.icon className="h-3.5 w-3.5" />
         </button>
       ))}
       <div className="mx-1 h-4 w-px shrink-0 bg-[#d4af37]/15" />
-      <button type="button" onClick={() => setMagnet((value) => !value)} title="Magnet: snap to OHLC" aria-label="Magnet: snap to OHLC" aria-pressed={magnet} className={`shrink-0 rounded-lg border p-1.5 ${magnet ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}>
+      <button type="button" onClick={() => setMagnet((value) => !value)} title="Magnet: snap to OHLC" aria-label="Magnet: snap to OHLC" aria-pressed={magnet} className={`shrink-0 rounded-lg border p-1.5 ${magnet ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
         <Magnet className="h-3.5 w-3.5" />
       </button>
-      <button type="button" onClick={() => setLocked((value) => !value)} title={locked ? 'Unlock drawings' : 'Lock drawings'} aria-label={locked ? 'Unlock drawings' : 'Lock drawings'} aria-pressed={locked} className={`shrink-0 rounded-lg border p-1.5 ${locked ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}>
+      <button type="button" onClick={() => setLocked((value) => !value)} title={locked ? 'Unlock drawings' : 'Lock drawings'} aria-label={locked ? 'Unlock drawings' : 'Lock drawings'} aria-pressed={locked} className={`shrink-0 rounded-lg border p-1.5 ${locked ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
         {locked ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
       </button>
-      <button type="button" onClick={() => setHideDrawings((value) => !value)} title={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-label={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-pressed={hideDrawings} className={`shrink-0 rounded-lg border p-1.5 ${hideDrawings ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}>
+      <button type="button" onClick={() => setHideDrawings((value) => !value)} title={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-label={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-pressed={hideDrawings} className={`shrink-0 rounded-lg border p-1.5 ${hideDrawings ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
         {hideDrawings ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
       </button>
-      <button type="button" onClick={undo} disabled={!dz.canUndo || locked} title="Undo" aria-label="Undo drawing" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df] disabled:opacity-40">
+      <button type="button" onClick={undo} disabled={!dz.canUndo || locked} title="Undo" aria-label="Undo drawing" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7] disabled:opacity-40">
         <RotateCcw className="h-3.5 w-3.5" />
       </button>
-      <button type="button" onClick={redo} disabled={!dz.canRedo || locked} title="Redo" aria-label="Redo drawing" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df] disabled:opacity-40">
+      <button type="button" onClick={redo} disabled={!dz.canRedo || locked} title="Redo" aria-label="Redo drawing" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7] disabled:opacity-40">
         <Redo2 className="h-3.5 w-3.5" />
       </button>
       <button type="button" onClick={removeSelected} disabled={!selected || locked} title="Delete selected drawing" aria-label="Delete selected drawing" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-red-400/70 hover:text-red-400 disabled:opacity-40">
@@ -1800,7 +1945,7 @@ export default function TradingBibleChart({
           <Check className="h-3.5 w-3.5" />
         </button>
       ) : null}
-      <button type="button" onClick={() => setActionsOpen(true)} title="More drawing actions" aria-label="More drawing actions" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df]">
+      <button type="button" onClick={() => setActionsOpen(true)} title="More drawing actions" aria-label="More drawing actions" className="shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7]">
         <Ellipsis className="h-3.5 w-3.5" />
       </button>
       {dz.saveError ? (
@@ -1841,7 +1986,7 @@ export default function TradingBibleChart({
     : null;
 
   const chartBody = (
-    <div className={`relative min-h-0 ${fullscreen ? 'tb-focus-chart' : ''} ${height === 'h-full' ? 'flex-1' : ''} ${isLight ? 'bg-[#fbf9f3]' : 'bg-[#0a0a0f]'}`}>
+    <div className={`relative min-h-0 ${fullscreen ? 'tb-focus-chart' : ''} ${height === 'h-full' ? 'flex-1' : ''} ${isLight ? 'bg-[#ffffff]' : 'bg-[#000000]'}`}>
       {isTv ? (
         <div className={height === 'h-full' ? 'h-full w-full' : `${height || 'h-[460px]'} w-full`}>
           <TradingViewChart symbol={activeSymbol} timeframe={activeTimeframe} dark={!isLight} />
@@ -1864,7 +2009,7 @@ export default function TradingBibleChart({
               <button type="button" onClick={() => setRailPanel('style')} title="Edit drawing style" aria-label="Edit drawing style" className="grid h-7 w-7 place-items-center rounded-md border border-[#d4af37]/20 text-[#d4af37] hover:bg-[#d4af37]/10">
                 <Palette className="h-3.5 w-3.5" />
               </button>
-              <button type="button" onClick={duplicateSelected} title="Duplicate drawing" aria-label="Duplicate drawing" className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-[#8a8577] hover:text-[#e9e7df]">
+              <button type="button" onClick={duplicateSelected} title="Duplicate drawing" aria-label="Duplicate drawing" className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]">
                 <Copy className="h-3.5 w-3.5" />
               </button>
               <button type="button" onClick={removeSelected} title="Delete drawing" aria-label="Delete drawing" className="grid h-7 w-7 place-items-center rounded-md border border-white/10 text-red-400/80 hover:bg-red-400/10 hover:text-red-400">
@@ -1874,9 +2019,9 @@ export default function TradingBibleChart({
           )}
           {tool !== 'cursor' && (
             <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center px-2 sm:top-3">
-              <div role="status" aria-live="polite" className="max-w-full truncate rounded-full border border-[#d4af37]/35 bg-[#0a0a0f]/90 px-3 py-1 font-mono text-[10px] font-semibold text-[#e9e7df] shadow-lg backdrop-blur">
+              <div role="status" aria-live="polite" className="max-w-full truncate rounded-full border border-[#d4af37]/35 bg-[#0a0a0f]/90 px-3 py-1 font-mono text-[10px] font-semibold text-[#f5f5f7] shadow-lg backdrop-blur">
                 <span className="text-[#d4af37]">{DRAW_TOOLS.find((item) => item.id === tool)?.label || 'Drawing'}</span>
-                <span className="ml-2 text-[#b8b3a3]">
+                <span className="ml-2 text-[#aeaeb2]">
                   {tool === 'path'
                     ? `Click to add anchors · ${pending.length} placed · Enter/double-click to finish · Esc to cancel`
                     : `Click point ${Math.min(pending.length + 1, DRAW_TOOLS.find((item) => item.id === tool)?.clicks || 1)} of ${DRAW_TOOLS.find((item) => item.id === tool)?.clicks || 1} · Esc to cancel`}
@@ -1886,9 +2031,9 @@ export default function TradingBibleChart({
           )}
           {tool === 'cursor' && selectedDrawing && !locked && !hideDrawings && (
             <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center px-2 sm:top-3">
-              <div role="status" aria-live="polite" className="max-w-full truncate rounded-full border border-[#d4af37]/30 bg-[#0a0a0f]/88 px-3 py-1 font-mono text-[10px] font-semibold text-[#e9e7df] shadow-lg backdrop-blur">
+              <div role="status" aria-live="polite" className="max-w-full truncate rounded-full border border-[#d4af37]/30 bg-[#0a0a0f]/88 px-3 py-1 font-mono text-[10px] font-semibold text-[#f5f5f7] shadow-lg backdrop-blur">
                 <span className="text-[#d4af37]">Selected {selectedLabel}</span>
-                <span className="ml-2 text-[#b8b3a3]">
+                <span className="ml-2 text-[#aeaeb2]">
                   <span className="hidden sm:inline">Drag body to move · Drag handles to edit · Del to remove</span>
                   <span className="sm:hidden">Drag to move · Handles to edit</span>
                 </span>
@@ -1911,8 +2056,8 @@ export default function TradingBibleChart({
           {status === 'ready' && !candles.length && (
             <div className="absolute inset-0 z-20 grid place-items-center bg-[#0a0a0f]/40 px-4 text-center">
               <div>
-                <p className="text-sm text-[#8a8577]">No candles returned for {activeSymbol} {activeTimeframe}.</p>
-                <p className="mt-1 text-xs text-[#5f5b50]">The market may be closed or the provider has no history for this interval.</p>
+                <p className="text-sm text-[#8e8e93]">No candles returned for {activeSymbol} {activeTimeframe}.</p>
+                <p className="mt-1 text-xs text-[#636366]">The market may be closed or the provider has no history for this interval.</p>
                 <button type="button" onClick={refresh} className="mt-2 rounded-lg border border-[#d4af37]/30 px-3 py-1.5 text-xs font-semibold text-[#d4af37]">Retry</button>
               </div>
             </div>
@@ -1923,7 +2068,7 @@ export default function TradingBibleChart({
   );
 
   const footer = !compact && !isTv && !fullscreen ? (
-    <div className="hidden flex-wrap items-center gap-x-3 gap-y-0.5 border-t border-white/5 bg-[#0c0c11]/80 px-2 py-1 font-mono text-[10px] text-[#5f5b50] sm:flex">
+    <div className="hidden flex-wrap items-center gap-x-3 gap-y-0.5 border-t border-white/5 bg-[#0c0c11]/80 px-2 py-1 font-mono text-[10px] text-[#636366] sm:flex">
       <span>{candles.length} bars</span>
       <span>{sourceLabel(source)}</span>
       <span>{status}</span>
@@ -1933,7 +2078,7 @@ export default function TradingBibleChart({
   ) : null;
 
   const tvNote = isTv ? (
-    <div className="border-t border-white/5 bg-[#0c0c11]/80 px-2 py-1 text-[10px] text-[#8a8577]">
+    <div className="border-t border-white/5 bg-[#0c0c11]/80 px-2 py-1 text-[10px] text-[#8e8e93]">
       Third-party TradingView embed. Drawings and indicators live in TradingView, not in TradingBible. Switch to Candles, Line or Area to save analysis to your account.
     </div>
   ) : null;
@@ -2003,7 +2148,7 @@ export default function TradingBibleChart({
   ) : null;
 
   const content = (
-    <div data-tb-chart-root={activeSymbol} className={`flex min-h-0 ${useLeftRail && !fullscreen ? 'flex-row' : 'flex-col'} overflow-hidden ${height === 'h-full' ? 'h-full' : ''} ${fullscreen ? `tb-chart-fullscreen tb-focus-root fixed z-[100] rounded-none border-0 ${publicMode ? 'inset-0' : 'tb-chart-fullscreen--app'}` : `rounded-xl border border-white/8 ${isLight ? 'bg-[#fbf9f3]' : 'bg-[#0a0a0f]'} ${className}`}`}>
+    <div data-tb-chart-root={activeSymbol} className={`flex min-h-0 ${useLeftRail && !fullscreen ? 'flex-row' : 'flex-col'} overflow-hidden ${height === 'h-full' ? 'h-full' : ''} ${fullscreen ? `tb-chart-fullscreen tb-focus-root fixed z-[100] rounded-none border-0 ${publicMode ? 'inset-0' : 'tb-chart-fullscreen--app'}` : `rounded-xl border border-white/8 ${isLight ? 'bg-[#ffffff]' : 'bg-[#000000]'} ${className}`}`}>
       {fullscreen ? (
         <>
           {focusTop}

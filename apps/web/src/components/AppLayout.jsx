@@ -19,7 +19,7 @@ import GlobalSearch from '@/components/GlobalSearch';
 import ThemePickerDialog from '@/components/ThemePickerDialog';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { homeRouteForUser } from '@/lib/homeRoute';
 import { isStaffUser, meetsPlan } from '@/lib/entitlements';
 import { isAdminPreview, exitAdminPreview } from '@/lib/adminPreview';
@@ -146,7 +146,7 @@ function SidebarBrand({ homeTo }) {
           />
         </span>
         <span className="ex-sidebar__brand-text">
-          <strong>TradingBible</strong>
+          <strong><BrandName name="TradingBible" /></strong>
           <span>Exchange terminal</span>
         </span>
       </Link>
@@ -427,7 +427,7 @@ function AppLayoutContent({ children, title }) {
           >
             {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
           </button>
-          <span className="ex-topbar__crumb">TradingBible</span>
+          <span className="ex-topbar__crumb"><BrandName name="TradingBible" /></span>
           <h1 className="ex-topbar__title">{title}</h1>
         </div>
         <div className="ex-topbar__search">

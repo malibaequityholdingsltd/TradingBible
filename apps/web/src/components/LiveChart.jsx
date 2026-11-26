@@ -105,10 +105,10 @@ export default function LiveChart({
     const el = wrapRef.current;
     const chart = createChart(el, {
       autoSize: true,
-      layout: { background: { color: 'transparent' }, textColor: isLight ? '#565d68' : '#b3ae9e', fontFamily: 'Inter, sans-serif', attributionLogo: false },
-      grid: { vertLines: { color: isLight ? 'rgba(60,55,40,0.08)' : 'rgba(212,175,55,0.06)' }, horzLines: { color: isLight ? 'rgba(60,55,40,0.08)' : 'rgba(212,175,55,0.06)' } },
-      rightPriceScale: { borderColor: isLight ? 'rgba(166,124,30,0.25)' : 'rgba(212,175,55,0.15)' },
-      timeScale: { borderColor: isLight ? 'rgba(166,124,30,0.25)' : 'rgba(212,175,55,0.15)', timeVisible: true, secondsVisible: false },
+      layout: { background: { color: 'transparent' }, textColor: isLight ? '#6e6e73' : '#8e8e93', fontFamily: 'Inter, sans-serif', attributionLogo: false },
+      grid: { vertLines: { color: isLight ? 'rgba(60,60,67,0.08)' : 'rgba(255,255,255,0.06)' }, horzLines: { color: isLight ? 'rgba(60,60,67,0.08)' : 'rgba(255,255,255,0.06)' } },
+      rightPriceScale: { borderColor: isLight ? 'rgba(60,60,67,0.20)' : 'rgba(84,84,88,0.58)' },
+      timeScale: { borderColor: isLight ? 'rgba(60,60,67,0.20)' : 'rgba(84,84,88,0.58)', timeVisible: true, secondsVisible: false },
       crosshair: { mode: 1 },
     });
     chartApi.current = chart;
@@ -314,7 +314,7 @@ export default function LiveChart({
             <div className="flex overflow-hidden rounded-lg border border-[#d4af37]/15">
               {TIMEFRAMES.map((tf) => (
                 <button key={tf} onClick={() => setTimeframe(tf)}
-                  className={`px-2 py-1 text-[11px] transition ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>{tf}</button>
+                  className={`px-2 py-1 text-[11px] transition ${timeframe === tf ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>{tf}</button>
               ))}
             </div>
           )}
@@ -322,11 +322,11 @@ export default function LiveChart({
             <div className="flex overflow-hidden rounded-lg border border-[#d4af37]/15">
               {TYPES.map((ty) => (
                 <button key={ty.id} onClick={() => setChartType(ty.id)}
-                  className={`px-2 py-1 text-[11px] transition ${chartType === ty.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>{ty.label || t(ty.key)}</button>
+                  className={`px-2 py-1 text-[11px] transition ${chartType === ty.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>{ty.label || t(ty.key)}</button>
               ))}
             </div>
           )}
-          {!tvMode && <button onClick={() => setPickerOpen(true)} className="shrink-0 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2.5 py-1 text-[11px] text-[#c9c4b4] hover:text-[#e9e7df]">Indicators ({indicators.length})</button>}
+          {!tvMode && <button onClick={() => setPickerOpen(true)} className="shrink-0 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2.5 py-1 text-[11px] text-[#c7c7cc] hover:text-[#f5f5f7]">Indicators ({indicators.length})</button>}
           <AddToWatchlist symbol={symbol} />
           <div className="ml-auto flex items-center gap-1.5">
             {/* Terminal actions live here in fullscreen — the floating
@@ -335,10 +335,10 @@ export default function LiveChart({
               <button onClick={onSnapshot} title="Snapshot to journal + download page PNG" className="rounded-lg border border-[#d4af37]/30 p-1.5 text-[#d4af37] hover:bg-[#d4af37]/10"><Camera className="h-3.5 w-3.5" /></button>
             )}
             {fullscreen && onShare && !tvMode && (
-              <button onClick={onShare} title="Share this view" className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df]"><Share2 className="h-3.5 w-3.5" /></button>
+              <button onClick={onShare} title="Share this view" className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7]"><Share2 className="h-3.5 w-3.5" /></button>
             )}
-            {!tvMode && <button onClick={exportPng} title={t('lc.exportPng')} className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df]"><Download className="h-3.5 w-3.5" /></button>}
-            <button onClick={() => { lastView.current = ''; setFullscreen((f) => !f); }} title={t('lc.fullscreen')} className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8a8577] hover:text-[#e9e7df]">{fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}</button>
+            {!tvMode && <button onClick={exportPng} title={t('lc.exportPng')} className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7]"><Download className="h-3.5 w-3.5" /></button>}
+            <button onClick={() => { lastView.current = ''; setFullscreen((f) => !f); }} title={t('lc.fullscreen')} className="rounded-lg border border-[#d4af37]/15 p-1.5 text-[#8e8e93] hover:text-[#f5f5f7]">{fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}</button>
           </div>
         </div>
 
@@ -347,19 +347,19 @@ export default function LiveChart({
           <div className={`mb-2 flex items-center gap-1.5 ${terminalChrome ? 'no-scrollbar flex-nowrap overflow-x-auto' : 'flex-wrap'}`}>
             {TOOLS.map((t) => (
               <button key={t.id} onClick={() => { setTool(t.id); setPending(null); }} title={t.label}
-                className={`shrink-0 rounded-lg border p-1.5 transition ${tool === t.id ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                className={`shrink-0 rounded-lg border p-1.5 transition ${tool === t.id ? 'border-[#d4af37]/50 bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                 <t.icon className="h-3.5 w-3.5" />
               </button>
             ))}
             <div className="mx-1 h-4 w-px bg-[#d4af37]/15" />
             <button onClick={removeSelected} disabled={!selected} title={t('lc.delSel')}
-              className={`shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 ${selected ? 'text-red-400 hover:bg-red-400/10' : 'text-[#5f5b50]'}`}><Trash2 className="h-3.5 w-3.5" /></button>
-            <button onClick={() => dz.update([])} title={t('lc.clearAll')} className="shrink-0 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2 py-1 text-[11px] text-[#8a8577] hover:text-[#e9e7df]">{t('lc.clear')}</button>
+              className={`shrink-0 rounded-lg border border-[#d4af37]/15 p-1.5 ${selected ? 'text-red-400 hover:bg-red-400/10' : 'text-[#636366]'}`}><Trash2 className="h-3.5 w-3.5" /></button>
+            <button onClick={() => dz.update([])} title={t('lc.clearAll')} className="shrink-0 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2 py-1 text-[11px] text-[#8e8e93] hover:text-[#f5f5f7]">{t('lc.clear')}</button>
             {dz.saveError
               ? <span className="ml-1 text-[11px] text-amber-400">{dz.saveError}</span>
               : dz.drawings.length > 0 && <span className="ml-1 text-[11px] text-emerald-400">✓ saved ({dz.drawings.length})</span>}
             <div className="relative">
-              <button onClick={() => setTplOpen((o) => !o)} className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2 py-1 text-[11px] text-[#c9c4b4] hover:text-[#e9e7df]"><BookMarked className="h-3.5 w-3.5" /> Templates</button>
+              <button onClick={() => setTplOpen((o) => !o)} className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d4af37]/15 px-2 py-1 text-[11px] text-[#c7c7cc] hover:text-[#f5f5f7]"><BookMarked className="h-3.5 w-3.5" /> Templates</button>
               {tplOpen && (
                 <>
                   <div className="fixed inset-0 z-20" onClick={() => setTplOpen(false)} />
@@ -367,13 +367,13 @@ export default function LiveChart({
                     <button onClick={() => { const n = window.prompt('Template name:'); if (n) dz.saveTemplate(n, window.confirm('Share this template with other users?')); setTplOpen(false); }}
                       className="mb-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-[#d4af37] hover:bg-white/5"><Save className="h-3.5 w-3.5" /> Save current as template</button>
                     <div className="max-h-48 overflow-y-auto no-scrollbar">
-                      {dz.templates.length === 0 && <p className="px-2 py-2 text-[11px] text-[#5f5b50]">{t('lc.noTpl')}</p>}
+                      {dz.templates.length === 0 && <p className="px-2 py-2 text-[11px] text-[#636366]">{t('lc.noTpl')}</p>}
                       {dz.templates.map((t) => (
                         <div key={t.id} className="flex items-center justify-between rounded-md px-2 py-1.5 text-xs hover:bg-white/5">
-                          <button onClick={() => { dz.applyTemplate(t); setTplOpen(false); }} className="flex-1 text-left text-[#c9c4b4]">
+                          <button onClick={() => { dz.applyTemplate(t); setTplOpen(false); }} className="flex-1 text-left text-[#c7c7cc]">
                             {t.name} {t.shared && <span className="text-[9px] text-emerald-400">shared</span>}
                           </button>
-                          {t.owner === pb.authStore.record?.id && <button onClick={() => dz.deleteTemplate(t.id)} className="text-[#5f5b50] hover:text-red-400"><X className="h-3 w-3" /></button>}
+                          {t.owner === pb.authStore.record?.id && <button onClick={() => dz.deleteTemplate(t.id)} className="text-[#636366] hover:text-red-400"><X className="h-3 w-3" /></button>}
                         </div>
                       ))}
                     </div>
@@ -391,7 +391,7 @@ export default function LiveChart({
             <div className={compact && !fullscreen ? (chartHeight === 'h-full' ? 'min-h-0 w-full flex-1' : `${chartHeight || 'h-[300px]'} w-full`) : fullscreen ? 'min-h-[240px] w-full flex-1' : 'h-[460px] w-full'}>
               <TradingViewChart symbol={symbol} timeframe={timeframe} dark={!isLight} />
             </div>
-            <p className="mt-2 shrink-0 text-[11px] text-[#8a8577]">Free TradingView embed — refresh clears its drawings. Switch to <button onClick={() => setChartType('candle')} className="font-bold text-[#d4af37] hover:underline">Candle / Line / Area</button> to save analysis to your account.</p>
+            <p className="mt-2 shrink-0 text-[11px] text-[#8e8e93]">Free TradingView embed — refresh clears its drawings. Switch to <button onClick={() => setChartType('candle')} className="font-bold text-[#d4af37] hover:underline">Candle / Line / Area</button> to save analysis to your account.</p>
           </div>
         ) : (
         <div className={`relative flex-1 ${(fullscreen || chartHeight === 'h-full') ? 'flex min-h-0 flex-col' : ''}`} style={{ minHeight: 0 }}>
@@ -414,12 +414,12 @@ export default function LiveChart({
             <div className="absolute inset-0 grid place-items-center text-sm text-red-400/80">{t('mkt.failLoad')}</div>
           )}
           {status === 'loading' && !candles.length && !tvMode && (
-            <div className="absolute inset-0 grid place-items-center text-sm text-[#8a8577]">{t('mkt.loadingChart')}</div>
+            <div className="absolute inset-0 grid place-items-center text-sm text-[#8e8e93]">{t('mkt.loadingChart')}</div>
           )}
         </div>
         )}
         {!tvMode && drawingsEnabled && tool === 'cursor' && dz.drawings.length === 0 && (
-          <p className="mb-2 shrink-0 text-[11px] text-[#8a8577]">Pick a drawing tool above <span className="text-[#d4af37]">(trendline, line, box, arrow, text)</span>, then click the chart to draw.</p>
+          <p className="mb-2 shrink-0 text-[11px] text-[#8e8e93]">Pick a drawing tool above <span className="text-[#d4af37]">(trendline, line, box, arrow, text)</span>, then click the chart to draw.</p>
         )}
         {!tvMode && drawingsEnabled && tool !== 'cursor' && (
           <p className="mt-2 shrink-0 text-[11px] text-[#d4af37]">{pending ? 'Click to set the second point.' : `Click on the chart to place your ${TOOLS.find((t) => t.id === tool)?.label.toLowerCase()}.`}</p>

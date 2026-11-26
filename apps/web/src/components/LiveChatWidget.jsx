@@ -7,7 +7,7 @@ import { meetsPlan } from '@/lib/entitlements';
 import { useI18n } from '@/lib/i18n';
 import { useIntegratedAi } from '@/hooks/use-integrated-ai';
 import { measureNavClearance, watchNavClearance } from '@/lib/navClearance';
-import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import DirectChatPanel from '@/components/DirectChatPanel';
 
 const BTN = 56; // button size in px
@@ -26,7 +26,7 @@ const TABS = [
   { id: 'about', key: 'aiw.about', icon: Info },
 ];
 
-const iconBtn = 'grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8a8577] transition-colors hover:border-[#d4af37]/35 hover:bg-white/5 hover:text-[#f0ecdd]';
+const iconBtn = 'grid h-7 w-7 place-items-center rounded-lg border border-[#d4af37]/12 text-[#8e8e93] transition-colors hover:border-[#d4af37]/35 hover:bg-white/5 hover:text-[#f5f5f7]';
 
 function MessageBubble({ from, text, images, tag, t }) {
   const you = from === 'you';
@@ -47,7 +47,7 @@ function MessageBubble({ from, text, images, tag, t }) {
             )}
             <div className={`break-words rounded-2xl px-3 py-2 text-[13px] leading-relaxed whitespace-pre-wrap ${you
               ? 'rounded-br-md bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_3px_14px_rgba(212,175,55,0.3)]'
-              : 'glass rounded-bl-md border border-[#d4af37]/10 text-[#e9e7df] shadow-[0_2px_12px_rgba(0,0,0,0.35)]'}`}>
+              : 'glass rounded-bl-md border border-[#d4af37]/10 text-[#f5f5f7] shadow-[0_2px_12px_rgba(0,0,0,0.35)]'}`}>
               {images && images.length > 0 && images.map((img, i) => (img ? <img key={i} src={img} alt="Generated" className="mb-2 max-h-36 rounded-lg" /> : null))}
               {text}
             </div>
@@ -188,8 +188,10 @@ export default function LiveChatWidget() {
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0a0a0f] bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
             </div>
             <div className="min-w-0 flex-1 leading-tight">
-              <div className="gold-text font-display truncate text-base">{tab === 'chats' ? t('aiw.chatsTitle', null, 'Private chats') : 'TradingBible SI'}</div>
-              {tab === 'chats' && <div className="truncate text-[10px] text-[#8a8577]">{t('aiw.chatsSub', null, 'Talk with other TradingBible members.')}</div>}
+              <div className="font-display truncate text-base text-[#f5f5f7]">
+                {tab === 'chats' ? t('aiw.chatsTitle', null, 'Private chats') : <><BrandName name="TradingBible" /> SI</>}
+              </div>
+              {tab === 'chats' && <div className="truncate text-[10px] text-[#8e8e93]">{t('aiw.chatsSub', null, 'Talk with other TradingBible members.')}</div>}
             </div>
             {tab === 'coach' && messages.length > 0 && (
               <button onClick={clearMessages} aria-label={t('aiw.clearChat')} className={`${iconBtn} ml-auto`}>
@@ -216,7 +218,7 @@ export default function LiveChatWidget() {
                 <button key={id} onClick={() => setTab(id)} aria-pressed={tab === id}
                   className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[11px] font-bold transition-all ${tab === id
                     ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]'
-                    : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>
+                    : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
                   <Icon className="h-3.5 w-3.5" />
                   {t(key)}
                 </button>
@@ -230,8 +232,8 @@ export default function LiveChatWidget() {
                 <Crown className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-semibold text-[#f0ecdd]">SI Coach is a Premium feature</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#8a8577]">Upgrade to Premium for 24/7 trade reviews, mistake detection and reports.</p>
+                <p className="font-semibold text-[#f5f5f7]">SI Coach is a Premium feature</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#8e8e93]">Upgrade to Premium for 24/7 trade reviews, mistake detection and reports.</p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
@@ -253,7 +255,7 @@ export default function LiveChatWidget() {
           {tab === 'coach' && !coachLocked && (
             <div ref={scrollRef} className="relative flex-1 space-y-3.5 overflow-y-auto px-3.5 py-3">
               {!isAuthed && (
-                <div className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.06] p-3 text-xs text-[#c9c4b4]">
+                <div className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.06] p-3 text-xs text-[#c7c7cc]">
                   {t('aiw.signin')}
                   <Link to="/login" className="mt-2 block font-semibold text-[#d4af37] hover:underline">{t('aiw.signinBtn')}</Link>
                 </div>
@@ -265,14 +267,14 @@ export default function LiveChatWidget() {
                       <Sparkles className="h-4 w-4" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-[#f0ecdd]">{t('aiw.heroT')}</div>
-                      <div className="text-[10px] text-[#8a8577]">{t('aiw.heroS')}</div>
+                      <div className="text-sm font-semibold text-[#f5f5f7]">{t('aiw.heroT')}</div>
+                      <div className="text-[10px] text-[#8e8e93]">{t('aiw.heroS')}</div>
                     </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-1.5">
                     {QUICK_PROMPTS.map(({ key, icon: Icon }) => (
                       <button key={key} onClick={() => send(t(key))} disabled={isStreaming}
-                        className="flex min-h-[36px] items-center gap-2 rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/[0.05] px-2.5 text-left text-[11px] text-[#c9c4b4] transition hover:border-[#d4af37]/45 hover:bg-[#d4af37]/[0.1] hover:text-[#f0ecdd] disabled:opacity-50">
+                        className="flex min-h-[36px] items-center gap-2 rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/[0.05] px-2.5 text-left text-[11px] text-[#c7c7cc] transition hover:border-[#d4af37]/45 hover:bg-[#d4af37]/[0.1] hover:text-[#f5f5f7] disabled:opacity-50">
                         <Icon className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />
                         {t(key)}
                       </button>
@@ -305,8 +307,8 @@ export default function LiveChatWidget() {
           {tab === 'about' && (
             <div className="relative flex-1 space-y-3 overflow-y-auto p-3.5">
               {[
-                { h: t('aiw.model'), body: (<div className="mt-1 text-[11px] leading-relaxed text-[#c9c4b4]">TradingBible SI<br /><span className="text-[#8a8577]">{t('aiw.via')}</span></div>) },
-                { h: t('aiw.privacy'), body: (<p className="mt-1 text-[11px] leading-relaxed text-[#c9c4b4]">{t('aiw.privacyB')}</p>) },
+                { h: t('aiw.model'), body: (<div className="mt-1 text-[11px] leading-relaxed text-[#c7c7cc]">TradingBible SI<br /><span className="text-[#8e8e93]">{t('aiw.via')}</span></div>) },
+                { h: t('aiw.privacy'), body: (<p className="mt-1 text-[11px] leading-relaxed text-[#c7c7cc]">{t('aiw.privacyB')}</p>) },
                 { h: t('aiw.help'), body: (<a href="mailto:support@tradingbible.app" className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">support@tradingbible.app <ExternalLink className="h-3 w-3" /></a>) },
               ].map((s) => (
                 <div key={s.h} className="rounded-xl border border-[#d4af37]/12 bg-[#0a0a0f]/60 p-3.5 backdrop-blur-md">
@@ -321,13 +323,13 @@ export default function LiveChatWidget() {
           {tab === 'coach' && !coachLocked && (
             <div className="relative border-t border-[#d4af37]/12 bg-[#0a0a0f]/70 px-3.5 pb-3 pt-2.5 backdrop-blur-md">
               <div className="flex items-center gap-2 rounded-xl border border-[#d4af37]/20 bg-[#0f0f14]/90 px-3 py-1 transition-colors focus-within:border-[#d4af37]/50 focus-within:shadow-[0_0_0_3px_rgba(212,175,55,0.08)]">
-                <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} placeholder={t('aiw.askPh')} className="w-full bg-transparent py-1.5 text-[13px] text-[#e9e7df] placeholder-[#6a665a] outline-none" />
+                <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} placeholder={t('aiw.askPh')} className="w-full bg-transparent py-1.5 text-[13px] text-[#f5f5f7] placeholder-[#6e6e73] outline-none" />
                 <button onClick={() => send()} disabled={isStreaming || !text.trim()} aria-label={t('aiw.send')}
                   className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_2px_12px_rgba(212,175,55,0.4)] transition hover:opacity-90 disabled:opacity-40 disabled:shadow-none">
                   <Send className="h-3.5 w-3.5" />
                 </button>
               </div>
-              <div className="mt-1.5 text-center font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#5a564a]">
+              <div className="mt-1.5 text-center font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#636366]">
                 {t('aiw.enterSend')} <span className="animate-pulse text-[#d4af37]/70">▊</span>
               </div>
             </div>
@@ -349,7 +351,7 @@ export default function LiveChatWidget() {
             backgroundColor: isLight ? '#fffdf9' : '#0c0c11',
             borderColor: isLight ? 'rgba(166,124,30,0.6)' : 'rgba(212,175,55,0.3)',
             boxShadow: isLight
-              ? '0 8px 28px rgba(60,55,40,0.35), 0 0 0 1px rgba(166,124,30,0.5)'
+              ? '0 8px 28px rgba(60,60,67,0.35), 0 0 0 1px rgba(166,124,30,0.5)'
               : '0 8px 28px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,55,0.4)',
           }}
         >

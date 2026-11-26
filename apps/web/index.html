@@ -28,8 +28,8 @@
 		<link rel="mask-icon" href="/icons/favicon.svg" color="#d4af37" />
 
 		<!-- PWA Meta Tags -->
-		<meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
-		<meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="application-name" content="TradingBible" />
 		<meta name="msapplication-TileColor" content="#d4af37" />
@@ -150,15 +150,21 @@
 			(function() {
 				try {
 					var saved = localStorage.getItem('tb-theme');
-					var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+					var theme = (saved === 'light' || saved === 'dark')
+						? saved
+						: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 					var root = document.documentElement;
 					root.classList.remove('light', 'dark');
 					root.classList.add(theme);
 					root.setAttribute('data-theme', theme);
 					root.style.colorScheme = theme;
 				} catch (e) {
-					// Fallback to dark
-					document.documentElement.classList.add('dark');
+					// Fallback to the OS appearance, then dark.
+					if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+						document.documentElement.classList.add('light');
+					} else {
+						document.documentElement.classList.add('dark');
+					}
 				}
 			})();
 		</script>

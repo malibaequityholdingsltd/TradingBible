@@ -41,7 +41,7 @@ function roundedRect(context, x, y, width, height, radius) {
 function label(context, text, x, y, state, options = {}) {
   const {
     align = 'left',
-    color = state.isLight ? '#1b1b1b' : '#e9e7df',
+    color = state.isLight ? '#1b1b1b' : '#f5f5f7',
     background = state.isLight ? 'rgba(255,255,255,0.94)' : 'rgba(18,18,24,0.94)',
     border = state.isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.12)',
   } = options;

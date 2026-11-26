@@ -10,15 +10,15 @@ function BalanceCard({ label, total, count, empty, emptyLabel, to, cta, t }) {
   return (
     <div className="account-balance glass rounded-2xl p-5">
       <div className="account-balance-copy">
-        <span className="account-balance-label text-[11px] uppercase tracking-wider text-[#8a8577] sm:text-xs">{label}</span>
-        <div className="account-balance-value mt-3 font-mono text-2xl font-semibold text-[#f0ecdd]">{fmtMoney(total)}</div>
+        <span className="account-balance-label text-[11px] uppercase tracking-wider text-[#8e8e93] sm:text-xs">{label}</span>
+        <div className="account-balance-value mt-3 font-mono text-2xl font-semibold text-[#f5f5f7]">{fmtMoney(total)}</div>
         {connected ? (
           <div className="account-balance-state mt-1 text-xs text-emerald-400">{t('acct.connectedN', { n: count, s: count === 1 ? '' : 's' })}</div>
         ) : (
-          <div className="account-balance-state mt-1 text-xs text-[#8a8577]">{empty}</div>
+          <div className="account-balance-state mt-1 text-xs text-[#8e8e93]">{empty}</div>
         )}
       </div>
-      <Link to={to} className="account-balance-link mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/25 py-2 text-xs font-semibold text-[#e9e7df] transition hover:border-[#d4af37]/60">
+      <Link to={to} className="account-balance-link mt-4 flex items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/25 py-2 text-xs font-semibold text-[#f5f5f7] transition hover:border-[#d4af37]/60">
         {connected ? cta : emptyLabel} <ArrowRight className="h-3.5 w-3.5" />
       </Link>
     </div>
@@ -30,7 +30,7 @@ export default function AccountBalances() {
   const { t } = useI18n();
 
   if (loading) {
-    return <div className="glass rounded-2xl py-10 text-center text-sm text-[#8a8577]">{t('acct.loadingBal')}</div>;
+    return <div className="glass rounded-2xl py-10 text-center text-sm text-[#8e8e93]">{t('acct.loadingBal')}</div>;
   }
 
   return (

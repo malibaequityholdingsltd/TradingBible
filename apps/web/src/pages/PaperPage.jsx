@@ -8,8 +8,8 @@ import { useQuotes } from '@/hooks/useQuotes';
 import pb from '@/lib/pocketbaseClient';
 import { API_SERVER_URL } from '@/lib/apiServerClient';
 
-const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#e9e7df] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
-const lab = 'mb-1.5 block text-xs font-semibold text-[#8a8577]';
+const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50 min-h-[44px]';
+const lab = 'mb-1.5 block text-xs font-semibold text-[#8e8e93]';
 const money = (n) => `${Number(n || 0) < 0 ? '-' : ''}$${Math.abs(Number(n || 0)).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 
 function headers() {
@@ -189,8 +189,8 @@ export default function PaperPage() {
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#d4af37]" />
               <div className="min-w-0">
-                <div className="font-semibold text-[#f0ecdd]">One-time database setup needed</div>
-                <p className="mt-1 text-sm leading-relaxed text-[#8a8577]">
+                <div className="font-semibold text-[#f5f5f7]">One-time database setup needed</div>
+                <p className="mt-1 text-sm leading-relaxed text-[#8e8e93]">
                   Paper trading needs its tables. Open Supabase → SQL editor → paste and run
                   <span className="font-mono text-[#d4af37]"> APPLY_MISSING_TABLES.sql </span>
                   from the project root (it also creates challenges, leaderboard and wallet-rail tables). Reload this page after.
@@ -223,20 +223,20 @@ export default function PaperPage() {
               <Card key={a.id} className="p-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="min-w-0 flex-1">
-                    <span className="font-semibold text-[#f0ecdd]">{a.name}</span>
+                    <span className="font-semibold text-[#f5f5f7]">{a.name}</span>
                     {a.contest && <span className="ml-2 rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[11px] font-bold text-[#d4af37]">🏆 {a.contest}</span>}
-                    <div className="mt-0.5 font-mono text-xs text-[#8a8577]">
+                    <div className="mt-0.5 font-mono text-xs text-[#8e8e93]">
                       Realized {money(a.realized)} · {a.closedCount ?? 0} closed · {a.winRate ?? 0}% win
                       {liveUnrealized !== 0 && (
                         <span className={liveUnrealized >= 0 ? 'text-emerald-400' : 'text-red-400'}> · Open {money(liveUnrealized)} live</span>
                       )}
                     </div>
                   </div>
-                  <span className="font-mono text-xl font-bold text-[#f0ecdd]">${Number(a.balance).toLocaleString()}</span>
+                  <span className="font-mono text-xl font-bold text-[#f5f5f7]">${Number(a.balance).toLocaleString()}</span>
                   <GhostButton onClick={() => resetAccount(a.id)} disabled={busy === `reset:${a.id}`} className="!min-h-[40px] !px-3 !py-1.5 !text-xs">
                     <RotateCcw className="h-3.5 w-3.5" /> Reset
                   </GhostButton>
-                  <button onClick={() => removeAccount(a.id)} className="grid h-10 w-10 place-items-center rounded-xl text-[#6a665a] hover:text-red-400" aria-label="Delete"><Trash2 className="h-4 w-4" /></button>
+                  <button onClick={() => removeAccount(a.id)} className="grid h-10 w-10 place-items-center rounded-xl text-[#6e6e73] hover:text-red-400" aria-label="Delete"><Trash2 className="h-4 w-4" /></button>
                 </div>
                 {(a.open || []).length > 0 && (
                   <div className="mt-3 space-y-1.5">
@@ -246,18 +246,18 @@ export default function PaperPage() {
                       return (
                         <div key={t.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-white/5 bg-black/30 px-3 py-2.5 font-mono text-xs">
                           <span className={`font-bold ${t.side === 'long' ? 'text-emerald-400' : 'text-red-400'}`}>{t.side.toUpperCase()}</span>
-                          <span className="text-[#f0ecdd]">{t.qty} {t.symbol} @ {t.entry}</span>
+                          <span className="text-[#f5f5f7]">{t.qty} {t.symbol} @ {t.entry}</span>
                           {(t.stop != null || t.target != null) && (
-                            <span className="text-[#8a8577]">SL {t.stop ?? '—'} · TP {t.target ?? '—'}</span>
+                            <span className="text-[#8e8e93]">SL {t.stop ?? '—'} · TP {t.target ?? '—'}</span>
                           )}
-                          <span className={`font-bold ${u == null ? 'text-[#6a665a]' : u >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                          <span className={`font-bold ${u == null ? 'text-[#6e6e73]' : u >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                             {u == null ? (lp == null ? 'live…' : '') : `${u >= 0 ? '+' : ''}$${u.toFixed(2)} live`}
                           </span>
                           <span className="ml-auto flex gap-1.5">
                             <button onClick={() => closeLive(t.id)} disabled={busy === `close:${t.id}`} className="rounded-lg bg-[#d4af37]/15 px-2.5 py-1.5 font-sans text-[11px] font-bold text-[#d4af37] disabled:opacity-50">
                               {busy === `close:${t.id}` ? '…' : 'Close @ live'}
                             </button>
-                            <button onClick={() => setCloseFor(t.id)} disabled={busy === `close:${t.id}`} className="rounded-lg border border-white/10 px-2.5 py-1.5 font-sans text-[11px] text-[#8a8577] disabled:opacity-50">Manual</button>
+                            <button onClick={() => setCloseFor(t.id)} disabled={busy === `close:${t.id}`} className="rounded-lg border border-white/10 px-2.5 py-1.5 font-sans text-[11px] text-[#8e8e93] disabled:opacity-50">Manual</button>
                           </span>
                         </div>
                       );
@@ -266,15 +266,15 @@ export default function PaperPage() {
                 )}
                 {(a.closed || []).length > 0 && (
                   <details className="mt-3">
-                    <summary className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#8a8577] hover:text-[#e9e7df]">
+                    <summary className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#8e8e93] hover:text-[#f5f5f7]">
                       <History className="h-3.5 w-3.5" /> Closed history ({a.closed.length})
                     </summary>
                     <div className="mt-2 space-y-1">
                       {a.closed.map((t) => (
                         <div key={t.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-black/20 px-3 py-1.5 font-mono text-[11px]">
-                          <span className="text-[#8a8577]">{t.side.toUpperCase()}</span>
-                          <span className="text-[#c9c4b4]">{t.qty} {t.symbol} · {t.entry} → {t.exit ?? '—'}</span>
-                          {t.close_reason && <span className="rounded bg-white/5 px-1.5 text-[#6a665a]">{t.close_reason}</span>}
+                          <span className="text-[#8e8e93]">{t.side.toUpperCase()}</span>
+                          <span className="text-[#c7c7cc]">{t.qty} {t.symbol} · {t.entry} → {t.exit ?? '—'}</span>
+                          {t.close_reason && <span className="rounded bg-white/5 px-1.5 text-[#6e6e73]">{t.close_reason}</span>}
                           <span className={`ml-auto font-bold ${Number(t.pnl) >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{Number(t.pnl) >= 0 ? '+' : ''}${Number(t.pnl || 0).toFixed(2)}</span>
                         </div>
                       ))}
@@ -288,8 +288,8 @@ export default function PaperPage() {
 
         {accounts.length > 0 && (
           <Card className="p-5">
-            <h3 className="text-sm font-semibold text-[#f0ecdd]">New paper trade</h3>
-            <p className="mt-0.5 text-xs text-[#8a8577]">Pull the live quote, set stop/target — settlement and one-tap closes fill at live prices with 0.05% slippage.</p>
+            <h3 className="text-sm font-semibold text-[#f5f5f7]">New paper trade</h3>
+            <p className="mt-0.5 text-xs text-[#8e8e93]">Pull the live quote, set stop/target — settlement and one-tap closes fill at live prices with 0.05% slippage.</p>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div><div className={lab}>Account</div>
                 <select className={input} value={trade.accountId} onChange={(e) => setTrade({ ...trade, accountId: e.target.value })}>
@@ -329,13 +329,13 @@ export default function PaperPage() {
 
         {Object.keys(contests).length > 0 && (
           <Card className="p-5">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#f0ecdd]"><Trophy className="h-4 w-4 text-[#d4af37]" /> Contests</h3>
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#f5f5f7]"><Trophy className="h-4 w-4 text-[#d4af37]" /> Contests</h3>
             {Object.entries(contests).map(([tag, board]) => (
               <div key={tag} className="mt-3">
                 <div className="font-mono text-xs font-bold text-[#d4af37]">#{tag}</div>
                 {board.map((r) => (
                   <div key={`${r.rank}-${r.name}`} className="flex justify-between border-b border-white/5 py-1.5 font-mono text-xs">
-                    <span className="text-[#c9c4b4]">{r.rank}. {r.name}</span>
+                    <span className="text-[#c7c7cc]">{r.rank}. {r.name}</span>
                     <span className={r.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}>{r.pnl >= 0 ? '+' : ''}${r.pnl.toLocaleString()}</span>
                   </div>
                 ))}

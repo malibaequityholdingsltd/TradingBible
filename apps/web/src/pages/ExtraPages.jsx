@@ -178,8 +178,8 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-semibold text-[#f0ecdd]">{p.name}</div>
-                <div className="truncate text-xs text-[#8a8577]">{p.kind} • {connectionLabel(p.connectionType)}</div>
+                <div className="truncate font-semibold text-[#f5f5f7]">{p.name}</div>
+                <div className="truncate text-xs text-[#8e8e93]">{p.kind} • {connectionLabel(p.connectionType)}</div>
               </div>
               {acct && (
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${on ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#d4af37]/15 text-[#d4af37]'}`}>
@@ -187,14 +187,14 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
                 </span>
               )}
             </div>
-            <p className="mt-3 line-clamp-2 min-h-[2rem] text-xs leading-relaxed text-[#8a8577]">
+            <p className="mt-3 line-clamp-2 min-h-[2rem] text-xs leading-relaxed text-[#8e8e93]">
               {canConnect ? (p.notes || p.blurb || 'Live sync available.') : 'Read-only sync is not live for this provider yet.'}
             </p>
             {acct ? (
               <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-3">
                 <div className="flex items-baseline justify-between gap-2">
-                  <div className="truncate font-mono text-lg font-semibold text-[#f0ecdd]">{fmtMoney(acct.balance || 0)}</div>
-                  <div className="shrink-0 text-[11px] text-[#8a8577]">{timeAgo(acct.lastSync, t)}</div>
+                  <div className="truncate font-mono text-lg font-semibold text-[#f5f5f7]">{fmtMoney(acct.balance || 0)}</div>
+                  <div className="shrink-0 text-[11px] text-[#8e8e93]">{timeAgo(acct.lastSync, t)}</div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <GhostButton disabled={busy === `resync:${acct.id}`} onClick={() => resync(acct)} className="!min-h-[40px] !px-2 !py-2 !text-xs">
@@ -211,7 +211,7 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
                 View program
               </Link>
             ) : !canConnect ? (
-              <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-center text-xs text-[#8a8577]">
+              <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-center text-xs text-[#8e8e93]">
                 Adapter not live yet
               </div>
             ) : (
@@ -237,10 +237,10 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
       <div className="tb-page">
         <div className="tb-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8577]" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search broker — Exness, HFM, IBKR, Alpaca, Deriv…" className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/60" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8e8e93]" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search broker — Exness, HFM, IBKR, Alpaca, Deriv…" className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-9 pr-3 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/60" />
           </div>
-          <div className="flex items-center gap-2 text-xs text-[#8a8577]">
+          <div className="flex items-center gap-2 text-xs text-[#8e8e93]">
             <GhostButton onClick={syncAll} disabled={busy === 'sync:all' || !connected.length} className="!min-h-[36px] !px-3 !py-1.5 !text-xs">
               {busy === 'sync:all' ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />} Sync all
             </GhostButton>
@@ -248,45 +248,45 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
         </div>
         {connected.length > 0 && (
           <div className="tb-card flex flex-wrap items-center gap-4 p-4">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#8a8577]"><Wallet className="h-4 w-4 text-[#d4af37]" /> Total portfolio</div>
-            <div className="font-mono text-xl font-bold text-[#f0ecdd]">{fmtMoney(totalBalance)}</div>
-            <div className="text-xs text-[#8a8577]">{connected.length} connected • equity/positions arrive from live feeds only</div>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#8e8e93]"><Wallet className="h-4 w-4 text-[#d4af37]" /> Total portfolio</div>
+            <div className="font-mono text-xl font-bold text-[#f5f5f7]">{fmtMoney(totalBalance)}</div>
+            <div className="text-xs text-[#8e8e93]">{connected.length} connected • equity/positions arrive from live feeds only</div>
           </div>
         )}
         <div className="mb-3 mt-6 flex items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><Building2 className="h-4 w-4" /></span>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f0ecdd]">Forex &amp; CFD</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f5f5f7]">Forex &amp; CFD</h3>
           <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
           <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{forex.length}</span>
         </div>
         <Grid list={forex} />
         <div className="mb-3 mt-8 flex items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><Wallet className="h-4 w-4" /></span>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f0ecdd]">Stocks</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f5f5f7]">Stocks</h3>
           <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
           <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{stocks.length}</span>
         </div>
         <Grid list={stocks} />
         <div className="mb-3 mt-8 flex items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><KeyRound className="h-4 w-4" /></span>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f0ecdd]">Crypto</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#f5f5f7]">Crypto</h3>
           <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
           <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{crypto.length}</span>
         </div>
         <Grid list={crypto} />
-        <p className="mt-6 text-xs leading-relaxed text-[#6a665a]">Your keys are encrypted and stored securely. Read-only by default — the app never places trades or withdraws funds.</p>
+        <p className="mt-6 text-xs leading-relaxed text-[#6e6e73]">Your keys are encrypted and stored securely. Read-only by default — the app never places trades or withdraws funds.</p>
       </div>
       {selected && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" onClick={() => setSelected(null)}>
           <div className="tb-card max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#f0ecdd]"><Plug className="h-4 w-4 text-[#d4af37]" /> Connect {selected.name}</h3>
-              <button onClick={() => setSelected(null)} className="rounded-full p-1.5 text-[#8a8577] hover:bg-white/5" aria-label="Close"><X className="h-4 w-4" /></button>
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#f5f5f7]"><Plug className="h-4 w-4 text-[#d4af37]" /> Connect {selected.name}</h3>
+              <button onClick={() => setSelected(null)} className="rounded-full p-1.5 text-[#8e8e93] hover:bg-white/5" aria-label="Close"><X className="h-4 w-4" /></button>
             </div>
-            <p className="text-xs leading-relaxed text-[#8a8577]">{selected.setup}</p>
+            <p className="text-xs leading-relaxed text-[#8e8e93]">{selected.setup}</p>
             {(selected.connectionType === 'api_key' || selected.connectionType === 'mt5_bridge') ? (
               <div className="space-y-3">
-                <div className="rounded-xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-3 text-xs leading-relaxed text-[#c9c4b4]">
+                <div className="rounded-xl border border-[#d4af37]/25 bg-[#d4af37]/[0.06] p-3 text-xs leading-relaxed text-[#c7c7cc]">
                   {selected.connectionType === 'mt5_bridge' ? (
                     <>MT5 Bridge required. Configure <b>MT_BRIDGE_URL</b> and <b>MT_BRIDGE_TOKEN</b> in your environment. Demo accounts are blocked — only live/funded MT5 accounts can connect.</>
                   ) : (
@@ -294,23 +294,23 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#8a8577]">Label</label>
-                  <input value={label} onChange={(e) => setLabel(e.target.value)} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/60" />
+                  <label className="mb-1 block text-xs text-[#8e8e93]">Label</label>
+                  <input value={label} onChange={(e) => setLabel(e.target.value)} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/60" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#8a8577]">API key</label>
-                  <input value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Account Number' : 'Read-only API key'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/60" />
+                  <label className="mb-1 block text-xs text-[#8e8e93]">API key</label>
+                  <input value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Account Number' : 'Read-only API key'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/60" />
                 </div>
                 {selected.connectionType !== 'mt5_bridge' && (
                   <div>
-                    <label className="mb-1 block text-xs text-[#8a8577]">API secret / Password</label>
-                    <input value={apiSecret} onChange={(e) => setApiSecret(e.target.value)} type="password" placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Password' : 'API secret (never stored in plaintext)'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/60" />
+                    <label className="mb-1 block text-xs text-[#8e8e93]">API secret / Password</label>
+                    <input value={apiSecret} onChange={(e) => setApiSecret(e.target.value)} type="password" placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Password' : 'API secret (never stored in plaintext)'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/60" />
                   </div>
                 )}
                 {(selected.supportsPassphrase || selected.connectionType === 'mt5_bridge') && (
                   <div>
-                    <label className="mb-1 block text-xs text-[#8a8577]">Passphrase / Server</label>
-                    <input value={passphrase} onChange={(e) => setPassphrase(e.target.value)} type="password" placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Server' : 'API passphrase (OKX/KuCoin shows it once at creation)'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/60" />
+                    <label className="mb-1 block text-xs text-[#8e8e93]">Passphrase / Server</label>
+                    <input value={passphrase} onChange={(e) => setPassphrase(e.target.value)} type="password" placeholder={selected.connectionType === 'mt5_bridge' ? 'MT5 Server' : 'API passphrase (OKX/KuCoin shows it once at creation)'} className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/60" />
                   </div>
                 )}
                 <GoldButton disabled={busy === `connect:${selected.id}`} onClick={submitApiKey} className="w-full">
@@ -319,7 +319,7 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-[#c9c4b4]">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs leading-relaxed text-[#c7c7cc]">
                   <span className="text-[#d4af37]">Coming soon</span> — {selected.name} sync isn't available yet. What it will need: {selected.authType}
                 </div>
                 <GoldButton disabled className="w-full opacity-60">
@@ -382,14 +382,14 @@ export function PricingPage() {
         meta={['No card for free account', '14-day Premium guarantee', 'Cancel anytime']}
       >
         {isAuthed && (
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/20 bg-[#d4af37]/[0.05] px-4 py-1.5 text-sm text-[#8a8577]">{t('bill.walletBalance')} <span className="font-mono font-bold text-[#f0ecdd]">${walletBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span></p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/20 bg-[#d4af37]/[0.05] px-4 py-1.5 text-sm text-[#8e8e93]">{t('bill.walletBalance')} <span className="font-mono font-bold text-[#f5f5f7]">${walletBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span></p>
         )}
       </PublicPageHead>
       <div className="relative mx-auto w-full max-w-[110rem] px-5 py-10 sm:px-8 sm:py-14">
         <div className="mb-6 flex justify-center">
           <div className="inline-flex rounded-xl border border-[#d4af37]/20 bg-[#0a0a0f]/50 p-1" role="group" aria-label="Premium billing period">
-            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className={`min-h-[40px] rounded-lg px-4 text-xs font-bold transition ${!annual ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>Monthly · $19.99</button>
-            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className={`min-h-[40px] rounded-lg px-4 text-xs font-bold transition ${annual ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}>Annual · $199 <span className="font-medium opacity-70">save $40.88</span></button>
+            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className={`min-h-[40px] rounded-lg px-4 text-xs font-bold transition ${!annual ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>Monthly · $19.99</button>
+            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className={`min-h-[40px] rounded-lg px-4 text-xs font-bold transition ${annual ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>Annual · $199 <span className="font-medium opacity-70">save $40.88</span></button>
           </div>
         </div>
         <div id="plans" className="mx-auto grid w-full max-w-4xl scroll-mt-28 items-stretch gap-5 md:grid-cols-2 lg:gap-6">
@@ -412,26 +412,26 @@ export function PricingPage() {
                 <div className="relative flex items-center gap-3.5">
                   <img src={p.logo} alt={`${p.name} plan logo`} className="h-12 w-12 rounded-2xl object-contain ring-1 ring-[#d4af37]/25 shadow-[0_8px_20px_-8px_rgba(212,175,55,0.4)]" />
                   <div>
-                    <h3 className="text-lg font-bold tracking-tight text-[#f0ecdd]">{p.name}</h3>
-                    <p className="mt-0.5 text-xs leading-snug text-[#8a8577]">{p.tagline}</p>
+                    <h3 className="text-lg font-bold tracking-tight text-[#f5f5f7]">{p.name}</h3>
+                    <p className="mt-0.5 text-xs leading-snug text-[#8e8e93]">{p.tagline}</p>
                   </div>
                 </div>
                 <div className="relative mt-6 flex items-end gap-2">
                   <span className="font-mono text-[2.75rem] font-bold leading-none tracking-tight tb-gold-text drop-shadow-[0_2px_16px_rgba(212,175,55,0.3)]">{priceLabel}</span>
-                  <span className="mb-2 text-sm text-[#8a8577]">/{periodLabel}</span>
+                  <span className="mb-2 text-sm text-[#8e8e93]">/{periodLabel}</span>
                 </div>
                 {!free && annual && <p className="relative mt-2 text-[11px] font-semibold text-[#34d399]">Annual billing · equivalent to $16.58/month</p>}
-                {free && <p className="relative mt-2 text-[11px] text-[#8a8577]">No card required. Premium can be added at any time.</p>}
+                {free && <p className="relative mt-2 text-[11px] text-[#8e8e93]">No card required. Premium can be added at any time.</p>}
                 <div className="relative my-6 h-px bg-gradient-to-r from-[#d4af37]/30 via-[#d4af37]/10 to-transparent" />
-                <ul className="relative flex-1 space-y-3 text-sm text-[#c9c4b4]">{p.features.map(f => <li key={f} className="flex gap-2.5"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-[#d4af37]/25 bg-[#d4af37]/12"><Check className="h-3 w-3 text-[#e8c95a]" /></span><span className="leading-snug">{f}</span></li>)}</ul>
+                <ul className="relative flex-1 space-y-3 text-sm text-[#c7c7cc]">{p.features.map(f => <li key={f} className="flex gap-2.5"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-[#d4af37]/25 bg-[#d4af37]/12"><Check className="h-3 w-3 text-[#e8c95a]" /></span><span className="leading-snug">{f}</span></li>)}</ul>
                 {free ? (
                   <div className="mt-7">
                     {freeCurrent ? (
                       <div className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 text-sm font-bold text-emerald-400"><Check className="h-4 w-4" /> {t('bill.currentPlanBadge', null, 'Current plan')}</div>
                     ) : isAuthed ? (
-                      <div className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-white/10 text-sm font-semibold text-[#8a8577]">Included with Premium</div>
+                      <div className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-white/10 text-sm font-semibold text-[#8e8e93]">Included with Premium</div>
                     ) : (
-                      <Link to="/signup" className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[#d4af37]/25 text-sm font-bold text-[#e9e7df] transition hover:border-[#d4af37]/60 hover:bg-[#d4af37]/[0.06]">{p.cta} <ArrowRight className="h-4 w-4" /></Link>
+                      <Link to="/signup" className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[#d4af37]/25 text-sm font-bold text-[#f5f5f7] transition hover:border-[#d4af37]/60 hover:bg-[#d4af37]/[0.06]">{p.cta} <ArrowRight className="h-4 w-4" /></Link>
                     )}
                   </div>
                 ) : (
@@ -441,14 +441,14 @@ export function PricingPage() {
                     ) : !isAuthed ? (
                       <Link to="/signup" className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-sm font-bold text-[#0a0a0f] shadow-[0_8px_28px_-8px_rgba(212,175,55,0.6)] transition hover:opacity-90 active:scale-[0.98]">{p.cta} <ArrowRight className="h-4 w-4" /></Link>
                     ) : hasSub ? (
-                      <button disabled={!!busy} onClick={() => planAction('switch', p)} className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[#d4af37]/30 text-sm font-bold text-[#e9e7df] transition hover:border-[#d4af37]/60 disabled:opacity-60">{busy === p.id ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />} {t('bill.switchTo', { name: p.name })}</button>
+                      <button disabled={!!busy} onClick={() => planAction('switch', p)} className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[#d4af37]/30 text-sm font-bold text-[#f5f5f7] transition hover:border-[#d4af37]/60 disabled:opacity-60">{busy === p.id ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />} {t('bill.switchTo', { name: p.name })}</button>
                     ) : (
                       <button disabled={!!busy} onClick={() => planAction('checkout', p)} className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-sm font-bold text-[#0a0a0f] shadow-[0_8px_28px_-8px_rgba(212,175,55,0.6)] transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60">{busy === p.id ? <RefreshCw className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" />} {p.cta}</button>
                     )}
                     {isAuthed && !premiumCurrent && !annual && (
-                      <button disabled={!!busy || walletBalance < p.price} onClick={() => planAction('wallet', p)} title={walletBalance < p.price ? t('bill.lowBalance', null, 'Insufficient wallet balance') : ''} className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/10 text-xs font-semibold text-[#c9c4b4] transition hover:border-[#d4af37]/40 hover:text-[#e9e7df] disabled:opacity-40">{busy === `wallet-${p.id}` ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Wallet className="h-3.5 w-3.5" />} {t('bill.payWallet', null, 'Pay with wallet')}</button>
+                      <button disabled={!!busy || walletBalance < p.price} onClick={() => planAction('wallet', p)} title={walletBalance < p.price ? t('bill.lowBalance', null, 'Insufficient wallet balance') : ''} className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/10 text-xs font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/40 hover:text-[#f5f5f7] disabled:opacity-40">{busy === `wallet-${p.id}` ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Wallet className="h-3.5 w-3.5" />} {t('bill.payWallet', null, 'Pay with wallet')}</button>
                     )}
-                    {annual && <p className="text-center text-[10px] leading-relaxed text-[#8a8577]">Annual billing is card-only. Monthly Premium can also be paid from your USD wallet.</p>}
+                    {annual && <p className="text-center text-[10px] leading-relaxed text-[#8e8e93]">Annual billing is card-only. Monthly Premium can also be paid from your USD wallet.</p>}
                   </div>
                 )}
               </div>
@@ -457,7 +457,7 @@ export function PricingPage() {
         </div>
         <div className="mx-auto mt-12 max-w-2xl text-center">
           <div aria-hidden className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent" />
-          <p className="text-xs leading-relaxed text-[#6a665a]">Every first Premium payment is covered by a 14-day money-back guarantee. Cancel anytime from your profile — you keep access until the end of your billing period. Academy tuition is separate. Enterprise API, market-data licences and white-label deployment are quoted separately.</p>
+          <p className="text-xs leading-relaxed text-[#6e6e73]">Every first Premium payment is covered by a 14-day money-back guarantee. Cancel anytime from your profile — you keep access until the end of your billing period. Academy tuition is separate. Enterprise API, market-data licences and white-label deployment are quoted separately.</p>
         </div>
       </div>
     </PublicSiteShell>

@@ -438,7 +438,7 @@ function AdminLayoutContent({ children, title }) {
                 <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-white/15" aria-hidden />
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--at-mut-2)]">TradingBible</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--at-mut-2)]"><BrandName name="TradingBible" /></p>
                     <h2 className="mt-0.5 text-lg font-bold tracking-[-0.03em] text-[var(--at-ink)]">Operator menu</h2>
                   </div>
                   <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[var(--at-line-soft)] text-[var(--at-mut)]">
@@ -479,7 +479,7 @@ function AdminLayoutContent({ children, title }) {
                           to={to}
                           end={end}
                           onClick={() => setOpen(false)}
-                          className={({ isActive }) => `sheet-row flex min-h-[64px] items-center gap-2.5 rounded-[16px] border px-3 py-2.5 text-left text-[11px] font-semibold ${isActive ? 'sheet-on border-[#d4af37]/40 bg-[#d4af37]/[0.10] text-[#f0ecdd] ring-1 ring-inset ring-[#d4af37]/25' : 'border-[var(--at-line-soft)] bg-[var(--at-soft)] text-[var(--at-ink-2)]'}`}
+                          className={({ isActive }) => `sheet-row flex min-h-[64px] items-center gap-2.5 rounded-[16px] border px-3 py-2.5 text-left text-[11px] font-semibold ${isActive ? 'sheet-on border-[#d4af37]/40 bg-[#d4af37]/[0.10] text-[#f5f5f7] ring-1 ring-inset ring-[#d4af37]/25' : 'border-[var(--at-line-soft)] bg-[var(--at-soft)] text-[var(--at-ink-2)]'}`}
                         >
                           <IosIcon icon={Icon} tone="theme" glyph="contrast" size="sm" className="nav-medallion nav-medallion--sm shrink-0" />
                           <span className="min-w-0 flex-1 leading-tight">{label}</span>

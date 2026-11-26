@@ -53,8 +53,8 @@ export default function SuspendedPage() {
           <div className="mx-auto mt-4 grid h-12 w-12 place-items-center rounded-2xl bg-red-400/10 text-red-400">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-xl font-extrabold text-[#f0ecdd]">Account suspended</h1>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#8a8577]">
+          <h1 className="mt-4 text-xl font-extrabold text-[#f5f5f7]">Account suspended</h1>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#8e8e93]">
             {detail
               ? `Our payout review flagged this account: ${detail}.`
               : 'Our payout review flagged this account for an identity check.'}
@@ -71,11 +71,11 @@ export default function SuspendedPage() {
           <form onSubmit={send} className="mt-3 space-y-2.5">
             <input
               value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={120}
-              className="w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm text-[#e9e7df] outline-none placeholder-[#5f5b50] focus:border-[#d4af37]/50"
+              className="w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder-[#636366] focus:border-[#d4af37]/50"
               placeholder="Subject" aria-label="Subject" />
             <textarea
               value={message} onChange={(e) => setMessage(e.target.value)} rows={4} maxLength={4000}
-              className="w-full resize-y rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm text-[#e9e7df] outline-none placeholder-[#5f5b50] focus:border-[#d4af37]/50"
+              className="w-full resize-y rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder-[#636366] focus:border-[#d4af37]/50"
               placeholder="Explain what happened — include any payment details you paid with…" aria-label="Message" />
             <GoldButton disabled={busy || !message.trim()} className="w-full">
               <Send className="h-4 w-4" /> {busy ? 'Sending…' : 'Send to support'}

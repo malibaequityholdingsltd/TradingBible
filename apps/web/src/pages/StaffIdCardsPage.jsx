@@ -83,7 +83,7 @@ function fileToResizedDataUrl(file, maxW = 360, maxH = 450, quality = 0.82) {
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#e9e2cf';
+        ctx.fillStyle = '#e5e5ea';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
         URL.revokeObjectURL(url);
@@ -108,8 +108,8 @@ function Stat({ icon: Icon, label, value, tone = '#d4af37' }) {
     <div className="flex items-center gap-2.5 bg-[#0a0a0f] px-3.5 py-3">
       <Icon className="h-4 w-4 shrink-0" style={{ color: tone }} />
       <div className="min-w-0">
-        <div className="font-display text-base font-extrabold leading-none text-[#f0ecdd]">{value}</div>
-        <div className="mt-1 truncate text-[10px] uppercase tracking-[0.12em] text-[#8a8577]">{label}</div>
+        <div className="font-display text-base font-extrabold leading-none text-[#f5f5f7]">{value}</div>
+        <div className="mt-1 truncate text-[10px] uppercase tracking-[0.12em] text-[#8e8e93]">{label}</div>
       </div>
     </div>
   );
@@ -118,7 +118,7 @@ function Stat({ icon: Icon, label, value, tone = '#d4af37' }) {
 function Segmented({ label, value, onChange, options }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a8577]">{label}</span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]">{label}</span>
       <div className="flex rounded-xl border border-[#d4af37]/15 bg-[#0a0a0f] p-0.5" role="group" aria-label={label}>
         {options.map((o) => (
           <button
@@ -127,7 +127,7 @@ function Segmented({ label, value, onChange, options }) {
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
             className={`rounded-[9px] px-3 py-1.5 text-[11px] font-semibold transition sm:text-xs ${
-              value === o.value ? 'bg-[#d4af37] text-[#0a0a0f] shadow-sm' : 'text-[#c9c4b4] hover:bg-white/5 hover:text-[#f0ecdd]'
+              value === o.value ? 'bg-[#d4af37] text-[#0a0a0f] shadow-sm' : 'text-[#c7c7cc] hover:bg-white/5 hover:text-[#f5f5f7]'
             }`}
           >
             {o.label}
@@ -233,8 +233,8 @@ function StaffEditor({ staff, onClose, onSave }) {
       <div className="glass w-full max-w-2xl rounded-2xl border border-[#d4af37]/25 bg-[#0c0c11] p-5 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-lg font-extrabold text-[#f0ecdd]">Edit ID card — {staff.name}</h3>
-            <p className="mt-1 text-xs text-[#8a8577]">Changes apply to the printed card and the public profile QR opens.</p>
+            <h3 className="text-lg font-extrabold text-[#f5f5f7]">Edit ID card — {staff.name}</h3>
+            <p className="mt-1 text-xs text-[#8e8e93]">Changes apply to the printed card and the public profile QR opens.</p>
             {!staff.userId && (
               <p className="mt-2 inline-flex max-w-lg items-start gap-1.5 rounded-lg border border-amber-400/25 bg-amber-400/10 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-300">
                 <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -242,7 +242,7 @@ function StaffEditor({ staff, onClose, onSave }) {
               </p>
             )}
           </div>
-          <button onClick={onClose} className="rounded-lg border border-white/10 p-2 text-[#8a8577] hover:text-[#f0ecdd]" aria-label="Close">
+          <button onClick={onClose} className="rounded-lg border border-white/10 p-2 text-[#8e8e93] hover:text-[#f5f5f7]" aria-label="Close">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -250,9 +250,9 @@ function StaffEditor({ staff, onClose, onSave }) {
         <div className="mt-5 grid gap-5 md:grid-cols-[240px_1fr]">
           {/* photo column */}
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Staff photo</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Staff photo</div>
             <div className="mt-2 flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-[#0f0f14]/60 p-3">
-              <div className="h-[150px] w-[118px] overflow-hidden rounded-lg border border-white/10 bg-[#e9e2cf]">
+              <div className="h-[150px] w-[118px] overflow-hidden rounded-lg border border-white/10 bg-[#e5e5ea]">
                 {draft.photoUrl ? (
                   <img src={draft.photoUrl} alt="" className="h-full w-full object-cover" />
                 ) : (
@@ -274,7 +274,7 @@ function StaffEditor({ staff, onClose, onSave }) {
                   <button
                     type="button"
                     onClick={() => setDraft((d) => ({ ...d, photoUrl: '' }))}
-                    className="rounded-lg border border-white/10 px-2 py-1.5 text-xs text-[#8a8577] hover:text-red-300"
+                    className="rounded-lg border border-white/10 px-2 py-1.5 text-xs text-[#8e8e93] hover:text-red-300"
                   >
                     Clear
                   </button>
@@ -285,17 +285,17 @@ function StaffEditor({ staff, onClose, onSave }) {
                 value={draft.photoUrl.startsWith('data:') ? '' : draft.photoUrl}
                 onChange={set('photoUrl')}
                 placeholder="…or paste an image URL"
-                className="w-full rounded-lg border border-white/10 bg-[#0f0f14] px-2.5 py-1.5 text-xs text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50"
+                className="w-full rounded-lg border border-white/10 bg-[#0f0f14] px-2.5 py-1.5 text-xs text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50"
               />
             </div>
 
-            <div className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Live preview</div>
+            <div className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Live preview</div>
             <div className="mt-2 overflow-hidden rounded-xl">
               <StaffIdCard staff={previewStaff} side="front" scale={0.34} />
             </div>
 
             <div className="mt-3 rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.05] p-3">
-              <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a8577]">
+              <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]">
                 <QrCode className="h-3 w-3 text-[#d4af37]" /> QR destination
               </div>
               <a
@@ -306,7 +306,7 @@ function StaffEditor({ staff, onClose, onSave }) {
               >
                 {publicBioUrl(previewStaff)}
               </a>
-              <p className="mt-1 text-[10px] leading-relaxed text-[#8a8577]">
+              <p className="mt-1 text-[10px] leading-relaxed text-[#8e8e93]">
                 Scanning the printed card opens this exact employee profile.
               </p>
             </div>
@@ -316,56 +316,56 @@ function StaffEditor({ staff, onClose, onSave }) {
           <div className="space-y-3.5">
             <div className="grid gap-3.5 sm:grid-cols-2">
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Full name</span>
-                <input value={draft.name} onChange={set('name')} placeholder="Full name" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Full name</span>
+                <input value={draft.name} onChange={set('name')} placeholder="Full name" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Job title</span>
-                <input value={draft.title} onChange={set('title')} placeholder="e.g. Senior Trading Analyst" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Job title</span>
+                <input value={draft.title} onChange={set('title')} placeholder="e.g. Senior Trading Analyst" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Company email</span>
-                <input value={draft.workEmail} onChange={set('workEmail')} placeholder={companyEmail(staff)} className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Company email</span>
+                <input value={draft.workEmail} onChange={set('workEmail')} placeholder={companyEmail(staff)} className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Employee ID</span>
-                <input value={draft.employeeId} onChange={set('employeeId')} placeholder={employeeNo(staff)} className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Employee ID</span>
+                <input value={draft.employeeId} onChange={set('employeeId')} placeholder={employeeNo(staff)} className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Department</span>
-                <input value={draft.department} onChange={set('department')} placeholder="e.g. Trading, Support" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Department</span>
+                <input value={draft.department} onChange={set('department')} placeholder="e.g. Trading, Support" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
               <label className="block">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Phone</span>
-                <input value={draft.phone} onChange={set('phone')} placeholder="+1 …" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Phone</span>
+                <input value={draft.phone} onChange={set('phone')} placeholder="+1 …" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </label>
             </div>
             <label className="block">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Location</span>
-              <input value={draft.location} onChange={set('location')} placeholder="City, Country — or Remote" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Location</span>
+              <input value={draft.location} onChange={set('location')} placeholder="City, Country — or Remote" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
             </label>
             <label className="block">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Skills (comma separated)</span>
-              <input value={draft.skills} onChange={set('skills')} placeholder="Technical Analysis, Risk Management, Python" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Skills (comma separated)</span>
+              <input value={draft.skills} onChange={set('skills')} placeholder="Technical Analysis, Risk Management, Python" className="mt-1.5 w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
             </label>
             <label className="block">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Bio (shown on the scanned profile)</span>
-              <textarea value={draft.bio} onChange={set('bio')} rows={4} placeholder="Short professional bio…" className="mt-1.5 w-full resize-y rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Bio (shown on the scanned profile)</span>
+              <textarea value={draft.bio} onChange={set('bio')} rows={4} placeholder="Short professional bio…" className="mt-1.5 w-full resize-y rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
             </label>
             <div className="rounded-xl border border-white/10 p-3.5">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Socials (shown on the scanned profile)</div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Socials (shown on the scanned profile)</div>
               <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
-                <input value={draft.linkedin} onChange={set('linkedin')} placeholder="LinkedIn URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
-                <input value={draft.twitter} onChange={set('twitter')} placeholder="X / Twitter URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
-                <input value={draft.github} onChange={set('github')} placeholder="GitHub URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
-                <input value={draft.website} onChange={set('website')} placeholder="Website URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <input value={draft.linkedin} onChange={set('linkedin')} placeholder="LinkedIn URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
+                <input value={draft.twitter} onChange={set('twitter')} placeholder="X / Twitter URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
+                <input value={draft.github} onChange={set('github')} placeholder="GitHub URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
+                <input value={draft.website} onChange={set('website')} placeholder="Website URL" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </div>
             </div>
             <div className="rounded-xl border border-white/10 p-3.5">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Emergency contact (printed on card back)</div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Emergency contact (printed on card back)</div>
               <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
-                <input value={draft.emergencyName} onChange={set('emergencyName')} placeholder="Contact name" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
-                <input value={draft.emergencyPhone} onChange={set('emergencyPhone')} placeholder="Contact phone" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50" />
+                <input value={draft.emergencyName} onChange={set('emergencyName')} placeholder="Contact name" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
+                <input value={draft.emergencyPhone} onChange={set('emergencyPhone')} placeholder="Contact phone" className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] px-3 py-2 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50" />
               </div>
             </div>
             <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-white/10 p-3.5">
@@ -375,7 +375,7 @@ function StaffEditor({ staff, onClose, onSave }) {
                 onChange={(e) => setDraft((d) => ({ ...d, verified: e.target.checked }))}
                 className="h-4 w-4 accent-[#d4af37]"
               />
-              <span className="text-sm text-[#c9c4b4]">
+              <span className="text-sm text-[#c7c7cc]">
                 Mark as <span className="font-semibold text-emerald-300">verified staff</span> — shows a verified badge on the public profile.
               </span>
             </label>
@@ -383,7 +383,7 @@ function StaffEditor({ staff, onClose, onSave }) {
         </div>
 
         <div className="mt-6 flex justify-end gap-2">
-          <button onClick={onClose} className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold text-[#c9c4b4] hover:bg-white/5">
+          <button onClick={onClose} className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold text-[#c7c7cc] hover:bg-white/5">
             Cancel
           </button>
           <button
@@ -609,7 +609,7 @@ function CardsConsole() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/admin/employees"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold text-[#c9c4b4] hover:bg-white/5"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold text-[#c7c7cc] hover:bg-white/5"
                 >
                   <Users className="h-4 w-4" /> Employees
                 </Link>
@@ -636,15 +636,15 @@ function CardsConsole() {
         <section className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-[220px] flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8577]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8e8e93]" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search staff, email or title…"
-                className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] py-2 pl-9 pr-3 text-sm text-[#f0ecdd] outline-none placeholder:text-[#8a8577] focus:border-[#d4af37]/50"
+                className="w-full rounded-xl border border-[#d4af37]/20 bg-[#0f0f14] py-2 pl-9 pr-3 text-sm text-[#f5f5f7] outline-none placeholder:text-[#8e8e93] focus:border-[#d4af37]/50"
               />
             </div>
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#d4af37]/15 bg-[#0a0a0f] px-3 py-2 text-xs font-semibold text-[#c9c4b4]">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#d4af37]/15 bg-[#0a0a0f] px-3 py-2 text-xs font-semibold text-[#c7c7cc]">
               <input type="checkbox" checked={allShownSelected} onChange={toggleAll} className="h-4 w-4 accent-[#d4af37]" />
               Select all
             </label>
@@ -679,15 +679,15 @@ function CardsConsole() {
                 { value: 'sheet', label: 'Letter sheet' },
               ]}
             />
-            <span className="ml-auto text-[11px] text-[#8a8577]">
+            <span className="ml-auto text-[11px] text-[#8e8e93]">
               <span className="font-mono text-[#d4af37]">{selected.size}</span> of <span className="font-mono">{staff.length}</span> selected
             </span>
           </div>
-          <div className="mt-2.5 flex items-start gap-1.5 border-t border-white/[0.06] pt-2.5 text-[11px] leading-relaxed text-[#8a8577]">
+          <div className="mt-2.5 flex items-start gap-1.5 border-t border-white/[0.06] pt-2.5 text-[11px] leading-relaxed text-[#8e8e93]">
             <Printer className="mt-0.5 h-3 w-3 shrink-0 text-[#d4af37]" />
             <span>
               {selectedStaff.length > 0
-                ? <>Will print <span className="font-semibold text-[#c9c4b4]">{selectedStaff.length}</span> {selectedStaff.length === 1 ? 'card' : 'cards'} — {printSideLabel} · {printPaperLabel} · <span className="font-semibold text-[#c9c4b4]">{printOutput}</span>.</>
+                ? <>Will print <span className="font-semibold text-[#c7c7cc]">{selectedStaff.length}</span> {selectedStaff.length === 1 ? 'card' : 'cards'} — {printSideLabel} · {printPaperLabel} · <span className="font-semibold text-[#c7c7cc]">{printOutput}</span>.</>
                 : 'Select at least one staff member to print.'}
             </span>
           </div>
@@ -695,15 +695,15 @@ function CardsConsole() {
 
         {/* roster */}
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a8577]">
-            Roster previews <span className="mx-1 text-[#6a665a]">·</span> {filtered.length}
+          <h2 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8e8e93]">
+            Roster previews <span className="mx-1 text-[#6e6e73]">·</span> {filtered.length}
           </h2>
-          <span className="hidden text-[9px] uppercase tracking-[0.16em] text-[#8a8577] sm:block">Front &amp; back · print-ready layout</span>
+          <span className="hidden text-[9px] uppercase tracking-[0.16em] text-[#8e8e93] sm:block">Front &amp; back · print-ready layout</span>
         </div>
 
         {loading ? (
           <div className="grid min-h-[280px] place-items-center rounded-2xl border border-white/[0.06] bg-white/[0.015]">
-            <div className="flex items-center gap-2 text-[#8a8577]">
+            <div className="flex items-center gap-2 text-[#8e8e93]">
               <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#d4af37]/40 border-t-[#d4af37]" />
               Loading staff roster…
             </div>
@@ -712,13 +712,13 @@ function CardsConsole() {
           <div className="grid min-h-[240px] place-items-center rounded-2xl border border-dashed border-[#d4af37]/20 bg-white/[0.01] px-6 text-center">
             <div>
               <IdCard className="mx-auto h-9 w-9 text-[#d4af37]/50" />
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#8a8577]">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#8e8e93]">
                 No hired staff yet — hire from <span className="font-semibold text-[#d4af37]">Jobs &amp; Hiring</span> and the ID card appears here automatically.
               </p>
             </div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="grid min-h-[180px] place-items-center rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 text-center text-sm text-[#8a8577]">
+          <div className="grid min-h-[180px] place-items-center rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 text-center text-sm text-[#8e8e93]">
             No staff match “{q}”.
           </div>
         ) : (
@@ -750,14 +750,14 @@ function CardsConsole() {
                         className="mt-1.5 h-4 w-4 shrink-0 accent-[#d4af37]"
                         aria-label={`Select ${s.name}`}
                       />
-                      <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#e9e2cf] font-display text-lg font-extrabold text-[#8a8270]">
+                      <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#e5e5ea] font-display text-lg font-extrabold text-[#8a8270]">
                         {s.photoUrl ? (
                           <img src={s.photoUrl} alt="" className="h-full w-full object-cover" />
                         ) : initials}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <h3 className="truncate text-[15px] font-bold leading-tight text-[#f0ecdd]">{s.name || 'Staff Member'}</h3>
+                          <h3 className="truncate text-[15px] font-bold leading-tight text-[#f5f5f7]">{s.name || 'Staff Member'}</h3>
                           {s.verified && <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-400" />}
                           {!s.photoUrl && (
                             <span className="shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-amber-300">
@@ -774,8 +774,8 @@ function CardsConsole() {
                           )}
                         </div>
                         <p className="mt-0.5 truncate text-xs font-semibold text-[#d4af37]">{s.title || 'Opening'}</p>
-                        <p className="mt-1 truncate font-mono text-[11px] text-[#c9c4b4]">{employeeNo(s)}</p>
-                        <p className="truncate font-mono text-[11px] text-[#8a8577]">{companyEmail(s)}</p>
+                        <p className="mt-1 truncate font-mono text-[11px] text-[#c7c7cc]">{employeeNo(s)}</p>
+                        <p className="truncate font-mono text-[11px] text-[#8e8e93]">{companyEmail(s)}</p>
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
                           <button
                             onClick={() => setEditing(s)}
@@ -788,7 +788,7 @@ function CardsConsole() {
                             target="_blank"
                             rel="noreferrer"
                             title={publicBioUrl(s)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#c9c4b4] hover:bg-white/5"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#c7c7cc] hover:bg-white/5"
                           >
                             <Eye className="h-3 w-3" /> Public bio
                           </a>
@@ -801,7 +801,7 @@ function CardsConsole() {
                       {['front', 'back'].map((side) => (
                         <figure key={side} className="text-center">
                           <StaffIdCard staff={s} side={side} scale={0.42} />
-                          <figcaption className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8a8577]">{side}</figcaption>
+                          <figcaption className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8e8e93]">{side}</figcaption>
                         </figure>
                       ))}
                     </div>
@@ -815,10 +815,10 @@ function CardsConsole() {
         {/* print guide */}
         <section className="rounded-2xl border border-white/[0.07] bg-white/[0.015] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a8577]">
+            <h2 className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8e8e93]">
               <Printer className="h-3.5 w-3.5 text-[#d4af37]" /> Print guide
             </h2>
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a8577]">100% scale · margins none · card image baked</span>
+            <span className="text-[10px] uppercase tracking-[0.14em] text-[#8e8e93]">100% scale · margins none · card image baked</span>
           </div>
           <div className="mt-4 grid gap-5 sm:grid-cols-3">
             {[
@@ -829,8 +829,8 @@ function CardsConsole() {
               <div key={step.n} className="flex gap-3">
                 <span className="font-display text-lg font-extrabold leading-none text-[#d4af37]/45 tabular-nums">{step.n}</span>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#f0ecdd]">{step.t}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#8a8577]">{step.d}</p>
+                  <div className="text-sm font-semibold text-[#f5f5f7]">{step.t}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#8e8e93]">{step.d}</p>
                 </div>
               </div>
             ))}
@@ -927,8 +927,8 @@ export default function StaffIdCardsPage() {
       <AdminLayout title="ID Cards">
         <div className="grid min-h-[60vh] place-items-center px-6 text-center">
           <div>
-            <h2 className="text-xl font-semibold text-[#f0ecdd]">Admin access required</h2>
-            <p className="mt-2 text-sm text-[#8a8577]">Sign in with an administrator account to manage ID cards.</p>
+            <h2 className="text-xl font-semibold text-[#f5f5f7]">Admin access required</h2>
+            <p className="mt-2 text-sm text-[#8e8e93]">Sign in with an administrator account to manage ID cards.</p>
           </div>
         </div>
       </AdminLayout>

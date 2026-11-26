@@ -345,7 +345,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('hm.searchPh', null, `Search ${type}…`)}
-            className="w-full rounded-xl border border-[#d4af37]/15 bg-black/30 py-2 pl-9 pr-3 text-sm text-[#e9e7df] outline-none placeholder:text-[#5f5b50] focus:border-[#d4af37]/50"
+            className="w-full rounded-xl border border-[#d4af37]/15 bg-black/30 py-2 pl-9 pr-3 text-sm text-[#f5f5f7] outline-none placeholder:text-[#636366] focus:border-[#d4af37]/50"
           />
         </div>
         <div className="flex overflow-hidden rounded-xl border border-[#d4af37]/20 bg-black/30 p-0.5">
@@ -353,7 +353,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             onClick={() => setMode('move')}
             title={t('hm.sizeMove', null, 'Bubble size = move size')}
             style={mode === 'move' ? { background: scheme.activeBg, color: scheme.activeText } : undefined}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === 'move' ? '' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === 'move' ? '' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
           >
             <Move3d className="h-3.5 w-3.5" />{t('hm.move', null, 'Move')}
           </button>
@@ -361,12 +361,12 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             onClick={() => setMode('volume')}
             title={t('hm.sizeVol', null, 'Bubble size = 24h volume')}
             style={mode === 'volume' ? { background: scheme.activeBg, color: scheme.activeText } : undefined}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === 'volume' ? '' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === 'volume' ? '' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
           >
             <BarChart3 className="h-3.5 w-3.5" />{t('hm.volume', null, 'Volume')}
           </button>
         </div>
-        <span className="ml-auto flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-[11px] font-semibold text-[#8a8577]">
+        <span className="ml-auto flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-[11px] font-semibold text-[#8e8e93]">
           <span className={`h-1.5 w-1.5 rounded-full ${status === 'ready' ? 'bg-emerald-400 animate-pulse' : status === 'error' ? 'bg-red-400' : 'bg-[#d4af37]'}`} />
           {t('hm.live15s', null, 'Live · refreshes every 15s')}
         </span>
@@ -374,14 +374,14 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
 
       {/* Design themes */}
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] uppercase tracking-wider text-[#8a8577]">{t('hm.design', null, 'Design')}</span>
+        <span className="text-[11px] uppercase tracking-wider text-[#8e8e93]">{t('hm.design', null, 'Design')}</span>
         {Object.entries(THEMES).map(([id, sc]) => (
           <button
             key={id}
             onClick={() => pickScheme(id)}
             title={sc.name}
             style={schemeId === id ? { borderColor: sc.accent } : undefined}
-            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition ${schemeId === id ? 'bg-white/[0.04] text-[#e9e7df]' : 'border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}
+            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition ${schemeId === id ? 'bg-white/[0.04] text-[#f5f5f7]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}
           >
             <span className="flex overflow-hidden rounded-full">
               <span className="h-3 w-3" style={{ background: `rgb(${sc.up})` }} />
@@ -396,11 +396,11 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
       <div className="mb-2 flex flex-wrap items-center gap-2">
         {availExchanges.length > 1 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] uppercase tracking-wider text-[#8a8577]">{t('hm.exchange', null, 'Exchange')}</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#8e8e93]">{t('hm.exchange', null, 'Exchange')}</span>
             <div className="flex overflow-hidden rounded-xl border border-[#d4af37]/15">
               <button
                 onClick={() => { setExchange('all'); setPage(0); }}
-                className={`px-3 py-1.5 text-xs font-medium transition ${exchange === 'all' ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+                className={`px-3 py-1.5 text-xs font-medium transition ${exchange === 'all' ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
               >
                 {t('hm.allEx', null, 'All')}
               </button>
@@ -408,7 +408,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
                 <button
                   key={ex}
                   onClick={() => { setExchange(ex); setPage(0); }}
-                  className={`px-3 py-1.5 text-xs font-medium transition ${exchange === ex ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8a8577] hover:text-[#e9e7df]'}`}
+                  className={`px-3 py-1.5 text-xs font-medium transition ${exchange === ex ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}
                 >
                   {EXCHANGE_LABEL[ex]}
                 </button>
@@ -421,7 +421,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             <button
               disabled={safePage === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-[#d4af37]/15 px-2.5 py-1.5 text-xs text-[#8a8577] transition hover:text-[#e9e7df] disabled:opacity-30"
+              className="rounded-lg border border-[#d4af37]/15 px-2.5 py-1.5 text-xs text-[#8e8e93] transition hover:text-[#f5f5f7] disabled:opacity-30"
             >
               ←
             </button>
@@ -432,7 +432,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
                 <button
                   key={i}
                   onClick={() => setPage(i)}
-                  className={`rounded-lg px-2.5 py-1.5 font-mono text-xs transition ${i === safePage ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'border border-[#d4af37]/15 text-[#8a8577] hover:text-[#e9e7df]'}`}
+                  className={`rounded-lg px-2.5 py-1.5 font-mono text-xs transition ${i === safePage ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]'}`}
                 >
                   {start}–{end}
                 </button>
@@ -441,7 +441,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             <button
               disabled={safePage >= pageCount - 1}
               onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-              className="rounded-lg border border-[#d4af37]/15 px-2.5 py-1.5 text-xs text-[#8a8577] transition hover:text-[#e9e7df] disabled:opacity-30"
+              className="rounded-lg border border-[#d4af37]/15 px-2.5 py-1.5 text-xs text-[#8e8e93] transition hover:text-[#f5f5f7] disabled:opacity-30"
             >
               →
             </button>
@@ -469,10 +469,10 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
                 {ri + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a8577]">
+                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8e8e93]">
                   <Icon className={`h-3.5 w-3.5 ${cls}`} />{label}
                 </span>
-                <span className="mt-0.5 block truncate font-mono text-base font-bold text-[#f0ecdd]">
+                <span className="mt-0.5 block truncate font-mono text-base font-bold text-[#f5f5f7]">
                   {cell ? `${txt(cell.symbol, '').replace('USD', '')} ` : '—'}
                   {cell && (() => { const c = numOrNull(cell.changePercent); return <span className={cls}>{c == null ? '—' : `${c >= 0 ? '+' : ''}${c}%`}</span>; })()}
                 </span>
@@ -490,18 +490,18 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
       <div ref={wrapRef} className="relative w-full touch-none select-none overflow-hidden rounded-2xl border border-[#d4af37]/20 shadow-[0_0_80px_rgba(212,175,55,0.10),0_24px_80px_rgba(0,0,0,0.5)]" style={{ height: 460, ...(scheme.fieldBg ? { background: scheme.fieldBg } : {}) }}>
         <div className="pointer-events-none absolute inset-0 grain opacity-20" />
         {status === 'loading' && !cells.length ? (
-          <div className="grid h-full place-items-center text-sm text-[#8a8577]">{t('mkt.loadingHeat')}</div>
+          <div className="grid h-full place-items-center text-sm text-[#8e8e93]">{t('mkt.loadingHeat')}</div>
         ) : status === 'error' && !cells.length ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-            <p className="max-w-xs text-sm text-[#8a8577]">{t('mkt.heatFail', null, 'Could not load market data. Start the API server, then retry.')}</p>
+            <p className="max-w-xs text-sm text-[#8e8e93]">{t('mkt.heatFail', null, 'Could not load market data. Start the API server, then retry.')}</p>
             <button onClick={retry} className="flex items-center gap-2 rounded-xl border border-[#d4af37]/25 px-4 py-2 text-xs font-semibold text-[#d4af37] transition hover:border-[#d4af37]/60"><RefreshCw className="h-3.5 w-3.5" />{t('c.retry', null, 'Retry')}</button>
           </div>
         ) : status === 'ready' && !cells.length ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#d4af37]/20 bg-[#d4af37]/10 text-[#d4af37]"><BarChart3 className="h-5 w-5" /></span>
             <div>
-              <p className="text-sm font-semibold text-[#f0ecdd]">No {type === 'all' ? 'market' : type} data for {period}</p>
-              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8a8577]">The feed returned no instruments for this view. Try another period, or refresh the feed.</p>
+              <p className="text-sm font-semibold text-[#f5f5f7]">No {type === 'all' ? 'market' : type} data for {period}</p>
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8e8e93]">The feed returned no instruments for this view. Try another period, or refresh the feed.</p>
             </div>
             <button onClick={retry} className="flex items-center gap-2 rounded-xl border border-[#d4af37]/25 px-4 py-2 text-xs font-semibold text-[#d4af37] transition hover:border-[#d4af37]/60"><RefreshCw className="h-3.5 w-3.5" />{t('c.retry', null, 'Retry')}</button>
           </div>
@@ -509,8 +509,8 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#d4af37]/20 bg-[#d4af37]/10 text-[#d4af37]"><Grid2x2 className="h-5 w-5" /></span>
             <div>
-              <p className="text-sm font-semibold text-[#f0ecdd]">No instruments on {EXCHANGE_LABEL[exchange] || exchange}</p>
-              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8a8577]">This venue has no markets in the current view. Show every venue instead.</p>
+              <p className="text-sm font-semibold text-[#f5f5f7]">No instruments on {EXCHANGE_LABEL[exchange] || exchange}</p>
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8e8e93]">This venue has no markets in the current view. Show every venue instead.</p>
             </div>
             <button onClick={() => setExchange('all')} className="rounded-xl border border-[#d4af37]/25 px-4 py-2 text-xs font-semibold text-[#d4af37] transition hover:border-[#d4af37]/60">Show all venues</button>
           </div>
@@ -518,8 +518,8 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#d4af37]/20 bg-[#d4af37]/10 text-[#d4af37]"><Search className="h-5 w-5" /></span>
             <div>
-              <p className="text-sm font-semibold text-[#f0ecdd]">No matches for “{query.trim()}”</p>
-              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8a8577]">Try a shorter symbol or clear the search to see the full board.</p>
+              <p className="text-sm font-semibold text-[#f5f5f7]">No matches for “{query.trim()}”</p>
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#8e8e93]">Try a shorter symbol or clear the search to see the full board.</p>
             </div>
             <button onClick={() => setQuery('')} className="rounded-xl border border-[#d4af37]/25 px-4 py-2 text-xs font-semibold text-[#d4af37] transition hover:border-[#d4af37]/60">Clear search</button>
           </div>
@@ -658,18 +658,18 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             className="pointer-events-none absolute z-10 min-w-[160px] max-w-[calc(100%-16px)] rounded-xl border border-[#d4af37]/25 bg-[#0d0d12]/95 p-3 shadow-xl backdrop-blur"
             style={{ left: Math.min(Math.max(hover.x + 16, 8), Math.max(8, size.w - 188)), top: Math.max(Math.min(hover.y - 20, size.h - 120), 8) }}
           >
-            <div className="font-mono text-sm font-bold text-[#f0ecdd]">{txt(hover.cell.symbol, '').replace('USD', '')} <span className="font-normal text-[#8a8577]">· {txt(hover.cell.name, '')}{txt(hover.cell.market, '') ? ` · ${txt(hover.cell.market, '')}` : ''}</span></div>
-            <div className="mt-1 font-mono text-xs text-[#c9c4b4]">${fmtPrice(numOrNull(hover.cell.price) ?? undefined)}</div>
+            <div className="font-mono text-sm font-bold text-[#f5f5f7]">{txt(hover.cell.symbol, '').replace('USD', '')} <span className="font-normal text-[#8e8e93]">· {txt(hover.cell.name, '')}{txt(hover.cell.market, '') ? ` · ${txt(hover.cell.market, '')}` : ''}</span></div>
+            <div className="mt-1 font-mono text-xs text-[#c7c7cc]">${fmtPrice(numOrNull(hover.cell.price) ?? undefined)}</div>
             <div className={`font-mono text-xs font-semibold ${(numOrNull(hover.cell.changePercent) ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
               {(() => { const c = numOrNull(hover.cell.changePercent); return c == null ? `— · ${period}` : `${c >= 0 ? '+' : ''}${c}% · ${period}`; })()}
             </div>
-            <div className="mt-0.5 font-mono text-[11px] text-[#8a8577]">{type === 'crypto' ? 'Vol 24h' : 'Activity'}: {fmtVol(numOrNull(hover.cell.quoteVolume) ?? undefined)}</div>
+            <div className="mt-0.5 font-mono text-[11px] text-[#8e8e93]">{type === 'crypto' ? 'Vol 24h' : 'Activity'}: {fmtVol(numOrNull(hover.cell.quoteVolume) ?? undefined)}</div>
           </div>
         )}
       </div>
 
       {/* Legend */}
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-white/5 bg-black/20 px-3 py-2 text-[11px] text-[#8a8577]">
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-white/5 bg-black/20 px-3 py-2 text-[11px] text-[#8e8e93]">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.8)]" style={{ background: `rgb(${scheme.up})` }} />{t('hm.up', null, 'Up')}</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full shadow-[0_0_8px_rgba(239,68,68,0.8)]" style={{ background: `rgb(${scheme.down})` }} />{t('hm.down', null, 'Down')}</span>
         <span className="ml-auto">{t('hm.legendSize', null, 'Size = move (or volume in Volume mode) · brighter = bigger move · ribbons = motion trail · drag to move')}</span>

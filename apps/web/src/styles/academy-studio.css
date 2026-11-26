@@ -6,19 +6,19 @@
   --ac-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --ac-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ac-mono: "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ac-bg: #0d110e;
-  --ac-panel: #151b16;
-  --ac-panel-2: #111612;
-  --ac-panel-3: #1b231d;
-  --ac-ink: #f3efe3;
-  --ac-muted: #a4aea5;
-  --ac-faint: #737e75;
-  --ac-line: rgba(236, 225, 198, 0.13);
-  --ac-line-strong: rgba(236, 225, 198, 0.25);
-  --ac-gold: #d9b45f;
-  --ac-gold-soft: rgba(217, 180, 95, 0.11);
-  --ac-green: #92c9a6;
-  --ac-red: #e59a8d;
+  --ac-bg: #000000;
+  --ac-panel: #1c1c1e;
+  --ac-panel-2: #2c2c2e;
+  --ac-panel-3: #3a3a3c;
+  --ac-ink: #f5f5f7;
+  --ac-muted: #8e8e93;
+  --ac-faint: #636366;
+  --ac-line: rgba(84, 84, 88, 0.55);
+  --ac-line-strong: rgba(120, 120, 128, 0.45);
+  --ac-gold: #d4af37;
+  --ac-gold-soft: rgba(120, 120, 128, 0.16);
+  --ac-green: #30d158;
+  --ac-red: #ff453a;
   --ac-on-gold: #10140f;
   --ac-shadow: 0 30px 80px -54px rgba(0, 0, 0, 0.95);
   color: var(--ac-ink);
@@ -29,21 +29,21 @@
 }
 
 html.light .academy-studio {
-  --ac-bg: #f3eee3;
-  --ac-panel: #fffdf7;
-  --ac-panel-2: #faf5e9;
-  --ac-panel-3: #f6efdf;
-  --ac-ink: #1b241d;
-  --ac-muted: #606b61;
-  --ac-faint: #858d84;
-  --ac-line: rgba(42, 56, 45, 0.14);
-  --ac-line-strong: rgba(42, 56, 45, 0.27);
-  --ac-gold: #997327;
-  --ac-gold-soft: rgba(153, 115, 39, 0.1);
-  --ac-green: #2f7049;
-  --ac-red: #a7473a;
-  --ac-on-gold: #fffdf7;
-  --ac-shadow: 0 26px 60px -44px rgba(50, 39, 13, 0.4);
+  --ac-bg: #f2f2f7;
+  --ac-panel: #ffffff;
+  --ac-panel-2: #f2f2f7;
+  --ac-panel-3: #e5e5ea;
+  --ac-ink: #1d1d1f;
+  --ac-muted: #3c3c43;
+  --ac-faint: #8e8e93;
+  --ac-line: rgba(60, 60, 67, 0.24);
+  --ac-line-strong: rgba(60, 60, 67, 0.38);
+  --ac-gold: #8a6508;
+  --ac-gold-soft: rgba(0, 0, 0, 0.04);
+  --ac-green: #0a7f4b;
+  --ac-red: #d70015;
+  --ac-on-gold: #ffffff;
+  --ac-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .academy-studio.tb-page {
@@ -95,7 +95,7 @@ html.light .academy-studio {
   background:
     radial-gradient(120% 120% at 92% 0%, rgba(217, 180, 95, 0.17), transparent 48%),
     radial-gradient(90% 100% at 8% 100%, rgba(83, 126, 94, 0.16), transparent 54%),
-    linear-gradient(135deg, #1d281f 0%, #111812 55%, #0d120e 100%);
+    linear-gradient(135deg, #2c2c2e 0%, #1c1c1e 55%, #000000 100%);
   box-shadow: var(--ac-shadow);
 }
 

@@ -73,7 +73,7 @@ export default function SymbolSearchPicker({ value, onChange, buttonClassName = 
       <button
         ref={btnRef}
         onClick={toggle}
-        className={`flex items-center gap-1 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2.5 py-1 text-xs font-medium text-[#e9e7df] ${buttonClassName}`}
+        className={`flex items-center gap-1 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2.5 py-1 text-xs font-medium text-[#f5f5f7] ${buttonClassName}`}
       >
         <span className="font-mono">{value}</span> <ChevronDown className="h-3 w-3" />
       </button>
@@ -82,29 +82,29 @@ export default function SymbolSearchPicker({ value, onChange, buttonClassName = 
           <div className="fixed inset-0 z-[80] cursor-default" onClick={() => setOpen(false)} />
           <div ref={panelRef} style={{ top: pos?.top, bottom: pos?.bottom, left: pos?.left }} className={`sheen-panel overlay-pop fixed z-[90] flex max-h-80 w-64 flex-col overflow-hidden rounded-xl border border-[#d4af37]/15 bg-[#0d0d12]/95 shadow-xl backdrop-blur-xl ${dropdownClassName}`}>
             <div className="relative border-b border-[#d4af37]/10 p-2">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8a8577]" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8e8e93]" />
               <input
                 ref={inputRef}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={t('hm.searchPh', null, 'Search pairs…')}
-                className="w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] py-1.5 pl-8 pr-2 text-xs text-[#e9e7df] outline-none placeholder:text-[#5f5b50] focus:border-[#d4af37]/40"
+                className="w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] py-1.5 pl-8 pr-2 text-xs text-[#f5f5f7] outline-none placeholder:text-[#636366] focus:border-[#d4af37]/40"
               />
             </div>
             <div className="overflow-y-auto p-2 no-scrollbar">
               {total === 0 && (
-                <p className="px-2 py-4 text-center text-xs text-[#8a8577]">{t('c.noResults', null, 'No pairs match your search.')}</p>
+                <p className="px-2 py-4 text-center text-xs text-[#8e8e93]">{t('c.noResults', null, 'No pairs match your search.')}</p>
               )}
               {groups.map((g) => (
                 <div key={g.label} className="mb-1">
-                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#5f5b50]">{g.label}</div>
+                  <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#636366]">{g.label}</div>
                   {g.items.map((s) => (
                     <button
                       key={s.symbol}
                       onClick={() => { onChange(s.symbol); setOpen(false); }}
-                      className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs transition hover:bg-white/5 ${value === s.symbol ? 'text-[#d4af37]' : 'text-[#c9c4b4]'}`}
+                      className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs transition hover:bg-white/5 ${value === s.symbol ? 'text-[#d4af37]' : 'text-[#c7c7cc]'}`}
                     >
-                      <span className="font-mono">{s.symbol}</span><span className="ml-2 truncate text-[10px] text-[#8a8577]">{s.name}</span>
+                      <span className="font-mono">{s.symbol}</span><span className="ml-2 truncate text-[10px] text-[#8e8e93]">{s.name}</span>
                     </button>
                   ))}
                 </div>

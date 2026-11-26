@@ -40,7 +40,7 @@ function Countdown({ target }) {
   const { t } = useI18n();
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   const diff = target - now;
-  if (diff <= 0) return <span className="text-[#8a8577]">{t('cal.released')}</span>;
+  if (diff <= 0) return <span className="text-[#8e8e93]">{t('cal.released')}</span>;
   const h = Math.floor(diff / 3.6e6), m = Math.floor((diff % 3.6e6) / 6e4), s = Math.floor((diff % 6e4) / 1000);
   const d = Math.floor(h / 24);
   return <span className="font-mono text-[#d4af37]">{d > 0 ? `${d}d ` : ''}{String(h % 24).padStart(2, '0')}:{String(m).padStart(2, '0')}:{String(s).padStart(2, '0')}</span>;
@@ -121,7 +121,7 @@ export default function EconomicCalendarPage() {
         <PageBar
           actions={<GhostButton onClick={fetchEvents} className="min-h-[36px] px-2.5 py-1.5 text-xs"><RefreshCw className="h-3.5 w-3.5" /> {t('c.refresh')}</GhostButton>}
         />
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6a665a]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e73]">
           <span className="flex items-center gap-1.5">
             <span className={`h-1.5 w-1.5 rounded-full ${status === 'ok' ? 'bg-emerald-400' : status === 'loading' ? 'bg-amber-400' : 'bg-red-400'}`} />
             {t('cal.from')}{updatedAt ? ` · ${t('cal.updated')} ${new Date(updatedAt).toLocaleTimeString()}` : ''}
@@ -133,10 +133,10 @@ export default function EconomicCalendarPage() {
             <div className="flex flex-wrap items-center gap-3">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-500/12 text-red-400"><Clock className="h-5 w-5" /></div>
               <div className="mr-auto min-w-0">
-                <div className="text-xs text-[#8a8577]">{t('cal.nextHigh')}</div>
-                <div className="truncate text-sm font-semibold text-[#f0ecdd]">{nextHigh.country} — {nextHigh.name}</div>
+                <div className="text-xs text-[#8e8e93]">{t('cal.nextHigh')}</div>
+                <div className="truncate text-sm font-semibold text-[#f5f5f7]">{nextHigh.country} — {nextHigh.name}</div>
               </div>
-              <div className="text-right"><div className="text-[10px] uppercase tracking-wider text-[#8a8577]">{t('cal.countdown')}</div><div className="text-lg"><Countdown target={nextHigh.time} /></div></div>
+              <div className="text-right"><div className="text-[10px] uppercase tracking-wider text-[#8e8e93]">{t('cal.countdown')}</div><div className="text-lg"><Countdown target={nextHigh.time} /></div></div>
             </div>
           </Card>
         )}
@@ -147,13 +147,13 @@ export default function EconomicCalendarPage() {
           onChange={setView}
         />
         <div className="tb-scroll-row">
-          <div className="flex items-center gap-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2"><Globe className="h-3.5 w-3.5 text-[#8a8577]" /><select value={tz} onChange={(e) => setTz(e.target.value)} className="bg-transparent py-2 text-xs text-[#e9e7df] outline-none">{TIMEZONES.map((z) => <option key={z.id} value={z.id}>{z.key ? t(z.key) : z.label}</option>)}</select></div>
-          <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none"><option value="all">{t('cal.allCountries')}</option>{countries.map((c) => <option key={c} value={c}>{c}</option>)}</select>
-          <select value={impact} onChange={(e) => setImpact(e.target.value)} className="rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#e9e7df] outline-none"><option value="all">{t('cal.anyImpact')}</option><option value="high">{t('cal.high')}</option><option value="medium">{t('cal.medium')}</option><option value="low">{t('cal.low')}</option></select>
+          <div className="flex items-center gap-1 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2"><Globe className="h-3.5 w-3.5 text-[#8e8e93]" /><select value={tz} onChange={(e) => setTz(e.target.value)} className="bg-transparent py-2 text-xs text-[#f5f5f7] outline-none">{TIMEZONES.map((z) => <option key={z.id} value={z.id}>{z.key ? t(z.key) : z.label}</option>)}</select></div>
+          <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none"><option value="all">{t('cal.allCountries')}</option>{countries.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+          <select value={impact} onChange={(e) => setImpact(e.target.value)} className="rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none"><option value="all">{t('cal.anyImpact')}</option><option value="high">{t('cal.high')}</option><option value="medium">{t('cal.medium')}</option><option value="low">{t('cal.low')}</option></select>
         </div>
 
         {status === 'loading' ? (
-          <Card><div className="py-16 text-center text-sm text-[#8a8577]">{t('cal.loadingEv')}</div></Card>
+          <Card><div className="py-16 text-center text-sm text-[#8e8e93]">{t('cal.loadingEv')}</div></Card>
         ) : status !== 'ok' ? (
           <EmptyState icon={AlertTriangle} title={t('cal.unavailable')} sub={reason} />
         ) : groups.length === 0 ? (
@@ -164,13 +164,13 @@ export default function EconomicCalendarPage() {
               <div key={day}>
                 <div className="mb-2 flex items-center gap-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><CalendarDays className="h-4 w-4" /></span>
-                  <span className="text-sm font-bold text-[#f0ecdd]">{day}</span>
+                  <span className="text-sm font-bold text-[#f5f5f7]">{day}</span>
                   <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
                   <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{evs.length}</span>
                 </div>
                 <Card className="overflow-x-auto p-0">
                   <table className="w-full min-w-[640px] text-sm">
-                    <thead><tr className="text-left text-[10px] uppercase tracking-wider text-[#8a8577]"><th className="p-3">{t('cal.thTime')}</th><th className="p-3">{t('cal.thCountry')}</th><th className="p-3">{t('cal.thEvent')}</th><th className="p-3 text-center">{t('cal.thImpact')}</th><th className="p-3 text-right">{t('cal.thPrev')}</th><th className="p-3 text-right">{t('cal.thForecast')}</th><th className="p-3 text-right">{t('cal.thActual')}</th></tr></thead>
+                    <thead><tr className="text-left text-[10px] uppercase tracking-wider text-[#8e8e93]"><th className="p-3">{t('cal.thTime')}</th><th className="p-3">{t('cal.thCountry')}</th><th className="p-3">{t('cal.thEvent')}</th><th className="p-3 text-center">{t('cal.thImpact')}</th><th className="p-3 text-right">{t('cal.thPrev')}</th><th className="p-3 text-right">{t('cal.thForecast')}</th><th className="p-3 text-right">{t('cal.thActual')}</th></tr></thead>
                     <tbody>
                       {evs.map((e) => {
                         const im = IMPACT_META[txt(e.impact, '')] || IMPACT_META.low;
@@ -180,13 +180,13 @@ export default function EconomicCalendarPage() {
                         const beat = !Number.isNaN(numA) && !Number.isNaN(numF) && numA >= numF;
                         return (
                           <tr key={e.id} className={`border-t border-white/5 ${e.time > now ? '' : 'opacity-90'}`}>
-                            <td className="p-3 font-mono text-[#c9c4b4]">{tzFormat(e.time, tz, { hour: '2-digit', minute: '2-digit' })}</td>
-                            <td className="p-3"><span className="text-[#e9e7df]">{txt(e.country, '—')}</span></td>
-                            <td className="p-3 text-[#e9e7df]">{txt(e.name, '—')}</td>
+                            <td className="p-3 font-mono text-[#c7c7cc]">{tzFormat(e.time, tz, { hour: '2-digit', minute: '2-digit' })}</td>
+                            <td className="p-3"><span className="text-[#f5f5f7]">{txt(e.country, '—')}</span></td>
+                            <td className="p-3 text-[#f5f5f7]">{txt(e.name, '—')}</td>
                             <td className="p-3 text-center"><span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]" style={{ color: im.color, background: `${im.color}1e` }}><span className={`h-1.5 w-1.5 rounded-full ${im.dot}`} />{imLabel}</span></td>
-                            <td className="p-3 text-right font-mono text-[#8a8577]">{fmtValue(e.previous, e.unit)}</td>
-                            <td className="p-3 text-right font-mono text-[#c9c4b4]">{fmtValue(e.forecast, e.unit)}</td>
-                            <td className={`p-3 text-right font-mono ${e.actual == null ? 'text-[#5f5b50]' : beat ? 'text-emerald-400' : 'text-red-400'}`}>{fmtValue(e.actual, e.unit)}</td>
+                            <td className="p-3 text-right font-mono text-[#8e8e93]">{fmtValue(e.previous, e.unit)}</td>
+                            <td className="p-3 text-right font-mono text-[#c7c7cc]">{fmtValue(e.forecast, e.unit)}</td>
+                            <td className={`p-3 text-right font-mono ${e.actual == null ? 'text-[#636366]' : beat ? 'text-emerald-400' : 'text-red-400'}`}>{fmtValue(e.actual, e.unit)}</td>
                           </tr>
                         );
                       })}

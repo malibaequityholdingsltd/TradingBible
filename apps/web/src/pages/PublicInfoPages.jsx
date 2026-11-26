@@ -22,7 +22,7 @@ function EditorialPage({ eyebrow, title, description, meta, points, cards, cta, 
   return (
     <PublicSiteShell>
       <PublicPageHead eyebrow={eyebrow} title={title} description={description} meta={meta}
-        actions={<><GoldButton to={cta?.to || '/signup'}>{cta?.label || 'Create an account'} <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/pricing" className="border px-5 py-3 text-[#e9e7df]">See plans</GhostButton></>} />
+        actions={<><GoldButton to={cta?.to || '/signup'}>{cta?.label || 'Create an account'} <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/pricing" className="border px-5 py-3 text-[#f5f5f7]">See plans</GhostButton></>} />
       <PublicSection eyebrow="What you get" title="Built for the work, not the highlight reel.">
         <PublicCheckList items={points} />
       </PublicSection>
@@ -35,9 +35,9 @@ function EditorialPage({ eyebrow, title, description, meta, points, cards, cta, 
                 <Card key={heading} className="rounded-xl p-5">
                   <div className="flex items-center gap-2.5">
                     <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/10 text-[#d4af37]"><Icon className="h-4 w-4" /></span>
-                    <h2 className="text-base font-semibold text-[#f0ecdd]">{heading}</h2>
+                    <h2 className="text-base font-semibold text-[#f5f5f7]">{heading}</h2>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{body}</p>
                 </Card>
               );
             })}
@@ -79,16 +79,16 @@ export const GuidesPage = () => (
       title={<>Learn the loop. <span className="tb-gold-text">Then run it.</span></>}
       description="A practical guide to setting up TradingBible, connecting a live account and turning the record into a repeatable review. No signal groups, no shortcut around risk."
       meta={['Start to review', 'Live accounts only', 'Member education']}
-      actions={<><GoldButton to="/signup">Start the guide <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/academy" className="border px-5 py-3 text-[#e9e7df]">Open the Academy</GhostButton></>}
+      actions={<><GoldButton to="/signup">Start the guide <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/academy" className="border px-5 py-3 text-[#f5f5f7]">Open the Academy</GhostButton></>}
     />
     <PublicSection eyebrow="Six steps" title="From account to first review." sub="Work through the steps in order. Each one links to the product page or member area that does the job.">
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {GUIDE_STEPS.map(([n, title, body, to]) => (
           <Card key={n} className="flex flex-col rounded-xl p-5">
             <span className="font-mono text-2xl font-bold tb-gold-text">{n}</span>
-            <h2 className="mt-2 text-base font-semibold text-[#f0ecdd]">{title}</h2>
-            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#8a8577]">{body}</p>
-            <GhostButton to={to} className="mt-4 w-full justify-center border px-4 py-2.5 text-xs text-[#e9e7df]">Open step <ArrowRight className="h-3.5 w-3.5" /></GhostButton>
+            <h2 className="mt-2 text-base font-semibold text-[#f5f5f7]">{title}</h2>
+            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#8e8e93]">{body}</p>
+            <GhostButton to={to} className="mt-4 w-full justify-center border px-4 py-2.5 text-xs text-[#f5f5f7]">Open step <ArrowRight className="h-3.5 w-3.5" /></GhostButton>
           </Card>
         ))}
       </div>
@@ -96,18 +96,18 @@ export const GuidesPage = () => (
     <PublicSection id="resources" eyebrow="Field notes" title="The ideas behind the workflow.">
       <div className="grid gap-3 lg:grid-cols-[1.1fr_1fr]">
         <Card className="rounded-xl p-5 sm:p-6">
-          <h2 className="text-xl font-bold tracking-tight text-[#f0ecdd]">The journal is the strategy.</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">A strategy you cannot compare across a sample is a story. The journal gives the setup a name, keeps the conditions attached and lets the analytics show whether the edge survives contact with real fills. Start by writing down what had to be true for the trade to work — then check whether it was.</p>
-          <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">The goal is not a prettier spreadsheet. It is a record you can reopen after ten trades, a hundred trades or a drawdown and still understand the decision that was made.</p>
+          <h2 className="text-xl font-bold tracking-tight text-[#f5f5f7]">The journal is the strategy.</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">A strategy you cannot compare across a sample is a story. The journal gives the setup a name, keeps the conditions attached and lets the analytics show whether the edge survives contact with real fills. Start by writing down what had to be true for the trade to work — then check whether it was.</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">The goal is not a prettier spreadsheet. It is a record you can reopen after ten trades, a hundred trades or a drawdown and still understand the decision that was made.</p>
         </Card>
         <div className="grid gap-3">
           <Card className="rounded-xl p-5">
-            <h3 className="text-base font-semibold text-[#f0ecdd]">Risk is planned before entry.</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">Define the loss in account terms, then size the position. A stop that is chosen after the position is open is not a plan; it is a reaction.</p>
+            <h3 className="text-base font-semibold text-[#f5f5f7]">Risk is planned before entry.</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">Define the loss in account terms, then size the position. A stop that is chosen after the position is open is not a plan; it is a reaction.</p>
           </Card>
           <Card className="rounded-xl p-5">
-            <h3 className="text-base font-semibold text-[#f0ecdd]">Review the process, not only the P&amp;L.</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">A winning trade can still be a bad decision. Separate the quality of the decision from the outcome, or the next loss will teach the wrong lesson.</p>
+            <h3 className="text-base font-semibold text-[#f5f5f7]">Review the process, not only the P&amp;L.</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">A winning trade can still be a bad decision. Separate the quality of the decision from the outcome, or the next loss will teach the wrong lesson.</p>
           </Card>
         </div>
       </div>
@@ -141,11 +141,11 @@ export const WebinarsPage = () => (
     <PublicSection eyebrow="Scheduling" title="No public calendar. No invented dates.">
       <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr]">
         <Card className="rounded-xl p-5">
-          <h2 className="text-base font-semibold text-[#f0ecdd]">The calendar lives where the sessions happen.</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">Upcoming sessions are published inside the member area and announced by email. There is no public countdown here, because an unconfirmed date is not a schedule. If you are not a member yet, start with the recorded Academy lessons.</p>
+          <h2 className="text-base font-semibold text-[#f5f5f7]">The calendar lives where the sessions happen.</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">Upcoming sessions are published inside the member area and announced by email. There is no public countdown here, because an unconfirmed date is not a schedule. If you are not a member yet, start with the recorded Academy lessons.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <GoldButton to="/academy">Browse the Academy <ArrowRight className="h-4 w-4" /></GoldButton>
-            <GhostButton to="/contact" className="border px-4 py-2.5 text-[#e9e7df]">Ask a question</GhostButton>
+            <GhostButton to="/contact" className="border px-4 py-2.5 text-[#f5f5f7]">Ask a question</GhostButton>
           </div>
         </Card>
         <PublicCheckList items={['Sessions are included with eligible plans', 'Recordings are member-only', 'No session promises a trading result', 'Questions are moderated for safety']} columns={1} />
@@ -182,7 +182,7 @@ export const AcademyInfoPage = () => (
       title={<>Learn the desk. <span className="tb-gold-text">Hear it. Then prove it.</span></>}
       description="Academy 2.0 is a structured, family-friendly curriculum for the tools, markets and company purposes you actually work with: forex, crypto, multi-asset, order flow, derivatives, global macro, quant research, fund management, platform mastery, funded desks, TBC, investor ownership, AI and the creator business. Read or listen in your language with a male or female reader. It is education, not a signal service."
       meta={['4 schools', '17 programmes', 'Male + female voices', '347 lessons']}
-      actions={<><GoldButton to="/app/academy">Open the Academy <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/guides" className="border px-5 py-3 text-[#e9e7df]">Read the setup guide</GhostButton></>}
+      actions={<><GoldButton to="/app/academy">Open the Academy <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/guides" className="border px-5 py-3 text-[#f5f5f7]">Read the setup guide</GhostButton></>}
     />
     <PublicSection eyebrow="The four schools" title="Four schools. Seventeen programmes. One standard." sub="Every programme ends with a final certificate exam. No pop quizzes inside lessons. The same standard applies to every learner.">
       <div className="grid gap-3 md:grid-cols-2">
@@ -192,9 +192,9 @@ export const AcademyInfoPage = () => (
             <Card key={title} className="rounded-xl p-5">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/10 text-[#d4af37]"><Icon className="h-4 w-4" /></span>
-                <h2 className="text-base font-semibold text-[#f0ecdd]">{title}</h2>
+                <h2 className="text-base font-semibold text-[#f5f5f7]">{title}</h2>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{body}</p>
             </Card>
           );
         })}
@@ -237,15 +237,15 @@ export const BlogPage = () => (
       title={<>Notes from the <span className="tb-gold-text">record.</span></>}
       description="Short essays on journaling, risk, broker permissions and the limits of an AI review. Written by the TradingBible team, not generated as a market feed."
       meta={['Editorial', 'No market calls', 'Evergreen notes']}
-      actions={<><GoldButton to="/guides">Read the guide <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features" className="border px-5 py-3 text-[#e9e7df]">Explore the product</GhostButton></>}
+      actions={<><GoldButton to="/guides">Read the guide <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features" className="border px-5 py-3 text-[#f5f5f7]">Explore the product</GhostButton></>}
     />
     <PublicSection eyebrow="Field notes" title="Three ideas we keep coming back to.">
       <div className="space-y-3">
         {BLOG_POSTS.map((post) => (
           <Card key={post.title} className="rounded-xl p-5 sm:p-6">
             <div className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">{post.kicker}</div>
-            <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#f0ecdd]">{post.title}</h2>
-            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#8a8577]">{post.body}</p>
+            <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#f5f5f7]">{post.title}</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#8e8e93]">{post.body}</p>
           </Card>
         ))}
       </div>
@@ -308,7 +308,7 @@ export const CareersPage = () => {
   const openJob = jobs.find((j) => j.id === openId) || null;
   const screeningQs = Array.isArray(openJob?.hiring?.screening) ? openJob.hiring.screening : [];
   const samplesRequired = openJob?.hiring?.samples_required === true;
-  const field = 'w-full rounded-xl border border-[#d4af37]/20 bg-white/[0.04] px-4 py-3 text-sm text-[#f0ecdd] outline-none placeholder:text-[#6e6a5e] focus:border-[#d4af37]/55';
+  const field = 'w-full rounded-xl border border-[#d4af37]/20 bg-white/[0.04] px-4 py-3 text-sm text-[#f5f5f7] outline-none placeholder:text-[#6e6a5e] focus:border-[#d4af37]/55';
 
   return (
     <PublicSiteShell>
@@ -317,24 +317,24 @@ export const CareersPage = () => {
         title={<>Build the record <span className="tb-gold-text">with us.</span></>}
         description="TradingBible is a private, pre-IPO company building a record-first trading platform. We hire remote-first operators who care about evidence, security and the unglamorous work behind a reliable product."
         meta={[`${jobs.length} open ${jobs.length === 1 ? 'role' : 'roles'}`, 'Remote-first', 'Human reviewed']}
-        actions={<><GoldButton to="#open-roles">See open roles <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/about" className="border px-5 py-3 text-[#e9e7df]">About TradingBible</GhostButton></>}
+        actions={<><GoldButton to="#open-roles">See open roles <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/about" className="border px-5 py-3 text-[#f5f5f7]">About TradingBible</GhostButton></>}
       />
       <PublicSection id="open-roles" eyebrow="Hiring board" title="Open roles." sub="Applications are reviewed by a person. Compensation is a USD base plus, where listed, a proposed TBC allocation that has not been issued.">
         <div className="h-[clamp(26rem,70vh,46rem)] overflow-y-auto overscroll-contain pr-1">
           {jobs.length === 0 ? (
             <Card className="rounded-xl p-6 text-center">
               <Briefcase className="mx-auto h-5 w-5 text-[#d4af37]" />
-              <p className="mt-2 text-sm font-semibold text-[#f0ecdd]">No public roles are open right now.</p>
-              <p className="mt-1 text-xs text-[#8a8577]">Send a note to the team if you have relevant work to show. The board is updated when a role is approved for publication.</p>
-              <GhostButton to="/contact" className="mt-4 border px-4 py-2.5 text-[#e9e7df]">Contact the team</GhostButton>
+              <p className="mt-2 text-sm font-semibold text-[#f5f5f7]">No public roles are open right now.</p>
+              <p className="mt-1 text-xs text-[#8e8e93]">Send a note to the team if you have relevant work to show. The board is updated when a role is approved for publication.</p>
+              <GhostButton to="/contact" className="mt-4 border px-4 py-2.5 text-[#f5f5f7]">Contact the team</GhostButton>
             </Card>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
             {jobs.map((j) => (
               <Card key={j.id} className="flex flex-col rounded-xl p-5">
                 <div className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#d4af37]">{j.department} · {j.employmentType} · {j.location}</div>
-                <h2 className="mt-1.5 text-lg font-semibold text-[#f0ecdd]">{j.title}</h2>
-                <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-[#8a8577]">{j.description}</p>
+                <h2 className="mt-1.5 text-lg font-semibold text-[#f5f5f7]">{j.title}</h2>
+                <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-[#8e8e93]">{j.description}</p>
                 {j.requirements && <p className="mt-2 text-xs leading-relaxed text-[#6e6a5e]">{t('job.requirements')}: {j.requirements}</p>}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[10px] font-bold text-[#d4af37]">
@@ -346,7 +346,7 @@ export const CareersPage = () => {
                     <span className="rounded-full bg-sky-400/10 px-2 py-0.5 text-[10px] font-bold text-sky-300">{t('job.closesAt', null, 'Apply by')} {String(j.hiring.closes_at).slice(0, 10)}</span>
                   )}
                 </div>
-                <GhostButton onClick={() => { setOpenId(openId === j.id ? null : j.id); setDone(false); setApplyErr(''); }} className="mt-4 w-full justify-center border px-4 py-2.5 text-xs text-[#e9e7df]">{t('job.apply')}</GhostButton>
+                <GhostButton onClick={() => { setOpenId(openId === j.id ? null : j.id); setDone(false); setApplyErr(''); }} className="mt-4 w-full justify-center border px-4 py-2.5 text-xs text-[#f5f5f7]">{t('job.apply')}</GhostButton>
                 {openId === j.id && (
                   done ? (
                     <p className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-center text-sm text-emerald-400">{t('job.applied')}</p>
@@ -402,7 +402,7 @@ export const ContactPage = () => {
         title={<>A real route <span className="tb-gold-text">to a real person.</span></>}
         description="Use the route that fits the question. Support handles product and account issues, investor relations handles the TB record, and security handles responsible disclosure. We do not provide trade signals or personalised financial advice."
         meta={['Support', 'Investor relations', 'Security']}
-        actions={<><GoldButton href={`mailto:${support}`}>Email support <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/faq" className="border px-5 py-3 text-[#e9e7df]">Read the FAQ</GhostButton></>}
+        actions={<><GoldButton href={`mailto:${support}`}>Email support <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/faq" className="border px-5 py-3 text-[#f5f5f7]">Read the FAQ</GhostButton></>}
       />
       <PublicSection eyebrow="Choose a route" title="Who to contact.">
         <div className="grid gap-3 md:grid-cols-2">
@@ -415,9 +415,9 @@ export const ContactPage = () => {
             <Card key={title} className="rounded-xl p-5">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/10 text-[#d4af37]"><Icon className="h-4 w-4" /></span>
-                <h2 className="text-base font-semibold text-[#f0ecdd]">{title}</h2>
+                <h2 className="text-base font-semibold text-[#f5f5f7]">{title}</h2>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{body}</p>
               {to.startsWith('/') ? (
                 <Link to={to} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#d4af37] hover:underline">{address} <ArrowRight className="h-3.5 w-3.5" /></Link>
               ) : (

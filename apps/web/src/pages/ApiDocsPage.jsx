@@ -9,8 +9,8 @@ function Code({ children }) {
   };
   return (
     <div className="relative">
-      <button onClick={copy} className="absolute right-2 top-2 rounded-md border border-white/10 bg-[#0a0a0f] p-1.5 text-[#8a8577] transition hover:text-[#d4af37]">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}</button>
-      <pre className="no-scrollbar overflow-x-auto rounded-xl border border-white/8 bg-[#0a0a0f] p-3 pr-10 font-mono text-[11.5px] leading-relaxed text-[#c9c4b4] sm:p-4 sm:text-[12.5px]"><code>{children}</code></pre>
+      <button onClick={copy} className="absolute right-2 top-2 rounded-md border border-white/10 bg-[#0a0a0f] p-1.5 text-[#8e8e93] transition hover:text-[#d4af37]">{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}</button>
+      <pre className="no-scrollbar overflow-x-auto rounded-xl border border-white/8 bg-[#0a0a0f] p-3 pr-10 font-mono text-[11.5px] leading-relaxed text-[#c7c7cc] sm:p-4 sm:text-[12.5px]"><code>{children}</code></pre>
     </div>
   );
 }
@@ -21,8 +21,8 @@ function Section({ icon: Icon, title, children, defaultOpen = true }) {
     <div className="tb-card">
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 text-left">
         <Icon className="h-4 w-4 shrink-0 text-[#d4af37]" />
-        <h3 className="flex-1 font-semibold text-[#f0ecdd]">{title}</h3>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-[#8a8577] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <h3 className="flex-1 font-semibold text-[#f5f5f7]">{title}</h3>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-[#8e8e93] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && <div className="mt-3">{children}</div>}
     </div>
@@ -47,7 +47,7 @@ export default function ApiDocsPage() {
       <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Section icon={KeyRound} title="Authentication">
-            <p className="mb-3 text-sm text-[#8a8577]">Generate an API key in Settings → API. Pass it in the <span className="font-mono text-[#d4af37]">Authorization</span> header on every request.</p>
+            <p className="mb-3 text-sm text-[#8e8e93]">Generate an API key in Settings → API. Pass it in the <span className="font-mono text-[#d4af37]">Authorization</span> header on every request.</p>
             <Code>{`curl https://api.tradingbible.app/v1/trades \\
   -H "Authorization: Bearer tb_live_xxxxxxxxxxxx" \\
   -H "Content-Type: application/json"`}</Code>
@@ -80,7 +80,7 @@ requests.post(
           </Section>
 
           <Section icon={Webhook} title="Webhooks" defaultOpen={false}>
-            <p className="mb-3 text-sm text-[#8a8577]">Subscribe to events like <span className="font-mono text-[#d4af37]">trade.created</span>, <span className="font-mono text-[#d4af37]">report.weekly</span> and <span className="font-mono text-[#d4af37]">broker.synced</span>. We POST a signed JSON payload to your URL.</p>
+            <p className="mb-3 text-sm text-[#8e8e93]">Subscribe to events like <span className="font-mono text-[#d4af37]">trade.created</span>, <span className="font-mono text-[#d4af37]">report.weekly</span> and <span className="font-mono text-[#d4af37]">broker.synced</span>. We POST a signed JSON payload to your URL.</p>
             <Code>{`{
   "event": "trade.created",
   "sentAt": "2025-08-08T09:12:44Z",
@@ -94,12 +94,12 @@ requests.post(
             <div className="space-y-2">
               {ENDPOINTS.map((e) => (
                 <div key={`${e.m} ${e.p}`} className="rounded-xl bg-white/[0.03] p-3">
-                  <div className="flex items-center gap-2"><span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ background: `${MCOLOR[e.m]}1a`, color: MCOLOR[e.m] }}>{e.m}</span><span className="font-mono text-xs text-[#e9e7df]">{e.p}</span></div>
-                  <p className="mt-1 text-xs text-[#8a8577]">{e.d}</p>
+                  <div className="flex items-center gap-2"><span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ background: `${MCOLOR[e.m]}1a`, color: MCOLOR[e.m] }}>{e.m}</span><span className="font-mono text-xs text-[#f5f5f7]">{e.p}</span></div>
+                  <p className="mt-1 text-xs text-[#8e8e93]">{e.d}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.05] p-3 text-xs text-[#c9c4b4]">Rate limit: 600 req/min per key. Responses are paginated at 100 records.</div>
+            <div className="mt-4 rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.05] p-3 text-xs text-[#c7c7cc]">Rate limit: 600 req/min per key. Responses are paginated at 100 records.</div>
           </Section>
         </div>
       </div>

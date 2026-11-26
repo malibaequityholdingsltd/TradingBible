@@ -52,7 +52,7 @@ export const COMPANY_DEFAULTS = {
     control: 'No public shares exist. A future listing may be evaluated later; do not represent TB as listed.',
   },
   brand: {
-    colors: 'Signature gold · midnight black · light gold · ivory. Gold #d4af37 · light #f4e6a8 · dark #a67c1e · bg #0a0a0f · card #0f0f14 · text #f0ecdd · muted #8a8577 · dim #6a665a.',
+    colors: 'Signature gold · midnight black · light gold · ivory. Gold #d4af37 · light #f4e6a8 · dark #a67c1e · bg #0a0a0f · card #0f0f14 · text #f5f5f7 · muted #8e8e93 · dim #6e6e73.',
     logo: 'Official TB logo + separate TBC token symbol (supplied by founder). Rounded dark square, gold border/chevron + dot. Bundled /logos/tradingbible-logo.png + CDN fallback. Favicon set.',
     typography: 'system-ui stack; ui-monospace for numbers.',
     voice: 'Professional, precise, research-driven, globally accessible, transparent about financial risks.',

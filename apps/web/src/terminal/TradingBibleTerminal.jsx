@@ -18,7 +18,7 @@ import NewsPanel from '@/terminal/panels/NewsPanel';
 import { useCandles } from '@/hooks/useCandles';
 import { INDICATOR_DEFS } from '@/lib/indicators';
 import MarketHeatmap from '@/components/MarketHeatmap';
-import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { PREMIUM_FEATURES } from '@/terminal/premiumStore';
 
 export function hasFeature(features, f) {
@@ -28,9 +28,9 @@ export function hasFeature(features, f) {
 
 export function Attribution({ full = false }) {
   return (
-    <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#8a8577]">
+    <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#8e8e93]">
       <img src={TRADINGBIBLE_LOGO} alt="TradingBible" className="h-4 w-4 rounded object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-      <span>{full ? 'Powered by TradingBible' : 'Chart by TradingBible'}</span>
+      <span>{full ? 'Powered by ' : 'Chart by '}<BrandName name="TradingBible" /></span>
     </div>
   );
 }
@@ -182,13 +182,13 @@ export function TBIndicators({ symbol, timeframe }) {
             <div key={ind.id} className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: ind.color || '#d4af37' }} />
-                <span className="truncate text-sm font-medium text-[#f0ecdd]">{def.label}</span>
+                <span className="truncate text-sm font-medium text-[#f5f5f7]">{def.label}</span>
                 <button onClick={() => setIndicators(indicators.filter((i) => i.id !== ind.id))}
-                  aria-label={`Remove ${def.label}`} className="ml-auto shrink-0 text-xs text-[#5f5b50] hover:text-red-400">✕</button>
+                  aria-label={`Remove ${def.label}`} className="ml-auto shrink-0 text-xs text-[#636366] hover:text-red-400">✕</button>
               </div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
                 {values.map((v) => (
-                  <span key={v.key} className="text-[#8a8577]">{v.key} <span className="text-[#e9e7df]">{v.value != null ? Number(v.value).toLocaleString() : '—'}</span></span>
+                  <span key={v.key} className="text-[#8e8e93]">{v.key} <span className="text-[#f5f5f7]">{v.value != null ? Number(v.value).toLocaleString() : '—'}</span></span>
                 ))}
               </div>
             </div>

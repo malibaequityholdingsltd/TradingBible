@@ -195,15 +195,15 @@ function HeroPanel() {
       </h1>
       <div className="relative mt-6 h-10 max-w-md" aria-hidden="true">
         {HERO_LINES.map((line) => (
-          <p key={line} className="auth-rotate-line text-base leading-5 text-[#b8b3a3]">{line}</p>
+          <p key={line} className="auth-rotate-line text-base leading-5 text-[#aeaeb2]">{line}</p>
         ))}
       </div>
       <div className="mt-10 grid max-w-md grid-cols-2 gap-3">
         {HERO_FEATURES.map(({ icon: Icon, title, text }) => (
           <Card key={title} className="p-4">
             <div className="grid h-8 w-8 place-items-center rounded-lg bg-[#d4af37]/12 text-[#d4af37]"><Icon className="h-4 w-4" /></div>
-            <div className="mt-2.5 text-sm font-semibold text-[#e9e7df]">{title}</div>
-            <div className="mt-1 text-xs leading-4 text-[#8a8577]">{text}</div>
+            <div className="mt-2.5 text-sm font-semibold text-[#f5f5f7]">{title}</div>
+            <div className="mt-1 text-xs leading-4 text-[#8e8e93]">{text}</div>
           </Card>
         ))}
       </div>
@@ -224,8 +224,8 @@ function GuideButton() {
 
 const Field = ({ icon: Icon, ...p }) => (
   <div className="auth-field flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3.5 py-2.5 focus-within:border-[#d4af37]/50 sm:min-h-[48px] sm:gap-3 sm:px-4 sm:py-3">
-    <Icon className="auth-field-icon h-4 w-4 shrink-0 text-[#8a8577]" />
-    <input {...p} className="auth-input w-full bg-transparent text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none sm:text-sm" />
+    <Icon className="auth-field-icon h-4 w-4 shrink-0 text-[#8e8e93]" />
+    <input {...p} className="auth-input w-full bg-transparent text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none sm:text-sm" />
   </div>
 );
 
@@ -283,7 +283,7 @@ function OtpInput({ value, onChange, disabled, onComplete }) {
 function AuthTabs({ mode, t }) {
   const base = 'auth-tabs__link grid h-10 min-h-[40px] place-items-center rounded-full text-sm font-semibold transition';
   const active = 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_8px_24px_-8px_rgba(212,175,55,0.6)]';
-  const idle = 'text-[#8a8577] hover:text-[#e9e7df]';
+  const idle = 'text-[#8e8e93] hover:text-[#f5f5f7]';
   return (
     <div className="grid grid-cols-2 gap-1 rounded-full border border-[#d4af37]/15 bg-white/[0.03] p-1">
       <Link to="/login" className={`${base} ${mode === 'login' ? active : idle}`}>{t('auth.login')}</Link>
@@ -320,7 +320,7 @@ function AuthFormFrame({ mode, title, subtitle, step, totalSteps, children, foot
         <AuthTabs mode={mode} t={tt} />
         <div className="space-y-1.5">
           <h1 className="text-2xl font-bold tracking-tight text-white sm:text-[2rem]">{title}</h1>
-          <p className="max-w-xl text-xs leading-5 text-[#b5b0a2] sm:text-sm">{subtitle}</p>
+          <p className="max-w-xl text-xs leading-5 text-[#aeaeb2] sm:text-sm">{subtitle}</p>
         </div>
         {step ? <StepsBar step={step} total={totalSteps || 2} /> : null}
         <div>{children}</div>
@@ -649,9 +649,9 @@ export function LoginPage() {
         step={needTotp ? 2 : (sent ? 2 : 1)}
         totalSteps={2}
         footer={
-          <div className="mt-5 space-y-2 text-center text-sm text-[#8a8577]">
+          <div className="mt-5 space-y-2 text-center text-sm text-[#8e8e93]">
             <p>{t('auth.newTo')} <Link to="/signup" className="font-medium text-[#d4af37] hover:underline">{t('auth.signup')}</Link></p>
-            <p className="text-xs"><Link to="/reset" className="text-[#8a8577] hover:text-[#d4af37] hover:underline">Trouble signing in?</Link></p>
+            <p className="text-xs"><Link to="/reset" className="text-[#8e8e93] hover:text-[#d4af37] hover:underline">Trouble signing in?</Link></p>
           </div>
         }
       >
@@ -663,7 +663,7 @@ export function LoginPage() {
         {linkState?.status === 'error' && (
           <div className="mb-3 rounded-xl border border-red-500/30 bg-red-500/[0.07] px-4 py-3 text-sm">
             <p className="font-semibold text-red-400">{t('auth.linkFailed', null, 'That sign-in link didn’t work.')}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#c9c4b4]">{linkState.message}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#c7c7cc]">{linkState.message}</p>
           </div>
         )}
         <form className="space-y-3 sm:space-y-3.5" onSubmit={needTotp ? verifyTotpStep : (sent ? (linkMode ? verifyLink : verifyCode) : sendCode)}>
@@ -676,7 +676,7 @@ export function LoginPage() {
                 onChange={setCode}
                 onComplete={() => verifyCode()}
               />
-              <p className="text-center text-[11px] text-[#8a8577]">{t('auth.e.noMail')}</p>
+              <p className="text-center text-[11px] text-[#8e8e93]">{t('auth.e.noMail')}</p>
               <p className="text-center text-[11px]"><button type="button" onClick={() => setLinkMode(true)} className="font-medium text-[#d4af37] hover:underline">{t('auth.e.haveLink', null, 'No code? Paste the sign-in link instead')}</button></p>
             </div>
           )}
@@ -696,9 +696,9 @@ export function LoginPage() {
           )}
           <GoldButton type="submit" disabled={busy || (!needTotp && !sent && cooldownSeconds > 0)} className="w-full btn-spotlight">{busy ? t('auth.e.plsWait') : (needTotp ? t('auth.verifyTotp') : (sent ? t('auth.verifySignin') : t('auth.sendCode')))} <ArrowRight className="h-4 w-4" /></GoldButton>
         </form>
-        {needTotp && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy} onClick={() => { setNeedTotp(false); setTotpCode(''); setPendingAuth(null); }} className="text-[#8a8577] hover:text-[#d4af37]">{t('auth.backToEmail')}</button></div>}
-        {!needTotp && sent && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy || cooldownSeconds > 0} onClick={sendCode} className="text-[#8a8577] hover:text-[#d4af37] disabled:cursor-not-allowed disabled:opacity-60">{cooldownSeconds > 0 ? t('auth.e.resendIn', { n: cooldownSeconds }) : t('auth.e.resend')}</button></div>}
-        {!needTotp && cooldownSeconds > 0 && <p className="mt-2 text-center text-xs text-[#8a8577]">{t('auth.e.coolNote', { dur: formatCooldownDuration(cooldownSeconds) })}</p>}
+        {needTotp && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy} onClick={() => { setNeedTotp(false); setTotpCode(''); setPendingAuth(null); }} className="text-[#8e8e93] hover:text-[#d4af37]">{t('auth.backToEmail')}</button></div>}
+        {!needTotp && sent && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy || cooldownSeconds > 0} onClick={sendCode} className="text-[#8e8e93] hover:text-[#d4af37] disabled:cursor-not-allowed disabled:opacity-60">{cooldownSeconds > 0 ? t('auth.e.resendIn', { n: cooldownSeconds }) : t('auth.e.resend')}</button></div>}
+        {!needTotp && cooldownSeconds > 0 && <p className="mt-2 text-center text-xs text-[#8e8e93]">{t('auth.e.coolNote', { dur: formatCooldownDuration(cooldownSeconds) })}</p>}
         {!needTotp && !sent && (
           <>
             <Card className="mt-4 p-3 sm:p-4">
@@ -706,7 +706,7 @@ export function LoginPage() {
             </Card>
             <div className="mt-3 flex items-center gap-3">
               <div className="h-px flex-1 bg-white/10" />
-              <span className="text-[11px] uppercase tracking-widest text-[#8a8577]">{t('auth.or')}</span>
+              <span className="text-[11px] uppercase tracking-widest text-[#8e8e93]">{t('auth.or')}</span>
               <div className="h-px flex-1 bg-white/10" />
             </div>
             <GhostButton
@@ -909,7 +909,7 @@ export function SignupPage() {
           <Card className="p-6 text-center sm:p-7">
             <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full border border-[#d4af37]/25 text-[#d4af37]"><KeyRound className="h-5 w-5" /></div>
             <h1 className="text-xl font-bold">{t('auth.signupsPaused')}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">
+            <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">
               {t('auth.pausedBody', { brand })}
             </p>
             <GoldButton to="/login" className="mt-6 w-full">{t('auth.loginAccount')} <ArrowRight className="h-4 w-4" /></GoldButton>
@@ -931,7 +931,7 @@ export function SignupPage() {
         step={sent ? 2 : 1}
         totalSteps={2}
         footer={
-          <p className="mt-5 text-center text-sm text-[#8a8577]">
+          <p className="mt-5 text-center text-sm text-[#8e8e93]">
             {t('auth.haveAccount')} <Link to="/login" className="font-medium text-[#d4af37] hover:underline">{t('auth.login')}</Link>
           </p>
         }
@@ -948,7 +948,7 @@ export function SignupPage() {
                 <PhoneField value={phone} onChange={setPhone} />
                 <Field icon={CalendarDays} type="date" placeholder={t('auth.dob', null, 'Date of birth')} value={dob} onChange={(e) => setDob(e.target.value)} required max={new Date().toISOString().slice(0, 10)} />
               </div>
-              <p className="rounded-xl border border-red-400/25 bg-red-400/[0.05] p-2.5 text-center text-[11px] leading-relaxed text-[#c9c4b4]">
+              <p className="rounded-xl border border-red-400/25 bg-red-400/[0.05] p-2.5 text-center text-[11px] leading-relaxed text-[#c7c7cc]">
                 <span className="font-bold text-red-400">Use your real government identity.</span> Name and date of birth are used for KYC verification and cannot be changed later — any mistake means opening a new account.
               </p>
               <label className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-3 text-[11px] leading-relaxed text-[#a9a494]">
@@ -963,7 +963,7 @@ export function SignupPage() {
                   I agree to the <Link to="/terms" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Terms of Service</Link> and <Link to="/policy" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Privacy Policy</Link>, and confirm the identity details above are mine.
                 </span>
               </label>
-              <p className="text-center text-xs text-[#8a8577]">{t('auth.codeHint')}</p>
+              <p className="text-center text-xs text-[#8e8e93]">{t('auth.codeHint')}</p>
             </>
           )}
           {sent && (
@@ -976,7 +976,7 @@ export function SignupPage() {
           )}
           <GoldButton type="submit" disabled={busy || (!sent && (!accepted || cooldownSeconds > 0))} className="w-full btn-spotlight">{busy ? t('auth.e.plsWait') : (sent ? t('auth.verifyContinue') : t('auth.sendCode'))} <ArrowRight className="h-4 w-4" /></GoldButton>
         </form>
-        {sent && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy || cooldownSeconds > 0} onClick={resend} className="text-[#8a8577] hover:text-[#d4af37] disabled:cursor-not-allowed disabled:opacity-60">{cooldownSeconds > 0 ? t('auth.e.resendIn', { n: cooldownSeconds }) : t('auth.e.resend')}</button></div>}
+        {sent && <div className="mt-3 text-center text-xs sm:mt-4"><button type="button" disabled={busy || cooldownSeconds > 0} onClick={resend} className="text-[#8e8e93] hover:text-[#d4af37] disabled:cursor-not-allowed disabled:opacity-60">{cooldownSeconds > 0 ? t('auth.e.resendIn', { n: cooldownSeconds }) : t('auth.e.resend')}</button></div>}
         {!sent && cooldownSeconds <= 0 && (
           <>
             <Card className="mt-4 p-3 sm:p-4">
@@ -987,7 +987,7 @@ export function SignupPage() {
             </p>
           </>
         )}
-        {cooldownSeconds > 0 && <p className="mt-2 text-center text-xs text-[#8a8577]">{t('auth.e.coolNote', { dur: formatCooldownDuration(cooldownSeconds) })}</p>}
+        {cooldownSeconds > 0 && <p className="mt-2 text-center text-xs text-[#8e8e93]">{t('auth.e.coolNote', { dur: formatCooldownDuration(cooldownSeconds) })}</p>}
       </AuthFormFrame>
       <TrustStrip t={t} />
     </Shell>
@@ -1007,7 +1007,7 @@ export function ResetPage() {
           <p className="mt-2 text-sm leading-relaxed text-[#a9a494]">
             TradingBible signs you in with a one-time email code, Google, Discord or a passkey. Use the option you already control — there is no password stored for us to reset.
           </p>
-          <div className="mt-5 space-y-2.5 text-xs leading-relaxed text-[#8a8577]">
+          <div className="mt-5 space-y-2.5 text-xs leading-relaxed text-[#8e8e93]">
             <p><strong className="text-[#d4cebd]">Still have your email?</strong> Return to sign in and request a fresh six-digit code.</p>
             <p><strong className="text-[#d4cebd]">Lost a passkey?</strong> Sign in with the email code instead, then add a new passkey in Security.</p>
             <p><strong className="text-[#d4cebd]">Lost access to the email?</strong> Email support from a contact address you still control. We verify identity before changing account access.</p>
@@ -1024,10 +1024,10 @@ export function ResetPage() {
 
 const Group = ({ title, options, value, onChange }) => (
   <div>
-    <p className="mb-2 text-sm font-medium text-[#c9c4b4]">{title}</p>
+    <p className="mb-2 text-sm font-medium text-[#c7c7cc]">{title}</p>
     <div className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <button key={o} type="button" onClick={() => onChange(o)} className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-sm transition ${value === o ? 'border-[#d4af37] bg-[#d4af37]/12 text-[#f0ecdd]' : 'border-[#d4af37]/15 text-[#8a8577] hover:border-[#d4af37]/40'}`}>{o}</button>
+        <button key={o} type="button" onClick={() => onChange(o)} className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-sm transition ${value === o ? 'border-[#d4af37] bg-[#d4af37]/12 text-[#f5f5f7]' : 'border-[#d4af37]/15 text-[#8e8e93] hover:border-[#d4af37]/40'}`}>{o}</button>
       ))}
     </div>
   </div>
@@ -1060,7 +1060,7 @@ export function OnboardingPage() {
       <div className="mx-auto w-full max-w-md">
       <Card className="p-6 sm:p-7">
         <h1 className="text-2xl font-bold">{t('auth.tailor')}</h1>
-        <p className="auth-muted mt-1 text-sm text-[#8a8577]">{t('auth.tailorSub')}</p>
+        <p className="auth-muted mt-1 text-sm text-[#8e8e93]">{t('auth.tailorSub')}</p>
         <div className="mt-6 space-y-6">
           <Group title={t('auth.primaryMarket')} options={MARKETS} value={market} onChange={setMarket} />
           <Group title={t('auth.experience')} options={EXPERIENCE} value={exp} onChange={setExp} />

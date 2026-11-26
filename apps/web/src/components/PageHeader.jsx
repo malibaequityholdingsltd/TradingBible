@@ -13,7 +13,7 @@ export default function PageHeader({ icon: Icon, kicker, description, actions, c
         )}
         <div>
           {kicker && <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">{kicker}</div>}
-          <p className="text-sm leading-relaxed text-[#c9c4b4]">{description}</p>
+          <p className="text-sm leading-relaxed text-[#c7c7cc]">{description}</p>
         </div>
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}

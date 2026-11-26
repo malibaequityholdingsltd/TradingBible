@@ -42,7 +42,7 @@ function Calculator() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="pm-kicker">Illustrative calculator</div>
-          <h3 className="mt-2 text-lg font-bold text-[#f0ecdd]">Model the eligible purchase value.</h3>
+          <h3 className="mt-2 text-lg font-bold text-[#f5f5f7]">Model the eligible purchase value.</h3>
         </div>
         <div className="inline-flex rounded-full border border-[#56e0a4]/25 bg-black/20 p-0.5" role="group" aria-label="Billing period">
           {['monthly', 'annual'].map((option) => (
@@ -50,7 +50,7 @@ function Calculator() {
               key={option}
               type="button"
               onClick={() => setPlan(option)}
-              className={`rounded-full px-3 py-1.5 text-[10px] font-bold capitalize transition ${plan === option ? 'bg-[#56e0a4] text-[#07110c]' : 'text-[#a9a494] hover:text-[#e9e7df]'}`}
+              className={`rounded-full px-3 py-1.5 text-[10px] font-bold capitalize transition ${plan === option ? 'bg-[#56e0a4] text-[#07110c]' : 'text-[#a9a494] hover:text-[#f5f5f7]'}`}
             >
               {option}
             </button>
@@ -75,12 +75,12 @@ function Calculator() {
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-[#56e0a4]/18 bg-[#56e0a4]/[0.055] p-4">
-          <div className="font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">Illustrative monthly commission</div>
+          <div className="font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Illustrative monthly commission</div>
           <div className="pm-calc__value">${monthly.toLocaleString('en-US', { maximumFractionDigits: 2 })}</div>
           <div className="pm-calc__sub">10% × {referrals} active referral{referrals === 1 ? '' : 's'} at a ${monthlyPerReferral.toFixed(2)} monthly purchase baseline. Before taxes, refunds, chargebacks and exclusions.</div>
         </div>
         <div className="rounded-xl border border-[#d4af37]/18 bg-[#d4af37]/[0.045] p-4">
-          <div className="font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8a8577]">Illustrative annual value</div>
+          <div className="font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Illustrative annual value</div>
           <div className="pm-calc__value text-[#e8c95a]">${annual.toLocaleString('en-US', { maximumFractionDigits: 2 })}</div>
           <div className="pm-calc__sub">The same {referrals} referrals retained for 12 months. Not a forecast, promise or guarantee.</div>
         </div>
@@ -118,7 +118,7 @@ export default function AffiliatesPublicPage() {
                   <GoldButton to="/app/affiliate" className="justify-center px-6 py-3.5">
                     Open affiliate dashboard <ArrowRight className="h-4 w-4" />
                   </GoldButton>
-                  <GhostButton href="#calculator" className="justify-center border px-6 py-3.5 text-[#e9e7df]">
+                  <GhostButton href="#calculator" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">
                     Model the value
                   </GhostButton>
                 </div>
@@ -136,7 +136,7 @@ export default function AffiliatesPublicPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="pm-kicker !text-[#56e0a4]">Referral revenue map</div>
-                      <h2 className="mt-1 text-lg font-semibold text-[#f0ecdd]">A share of every eligible purchase.</h2>
+                      <h2 className="mt-1 text-lg font-semibold text-[#f5f5f7]">A share of every eligible purchase.</h2>
                     </div>
                     <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#56e0a4]/25 bg-[#56e0a4]/10 text-[#56e0a4]"><TrendingUp className="h-4 w-4" /></span>
                   </div>
@@ -153,11 +153,11 @@ export default function AffiliatesPublicPage() {
                     ].map(([value, label]) => (
                       <div key={label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
                         <div className="font-mono text-lg font-bold text-[#56e0a4]">{value}</div>
-                        <div className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8a8577]">{label}</div>
+                        <div className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[#8e8e93]">{label}</div>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-3 flex items-start gap-1.5 text-[9px] leading-relaxed text-[#8a8577]">
+                  <p className="mt-3 flex items-start gap-1.5 text-[9px] leading-relaxed text-[#8e8e93]">
                     <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-[#56e0a4]" />
                     The bars are a visual metaphor, not performance data. No affiliate earnings history is represented.
                   </p>
@@ -199,14 +199,14 @@ export default function AffiliatesPublicPage() {
               <h2 className="mt-3 max-w-lg text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[2.7rem]">
                 A real revenue share, <span className="tb-gold-text">not a promise.</span>
               </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8a8577]">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#8e8e93]">
                 Affiliates earn 10% of eligible paid purchases, not clicks or free signups.
                 The calculator uses the current Premium list price as a simple monthly baseline:
                 active referrals × $19.99 × 10%. It is not a forecast or a cap.
               </p>
               <div className="mt-5">
                 <PublicNotice tone="gold">
-                  <span className="font-semibold text-[#e9e7df]">No passive-income claim.</span>{' '}
+                  <span className="font-semibold text-[#f5f5f7]">No passive-income claim.</span>{' '}
                   This is a marketing programme. Commissions depend on eligible sales, retention, refunds and the affiliate terms. Never present it as an investment or guaranteed income.
                 </PublicNotice>
               </div>
@@ -224,7 +224,7 @@ export default function AffiliatesPublicPage() {
                   <h2 className="mt-3 max-w-md text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[2.7rem]">
                     One code. Four steps.
                   </h2>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8a8577]">
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#8e8e93]">
                     Built for people who already explain trading well: educators, analysts,
                     newsletter writers and community operators. The dashboard keeps attribution,
                     eligibility and payout status in one place.
@@ -250,7 +250,7 @@ export default function AffiliatesPublicPage() {
                 ))}
                 <div className="mt-6 flex flex-wrap gap-2">
                   <GoldButton to="/app/affiliate" className="px-5 py-3">Get my code <Link2 className="h-4 w-4" /></GoldButton>
-                  <GhostButton to="/pricing" className="border px-5 py-3 text-[#e9e7df]">See Premium terms</GhostButton>
+                  <GhostButton to="/pricing" className="border px-5 py-3 text-[#f5f5f7]">See Premium terms</GhostButton>
                 </div>
               </div>
             </div>
@@ -273,8 +273,8 @@ export default function AffiliatesPublicPage() {
               <StaggerItem key={title}>
                 <Card className="h-full rounded-xl p-4 sm:p-5">
                   <BadgeCheck className="h-4 w-4 text-[#56e0a4]" />
-                  <h3 className="mt-2 text-sm font-bold text-[#f0ecdd]">{title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+                  <h3 className="mt-2 text-sm font-bold text-[#f5f5f7]">{title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
                 </Card>
               </StaggerItem>
             ))}
@@ -289,7 +289,7 @@ export default function AffiliatesPublicPage() {
                 <h2 className="mt-3 max-w-2xl text-balance text-[1.8rem] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[2.5rem]">
                   A dashboard that shows <span className="tb-gold-text">the whole route.</span>
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
                   Your code, referred signups, eligible purchase activity, pending commissions and payout history in one place. Refunds and chargebacks are reviewed before a commission is paid.
                 </p>
               </Reveal>
@@ -304,7 +304,7 @@ export default function AffiliatesPublicPage() {
                     <Card className="h-full rounded-xl p-4">
                       <Icon className="h-4 w-4 text-[#56e0a4]" />
                       <div className="mt-2 font-mono text-lg font-bold text-[#e8c95a]">{title}</div>
-                      <div className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{body}</div>
+                      <div className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{body}</div>
                     </Card>
                   </StaggerItem>
                 ))}

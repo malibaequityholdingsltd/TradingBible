@@ -224,11 +224,11 @@ function Nav({ homeTo, isAuthed, platformName }) {
           </nav>
           <div className="landing-menu__prefs mt-3 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Theme</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Theme</span>
               <ThemeSwitcher inline />
             </div>
             <div className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Language</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Language</span>
               <LanguageSwitcher />
             </div>
           </div>
@@ -255,7 +255,7 @@ function LoopCard() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-[#d4af37]">The trading loop</div>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#f0ecdd]">One record. One coach. One next step.</h2>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#f5f5f7]">One record. One coach. One next step.</h2>
         </div>
         <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/10 text-[#d4af37]"><ShieldCheck className="h-4 w-4" /></span>
       </div>
@@ -268,15 +268,15 @@ function LoopCard() {
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
                   <span className="font-mono text-[9px] text-[#d4af37]">0{i + 1}</span>
-                  <h3 className="text-sm font-semibold tracking-tight text-[#f0ecdd]">{step.title}</h3>
+                  <h3 className="text-sm font-semibold tracking-tight text-[#f5f5f7]">{step.title}</h3>
                 </div>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#8a8577]">{step.body}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#8e8e93]">{step.body}</p>
               </div>
             </div>
           );
         })}
       </div>
-      <p className="mt-4 border-t border-white/[0.06] pt-3 text-[10px] leading-relaxed text-[#8a8577]">
+      <p className="mt-4 border-t border-white/[0.06] pt-3 text-[10px] leading-relaxed text-[#8e8e93]">
         Built from real accounts. No demo P&amp;L, no fabricated prices and no synthetic performance.
       </p>
     </Card>
@@ -294,7 +294,7 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = React.useState(0);
 
   return (
-    <div className="landing-page relative min-h-screen overflow-hidden bg-transparent text-[#e9e7df]">
+    <div className="landing-page relative min-h-screen overflow-hidden bg-transparent text-[#f5f5f7]">
       <ScrollProgress />
       <Nav homeTo={homeTo} isAuthed={isAuthed} platformName={settings.platformName} />
 
@@ -319,18 +319,18 @@ export default function LandingPage() {
             <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.06 }} className="mt-6 max-w-3xl text-balance text-[2.55rem] font-extrabold leading-[0.96] tracking-[-0.045em] sm:text-[3.8rem] lg:text-[4.45rem]">
               Trade with a record.<br /><span className="tb-gold-text">Review with evidence.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.14 }} className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#b8b3a3] sm:text-lg">
+            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.14 }} className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#aeaeb2] sm:text-lg">
               TradingBible turns live trades into a record you can defend. Connect your accounts, journal every decision, and let SI show you the pattern behind the result.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.22 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               {signupsOpen ? (
                 <GoldButton to="/pricing" className="justify-center px-7 py-4 text-base shadow-[0_16px_48px_-14px_rgba(212,175,55,0.65)]">{t('land.choosePlan', null, 'Choose your plan')} <ArrowRight className="h-4 w-4" /></GoldButton>
               ) : (
-                <span className="inline-flex items-center justify-center rounded-xl border border-[#d4af37]/35 bg-white/[0.03] px-7 py-4 text-base font-semibold text-[#8a8577]">{t('land.signupsPaused')}</span>
+                <span className="inline-flex items-center justify-center rounded-xl border border-[#d4af37]/35 bg-white/[0.03] px-7 py-4 text-base font-semibold text-[#8e8e93]">{t('land.signupsPaused')}</span>
               )}
-              <GhostButton to="#platform" className="justify-center border px-7 py-4 text-base text-[#e9e7df]">See the workstation <ArrowUpRight className="h-4 w-4" /></GhostButton>
+              <GhostButton to="#platform" className="justify-center border px-7 py-4 text-base text-[#f5f5f7]">See the workstation <ArrowUpRight className="h-4 w-4" /></GhostButton>
             </motion.div>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.32 }} className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-medium text-[#8a8577]">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.32 }} className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-medium text-[#8e8e93]">
               {['Live accounts only', 'No demo P&L', 'Your data stays yours', 'Private company · pre-IPO'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-[#d4af37]" />{item}</span>
               ))}
@@ -375,8 +375,8 @@ export default function LandingPage() {
                 <TiltCard className="h-full">
                   <Card className="h-full rounded-xl p-4 sm:p-5">
                     <div className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#d4af37]">{n}</div>
-                    <h3 className="mt-2 text-[15px] font-semibold tracking-tight text-[#f0ecdd]">{title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+                    <h3 className="mt-2 text-[15px] font-semibold tracking-tight text-[#f5f5f7]">{title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
                   </Card>
                 </TiltCard>
               </StaggerItem>
@@ -396,10 +396,10 @@ export default function LandingPage() {
                   <Card hover className="group flex h-full flex-col rounded-xl p-4 transition duration-200 hover:border-[#d4af37]/30 sm:p-5">
                     <div className="flex items-center justify-between gap-2">
                       <IosIcon icon={Icon} size="md" seed={module.title} />
-                      <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#5f5b50]">{module.tag}</span>
+                      <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#636366]">{module.tag}</span>
                     </div>
-                    <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f0ecdd]">{module.title}</h3>
-                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#8a8577]">{module.body}</p>
+                    <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f5f5f7]">{module.title}</h3>
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#8e8e93]">{module.body}</p>
                     <Link to={module.to} className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">{module.link} <ArrowUpRight className="h-3 w-3" /></Link>
                   </Card>
                 </TiltCard>
@@ -409,13 +409,13 @@ export default function LandingPage() {
         </Stagger>
       </section>
 
-      <section id="si" className={`scroll-mt-28 border-y border-[#d4af37]/10 ${isLight ? 'bg-[#efe9da]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
+      <section id="si" className={`scroll-mt-28 border-y border-[#d4af37]/10 ${isLight ? 'bg-[#e5e5ea]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
         <div className="mx-auto grid w-full max-w-[110rem] gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
           <div>
             <Reveal><Head eyebrow="SI Coach" title={<>A coach that remembers <span className="tb-gold-text">the trade you want to forget.</span></>} sub="SI reads your actual journal. It can see the stop you moved, the size you doubled and the session where discipline slipped. Then it gives you one thing to fix." /></Reveal>
             <div className="mt-6 grid gap-2">
               {['What is my biggest recurring mistake?', 'Which setup actually works for me?', 'Where did I widen risk this week?', 'What should I focus on tomorrow?'].map((q) => (
-                <div key={q} className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-[13px] text-[#d8d3c3]">
+                <div key={q} className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-[13px] text-[#c7c7cc]">
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />{q}
                 </div>
               ))}
@@ -429,7 +429,7 @@ export default function LandingPage() {
               <IosIcon icon={Bot} size="md" tone="purple" />
               <div>
                 <div className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">Inside a review</div>
-                <h3 className="text-base font-semibold tracking-tight text-[#f0ecdd]">Evidence first. Advice second.</h3>
+                <h3 className="text-base font-semibold tracking-tight text-[#f5f5f7]">Evidence first. Advice second.</h3>
               </div>
             </div>
             <div className="mt-5 divide-y divide-white/[0.06]">
@@ -440,7 +440,7 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/[0.06] p-3 text-[11px] leading-relaxed text-[#c9c4b4]">
+            <p className="mt-3 rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/[0.06] p-3 text-[11px] leading-relaxed text-[#c7c7cc]">
               SI does not invent a score, a price or a trade. It reasons from the history your account has actually synced.
             </p>
           </Card>
@@ -454,12 +454,12 @@ export default function LandingPage() {
           <Card className="rounded-2xl p-5 sm:p-7">
             <div className="flex items-center gap-3">
               <IosIcon icon={GraduationCap} size="lg" tone="green" />
-              <div><div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">TradingBible Academy</div><h3 className="text-lg font-semibold tracking-tight text-[#f0ecdd]">From first candle to professional desk.</h3></div>
+              <div><div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]"><BrandName name="TradingBible" /> Academy</div><h3 className="text-lg font-semibold tracking-tight text-[#f5f5f7]">From first candle to professional desk.</h3></div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#8a8577]">Academy 2.0: four schools, 17 programmes and 347 lessons, plus weekly SI-hosted webinar rooms. Learn first — every lesson is written by SI, read it or hear it in a male or female voice, there are no pop quizzes, and each programme ends with one final certificate exam. $150 individual, $199 Pro, $299 for a family of four or $499 for a team of ten — one lifetime payment.</p>
+            <p className="mt-4 text-sm leading-relaxed text-[#8e8e93]">Academy 2.0: four schools, 17 programmes and 347 lessons, plus weekly SI-hosted webinar rooms. Learn first — every lesson is written by SI, read it or hear it in a male or female voice, there are no pop quizzes, and each programme ends with one final certificate exam. $150 individual, $199 Pro, $299 for a family of four or $499 for a team of ten — one lifetime payment.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
               {ACADEMY.map(([value, label]) => (
-                <div key={label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3"><div className="font-mono text-xl font-bold text-[#e8c95a]">{value}</div><div className="mt-0.5 text-[10px] leading-snug text-[#8a8577]">{label}</div></div>
+                <div key={label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3"><div className="font-mono text-xl font-bold text-[#e8c95a]">{value}</div><div className="mt-0.5 text-[10px] leading-snug text-[#8e8e93]">{label}</div></div>
               ))}
             </div>
             <Link to="/academy" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#d4af37] hover:underline">Explore the Academy <ArrowRight className="h-3.5 w-3.5" /></Link>
@@ -468,12 +468,12 @@ export default function LandingPage() {
           <Card id="funded" className="scroll-mt-28 rounded-2xl p-5 sm:p-7">
             <div className="flex items-center gap-3">
               <IosIcon icon={Trophy} size="lg" tone="orange" />
-              <div><div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">TradingBible Funded</div><h3 className="text-lg font-semibold tracking-tight text-[#f0ecdd]">Capital with the rules in writing.</h3></div>
+              <div><div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#8e8e93]"><BrandName name="TradingBible" /> Funded</div><h3 className="text-lg font-semibold tracking-tight text-[#f5f5f7]">Capital with the rules in writing.</h3></div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#8a8577]">Two-step, one-step and dollar-ruled futures programs with a $200K maximum account and scaling shown in the live catalogue. One live seat per size, payouts to your TBC credit wallet, and the entry fee refunded when you qualify. Program terms and availability apply.</p>
+            <p className="mt-4 text-sm leading-relaxed text-[#8e8e93]">Two-step, one-step and dollar-ruled futures programs with a $200K maximum account and scaling shown in the live catalogue. One live seat per size, payouts to your TBC credit wallet, and the entry fee refunded when you qualify. Program terms and availability apply.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
               {FUNDED.map(([value, label]) => (
-                <div key={label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3"><div className="font-mono text-xl font-bold text-[#e8c95a]">{value}</div><div className="mt-0.5 text-[10px] leading-snug text-[#8a8577]">{label}</div></div>
+                <div key={label} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3"><div className="font-mono text-xl font-bold text-[#e8c95a]">{value}</div><div className="mt-0.5 text-[10px] leading-snug text-[#8e8e93]">{label}</div></div>
               ))}
             </div>
             <Link to="/app/challenges" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#d4af37] hover:underline">View funded programs <ArrowRight className="h-3.5 w-3.5" /></Link>
@@ -481,33 +481,33 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="company" className={`scroll-mt-28 border-y border-[#d4af37]/10 ${isLight ? 'bg-[#efe9da]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
+      <section id="company" className={`scroll-mt-28 border-y border-[#d4af37]/10 ${isLight ? 'bg-[#e5e5ea]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
         <div className="mx-auto w-full max-w-[110rem] px-5 py-14 sm:px-8 sm:py-20">
           <Head eyebrow="The company" title={<>Private by design. <span className="tb-gold-text">Clear about what comes next.</span></>} sub="TradingBible is a private company, not a listed stock. The product, the issuer record and the proposed network asset are separate things — and this page treats them that way." />
           <div className="mt-8 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {COMPANY_LINKS.map(([label, to]) => (
-                  <Link key={label} to={to} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 text-[12px] font-semibold text-[#d8d3c3] transition hover:border-[#d4af37]/30 hover:text-[#f0ecdd]">
+                  <Link key={label} to={to} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 text-[12px] font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/30 hover:text-[#f5f5f7]">
                     {label}<ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" />
                   </Link>
                 ))}
               </div>
-              <p className="mt-4 text-[10px] leading-relaxed text-[#8a8577]">
+              <p className="mt-4 text-[10px] leading-relaxed text-[#8e8e93]">
                 TradingBible is owned and operated by TradingBible Holdings. Inc., the Delaware filed name (intended commercial form: TradingBible Holdings, Inc.; a certificate of correction is pending). The company was formed 28 October 2026 (file no. 10821679) and was in good standing on 3 November 2026. The EIN is not yet issued. TB is a proposed ticker, not a reserved or approved listing.
               </p>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <Card className="rounded-xl p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2"><span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#d4af37]">TB · PROPOSED TICKER</span><span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[9px] font-bold text-[#d4af37]">NOT LISTED</span></div>
-                <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f0ecdd]">No price. No market cap. No approval.</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">TradingBible is pre-IPO. TB is a proposed Nasdaq ticker. No listing application, exchange approval, share price, trading volume or investment offer is represented.</p>
+                <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f5f5f7]">No price. No market cap. No approval.</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">TradingBible is pre-IPO. TB is a proposed Nasdaq ticker. No listing application, exchange approval, share price, trading volume or investment offer is represented.</p>
                 <Link to="/stock/TB" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">Open issuer record <ArrowRight className="h-3 w-3" /></Link>
               </Card>
               <Card className="rounded-xl p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2"><span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#d4af37]">TBC · PROPOSED ASSET</span><span className="rounded-full border border-amber-400/25 px-2 py-0.5 font-mono text-[9px] font-bold text-amber-300">NOT ISSUED</span></div>
-                <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f0ecdd]">Separate from TB equity.</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">TBC platform credits are existing off-chain credits. The proposed TBC token is not issued, and token sale, transfer, staking, governance and migration operations remain disabled. Holding TBC does not make you a shareholder.</p>
+                <h3 className="mt-3 text-[15px] font-semibold tracking-tight text-[#f5f5f7]">Separate from TB equity.</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">TBC platform credits are existing off-chain credits. The proposed TBC token is not issued, and token sale, transfer, staking, governance and migration operations remain disabled. Holding TBC does not make you a shareholder.</p>
                 <Link to="/tbc/separation" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">Read separation notice <ArrowRight className="h-3 w-3" /></Link>
               </Card>
             </div>
@@ -522,7 +522,7 @@ export default function LandingPage() {
             <h2 className="mt-3 max-w-2xl text-balance text-[2rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[3rem]">
               Christmas Day, <span className="tb-gold-text">2026.</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
               The public launch is set for 25 December 2026. The platform, Academy, funded catalog and company record open together. Regulated surfaces stay behind their own approvals — a launch date is not a licence.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -537,7 +537,7 @@ export default function LandingPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#a8b8ff]">Public launch countdown</div>
-                    <h3 className="mt-1 text-lg font-bold text-[#f0ecdd]">25 December 2026 · Christmas Day</h3>
+                    <h3 className="mt-1 text-lg font-bold text-[#f5f5f7]">25 December 2026 · Christmas Day</h3>
                   </div>
                   <CalendarDays className="h-5 w-5 text-[#a8b8ff]" />
                 </div>
@@ -559,14 +559,14 @@ export default function LandingPage() {
           ].map((item) => (
             <Card key={item.n} hover className="rounded-xl p-5">
               <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#d4af37]">{item.n}</span>
-              <h3 className="mt-2 text-base font-bold text-[#f0ecdd]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#c9c4b4]">{item.body}</p>
+              <h3 className="mt-2 text-base font-bold text-[#f5f5f7]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#c7c7cc]">{item.body}</p>
             </Card>
           ))}
         </div>
       </section>
 
-      <section id="pricing" className={`scroll-mt-28 border-t border-[#d4af37]/10 ${isLight ? 'bg-[#efe9da]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
+      <section id="pricing" className={`scroll-mt-28 border-t border-[#d4af37]/10 ${isLight ? 'bg-[#e5e5ea]/55' : 'bg-[#0a0a0f]/55'} backdrop-blur-sm`}>
         <div className="mx-auto w-full max-w-[110rem] px-5 py-14 sm:px-8 sm:py-20">
           <Head center eyebrow="Pricing" title="Start free. Upgrade when the desk is ready." sub="A free account opens the Academy catalogue, community, paper trading and profile. One Premium plan at $19.99/month or $199/year unlocks every core trading feature." />
           <div className="mx-auto mt-8 grid max-w-4xl items-stretch gap-4 md:grid-cols-2">
@@ -577,20 +577,20 @@ export default function LandingPage() {
                   {p.highlight && <div className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#0a0a0f]">{t('misc.popular')}</div>}
                   <div className="flex items-center gap-2.5">
                     <img src={p.logo} alt="" className="h-10 w-10 rounded-xl object-contain ring-1 ring-[#d4af37]/25" />
-                    <div><h3 className="text-base font-bold tracking-tight text-[#f0ecdd]">{p.name}</h3><p className="text-[10px] text-[#8a8577]">{p.tagline}</p></div>
+                    <div><h3 className="text-base font-bold tracking-tight text-[#f5f5f7]">{p.name}</h3><p className="text-[10px] text-[#8e8e93]">{p.tagline}</p></div>
                   </div>
-                  <div className="mt-4 flex items-end gap-1"><span className="font-mono text-3xl font-bold text-[#e8c95a]">{p.price === 0 ? "Free" : `$${p.price}`}</span><span className="mb-1 text-xs text-[#8a8577]">/{p.period}</span></div>
+                  <div className="mt-4 flex items-end gap-1"><span className="font-mono text-3xl font-bold text-[#e8c95a]">{p.price === 0 ? "Free" : `$${p.price}`}</span><span className="mb-1 text-xs text-[#8e8e93]">/{p.period}</span></div>
                   <div className="my-4 h-px bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
                   {p.id === "premium" && <p className="mb-2 text-[10px] font-semibold text-[#34d399]">Annual option · $199/year</p>}
-                  <ul className="flex-1 space-y-2 text-xs text-[#b3ae9e]">
+                  <ul className="flex-1 space-y-2 text-xs text-[#aeaeb2]">
                     {p.features.slice(0, 5).map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34d399]" /><span className="leading-snug">{f}</span></li>)}
                   </ul>
-                  <Link to="/pricing" className={`mt-5 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition active:scale-[0.98] ${p.highlight ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border border-[#d4af37]/25 text-[#e9e7df] hover:border-[#d4af37]/60'}`}>{p.cta} <ArrowRight className="h-3.5 w-3.5" /></Link>
+                  <Link to="/pricing" className={`mt-5 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-bold transition active:scale-[0.98] ${p.highlight ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'border border-[#d4af37]/25 text-[#f5f5f7] hover:border-[#d4af37]/60'}`}>{p.cta} <ArrowRight className="h-3.5 w-3.5" /></Link>
                 </Card>
               );
             })}
           </div>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-[10px] leading-relaxed text-[#8a8577]">Every first Premium payment carries a 14-day money-back guarantee. Free accounts do not require a card. TBC platform credits never pay for a plan. Enterprise API, market-data licensing and white-label deployment are quoted separately.</p>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-[10px] leading-relaxed text-[#8e8e93]">Every first Premium payment carries a 14-day money-back guarantee. Free accounts do not require a card. TBC platform credits never pay for a plan. Enterprise API, market-data licensing and white-label deployment are quoted separately.</p>
         </div>
       </section>
 
@@ -602,15 +602,15 @@ export default function LandingPage() {
             return (
               <div key={q} className={`${i > 0 ? 'border-t border-white/[0.06]' : ''} ${isOpen ? 'bg-[#d4af37]/[0.04]' : ''}`}>
                 <button type="button" onClick={() => setOpenFaq(isOpen ? -1 : i)} aria-expanded={isOpen} className="group flex min-h-[54px] w-full items-center justify-between gap-4 px-4 py-3.5 text-left sm:px-5">
-                  <span className={`text-sm font-medium tracking-tight ${isOpen ? 'text-[#f0ecdd]' : 'text-[#d8d3c3]'}`}>{q}</span>
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs transition-transform ${isOpen ? 'rotate-45 border-[#d4af37]/50 text-[#e8c95a]' : 'border-white/10 text-[#8a8577]'}`}>＋</span>
+                  <span className={`text-sm font-medium tracking-tight ${isOpen ? 'text-[#f5f5f7]' : 'text-[#c7c7cc]'}`}>{q}</span>
+                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs transition-transform ${isOpen ? 'rotate-45 border-[#d4af37]/50 text-[#e8c95a]' : 'border-white/10 text-[#8e8e93]'}`}>＋</span>
                 </button>
-                {isOpen && <p className="px-4 pb-4 text-xs leading-relaxed text-[#b3ae9e] sm:px-5">{a}</p>}
+                {isOpen && <p className="px-4 pb-4 text-xs leading-relaxed text-[#aeaeb2] sm:px-5">{a}</p>}
               </div>
             );
           })}
         </div>
-        <p className="mt-5 text-center text-xs text-[#8a8577]"><Link to="/faq" className="font-semibold text-[#d4af37] hover:underline">See all FAQs</Link> · <Link to="/contact" className="font-semibold text-[#d4af37] hover:underline">Talk to support</Link></p>
+        <p className="mt-5 text-center text-xs text-[#8e8e93]"><Link to="/faq" className="font-semibold text-[#d4af37] hover:underline">See all FAQs</Link> · <Link to="/contact" className="font-semibold text-[#d4af37] hover:underline">Talk to support</Link></p>
       </section>
 
       <section className="mx-auto w-full max-w-[110rem] px-5 pb-16 sm:px-8 sm:pb-24">
@@ -620,14 +620,14 @@ export default function LandingPage() {
             <div>
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#d4af37]">Your next session</div>
               <h2 className="mt-2 max-w-2xl text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-4xl">The next trade is already teaching you something. <span className="tb-gold-text">Put it on the record.</span></h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">Start with a plan, connect a live account and let the first review show you what to work on next.</p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">Start with a plan, connect a live account and let the first review show you what to work on next.</p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
               <GoldButton to="/pricing" className="justify-center px-6 py-3.5">Choose your plan <ArrowRight className="h-4 w-4" /></GoldButton>
-              <GhostButton to="/contact" className="justify-center border px-6 py-3.5 text-[#e9e7df]">Talk to support</GhostButton>
+              <GhostButton to="/contact" className="justify-center border px-6 py-3.5 text-[#f5f5f7]">Talk to support</GhostButton>
             </div>
           </div>
-          <p className="relative mt-6 border-t border-white/[0.07] pt-3 text-[9px] leading-relaxed text-[#5f5b50]">
+          <p className="relative mt-6 border-t border-white/[0.07] pt-3 text-[9px] leading-relaxed text-[#636366]">
             TradingBible is a private, pre-IPO company. TB is a proposed ticker; no listing, price, market capitalisation, volume or investment offer is represented. TBC platform credits and the proposed TBC token are separate from TB equity. Nothing here is financial advice.
           </p>
         </Card>

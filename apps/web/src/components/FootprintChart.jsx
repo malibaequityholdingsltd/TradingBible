@@ -63,7 +63,7 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
     const { candles } = dataRef.current;
     ctx.font = '500 9px ui-monospace, monospace';
     if (!candles.length) {
-      ctx.fillStyle = '#5f5b50';
+      ctx.fillStyle = '#636366';
       ctx.font = '500 12px system-ui, sans-serif';
       ctx.fillText(status === 'idle' ? 'Connecting to trade tape…' : 'Waiting for prints — cells build live…', 16, 30);
       return;
@@ -141,7 +141,7 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
     });
 
     // Price axis.
-    ctx.fillStyle = '#5f5b50';
+    ctx.fillStyle = '#636366';
     for (let r = 0; r <= 6; r++) {
       const p = top - ((rows * tick * r) / 6);
       const y = (r / 6) * gridH;
@@ -242,8 +242,8 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
 
   return (
     <div ref={wrapRef} className="w-full">
-      <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8a8577]">
-        <span className={`font-bold ${liveTag ? 'text-emerald-400' : 'text-[#8a8577]'}`}>
+      <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8e8e93]">
+        <span className={`font-bold ${liveTag ? 'text-emerald-400' : 'text-[#8e8e93]'}`}>
           {liveTag ? (tickMode ? '● LIVE FEED' : '● LIVE TAPE') : status.toUpperCase()}
         </span>
         <span>{tickMode ? `5m tick-rule · ${prints.toLocaleString()} prints` : `5m bid×ask · ${prints.toLocaleString()} prints this session`}</span>
@@ -252,10 +252,10 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
             candle Δ {head.delta >= 0 ? '+' : ''}{fmtQ(Math.abs(head.delta))}
           </span>
         )}
-        <span className="text-[#5f5b50]">gold line = POC</span>
+        <span className="text-[#636366]">gold line = POC</span>
       </div>
       <canvas ref={canvasRef} className="w-full rounded-lg" style={{ height: H }} />
-      <p className="mt-1 text-[11px] text-[#5f5b50]">
+      <p className="mt-1 text-[11px] text-[#636366]">
         {tickMode
           ? 'Built from live feed ticks (up = buy, down = sell) — fills one print per refresh, never backfilled.'
           : 'Tape-built from session open — cells fill in live, never backfilled.'}

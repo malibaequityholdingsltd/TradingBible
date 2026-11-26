@@ -18,7 +18,7 @@ import {
   TBC_UTILITY_LEDGER_FIELDS,
 } from '@/lib/tbcEcosystem';
 
-const STATUS = (key) => TBC_STATUS_TONES[key] || { label: key || 'Status', className: 'border-white/10 bg-white/5 text-[#8a8577]' };
+const STATUS = (key) => TBC_STATUS_TONES[key] || { label: key || 'Status', className: 'border-white/10 bg-white/5 text-[#8e8e93]' };
 
 function Pill({ status, children }) {
   const tone = STATUS(status);
@@ -35,13 +35,13 @@ function AllocationBars({ compact = false }) {
       {TBC_ALLOCATION.map((item) => (
         <div key={item.key}>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs text-[#c9c4b4] sm:text-sm">{item.label}</span>
-            <span className="shrink-0 font-mono text-xs font-bold text-[#f0ecdd]">{item.pct}% <span className="font-normal text-[#6a665a]">· {item.amount}</span></span>
+            <span className="text-xs text-[#c7c7cc] sm:text-sm">{item.label}</span>
+            <span className="shrink-0 font-mono text-xs font-bold text-[#f5f5f7]">{item.pct}% <span className="font-normal text-[#6e6e73]">· {item.amount}</span></span>
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.07]">
             <div className="h-full rounded-full" style={{ width: `${item.pct}%`, background: item.color }} />
           </div>
-          {!compact && <p className="mt-1 text-[11px] leading-relaxed text-[#6a665a]">{item.note}</p>}
+          {!compact && <p className="mt-1 text-[11px] leading-relaxed text-[#6e6e73]">{item.note}</p>}
         </div>
       ))}
     </div>
@@ -59,10 +59,10 @@ function ModuleGrid({ limit }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold text-[#f0ecdd]">{module.title}</span>
+              <span className="text-xs font-bold text-[#f5f5f7]">{module.title}</span>
               <Pill status={module.status} />
             </div>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#8a8577]">{module.detail}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-[#8e8e93]">{module.detail}</p>
             {module.route && <Link to={module.route} className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#d4af37] hover:underline">Open <ChevronRight className="h-3 w-3" /></Link>}
           </div>
         </div>
@@ -83,12 +83,12 @@ function DocumentCard({ doc, onRead }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[10px] text-[#6a665a]">{doc.number}</span>
+            <span className="font-mono text-[10px] text-[#6e6e73]">{doc.number}</span>
             <Pill status={doc.status?.toLowerCase().includes('proposal') ? 'gated' : 'planned'}>{doc.status}</Pill>
             {executionLabel && <Pill status={signed ? 'live' : 'planned'}>{executionLabel}</Pill>}
           </div>
-          <h3 className="mt-1 text-sm font-bold leading-snug text-[#f0ecdd]">{doc.title}</h3>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{doc.summary}</p>
+          <h3 className="mt-1 text-sm font-bold leading-snug text-[#f5f5f7]">{doc.title}</h3>
+          <p className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{doc.summary}</p>
           {signed && (
             <p className="mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
               <ShieldCheck className="h-3 w-3" /> Execution status recorded · signatory details withheld
@@ -100,7 +100,7 @@ function DocumentCard({ doc, onRead }) {
         <button type="button" onClick={() => onRead?.(doc)} className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-[#d4af37]/10 px-2.5 text-[11px] font-bold text-[#d4af37] hover:bg-[#d4af37]/15">
           <BookOpen className="h-3.5 w-3.5" /> Read in app
         </button>
-        <span className="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6a665a]">
+        <span className="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#6e6e73]">
           <Lock className="h-3 w-3" /> Read-only
         </span>
       </div>
@@ -171,11 +171,11 @@ function Roadmap({ full = false }) {
             <div className={`relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-black ${tone.className}`}>{phase.phase}</div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-[#f0ecdd]">{phase.title}</h3>
+                <h3 className="text-sm font-bold text-[#f5f5f7]">{phase.title}</h3>
                 <Pill status={phase.status} />
               </div>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-[#8a8577]">{phase.short}</p>
-              <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#6a665a]"><Lock className="h-3 w-3" /> Gate: {phase.gate}</div>
+              <p className="mt-0.5 text-[11px] leading-relaxed text-[#8e8e93]">{phase.short}</p>
+              <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#6e6e73]"><Lock className="h-3 w-3" /> Gate: {phase.gate}</div>
             </div>
           </div>
         );
@@ -196,8 +196,8 @@ function UtilityCards() {
               <div className="grid h-9 w-9 place-items-center rounded-lg border border-[#d4af37]/20 bg-[#d4af37]/[0.07]"><Icon className="h-4 w-4 text-[#d4af37]" /></div>
               <Pill status={item.status === 'Planned' ? 'planned' : 'gated'}>{item.status}</Pill>
             </div>
-            <h3 className="mt-2 text-sm font-bold text-[#f0ecdd]">{item.title}</h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{item.body}</p>
+            <h3 className="mt-2 text-sm font-bold text-[#f5f5f7]">{item.title}</h3>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{item.body}</p>
           </Card>
         );
       })}
@@ -256,19 +256,19 @@ function TbcSymbolPanel() {
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-bold text-[#f0ecdd]">The TBC currency mark is a text character.</h2>
+            <h2 className="text-sm font-bold text-[#f5f5f7]">The TBC currency mark is a text character.</h2>
             <AtBadge tone="amber">U+E000</AtBadge>
           </div>
-          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-[#8a8577]">
+          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-[#8e8e93]">
             A single copyable character, drawn from the approved TB monogram. Inside TradingBible the custom font renders it as the TBC mark. Other apps will only display it when they also load the supplied font.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" onClick={copy} className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/10 px-3 text-[11px] font-bold text-[#e8c95a] transition hover:border-[#d4af37]/60">
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />} {copied ? 'Copied U+E000' : 'Copy TB character'}
             </button>
-            <a href="/fonts/tbc/TradingBible-Coin.ttf" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Download .TTF</a>
-            <a href="/fonts/tbc/TradingBible-Coin.woff2" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Download .WOFF2</a>
-            <a href="/fonts/tbc/tbc-symbol.css" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c9c4b4] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Installation CSS</a>
+            <a href="/fonts/tbc/TradingBible-Coin.ttf" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Download .TTF</a>
+            <a href="/fonts/tbc/TradingBible-Coin.woff2" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Download .WOFF2</a>
+            <a href="/fonts/tbc/tbc-symbol.css" download className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-[11px] font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40"><Download className="h-3.5 w-3.5" /> Installation CSS</a>
           </div>
           <code className="mt-3 block overflow-x-auto rounded-lg border border-white/[0.06] bg-black/25 px-3 py-2 font-mono text-[10px] text-[#a9a494]">&lt;span class=&quot;tbc-symbol&quot;&gt;&amp;#xE000;&lt;/span&gt;</code>
         </div>
@@ -320,14 +320,14 @@ function Overview({ docs, docsLoading, docsError, onRead }) {
         <Card className="p-4 sm:p-5">
           <SectionHead icon={Coins} title="The corrected tokenomics scenario" sub="Illustrative only — not an adopted distribution." right={<SectionLink to="/tbc/tokenomics">Full tokenomics</SectionLink>} />
           <AllocationBars compact />
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-[11px] text-[#8a8577]">
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-[11px] text-[#8e8e93]">
             <Lock className="h-3.5 w-3.5 text-[#d4af37]" /> Team proposal: 12-month cliff + 36 months monthly vesting. Treasury: dual approval and reporting controls.
           </div>
         </Card>
         <Card className="p-4 sm:p-5">
           <SectionHead icon={ShieldCheck} title="What is actually live" sub="Phase 1 is intentionally narrow." right={<SectionLink to="/tbc/roadmap">Roadmap</SectionLink>} />
           <ModuleGrid limit={6} />
-          <div className="mt-3 text-[11px] text-[#6a665a]">Activation is server-controlled. A UI label never turns on a regulated function.</div>
+          <div className="mt-3 text-[11px] text-[#6e6e73]">Activation is server-controlled. A UI label never turns on a regulated function.</div>
         </Card>
       </div>
 
@@ -341,8 +341,8 @@ function Overview({ docs, docsLoading, docsError, onRead }) {
           <div className="space-y-2">
             {TBC_PURCHASE_STEPS.slice(0, 5).map((step) => (
               <div key={step.n} className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2">
-                <span className="font-mono text-[10px] text-[#6a665a]">{step.n}</span>
-                <span className="min-w-0 flex-1 text-xs font-semibold text-[#e9e7df]">{step.title}</span>
+                <span className="font-mono text-[10px] text-[#6e6e73]">{step.n}</span>
+                <span className="min-w-0 flex-1 text-xs font-semibold text-[#f5f5f7]">{step.title}</span>
                 <Pill status={step.status} />
               </div>
             ))}
@@ -357,7 +357,7 @@ function Overview({ docs, docsLoading, docsError, onRead }) {
           <div className="space-y-1.5">
             {TBC_JURISDICTIONS.slice(0, 5).map((row) => (
               <div key={row.market} className="flex items-center justify-between gap-2 border-b border-white/[0.05] py-1.5 last:border-0">
-                <span className="text-xs text-[#c9c4b4]">{row.market}</span>
+                <span className="text-xs text-[#c7c7cc]">{row.market}</span>
                 <span className="rounded-full border border-amber-400/20 bg-amber-400/[0.07] px-2 py-0.5 text-[10px] font-bold text-amber-300">{row.status}</span>
               </div>
             ))}
@@ -380,7 +380,7 @@ function Overview({ docs, docsLoading, docsError, onRead }) {
             {TBC_RISKS.slice(0, 4).map((risk) => (
               <div key={risk.title} className="flex items-start gap-2 border-b border-white/[0.05] pb-2 last:border-0 last:pb-0">
                 <GoldDot />
-                <div><div className="text-xs font-semibold text-[#e9e7df]">{risk.title}</div><div className="text-[11px] leading-relaxed text-[#8a8577]">{risk.body}</div></div>
+                <div><div className="text-xs font-semibold text-[#f5f5f7]">{risk.title}</div><div className="text-[11px] leading-relaxed text-[#8e8e93]">{risk.body}</div></div>
               </div>
             ))}
           </div>
@@ -401,18 +401,18 @@ function Whitepaper({ whitepaper, docsLoading, onRead }) {
         <Card className="overflow-hidden !p-0">
           <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.07] px-4 py-3">
             <FileText className="h-4 w-4 text-[#d4af37]" />
-            <span className="text-sm font-bold text-[#f0ecdd]">{whitepaper?.title || 'TBC Whitepaper & Utility Roadmap'}</span>
-            {whitepaper && <span className="ml-auto font-mono text-[10px] text-[#6a665a]">{whitepaper.version}</span>}
+            <span className="text-sm font-bold text-[#f5f5f7]">{whitepaper?.title || 'TBC Whitepaper & Utility Roadmap'}</span>
+            {whitepaper && <span className="ml-auto font-mono text-[10px] text-[#6e6e73]">{whitepaper.version}</span>}
           </div>
-          {docsLoading && <div className="grid h-[62vh] place-items-center text-sm text-[#8a8577]">Loading document…</div>}
+          {docsLoading && <div className="grid h-[62vh] place-items-center text-sm text-[#8e8e93]">Loading document…</div>}
           {!docsLoading && whitepaper && (
             <div className="relative grid h-[58vh] place-items-center overflow-hidden bg-[#26262b] p-6 text-center">
               <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--tb-gold, #d4af37) 16%, transparent), transparent 58%)' }} />
               <div className="relative max-w-sm">
                 <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#d4af37]"><FileText className="h-7 w-7" /></span>
                 <div className="mt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-[#d4af37]">Word document · read-only</div>
-                <h3 className="mt-2 text-lg font-bold text-[#f0ecdd]">{whitepaper.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#8a8577]">Opens in the secure in-app Word reader. Signatory details are withheld and no document download is offered.</p>
+                <h3 className="mt-2 text-lg font-bold text-[#f5f5f7]">{whitepaper.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#8e8e93]">Opens in the secure in-app Word reader. Signatory details are withheld and no document download is offered.</p>
                 <button type="button" onClick={() => onRead(whitepaper)} className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-5 text-xs font-bold text-[#121006]">
                   <BookOpen className="h-4 w-4" /> Open Word reader
                 </button>
@@ -421,7 +421,7 @@ function Whitepaper({ whitepaper, docsLoading, onRead }) {
           )}
           {!docsLoading && !whitepaper && <div className="p-5"><Note icon={TriangleAlert}>The whitepaper is not available from the document service right now. Please try again shortly.</Note></div>}
           <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.07] p-3">
-            {whitepaper && <><button type="button" onClick={() => onRead(whitepaper)} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#d4af37] px-3 text-xs font-bold text-[#0a0a0f]"><BookOpen className="h-3.5 w-3.5" /> Read in app</button><span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-semibold text-[#8a8577]"><Lock className="h-3.5 w-3.5" /> No download</span></>}
+            {whitepaper && <><button type="button" onClick={() => onRead(whitepaper)} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#d4af37] px-3 text-xs font-bold text-[#0a0a0f]"><BookOpen className="h-3.5 w-3.5" /> Read in app</button><span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-semibold text-[#8e8e93]"><Lock className="h-3.5 w-3.5" /> No download</span></>}
           </div>
         </Card>
         <div className="space-y-3">
@@ -435,11 +435,11 @@ function Whitepaper({ whitepaper, docsLoading, onRead }) {
               ['Proposed supply', TBC_PROPOSAL.supplyLabel],
               ['Status', 'Proposal — not issued'],
               ['Updated', TBC_PROPOSAL.updated],
-            ].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-2 text-xs last:border-0"><span className="text-[#8a8577]">{label}</span><span className="text-right font-semibold text-[#e9e7df]">{value}</span></div>)}
+            ].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-2 text-xs last:border-0"><span className="text-[#8e8e93]">{label}</span><span className="text-right font-semibold text-[#f5f5f7]">{value}</span></div>)}
           </Card>
           <Card className="p-4">
             <SectionHead icon={ShieldCheck} title="What this document is not" />
-            <ul className="space-y-2 text-[11px] leading-relaxed text-[#8a8577]">
+            <ul className="space-y-2 text-[11px] leading-relaxed text-[#8e8e93]">
               {['Not an offer or solicitation to buy TBC.', 'Not evidence that a token, sale, network or brokerage is operational.', 'Not a promise of returns, listing, liquidity or transferability.', 'Not a substitute for the full risk factors and legal documents.'].map((item) => <li key={item} className="flex gap-2"><GoldDot />{item}</li>)}
             </ul>
           </Card>
@@ -461,18 +461,18 @@ function Tokenomics() {
         <Card className="p-4 sm:p-5">
           <SectionHead icon={Coins} title="Illustrative allocation" sub="Percentages sum to 100%; amounts are proposed maximums." />
           <AllocationBars />
-          <p className="mt-3 text-[11px] leading-relaxed text-[#6a665a]">Final percentages, release dates and vesting periods remain subject to management and legal approval. The tokenomics dashboard must never display these figures as circulating supply.</p>
+          <p className="mt-3 text-[11px] leading-relaxed text-[#6e6e73]">Final percentages, release dates and vesting periods remain subject to management and legal approval. The tokenomics dashboard must never display these figures as circulating supply.</p>
         </Card>
         <Card className="p-4 sm:p-5">
           <SectionHead icon={ActivityIcon} title="Supply lifecycle" sub="What is known, and what is not yet measured." />
           <div className="space-y-1">
-            {TBC_SUPPLY_LIFECYCLE.map((row) => <div key={row.label} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05] py-2 last:border-0"><div><div className="text-xs font-semibold text-[#e9e7df]">{row.label}</div><div className="text-[10px] text-[#6a665a]">{row.status}</div></div><span className="font-mono text-xs text-[#c9c4b4]">{row.value}</span></div>)}
+            {TBC_SUPPLY_LIFECYCLE.map((row) => <div key={row.label} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05] py-2 last:border-0"><div><div className="text-xs font-semibold text-[#f5f5f7]">{row.label}</div><div className="text-[10px] text-[#6e6e73]">{row.status}</div></div><span className="font-mono text-xs text-[#c7c7cc]">{row.value}</span></div>)}
           </div>
         </Card>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <Card className="p-4"><SectionHead icon={Lock} title="Vesting framework" /><p className="text-xs leading-relaxed text-[#8a8577]">Team and contributor allocations could be subject to a 12-month cliff followed by 36 months of monthly vesting. Treasury allocations would require documented dual approval and periodic reporting. Partnership and liquidity programmes need published terms before activation.</p></Card>
-        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Controls before any number becomes live" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">{['Signed supply ledger with mint authority and contract addresses', 'Allocation approval and independent reconciliation', 'Vesting contracts tested against the schedule', 'Public reporting that separates issued, locked and circulating supply'].map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
+        <Card className="p-4"><SectionHead icon={Lock} title="Vesting framework" /><p className="text-xs leading-relaxed text-[#8e8e93]">Team and contributor allocations could be subject to a 12-month cliff followed by 36 months of monthly vesting. Treasury allocations would require documented dual approval and periodic reporting. Partnership and liquidity programmes need published terms before activation.</p></Card>
+        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Controls before any number becomes live" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{['Signed supply ledger with mint authority and contract addresses', 'Allocation approval and independent reconciliation', 'Vesting contracts tested against the schedule', 'Public reporting that separates issued, locked and circulating supply'].map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
       </div>
       <div className="mt-4"><Note icon={TriangleAlert} tone="warning">The 30/20/20/15/10/5 figures replace older, inconsistent allocations previously shown in the app. They remain a working proposal, not a promise.</Note></div>
     </>
@@ -492,8 +492,8 @@ function Utility() {
       <div className="mt-4"><TbcProposalNotice /></div>
       <div className="mt-5"><UtilityCards /></div>
       <div className="mt-4 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
-        <Card className="p-4"><SectionHead icon={Store} title="What a live utility must record" /><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{TBC_UTILITY_LEDGER_FIELDS.map((field) => <div key={field} className="rounded-lg border border-white/[0.06] bg-black/20 px-2.5 py-2 text-[11px] text-[#c9c4b4]">{field}</div>)}</div></Card>
-        <Card className="p-4"><SectionHead icon={Wallet} title="Spend rules" /><div className="space-y-2 text-xs leading-relaxed text-[#8a8577]"><p>Show the actual fiat-equivalent price, conversion quote, fees and refund terms before any TBC payment.</p><p>Platform subscriptions and plans stay on card or cash unless a separately approved payment path exists.</p><p>TBC credits and the proposed token are different balances. The app must never merge them into one misleading number.</p></div><div className="mt-3"><Link to="/app/wallet?tab=crypto" className="text-xs font-bold text-[#d4af37] hover:underline">See the current wallet and credits →</Link></div></Card>
+        <Card className="p-4"><SectionHead icon={Store} title="What a live utility must record" /><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{TBC_UTILITY_LEDGER_FIELDS.map((field) => <div key={field} className="rounded-lg border border-white/[0.06] bg-black/20 px-2.5 py-2 text-[11px] text-[#c7c7cc]">{field}</div>)}</div></Card>
+        <Card className="p-4"><SectionHead icon={Wallet} title="Spend rules" /><div className="space-y-2 text-xs leading-relaxed text-[#8e8e93]"><p>Show the actual fiat-equivalent price, conversion quote, fees and refund terms before any TBC payment.</p><p>Platform subscriptions and plans stay on card or cash unless a separately approved payment path exists.</p><p>TBC credits and the proposed token are different balances. The app must never merge them into one misleading number.</p></div><div className="mt-3"><Link to="/app/wallet?tab=crypto" className="text-xs font-bold text-[#d4af37] hover:underline">See the current wallet and credits →</Link></div></Card>
       </div>
     </>
   );
@@ -509,8 +509,8 @@ function RoadmapPage() {
       <div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
         <Card className="p-4 sm:p-5"><Roadmap full /></Card>
         <div className="space-y-3">
-          <Card className="p-4"><SectionHead icon={ShieldCheck} title="Phase 1 — what is being built now" /><div className="space-y-2 text-[11px] leading-relaxed text-[#8a8577]">{['Public TBC information, whitepaper and risk disclosures', 'Corrected tokenomics with proposal labels', 'Authenticated account and dashboard experience', 'Document control and admin legal vault', 'Support intake and internal status visibility'].map((x) => <div key={x} className="flex gap-2"><GoldDot />{x}</div>)}</div></Card>
-          <Card className="p-4"><SectionHead icon={Lock} title="What does not happen in Phase 1" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">{['No token issuance, public sale, payment collection or delivery.', 'No live staking, governance vote or migration.', 'No brokerage, custody or client-money activity.', 'No claim of regulatory approval or licence.'].map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
+          <Card className="p-4"><SectionHead icon={ShieldCheck} title="Phase 1 — what is being built now" /><div className="space-y-2 text-[11px] leading-relaxed text-[#8e8e93]">{['Public TBC information, whitepaper and risk disclosures', 'Corrected tokenomics with proposal labels', 'Authenticated account and dashboard experience', 'Document control and admin legal vault', 'Support intake and internal status visibility'].map((x) => <div key={x} className="flex gap-2"><GoldDot />{x}</div>)}</div></Card>
+          <Card className="p-4"><SectionHead icon={Lock} title="What does not happen in Phase 1" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{['No token issuance, public sale, payment collection or delivery.', 'No live staking, governance vote or migration.', 'No brokerage, custody or client-money activity.', 'No claim of regulatory approval or licence.'].map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
         </div>
       </div>
     </>
@@ -527,8 +527,8 @@ function Documents({ docs, loading, error, onRead }) {
       <div className="mt-4"><TbcProposalNotice /></div>
       <div className="mt-5"><DocumentLibrary documents={docs} loading={loading} error={error} onRead={onRead} /></div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Controlled legal vault" /><p className="text-xs leading-relaxed text-[#8a8577]">The 26 corporate and governance instruments include confidential issuer information such as tax identifiers, registered-office details and execution records. They are streamed only to an authenticated administrator — not bundled into the public site.</p><div className="mt-3">{user?.role === 'admin' ? <Link to="/admin/legal-vault" className="text-xs font-bold text-[#d4af37] hover:underline">Administrator legal vault →</Link> : <span className="text-[10px] text-[#6a665a]">Access is limited to authenticated administrators.</span>}</div></Card>
-        <Card className="p-4"><SectionHead icon={BookOpen} title="How to read a controlled document" /><div className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">{['Check the document number, version and date.', 'Read the recorded execution status: a reviewer acknowledgment is not regulatory approval.', 'Open the secure in-app reader for the controlled layout; no document download is offered.', 'Report a suspected outdated or altered copy to support.'].map((x) => <div key={x} className="flex gap-2"><GoldDot />{x}</div>)}</div></Card>
+        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Controlled legal vault" /><p className="text-xs leading-relaxed text-[#8e8e93]">The 26 corporate and governance instruments include confidential issuer information such as tax identifiers, registered-office details and execution records. They are streamed only to an authenticated administrator — not bundled into the public site.</p><div className="mt-3">{user?.role === 'admin' ? <Link to="/admin/legal-vault" className="text-xs font-bold text-[#d4af37] hover:underline">Administrator legal vault →</Link> : <span className="text-[10px] text-[#6e6e73]">Access is limited to authenticated administrators.</span>}</div></Card>
+        <Card className="p-4"><SectionHead icon={BookOpen} title="How to read a controlled document" /><div className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{['Check the document number, version and date.', 'Read the recorded execution status: a reviewer acknowledgment is not regulatory approval.', 'Open the secure in-app reader for the controlled layout; no document download is offered.', 'Report a suspected outdated or altered copy to support.'].map((x) => <div key={x} className="flex gap-2"><GoldDot />{x}</div>)}</div></Card>
       </div>
     </>
   );
@@ -542,10 +542,10 @@ function Purchases() {
       </div>
       <div className="mt-4 rounded-[10px] border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-xs leading-relaxed text-[#e9c4c4]"><span className="font-bold text-red-300">Sale disabled.</span> No TBC purchase is possible on this website. Anyone offering a TBC sale, presale, allocation or guaranteed return is not authorized by TradingBible Holdings. Inc. (filed name; intended commercial form: TradingBible Holdings, Inc.).</div>
       <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
-        <Card className="p-4 sm:p-5"><SectionHead icon={Workflow} title="Proposed purchaser journey" sub="Each step is a control, not a guarantee that the next exists." /><div className="space-y-2">{TBC_PURCHASE_STEPS.map((step) => <div key={step.n} className="flex items-start gap-3 rounded-lg border border-white/[0.06] bg-black/20 p-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#d4af37]/20 bg-[#d4af37]/[0.07] font-mono text-[10px] font-bold text-[#d4af37]">{step.n}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-1.5"><span className="text-xs font-bold text-[#f0ecdd]">{step.title}</span><Pill status={step.status} /></div><p className="mt-0.5 text-[11px] text-[#8a8577]">{step.body}</p></div></div>)}</div></Card>
+        <Card className="p-4 sm:p-5"><SectionHead icon={Workflow} title="Proposed purchaser journey" sub="Each step is a control, not a guarantee that the next exists." /><div className="space-y-2">{TBC_PURCHASE_STEPS.map((step) => <div key={step.n} className="flex items-start gap-3 rounded-lg border border-white/[0.06] bg-black/20 p-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#d4af37]/20 bg-[#d4af37]/[0.07] font-mono text-[10px] font-bold text-[#d4af37]">{step.n}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-1.5"><span className="text-xs font-bold text-[#f5f5f7]">{step.title}</span><Pill status={step.status} /></div><p className="mt-0.5 text-[11px] text-[#8e8e93]">{step.body}</p></div></div>)}</div></Card>
         <div className="space-y-3">
-          <Card className="p-4"><SectionHead icon={CheckCircle2} title="Written evidence required before launch" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">{TBC_PURCHASE_CONTROLS.map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
-          <Card className="p-4"><SectionHead icon={Wallet} title="Payment, custody and refunds" /><div className="space-y-2 text-[11px] leading-relaxed text-[#8a8577]"><p><strong className="text-[#c9c4b4]">Payments:</strong> card, bank, stablecoin and other digital-asset methods are technical options, not confirmed accepted methods.</p><p><strong className="text-[#c9c4b4]">Custody:</strong> self-custody delivery and third-party custody are different products. Key management, multisig, withdrawal limits and recovery must be documented.</p><p><strong className="text-[#c9c4b4]">Refunds:</strong> failed KYC, payment failure, overpayment, duplicate transfers, network outages and legal cancellation rights require a traceable process.</p></div></Card>
+          <Card className="p-4"><SectionHead icon={CheckCircle2} title="Written evidence required before launch" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{TBC_PURCHASE_CONTROLS.map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
+          <Card className="p-4"><SectionHead icon={Wallet} title="Payment, custody and refunds" /><div className="space-y-2 text-[11px] leading-relaxed text-[#8e8e93]"><p><strong className="text-[#c7c7cc]">Payments:</strong> card, bank, stablecoin and other digital-asset methods are technical options, not confirmed accepted methods.</p><p><strong className="text-[#c7c7cc]">Custody:</strong> self-custody delivery and third-party custody are different products. Key management, multisig, withdrawal limits and recovery must be documented.</p><p><strong className="text-[#c7c7cc]">Refunds:</strong> failed KYC, payment failure, overpayment, duplicate transfers, network outages and legal cancellation rights require a traceable process.</p></div></Card>
         </div>
       </div>
     </>
@@ -563,14 +563,14 @@ function Eligibility() {
         <div className="border-b border-white/[0.07] px-4 py-3"><SectionHead icon={Globe2} title="Initial market assessment register" sub="Every row remains not cleared." /></div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
-            <thead><tr className="border-b border-white/[0.07] text-[10px] uppercase tracking-wider text-[#6a665a] [&_th]:px-4 [&_th]:py-2.5 [&_th]:font-semibold"><th>Market</th><th>Proposed approach</th><th>Decision</th></tr></thead>
-            <tbody>{TBC_JURISDICTIONS.map((row) => <tr key={row.market} className="border-b border-white/[0.05] last:border-0"><td className="px-4 py-3 font-semibold text-[#e9e7df]">{row.market}</td><td className="px-4 py-3 text-[11px] leading-relaxed text-[#8a8577]">{row.approach}</td><td className="px-4 py-3"><span className="rounded-full border border-amber-400/20 bg-amber-400/[0.07] px-2 py-0.5 text-[10px] font-bold text-amber-300">{row.status}</span></td></tr>)}</tbody>
+            <thead><tr className="border-b border-white/[0.07] text-[10px] uppercase tracking-wider text-[#6e6e73] [&_th]:px-4 [&_th]:py-2.5 [&_th]:font-semibold"><th>Market</th><th>Proposed approach</th><th>Decision</th></tr></thead>
+            <tbody>{TBC_JURISDICTIONS.map((row) => <tr key={row.market} className="border-b border-white/[0.05] last:border-0"><td className="px-4 py-3 font-semibold text-[#f5f5f7]">{row.market}</td><td className="px-4 py-3 text-[11px] leading-relaxed text-[#8e8e93]">{row.approach}</td><td className="px-4 py-3"><span className="rounded-full border border-amber-400/20 bg-amber-400/[0.07] px-2 py-0.5 text-[10px] font-bold text-amber-300">{row.status}</span></td></tr>)}</tbody>
           </table>
         </div>
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card className="p-4"><SectionHead icon={FingerprintIcon} title="Access-control signals" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">{TBC_ELIGIBILITY_SIGNALS.map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
-        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Denials and record keeping" /><p className="text-xs leading-relaxed text-[#8a8577]">Where a person is ineligible, prevent acceptance of payment and provide a neutral explanation where legally appropriate. Preserve an auditable decision record while respecting data-protection obligations. VPN use or a false declaration is not evidence of eligibility.</p></Card>
+        <Card className="p-4"><SectionHead icon={FingerprintIcon} title="Access-control signals" /><ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">{TBC_ELIGIBILITY_SIGNALS.map((x) => <li key={x} className="flex gap-2"><GoldDot />{x}</li>)}</ul></Card>
+        <Card className="p-4"><SectionHead icon={ShieldCheck} title="Denials and record keeping" /><p className="text-xs leading-relaxed text-[#8e8e93]">Where a person is ineligible, prevent acceptance of payment and provide a neutral explanation where legally appropriate. Preserve an auditable decision record while respecting data-protection obligations. VPN use or a false declaration is not evidence of eligibility.</p></Card>
       </div>
     </>
   );
@@ -607,15 +607,15 @@ function Compliance() {
               ['Complaints / refunds', 'Support intake only'],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05] py-2 text-xs last:border-0">
-                <span className="text-[#8a8577]">{label}</span>
-                <span className="text-right font-semibold text-[#c9c4b4]">{value}</span>
+                <span className="text-[#8e8e93]">{label}</span>
+                <span className="text-right font-semibold text-[#c7c7cc]">{value}</span>
               </div>
             ))}
           </div>
         </Card>
         <Card className="p-4 sm:p-5">
           <SectionHead icon={Globe2} title="Access is multi-signal" sub="A checkbox, VPN or self-declaration is not enough." />
-          <ul className="space-y-2 text-[11px] leading-relaxed text-[#8a8577]">
+          <ul className="space-y-2 text-[11px] leading-relaxed text-[#8e8e93]">
             {TBC_ELIGIBILITY_SIGNALS.map((signal) => (
               <li key={signal} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-[#d4af37]" />{signal}</li>
             ))}
@@ -629,8 +629,8 @@ function Compliance() {
           <div className="space-y-1.5">
             {TBC_JURISDICTIONS.map((row) => (
               <div key={row.market} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.05] py-2 text-xs last:border-0">
-                <span className="text-[#c9c4b4]">{row.market}</span>
-                <span className="text-right text-[11px] text-[#8a8577]">{row.approach}</span>
+                <span className="text-[#c7c7cc]">{row.market}</span>
+                <span className="text-right text-[11px] text-[#8e8e93]">{row.approach}</span>
                 <span className="rounded-full border border-amber-400/20 bg-amber-400/[0.07] px-2 py-0.5 text-[10px] font-bold text-amber-300">{row.status}</span>
               </div>
             ))}
@@ -639,7 +639,7 @@ function Compliance() {
         <div className="space-y-3">
           <Card className="p-4">
             <SectionHead icon={Lock} title="Launch evidence" />
-            <ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8a8577]">
+            <ul className="space-y-1.5 text-[11px] leading-relaxed text-[#8e8e93]">
               {TBC_PURCHASE_CONTROLS.slice(0, 6).map((item) => (
                 <li key={item} className="flex gap-2"><Lock className="mt-0.5 h-3 w-3 shrink-0 text-amber-300" />{item}</li>
               ))}
@@ -662,13 +662,13 @@ function Separation() {
       </div>
       <div className="mt-4"><TbcProposalNotice /></div>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <Card className="p-4 sm:p-5"><SectionHead icon={Code2} title="TradingBible software / TBC ecosystem" /><ul className="space-y-2">{TBC_SEPARATION.software.map((x) => <li key={x} className="flex gap-2 text-xs text-[#c9c4b4]"><GoldDot />{x}</li>)}</ul></Card>
-        <Card className="p-4 sm:p-5"><SectionHead icon={LandmarkIcon} title="Future regulated brokerage" /><ul className="space-y-2">{TBC_SEPARATION.brokerage.map((x) => <li key={x} className="flex gap-2 text-xs text-[#c9c4b4]"><GoldDot />{x}</li>)}</ul></Card>
+        <Card className="p-4 sm:p-5"><SectionHead icon={Code2} title="TradingBible software / TBC ecosystem" /><ul className="space-y-2">{TBC_SEPARATION.software.map((x) => <li key={x} className="flex gap-2 text-xs text-[#c7c7cc]"><GoldDot />{x}</li>)}</ul></Card>
+        <Card className="p-4 sm:p-5"><SectionHead icon={LandmarkIcon} title="Future regulated brokerage" /><ul className="space-y-2">{TBC_SEPARATION.brokerage.map((x) => <li key={x} className="flex gap-2 text-xs text-[#c7c7cc]"><GoldDot />{x}</li>)}</ul></Card>
       </div>
       <Card className="mt-4 border-red-400/20 bg-red-400/[0.04] p-4"><div className="flex gap-2 text-xs leading-relaxed text-[#e9c4c4]"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-300" /><span><strong className="text-red-200">Boundary rule:</strong> {TBC_SEPARATION.rule}</span></div></Card>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card className="p-4"><SectionHead icon={Building2Icon} title="Entity and accounting separation" /><p className="text-xs leading-relaxed text-[#8a8577]">Counsel should decide whether regulated brokerage activities require separately licensed subsidiaries or affiliates. Separate bank accounts, books, personnel authorizations, customer contracts, risk management and capital should be maintained as required.</p></Card>
-        <Card className="p-4"><SectionHead icon={Network} title="Infrastructure and API controls" /><p className="text-xs leading-relaxed text-[#8a8577]">Any MT4/MT5 or other bridge must be supported by lawful broker/server licensing, permissioned APIs, identity and account consent, logging, secure secrets management, transaction controls and audit trails. A configured bridge URL does not confer brokerage authorization.</p></Card>
+        <Card className="p-4"><SectionHead icon={Building2Icon} title="Entity and accounting separation" /><p className="text-xs leading-relaxed text-[#8e8e93]">Counsel should decide whether regulated brokerage activities require separately licensed subsidiaries or affiliates. Separate bank accounts, books, personnel authorizations, customer contracts, risk management and capital should be maintained as required.</p></Card>
+        <Card className="p-4"><SectionHead icon={Network} title="Infrastructure and API controls" /><p className="text-xs leading-relaxed text-[#8e8e93]">Any MT4/MT5 or other bridge must be supported by lawful broker/server licensing, permissioned APIs, identity and account consent, logging, secure secrets management, transaction controls and audit trails. A configured bridge URL does not confer brokerage authorization.</p></Card>
       </div>
     </>
   );
@@ -690,7 +690,7 @@ function Risks() {
       </div>
       <div className="mt-4"><TbcProposalNotice /></div>
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
-        {TBC_RISKS.map((risk) => <Card key={risk.title} className="p-4"><div className="flex items-start justify-between gap-2"><h3 className="text-sm font-bold text-[#f0ecdd]">{risk.title}</h3><span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${risk.level === 'High' ? 'border-red-400/20 bg-red-400/[0.07] text-red-300' : 'border-amber-400/20 bg-amber-400/[0.07] text-amber-300'}`}>{risk.level}</span></div><p className="mt-1 text-[11px] leading-relaxed text-[#8a8577]">{risk.body}</p></Card>)}
+        {TBC_RISKS.map((risk) => <Card key={risk.title} className="p-4"><div className="flex items-start justify-between gap-2"><h3 className="text-sm font-bold text-[#f5f5f7]">{risk.title}</h3><span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${risk.level === 'High' ? 'border-red-400/20 bg-red-400/[0.07] text-red-300' : 'border-amber-400/20 bg-amber-400/[0.07] text-amber-300'}`}>{risk.level}</span></div><p className="mt-1 text-[11px] leading-relaxed text-[#8e8e93]">{risk.body}</p></Card>)}
       </div>
       <div className="mt-4"><Note icon={TriangleAlert} tone="warning">This is not a complete risk disclosure. Do not rely on this page to make an investment decision. No offer or solicitation is made.</Note></div>
     </>
@@ -704,9 +704,9 @@ function Faqs() {
         <PageHero kickerIcon={BookOpen} kicker="Frequently asked questions" title="Straight answers," accent="including the uncomfortable ones" subtitle="What TBC is, what it is not, and what must happen before any regulated function can open." actions={<GoldButton to="/tbc/documents">Source documents <ArrowRight className="h-4 w-4" /></GoldButton>} />
       </div>
       <div className="mt-5 space-y-2">
-        {TBC_FAQS.map((faq) => <details key={faq.q} className="group rounded-[10px] border border-white/[0.07] bg-[#0b0b10] p-4 open:border-[#d4af37]/25"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#f0ecdd]"><span>{faq.q}</span><ChevronRight className="h-4 w-4 shrink-0 text-[#d4af37] transition group-open:rotate-90" /></summary><p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#8a8577]">{faq.a}</p></details>)}
+        {TBC_FAQS.map((faq) => <details key={faq.q} className="group rounded-[10px] border border-white/[0.07] bg-[#0b0b10] p-4 open:border-[#d4af37]/25"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#f5f5f7]"><span>{faq.q}</span><ChevronRight className="h-4 w-4 shrink-0 text-[#d4af37] transition group-open:rotate-90" /></summary><p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#8e8e93]">{faq.a}</p></details>)}
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2"><Card className="p-4"><SectionHead icon={FileText} title="Need a document?" /><p className="text-xs text-[#8a8577]">The five public summaries are available in the document library. The controlled instruments are in the admin legal vault.</p><div className="mt-2"><SectionLink to="/tbc/documents">Document library</SectionLink></div></Card><Card className="p-4"><SectionHead icon={ShieldCheck} title="Report a suspicious offer" /><p className="text-xs leading-relaxed text-[#8a8577]">TradingBible will never ask you to send seed phrases, grant wallet approvals, or pay a “tax” to receive TBC. Report any offer that claims otherwise to support.</p><div className="mt-2"><SectionLink to="/contact">Contact support</SectionLink></div></Card></div>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2"><Card className="p-4"><SectionHead icon={FileText} title="Need a document?" /><p className="text-xs text-[#8e8e93]">The five public summaries are available in the document library. The controlled instruments are in the admin legal vault.</p><div className="mt-2"><SectionLink to="/tbc/documents">Document library</SectionLink></div></Card><Card className="p-4"><SectionHead icon={ShieldCheck} title="Report a suspicious offer" /><p className="text-xs leading-relaxed text-[#8e8e93]">TradingBible will never ask you to send seed phrases, grant wallet approvals, or pay a “tax” to receive TBC. Report any offer that claims otherwise to support.</p><div className="mt-2"><SectionLink to="/contact">Contact support</SectionLink></div></Card></div>
     </>
   );
 }

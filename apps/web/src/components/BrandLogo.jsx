@@ -13,7 +13,7 @@ import { brandLogo } from '@/lib/brand';
 function LogoSVG({ width, height, className }) {
   return (
     <div
-      className={className}
+      className={`tb-brand-svg ${className}`}
       style={{ width, height }}
       dangerouslySetInnerHTML={{ __html: brandLogo.svg }}
       aria-hidden="true"
@@ -101,7 +101,7 @@ export function BrandWordmark({
       <span className="flex flex-col leading-none min-w-0">
         <BrandName name="TradingBible" className="font-extrabold tracking-tight truncate" style={{ fontSize }} />
         {showTagline && (
-          <span className="uppercase tracking-[0.15em] text-[#8a8577] truncate" style={{ fontSize: taglineSize }}>
+          <span className="uppercase tracking-[0.15em] text-[#8e8e93] truncate" style={{ fontSize: taglineSize }}>
             {tagline}
           </span>
         )}

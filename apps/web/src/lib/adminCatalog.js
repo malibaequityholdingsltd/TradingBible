@@ -45,8 +45,8 @@ export const PLAN_PRICES = {
 };
 
 export const PLAN_COLORS = {
-  none: '#6a665a',
-  free: '#6a665a',
+  none: '#6e6e73',
+  free: '#6e6e73',
   premium: GOLD,
   pro: GOLD,
   elite: GOLD,

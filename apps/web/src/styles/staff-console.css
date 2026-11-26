@@ -1856,10 +1856,10 @@
 /* ── Light mode ────────────────────────────────────────────── */
 html.light .staff-console {
   --st-bg: #f4f1e9;
-  --st-bg-2: #fbf9f4;
+  --st-bg-2: #ffffff;
   --st-panel: rgba(255, 253, 248, 0.93);
-  --st-panel-solid: #fffdf8;
-  --st-panel-raised: #f8f4e9;
+  --st-panel-solid: #ffffff;
+  --st-panel-raised: #f2f2f7;
   --st-line: rgba(138, 100, 24, 0.18);
   --st-line-soft: rgba(30, 30, 25, 0.1);
   --st-line-strong: rgba(138, 100, 24, 0.35);
@@ -1897,12 +1897,12 @@ html.light .staff-rail::after {
 
 html.light .staff-brand__mark {
   border-color: rgba(138, 100, 24, 0.25);
-  background: #fffdf8;
+  background: #ffffff;
   box-shadow: inset 0 1px 0 #fff, 0 8px 22px -15px rgba(78, 58, 15, 0.35);
 }
 
 html.light .staff-brand__badge {
-  color: #fffdf8;
+  color: #ffffff;
   background: linear-gradient(135deg, #c79a2d, #8a6418);
   box-shadow: 0 0 0 3px #fcfaf4;
 }
@@ -1951,7 +1951,7 @@ html.light .staff-identity:hover {
 }
 
 html.light .staff-avatar {
-  color: #fffdf8;
+  color: #ffffff;
   background: linear-gradient(135deg, #b98c22, #7f5b12);
 }
 
@@ -2074,16 +2074,16 @@ html.light .staff-frame__bar {
 }
 
 html.light .staff-frame__viewport {
-  background: #fbf9f4;
+  background: #ffffff;
 }
 
 html.light .staff-frame__viewport iframe {
-  background: #fbf9f4;
+  background: #ffffff;
 }
 
 html.light .staff-search-panel {
   border-color: rgba(138, 100, 24, 0.24);
-  background: #fffdf8;
+  background: #ffffff;
   box-shadow: 0 30px 100px -30px rgba(66, 53, 21, 0.35), inset 0 1px 0 #fff;
 }
 
@@ -2422,7 +2422,7 @@ html.light .staff-studio-hero {
   border-color: rgba(138, 100, 24, 0.18);
   background:
     radial-gradient(460px 260px at 100% 0%, rgba(138, 100, 24, 0.09), transparent 70%),
-    linear-gradient(135deg, #fffdf8, #f4efe3);
+    linear-gradient(135deg, #ffffff, #f4efe3);
   box-shadow: inset 0 1px 0 #fff, 0 26px 70px -46px rgba(66, 53, 21, 0.26);
 }
 

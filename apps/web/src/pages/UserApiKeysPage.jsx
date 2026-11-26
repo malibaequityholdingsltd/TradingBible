@@ -99,7 +99,7 @@ export default function UserApiKeysPage() {
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') createKey(); }}
             placeholder={t('uak.namePh')}
-            className="w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-4 py-2.5 text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/50"
+            className="w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/50"
           />
           <GoldButton
             type="button"
@@ -115,7 +115,7 @@ export default function UserApiKeysPage() {
           <div className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-emerald-300">{t('uak.copyNow')}</div>
             <div className="mt-2 flex items-center gap-2">
-              <code className="min-w-0 flex-1 overflow-x-auto no-scrollbar whitespace-nowrap rounded-xl bg-black/30 px-3 py-2.5 font-mono text-xs text-[#f0ecdd]">{newKey}</code>
+              <code className="min-w-0 flex-1 overflow-x-auto no-scrollbar whitespace-nowrap rounded-xl bg-black/30 px-3 py-2.5 font-mono text-xs text-[#f5f5f7]">{newKey}</code>
               <button
                 type="button"
                 onClick={() => { navigator.clipboard?.writeText(newKey); toast({ title: t('uak.copied') }); }}
@@ -141,7 +141,7 @@ export default function UserApiKeysPage() {
           )}
         />
         {loading ? (
-          <div className="flex items-center gap-2 text-sm text-[#8a8577]"><RefreshCw className="h-4 w-4 animate-spin" />{t('uak.loading')}</div>
+          <div className="flex items-center gap-2 text-sm text-[#8e8e93]"><RefreshCw className="h-4 w-4 animate-spin" />{t('uak.loading')}</div>
         ) : keys.length === 0 ? (
           <EmptyState icon={KeyRound} title={t('uak.noKeys')} />
         ) : (
@@ -149,12 +149,12 @@ export default function UserApiKeysPage() {
             {keys.map((k) => (
               <div key={k.id} className={`group flex flex-col gap-3 rounded-2xl border p-4 transition sm:flex-row sm:items-center sm:justify-between ${k.status === 'revoked' ? 'border-white/[0.06] bg-white/[0.02] opacity-70' : 'border-[#d4af37]/12 bg-[#0f0f14] hover:border-[#d4af37]/30'}`}>
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${k.status === 'revoked' ? 'bg-white/[0.04] text-[#6a665a]' : 'bg-[#d4af37]/12 text-[#d4af37]'}`}>
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${k.status === 'revoked' ? 'bg-white/[0.04] text-[#6e6e73]' : 'bg-[#d4af37]/12 text-[#d4af37]'}`}>
                     <KeyRound className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate font-semibold text-[#f0ecdd]">{k.name || t('uak.untitled')}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-[#8a8577]">{k.keyPrefix || 'tb_usr_***'}••••••••</div>
+                    <div className="truncate font-semibold text-[#f5f5f7]">{k.name || t('uak.untitled')}</div>
+                    <div className="mt-0.5 font-mono text-[11px] text-[#8e8e93]">{k.keyPrefix || 'tb_usr_***'}••••••••</div>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -162,7 +162,7 @@ export default function UserApiKeysPage() {
                     {k.status === 'revoked' ? t('uak.st_revoked') : t('uak.st_active')}
                   </span>
                   {k.status !== 'revoked' && (
-                    <button type="button" onClick={() => revoke(k.id)} className="rounded-xl border border-[#d4af37]/25 px-3.5 py-2 text-xs font-semibold text-[#c9c4b4] transition hover:border-[#d4af37]/50 hover:text-[#e9e7df]">
+                    <button type="button" onClick={() => revoke(k.id)} className="rounded-xl border border-[#d4af37]/25 px-3.5 py-2 text-xs font-semibold text-[#c7c7cc] transition hover:border-[#d4af37]/50 hover:text-[#f5f5f7]">
                       {t('uak.revoke')}
                     </button>
                   )}

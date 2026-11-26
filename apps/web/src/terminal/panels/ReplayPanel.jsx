@@ -6,7 +6,7 @@ import { Play, Pause, StepForward, StepBack, RotateCcw } from 'lucide-react';
 import { useCandles } from '@/hooks/useCandles';
 
 const LS_REPLAY = 'tb:replay-journal:v1';
-const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-[#8a8577] hover:text-[#e9e7df]';
+const btn = 'grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]';
 
 export default function ReplayPanel({ symbol, timeframe }) {
   const { candles, status } = useCandles(symbol, timeframe, { limit: 200, refreshMs: 60000 });
@@ -37,7 +37,7 @@ export default function ReplayPanel({ symbol, timeframe }) {
     <div className="term-inset rounded-xl border border-white/8 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="term-label text-[#d4af37]">Replay · {symbol} · {timeframe}</span>
-        <span className="term-data font-mono text-xs text-[#8a8577]">{status === 'ready' ? `${visible.length} of ${candles.length} candles` : status}</span>
+        <span className="term-data font-mono text-xs text-[#8e8e93]">{status === 'ready' ? `${visible.length} of ${candles.length} candles` : status}</span>
       </div>
       <div className="flex items-center gap-2">
         <button aria-label="Step back" onClick={() => setCursor((c) => Math.max(1, c - 1))} className={btn}><StepBack className="h-4 w-4" /></button>
@@ -47,7 +47,7 @@ export default function ReplayPanel({ symbol, timeframe }) {
         <input type="range" aria-label="Replay position" min="1" max={Math.max(1, candles.length)} value={Math.min(cursor, Math.max(1, candles.length))}
           onChange={(e) => setCursor(Number(e.target.value))} className="ml-1 min-w-0 flex-1 accent-[#d4af37]" />
       </div>
-      {last && <p className="term-data mt-2.5 font-mono text-[13px] text-[#e9e7df]">O {last.open} · H {last.high} · L {last.low} · C {last.close}</p>}
+      {last && <p className="term-data mt-2.5 font-mono text-[13px] text-[#f5f5f7]">O {last.open} · H {last.high} · L {last.low} · C {last.close}</p>}
       <div className="mt-3 grid grid-cols-2 gap-2.5">
         <button onClick={() => sim('buy')} className="min-h-[44px] rounded-xl bg-emerald-500/15 text-sm font-bold text-emerald-400">SIM BUY</button>
         <button onClick={() => sim('sell')} className="min-h-[44px] rounded-xl bg-red-500/15 text-sm font-bold text-red-400">SIM SELL</button>

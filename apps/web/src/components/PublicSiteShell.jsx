@@ -77,11 +77,11 @@ function PublicNav({ homeTo, isAuthed }) {
           </nav>
           <div className="landing-menu__prefs mt-3 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Theme</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Theme</span>
               <ThemeSwitcher inline />
             </div>
             <div className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a8577]">Language</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Language</span>
               <LanguageSwitcher />
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function PublicSiteShell({ children, className = '' }) {
   const { user, isAuthed } = useAuth();
   const homeTo = homeRouteForUser(isAuthed ? user : null);
   return (
-    <div className={`public-site-shell relative min-h-screen overflow-x-clip bg-transparent text-[#e9e7df] ${className}`}>
+    <div className={`public-site-shell relative min-h-screen overflow-x-clip bg-transparent text-[#f5f5f7] ${className}`}>
       <PublicNav homeTo={homeTo} isAuthed={isAuthed} />
       {children}
       <Footer />
@@ -122,7 +122,7 @@ export function PublicPageHead({ eyebrow, title, description, meta = [], actions
         <div className="public-page-head__copy max-w-4xl">
           {eyebrow && <Kicker>{eyebrow}</Kicker>}
           <h1 className="mt-3 text-balance text-[2.15rem] font-extrabold leading-[0.99] tracking-[-0.045em] sm:text-[3.4rem]">{title}</h1>
-          {description && <p className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-[#b8b3a3] sm:text-base">{description}</p>}
+          {description && <p className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-[#aeaeb2] sm:text-base">{description}</p>}
           <div className="public-page-head__rail mt-5">
             <Marquee items={railItems} speed={42} separator="·" minWidth={1100} label="Company and fundraising status" />
           </div>
@@ -151,8 +151,8 @@ export function PublicSection({ id, eyebrow, title, sub, children, className = '
 
 export function PublicNotice({ children, tone = 'gold' }) {
   const tones = {
-    gold: 'border-[#d4af37]/25 bg-[#d4af37]/[0.06] text-[#c9c4b4]',
-    amber: 'border-amber-400/25 bg-amber-400/[0.06] text-[#c9c4b4]',
+    gold: 'border-[#d4af37]/25 bg-[#d4af37]/[0.06] text-[#c7c7cc]',
+    amber: 'border-amber-400/25 bg-amber-400/[0.06] text-[#c7c7cc]',
   };
   return (
     <div className={`flex gap-2.5 rounded-xl border p-3.5 text-xs leading-relaxed ${tones[tone] || tones.gold}`}>
@@ -166,7 +166,7 @@ export function PublicCheckList({ items, columns = 2 }) {
   return (
     <ul className={`grid gap-2 ${columns === 1 ? '' : 'sm:grid-cols-2'}`}>
       {items.map((item) => (
-        <li key={item} className="flex gap-2 rounded-lg border border-[#d4af37]/10 bg-[#d4af37]/5 px-3.5 py-2.5 text-xs leading-relaxed text-[#b8b3a3]">
+        <li key={item} className="flex gap-2 rounded-lg border border-[#d4af37]/10 bg-[#d4af37]/5 px-3.5 py-2.5 text-xs leading-relaxed text-[#aeaeb2]">
           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34d399]" />{item}
         </li>
       ))}
@@ -183,7 +183,7 @@ export function PublicCTA({ eyebrow = 'Start here', title, body, primaryTo = '/p
           <div>
             <div className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#d4af37]">{eyebrow}</div>
             <h2 className="mt-2 max-w-2xl text-balance text-[1.8rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-4xl">{title}</h2>
-            {body && <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8a8577]">{body}</p>}
+            {body && <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">{body}</p>}
           </div>
           <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
             {primaryHref ? (
@@ -191,7 +191,7 @@ export function PublicCTA({ eyebrow = 'Start here', title, body, primaryTo = '/p
             ) : (
               <GoldButton to={primaryTo} className="justify-center px-6 py-3.5">{primary} <ArrowRight className="h-4 w-4" /></GoldButton>
             )}
-            {secondaryTo && <GhostButton to={secondaryTo} className="justify-center border px-6 py-3.5 text-[#e9e7df]">{secondary}</GhostButton>}
+            {secondaryTo && <GhostButton to={secondaryTo} className="justify-center border px-6 py-3.5 text-[#f5f5f7]">{secondary}</GhostButton>}
           </div>
         </div>
       </Card>

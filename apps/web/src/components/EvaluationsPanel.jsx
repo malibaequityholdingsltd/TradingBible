@@ -68,13 +68,13 @@ export default function EvaluationsPanel() {
   return (
     <div id="evaluations" className="scroll-mt-24">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f0ecdd]"><Trophy className="h-4 w-4 text-[#d4af37]" /> My evaluations</h3>
+        <h3 className="flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]"><Trophy className="h-4 w-4 text-[#d4af37]" /> My evaluations</h3>
         <span className="hidden h-px min-w-6 flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent sm:block" />
         <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{attempts.length}</span>
         <Link to="/app/challenges" className="ml-auto shrink-0 text-xs font-semibold text-[#d4af37] hover:underline">Get a ticket</Link>
       </div>
       {attempts.length === 0 ? (
-        <p className="mt-3 text-sm text-[#8a8577]">No evaluations yet — pick a ticket on the Challenges page to start.</p>
+        <p className="mt-3 text-sm text-[#8e8e93]">No evaluations yet — pick a ticket on the Challenges page to start.</p>
       ) : (
         <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {attempts.map((a) => {
@@ -85,14 +85,14 @@ export default function EvaluationsPanel() {
             return (
               <Card key={a.id} className="overflow-hidden !p-0">
                 <div className={`flex items-center justify-between gap-2 px-5 py-3 ${tone === 'emerald' ? 'bg-emerald-400/10' : tone === 'red' ? 'bg-red-400/10' : 'bg-[#d4af37]/10'}`}>
-                  <div className="min-w-0 truncate text-sm font-bold text-[#f0ecdd]">{txt(a.product_name, '—')}</div>
+                  <div className="min-w-0 truncate text-sm font-bold text-[#f5f5f7]">{txt(a.product_name, '—')}</div>
                   <span className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${tone === 'emerald' ? 'bg-emerald-400/15 text-emerald-400' : tone === 'red' ? 'bg-red-400/15 text-red-400' : 'bg-[#d4af37]/15 text-[#d4af37]'}`}>
                     {a.status === 'passed' || a.status === 'paid' ? <CheckCircle2 className="h-3.5 w-3.5" /> : a.status === 'failed' ? <XCircle className="h-3.5 w-3.5" /> : null}
                     {a.status}
                   </span>
                 </div>
                 <div className="p-5 pt-4">
-                  <div className="font-mono text-[11px] text-[#5f5b50]">
+                  <div className="font-mono text-[11px] text-[#636366]">
                     {txt(a.account_type, 'standard') !== 'standard' ? `${txt(a.account_type, '')} · ` : ''}{checks.length > 0 ? `${passed}/${checks.length} gates cleared` : 'Awaiting first evaluation'}
                   </div>
                   {checks.length > 0 && (
@@ -100,7 +100,7 @@ export default function EvaluationsPanel() {
                       <div className={`h-full rounded-full transition-all ${tone === 'emerald' ? 'bg-emerald-400' : tone === 'red' ? 'bg-red-400' : 'bg-[#d4af37]'}`} style={{ width: `${Math.round((passed / checks.length) * 100)}%` }} />
                     </div>
                   )}
-                  <div className="mt-2.5 font-mono text-[13px] text-[#c9c4b4]">
+                  <div className="mt-2.5 font-mono text-[13px] text-[#c7c7cc]">
                     {s.equity !== undefined ? `Equity $${s.equity?.toLocaleString()} · +${s.profitPct}% · DD ${s.maxDdPct}% · worst day ${s.worstDayPct}% · ${s.days}d · ${s.trades} trades` : 'Log trades in your journal, then re-evaluate.'}
                   </div>
                   {checks.length > 0 && (
@@ -108,8 +108,8 @@ export default function EvaluationsPanel() {
                       {checks.map((c, ci) => (
                         <div key={c?.id ?? ci} className="flex items-center gap-2 rounded-lg border border-white/5 bg-black/20 px-2.5 py-1.5 text-xs">
                           <span className={c?.pass ? 'text-emerald-400' : c?.soft ? 'text-[#d4af37]' : 'text-red-400'}>{c?.pass ? '✓' : c?.soft ? '◷' : '✕'}</span>
-                          <span className="min-w-0 flex-1 truncate text-[#c9c4b4]">{txt(c?.label, '')}</span>
-                          <span className="shrink-0 font-mono text-[#8a8577]">{txt(c?.value, '')}</span>
+                          <span className="min-w-0 flex-1 truncate text-[#c7c7cc]">{txt(c?.label, '')}</span>
+                          <span className="shrink-0 font-mono text-[#8e8e93]">{txt(c?.value, '')}</span>
                         </div>
                       ))}
                     </div>
@@ -144,7 +144,7 @@ export default function EvaluationsPanel() {
       {payouts.length > 0 && (
         <div className="mt-6">
           <div className="flex items-center gap-3">
-            <h3 className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f0ecdd]">Payouts</h3>
+            <h3 className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]">Payouts</h3>
             <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/30 to-transparent" />
             <span className="rounded-full border border-[#d4af37]/25 px-2 py-0.5 font-mono text-[11px] text-[#d4af37]">{payouts.length}</span>
           </div>
@@ -154,8 +154,8 @@ export default function EvaluationsPanel() {
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${p.kind === 'refund' ? 'bg-[#d4af37]/15 text-[#d4af37]' : p.status === 'pending' ? 'bg-[#d4af37]/15 text-[#d4af37]' : 'bg-emerald-400/15 text-emerald-400'}`}>
                   {p.kind === 'refund' ? 'fee refund' : p.kind === 'payout_request' ? 'requested' : 'paid'}
                 </span>
-                <span className="font-mono font-bold text-[#f0ecdd]">{txt(p.asset, '') === 'TBC' ? `${(numOrNull(p.amount) ?? 0).toLocaleString()} TBC` : `$${(numOrNull(p.amount) ?? 0).toLocaleString()}`}</span>
-                <span className="ml-auto font-mono text-[11px] text-[#5f5b50]">{p.created ? new Date(p.created).toLocaleDateString() : ''}</span>
+                <span className="font-mono font-bold text-[#f5f5f7]">{txt(p.asset, '') === 'TBC' ? `${(numOrNull(p.amount) ?? 0).toLocaleString()} TBC` : `$${(numOrNull(p.amount) ?? 0).toLocaleString()}`}</span>
+                <span className="ml-auto font-mono text-[11px] text-[#636366]">{p.created ? new Date(p.created).toLocaleDateString() : ''}</span>
               </div>
             ))}
           </div>

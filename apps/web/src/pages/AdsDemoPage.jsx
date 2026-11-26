@@ -210,7 +210,7 @@ function DemoPlacement({ placementId, title, description, children }) {
   return (
     <Card className="p-4">
       <SectionHead title={title} right={<Kicker>{placementId}</Kicker>} />
-      <p className="text-sm text-[#8a8577] mb-3">{description}</p>
+      <p className="text-sm text-[#8e8e93] mb-3">{description}</p>
       <div className="demo-placement-content">
         {children}
       </div>
@@ -298,8 +298,8 @@ function AdsDemoContent() {
           >
             <AdSlot placementId="ph_amp" fallback={<AdSkeleton className="h-24" />} />
             <details className="mt-3">
-              <summary className="cursor-pointer text-xs text-[#8a8577] hover:text-[#d4af37]">View &lt;amp-ad&gt; markup</summary>
-              <pre className="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-[#c9c4b4]">
+              <summary className="cursor-pointer text-xs text-[#8e8e93] hover:text-[#d4af37]">View &lt;amp-ad&gt; markup</summary>
+              <pre className="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-[#c7c7cc]">
                 {toAmpHTML(mockAds.find(a => a.type === AD_TYPES.AMP))}
               </pre>
             </details>
@@ -342,7 +342,7 @@ function AdsDemoContent() {
               />
             ))}
           </div>
-          <h3 className="font-medium text-sm text-[#8a8577] pt-2">Named format exports (BannerAd, NativeAdItem, AmpAd, StoryAd)</h3>
+          <h3 className="font-medium text-sm text-[#8e8e93] pt-2">Named format exports (BannerAd, NativeAdItem, AmpAd, StoryAd)</h3>
           <div className="grid gap-4 md:grid-cols-2">
             <BannerAd ad={mockAds[0]} placementId="manual-named" />
             <NativeAdItem ad={mockAds[2]} placementId="manual-named" />
@@ -356,7 +356,7 @@ function AdsDemoContent() {
           <Card className="overflow-x-auto p-4">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[#8a8577] border-b border-white/10">
+                <tr className="text-left text-[#8e8e93] border-b border-white/10">
                   <th className="pb-2 pr-4 font-medium">Type</th>
                   <th className="pb-2 pr-4 font-medium">Placement</th>
                   <th className="pb-2 pr-4 font-medium">Sizes</th>
@@ -374,7 +374,7 @@ function AdsDemoContent() {
                         .map(([,v]) => `${v.width}×${v.height}`)
                         .join(', ') || 'Responsive'}
                     </td>
-                    <td className="py-2 text-[#8a8577]">
+                    <td className="py-2 text-[#8e8e93]">
                       {({
                         banner: 'Display advertising, brand awareness',
                         video: 'Pre/mid/post-roll, VAST/VMAP',

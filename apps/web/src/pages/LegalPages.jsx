@@ -35,12 +35,12 @@ function LegalShell({ title, subtitle, children }) {
             <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]"><FileText className="h-3.5 w-3.5" /> Legal index</div>
             <nav className="mt-3 flex flex-col gap-1" aria-label="Legal documents">
               {LEGAL_LINKS.map(([label, to]) => (
-                <Link key={to} to={to} className="rounded-lg px-2 py-1.5 text-xs font-semibold text-[#8a8577] transition hover:bg-white/[0.04] hover:text-[#f0ecdd]">{label}</Link>
+                <Link key={to} to={to} className="rounded-lg px-2 py-1.5 text-xs font-semibold text-[#8e8e93] transition hover:bg-white/[0.04] hover:text-[#f5f5f7]">{label}</Link>
               ))}
             </nav>
           </Card>
           <div className="mt-3">
-            <PublicNotice><span className="font-semibold text-[#e9e7df]">Published by {FILED_ENTITY}</span>, the Delaware company that owns and operates TradingBible. {ENTITY_NOTE} These documents apply to the public site and the member platform.</PublicNotice>
+            <PublicNotice><span className="font-semibold text-[#f5f5f7]">Published by {FILED_ENTITY}</span>, the Delaware company that owns and operates TradingBible. {ENTITY_NOTE} These documents apply to the public site and the member platform.</PublicNotice>
           </div>
         </aside>
       </div>
@@ -52,8 +52,8 @@ function Section({ id, heading, children }) {
   return (
     <section id={id} className={id ? 'scroll-mt-28' : undefined}>
       <Card className="rounded-xl p-5 sm:p-6">
-        <h2 className="text-base font-semibold tracking-tight text-[#f0ecdd] sm:text-lg">{heading}</h2>
-        <div className="mt-2 space-y-3 text-sm leading-relaxed text-[#b3ae9e]">{children}</div>
+        <h2 className="text-base font-semibold tracking-tight text-[#f5f5f7] sm:text-lg">{heading}</h2>
+        <div className="mt-2 space-y-3 text-sm leading-relaxed text-[#aeaeb2]">{children}</div>
       </Card>
     </section>
   );
@@ -208,10 +208,10 @@ export function FaqPage() {
           return (
             <div key={f.q}>
               <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-1 py-4 text-left">
-                <span className="font-medium text-[#f0ecdd]">{f.q}</span>
+                <span className="font-medium text-[#f5f5f7]">{f.q}</span>
                 <ChevronDown className={`h-4 w-4 shrink-0 text-[#d4af37] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
-              {isOpen && <p className="px-1 pb-4 text-sm leading-relaxed text-[#b3ae9e]">{f.a}</p>}
+              {isOpen && <p className="px-1 pb-4 text-sm leading-relaxed text-[#aeaeb2]">{f.a}</p>}
             </div>
           );
         })}

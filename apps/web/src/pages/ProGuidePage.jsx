@@ -146,8 +146,8 @@ export default function ProGuidePage() {
           <Card className="flex flex-wrap items-center gap-3 border-[#d4af37]/40 p-5">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#d4af37]/15 text-[#d4af37]"><CircleDollarSign className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-[#f0ecdd]">Portal mastered. Now get funded.</div>
-              <div className="text-xs text-[#8a8577]">Compare prop firms and log your evaluation in the journal.</div>
+              <div className="font-semibold text-[#f5f5f7]">Portal mastered. Now get funded.</div>
+              <div className="text-xs text-[#8e8e93]">Compare prop firms and log your evaluation in the journal.</div>
             </div>
             <GoldButton to="/app/challenges" className="!px-4 !py-2 !text-xs">See programs <ArrowRight className="h-4 w-4" /></GoldButton>
           </Card>
@@ -162,8 +162,8 @@ export default function ProGuidePage() {
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><Icon className="h-5 w-5" /></span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-[#f0ecdd]">{ch.title}</h3>
-                    <p className="truncate text-xs text-[#8a8577]">{ch.sub}</p>
+                    <h3 className="font-semibold text-[#f5f5f7]">{ch.title}</h3>
+                    <p className="truncate text-xs text-[#8e8e93]">{ch.sub}</p>
                   </div>
                   <span className="shrink-0 font-mono text-xs font-bold text-[#d4af37]">{chDone}/{ch.steps.length}</span>
                 </div>
@@ -182,10 +182,10 @@ export default function ProGuidePage() {
                         </button>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className={`text-sm font-semibold ${done ? 'text-[#8a8577] line-through' : 'text-[#f0ecdd]'}`}>{s.title}</span>
+                            <span className={`text-sm font-semibold ${done ? 'text-[#8e8e93] line-through' : 'text-[#f5f5f7]'}`}>{s.title}</span>
                             {auto && <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-400">auto</span>}
                           </div>
-                          <p className="mt-0.5 text-xs leading-relaxed text-[#8a8577]">{s.body}</p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-[#8e8e93]">{s.body}</p>
                           {!done && (
                             <Link to={s.to} className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#d4af37] hover:underline">
                               {s.cta} <ArrowRight className="h-3 w-3" />
@@ -204,7 +204,7 @@ export default function ProGuidePage() {
         <div className="flex flex-wrap items-center gap-3">
           <GhostButton to="/app">Back to dashboard</GhostButton>
           <ErrorBoundary fallback={null}>
-            <span className="text-xs text-[#6a665a]">Prefer the quick tour? It lives under your profile menu.</span>
+            <span className="text-xs text-[#6e6e73]">Prefer the quick tour? It lives under your profile menu.</span>
           </ErrorBoundary>
         </div>
       </div>

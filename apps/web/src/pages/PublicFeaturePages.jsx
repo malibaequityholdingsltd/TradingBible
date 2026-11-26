@@ -182,7 +182,7 @@ function FeatureStats({ stats }) {
       {stats.map(([value, label]) => (
         <div key={label} className="rounded-lg border border-[#d4af37]/15 bg-[#d4af37]/5 p-3">
           <div className="font-mono text-lg font-bold text-[#e8c95a] sm:text-xl">{value}</div>
-          <div className="mt-0.5 text-[9px] leading-snug text-[#8a8577] sm:text-[10px]">{label}</div>
+          <div className="mt-0.5 text-[9px] leading-snug text-[#8e8e93] sm:text-[10px]">{label}</div>
         </div>
       ))}
     </div>
@@ -197,7 +197,7 @@ export function FeatureHubPage() {
         title={<>One record from the first click to the <span className="tb-gold-text">final review.</span></>}
         description="TradingBible connects the terminal, the journal, market context, risk tools, SI coaching, funded evaluations and the Academy. Each page below explains one part of the loop — without inventing data or promising a result."
         meta={['Live accounts only', 'No fabricated P&L', 'Private company · pre-IPO']}
-        actions={<><GoldButton to="/pricing">Choose your plan <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features/si-coach" className="border px-5 py-3 text-[#e9e7df]">Meet SI Coach</GhostButton></>}
+        actions={<><GoldButton to="/pricing">Choose your plan <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features/si-coach" className="border px-5 py-3 text-[#f5f5f7]">Meet SI Coach</GhostButton></>}
       />
       <PublicSection eyebrow="The system" title="Explore the modules." sub="Every link opens a public product page. Member areas require a live subscription.">
         <div className="grid gap-3 md:grid-cols-2">
@@ -206,7 +206,7 @@ export function FeatureHubPage() {
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#d4af37]">{group}</div>
               <div className="mt-3 divide-y divide-white/[0.06]">
                 {items.map(([label, slug]) => (
-                  <Link key={slug} to={`/features/${slug}`} className="flex items-center justify-between gap-3 py-2.5 text-sm font-semibold text-[#d8d3c3] transition hover:text-[#f0ecdd]">
+                  <Link key={slug} to={`/features/${slug}`} className="flex items-center justify-between gap-3 py-2.5 text-sm font-semibold text-[#c7c7cc] transition hover:text-[#f5f5f7]">
                     {label}<ArrowRight className="h-3.5 w-3.5 text-[#d4af37]" />
                   </Link>
                 ))}
@@ -224,8 +224,8 @@ export function FeatureHubPage() {
           ].map(([title, body], i) => (
             <Card key={title} className="rounded-xl p-5">
               <div className="font-mono text-[10px] font-bold text-[#d4af37]">0{i + 1}</div>
-              <h3 className="mt-2 text-base font-semibold text-[#f0ecdd]">{title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+              <h3 className="mt-2 text-base font-semibold text-[#f5f5f7]">{title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
             </Card>
           ))}
         </div>
@@ -246,15 +246,15 @@ export function PublicFeaturePage() {
         <FeatureStats stats={feature.stats} />
         <div className="mt-5 flex flex-wrap gap-2.5">
           <GoldButton to={ctaTo} className="px-5 py-3">{ctaLabel} <ArrowRight className="h-4 w-4" /></GoldButton>
-          <GhostButton to="/pricing" className="border px-5 py-3 text-[#e9e7df]">See plans</GhostButton>
+          <GhostButton to="/pricing" className="border px-5 py-3 text-[#f5f5f7]">See plans</GhostButton>
         </div>
       </PublicPageHead>
       <PublicSection eyebrow="What it does" title={feature.label}>
         <div className="grid gap-3 md:grid-cols-2">
           {feature.sections.map(([title, body]) => (
             <Card key={title} className="rounded-xl p-5 sm:p-6">
-              <h3 className="text-base font-semibold tracking-tight text-[#f0ecdd]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#8a8577]">{body}</p>
+              <h3 className="text-base font-semibold tracking-tight text-[#f5f5f7]">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#8e8e93]">{body}</p>
             </Card>
           ))}
         </div>
@@ -270,7 +270,7 @@ export function PublicFeaturePage() {
           ].map(([title, body, to]) => (
             <Link key={title} to={to} className="group rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/5 p-4 transition hover:border-[#d4af37]/35">
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">{title}</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#8a8577]">{body}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#8e8e93]">{body}</p>
               <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37]">Explore <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" /></span>
             </Link>
           ))}
@@ -317,7 +317,7 @@ export function CommunityPublicPage() {
         title={<>Trade in public. <span className="tb-gold-text">Keep the record private.</span></>}
         description="TradingBible's community is built around process: reviews, setups, lessons and honest questions. It is not a signal room, a profit competition or a place to sell an outcome."
         meta={['Human moderated', 'No fake P&L', 'Private balances by default']}
-        actions={<><GoldButton to="/signup">Join the community <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features" className="border px-5 py-3 text-[#e9e7df]">Explore the product</GhostButton></>}
+        actions={<><GoldButton to="/signup">Join the community <ArrowRight className="h-4 w-4" /></GoldButton><GhostButton to="/features" className="border px-5 py-3 text-[#f5f5f7]">Explore the product</GhostButton></>}
       />
       <PublicSection eyebrow="The social layer" title="Five ways to participate.">
         <div className="space-y-3">
@@ -331,10 +331,10 @@ export function CommunityPublicPage() {
                       <IosIcon icon={Icon} size="md" seed={section.id} />
                       <div>
                         <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#d4af37]">{section.eyebrow}</div>
-                        <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-[#f0ecdd]">{section.title}</h2>
+                        <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-[#f5f5f7]">{section.title}</h2>
                       </div>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-[#8a8577]">{section.body}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#8e8e93]">{section.body}</p>
                   </div>
                   <PublicCheckList items={section.points} columns={1} />
                 </div>

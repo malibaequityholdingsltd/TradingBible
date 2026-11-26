@@ -18,19 +18,19 @@ export default function PromptDialog({
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="tb-card max-w-sm border-[#d4af37]/20 bg-[#0c0c11] text-[#e9e7df]">
+      <DialogContent className="tb-card max-w-sm border-[#d4af37]/20 bg-[#0c0c11] text-[#f5f5f7]">
         <DialogHeader>
-          <DialogTitle className="text-[#f0ecdd]">{title}</DialogTitle>
+          <DialogTitle className="text-[#f5f5f7]">{title}</DialogTitle>
         </DialogHeader>
-        {sub && <p className="mt-1 text-xs leading-relaxed text-[#8a8577]">{sub}</p>}
+        {sub && <p className="mt-1 text-xs leading-relaxed text-[#8e8e93]">{sub}</p>}
         <form onSubmit={submit} className="mt-3 space-y-3">
-          {label && <label className="block text-xs font-semibold text-[#8a8577]">{label}</label>}
+          {label && <label className="block text-xs font-semibold text-[#8e8e93]">{label}</label>}
           <input
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={placeholder}
-            className="w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#e9e7df] placeholder-[#6a665a] outline-none focus:border-[#d4af37]/50"
+            className="w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-3 py-2.5 text-sm text-[#f5f5f7] placeholder-[#6e6e73] outline-none focus:border-[#d4af37]/50"
             {...inputProps}
           />
           <div className="flex gap-2">

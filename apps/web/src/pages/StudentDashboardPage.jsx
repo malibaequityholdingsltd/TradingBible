@@ -9,7 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/lib/i18n';
 import { Card, SectionHead, Stat, StatGrid, EmptyState, GoldButton, GhostButton, Skeleton } from '@/components/ui-kit';
 
-const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-4 py-2.5 text-sm text-[#f0ecdd] outline-none focus:border-[#d4af37]/40';
+const input = 'w-full rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#d4af37]/40';
 
 function StudentGuard({ children }) {
   const { isAuthed, isAuthReady } = useAuth();
@@ -31,7 +31,7 @@ function StudentGuard({ children }) {
 
   if (!isAuthReady || state === 'checking') {
     return (
-      <div className="grid min-h-screen place-items-center text-sm text-[#8a8577]">
+      <div className="grid min-h-screen place-items-center text-sm text-[#8e8e93]">
         <div className="flex items-center gap-2">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d4af37]/40 border-t-[#d4af37]" />
           Loading…
@@ -101,7 +101,7 @@ export default function StudentDashboardPage() {
             <Skeleton className="h-3.5 w-full" />
             <Skeleton className="h-3.5 w-2/3" />
           </div>
-          <div className="mt-3 text-center text-sm text-[#8a8577]">{t('sch.loading')}</div>
+          <div className="mt-3 text-center text-sm text-[#8e8e93]">{t('sch.loading')}</div>
         </Card>
       </AppLayout>
     );
@@ -130,16 +130,16 @@ export default function StudentDashboardPage() {
             {pending.length === 0 && <EmptyState icon={BookOpen} title={t('sch.queueEmpty')} />}
             {pending.map((a) => (
               <div key={a.id} className="rounded-xl border border-[#d4af37]/10 bg-[#0f0f14] p-3">
-                <div className="font-medium text-[#f0ecdd]">{a.title}</div>
-                <div className="text-xs text-[#8a8577] capitalize">{t(`sch.type_${a.type}`, null, a.type)}</div>
-                {a.payload?.instructions && <div className="mt-1 text-xs text-[#c9c4b4]">{a.payload.instructions}</div>}
+                <div className="font-medium text-[#f5f5f7]">{a.title}</div>
+                <div className="text-xs text-[#8e8e93] capitalize">{t(`sch.type_${a.type}`, null, a.type)}</div>
+                {a.payload?.instructions && <div className="mt-1 text-xs text-[#c7c7cc]">{a.payload.instructions}</div>}
                 <GhostButton onClick={() => { setOpenExam(a); setAnswer(''); }} className="mt-2 !min-h-0 !px-2.5 !py-1 !text-xs">{t('sch.answerNow', null, 'Answer')}</GhostButton>
               </div>
             ))}
           </div>
           {openExam && (
             <div className="mt-3 space-y-2 rounded-xl border border-[#d4af37]/25 p-3">
-              <div className="text-sm font-semibold text-[#f0ecdd]">{openExam.title}</div>
+              <div className="text-sm font-semibold text-[#f5f5f7]">{openExam.title}</div>
               <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder={t('sch.answerPh')} className={`${input} min-h-[120px]`} />
               <div className="flex gap-2">
                 <GoldButton onClick={submitAnswer} disabled={busy || !answer.trim()} className="!px-4 !py-2 !text-sm">{t('sch.submitNow')}</GoldButton>
@@ -156,9 +156,9 @@ export default function StudentDashboardPage() {
               {submissions.length === 0 && <EmptyState icon={FileCheck2} title={t('sch.noSubs')} />}
               {submissions.map((s) => (
                 <div key={s.id} className="rounded-xl border border-[#d4af37]/10 bg-[#0f0f14] p-3">
-                  <div className="font-medium text-[#f0ecdd]">{s.assessmentTitle}</div>
-                  <div className="text-xs text-[#8a8577] capitalize">{t(`sch.st_${s.status || 'submitted'}`, null, s.status || 'submitted')}{s.score != null ? ` · ${t('sch.score')}: ${s.score}` : ''}</div>
-                  {s.feedback && <div className="mt-1 text-xs text-[#c9c4b4]">{s.feedback}</div>}
+                  <div className="font-medium text-[#f5f5f7]">{s.assessmentTitle}</div>
+                  <div className="text-xs text-[#8e8e93] capitalize">{t(`sch.st_${s.status || 'submitted'}`, null, s.status || 'submitted')}{s.score != null ? ` · ${t('sch.score')}: ${s.score}` : ''}</div>
+                  {s.feedback && <div className="mt-1 text-xs text-[#c7c7cc]">{s.feedback}</div>}
                 </div>
               ))}
             </div>
@@ -170,8 +170,8 @@ export default function StudentDashboardPage() {
               {certificates.length === 0 && <EmptyState icon={Award} title={t('sch.dCerts')} />}
               {certificates.map((c) => (
                 <div key={c.id} className="rounded-xl border border-[#d4af37]/10 bg-[#0f0f14] p-3">
-                  <div className="font-medium text-[#f0ecdd]">{c.title}</div>
-                  <div className="text-xs text-[#8a8577]">{c.issuedAt ? c.issuedAt.slice(0, 10) : ''}</div>
+                  <div className="font-medium text-[#f5f5f7]">{c.title}</div>
+                  <div className="text-xs text-[#8e8e93]">{c.issuedAt ? c.issuedAt.slice(0, 10) : ''}</div>
                 </div>
               ))}
             </div>
