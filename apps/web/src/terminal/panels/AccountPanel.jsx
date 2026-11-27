@@ -13,11 +13,11 @@ export default function AccountPanel({ accountId, onSelect }) {
   if (loading) return <p className="term-help term-faint py-4 text-center">Loading accounts…</p>;
   if (!all.length) {
     return (
-      <div className="term-inset rounded-xl border border-[#d4af37]/20 p-4">
-        <p className="text-sm font-semibold text-[#f5f5f7]">No account connected</p>
-        <p className="term-help term-muted mt-1">Connect a broker or enter a TradingBible Funded evaluation. Balances appear only from live feeds — nothing is typed in.</p>
-        <Link to="/app/brokers" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#d4af37]/30 px-4 text-sm font-semibold text-[#d4af37]">
-          <Plug className="h-4 w-4" /> Connect account
+      <div className="term-inset min-w-0 rounded-xl border border-[#0a84ff]/20 p-3">
+        <p className="text-xs font-semibold text-[#f5f5f7]">No account connected</p>
+        <p className="term-help term-muted mt-1 text-[10px] leading-relaxed">Connect a broker or enter a TradingBible Funded evaluation. Balances appear only from live feeds — nothing is typed in.</p>
+        <Link to="/app/brokers" className="mt-2.5 inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#0a84ff]/30 px-2 text-[11px] font-semibold text-[#0a84ff]">
+          <Plug className="h-3.5 w-3.5" /> Connect account
         </Link>
       </div>
     );
@@ -30,8 +30,8 @@ export default function AccountPanel({ accountId, onSelect }) {
           <div className="term-label term-faint">Brokers</div>
           <div className="term-data mt-1 font-mono text-lg font-bold text-[#f5f5f7]">${liveTotal.toLocaleString()}</div>
         </div>
-        <div className="rounded-xl border border-[#d4af37]/25 bg-[#d4af37]/[0.05] p-3">
-          <div className="term-label flex items-center gap-1 text-[#d4af37]"><ShieldCheck className="h-3.5 w-3.5" /> Funded</div>
+        <div className="min-w-0 rounded-xl border border-[#0a84ff]/25 bg-[#0a84ff]/[0.06] p-3">
+          <div className="term-label flex items-center gap-1 text-[#0a84ff]"><ShieldCheck className="h-3.5 w-3.5" /> Funded</div>
           <div className="term-data mt-1 font-mono text-lg font-bold text-[#f5f5f7]">${propTotal.toLocaleString()}</div>
         </div>
       </div>
@@ -40,8 +40,8 @@ export default function AccountPanel({ accountId, onSelect }) {
           const active = accountId === a.id;
           return (
             <button key={a.id} onClick={() => onSelect(active ? '' : a.id)}
-              className={`term-row flex min-h-[56px] w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${active ? 'term-row-active border-[#d4af37]/55 bg-[#d4af37]/[0.08]' : 'border-white/8 bg-black/20 hover:border-[#d4af37]/30'}`}>
-              <Landmark className="h-4 w-4 shrink-0 text-[#d4af37]" />
+              className={`term-row flex min-h-[52px] w-full min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition ${active ? 'term-row-active border-[#0a84ff]/55 bg-[#0a84ff]/[0.08]' : 'border-white/8 bg-black/20 hover:border-[#0a84ff]/30'}`}>
+              <Landmark className="h-4 w-4 shrink-0 text-[#0a84ff]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold text-[#f5f5f7]">{a.broker || a.name || a.kind}</span>
                 <span className="term-faint block text-xs">{a.kind} · {(a.status || 'pending').toUpperCase()}</span>

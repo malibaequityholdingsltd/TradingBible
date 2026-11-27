@@ -39,7 +39,7 @@ export function Attribution({ full = false }) {
 // @tradingbible/heatmap, @tradingbible/dom, @tradingbible/replay packages.
 export function TBChart({
   symbol, timeframe, chartType, quote, onSnapshot, onShare, onSymbolChange,
-  onTimeframeChange, onChartTypeChange, onOpenReplay, layout, onLayoutChange,
+  onTimeframeChange, onChartTypeChange, replaySignal = 0, layout, onLayoutChange,
   height = '', compact = false, showToolbar = true, hidePicker = false,
   brandHref = '', publicMode = false, fullscreenSignal = '', onFullscreenExit, desk = null,
   deskTabs = [], deskTab = 'chart', onDeskTabChange, deskPanel = null,
@@ -55,7 +55,7 @@ export function TBChart({
       onSymbolChange={onSymbolChange}
       onTimeframeChange={onTimeframeChange}
       onChartTypeChange={onChartTypeChange}
-      onOpenReplay={onOpenReplay}
+      replaySignal={replaySignal}
       layout={layout}
       onLayoutChange={onLayoutChange}
       height={height}

@@ -1,0 +1,3288 @@
+{
+  "thefreechart": {
+    "title": "BTCUSDT — The Free Chart",
+    "url": "https://thefreechart.com/chart",
+    "text": "BTCUSDT 5m 30m 4h Indicators Bar Replay My Layout A L A L Premium $0.25/day 05:08:08 UTC Your Watchlists Track your favorite symbols in one place Real-time prices & changes Sync across all devices Color flags & custom sorting Multiple watchlists Sign in with Google FREE · NO CREDIT CARD NEEDED v0.4 We value your privacy We use cookies and local storage to enhance your charting and replay experience, save your preferences, and analyze platform performance. Read our Cookies Policy and Privacy Policy for full details. Customize Essential only Accept all",
+    "buttons": [
+      {
+        "tag": "button",
+        "text": "Login",
+        "aria": "",
+        "title": "Login",
+        "cls": "header-btn icon-btn user-btn",
+        "rect": [
+          8,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "BTCUSDT",
+        "aria": "",
+        "title": "",
+        "cls": "header-btn symbol-btn",
+        "rect": [
+          42,
+          5,
+          125,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Compare or Add Symbol",
+        "aria": "",
+        "title": "Compare or Add Symbol",
+        "cls": "header-btn icon-btn compare-btn",
+        "rect": [
+          169,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "5m",
+        "aria": "",
+        "title": "5 minutes",
+        "cls": "header-btn timeframe-quick-btn ",
+        "rect": [
+          218,
+          5,
+          37,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "30m",
+        "aria": "",
+        "title": "30 minutes",
+        "cls": "header-btn timeframe-quick-btn ",
+        "rect": [
+          257,
+          5,
+          47,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "4h",
+        "aria": "",
+        "title": "4 hours",
+        "cls": "header-btn timeframe-quick-btn active",
+        "rect": [
+          306,
+          5,
+          34,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "All timeframes",
+        "aria": "",
+        "title": "All timeframes",
+        "cls": "header-btn icon-btn dropdown-toggle-btn",
+        "rect": [
+          342,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Chart Type",
+        "aria": "",
+        "title": "Chart Type",
+        "cls": "header-btn icon-btn ",
+        "rect": [
+          391,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Indicators",
+        "aria": "",
+        "title": "Indicators, Metrics & Strategies",
+        "cls": "header-btn text-icon-btn",
+        "rect": [
+          425,
+          5,
+          113,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Indicator templates",
+        "aria": "Indicator templates",
+        "title": "Indicator templates",
+        "cls": "header-btn icon-btn dropdown-toggle-btn",
+        "rect": [
+          539,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Bar Replay",
+        "aria": "",
+        "title": "Bar Replay (Jump to Bar)",
+        "cls": "header-btn text-icon-btn  bv-supporter-edge is-flowing",
+        "rect": [
+          573,
+          5,
+          117,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Nothing to undo",
+        "aria": "Nothing to undo",
+        "title": "Nothing to undo",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          708,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Nothing to redo",
+        "aria": "Nothing to redo",
+        "title": "Nothing to redo",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          742,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Select Layout",
+        "aria": "",
+        "title": "Select Layout",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          1179,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "My Layout",
+        "aria": "",
+        "title": "Save \"My Layout\"",
+        "cls": "header-btn save-btn ",
+        "rect": [
+          1213,
+          5,
+          95,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Save/Load options",
+        "aria": "",
+        "title": "Save/Load options",
+        "cls": "header-btn icon-btn save-dropdown-arrow",
+        "rect": [
+          1308,
+          5,
+          20,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Chart Settings",
+        "aria": "",
+        "title": "Chart Settings",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          1330,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Take a snapshot",
+        "aria": "",
+        "title": "Take a snapshot",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          1364,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Fullscreen",
+        "aria": "",
+        "title": "Fullscreen",
+        "cls": "header-btn icon-btn",
+        "rect": [
+          1398,
+          5,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Cursor",
+        "aria": "Cursor",
+        "title": "Cursor",
+        "cls": "bv-rail-btn is-active",
+        "rect": [
+          8,
+          50,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Trend line tools",
+        "aria": "Trend line tools",
+        "title": "Trend line tools",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          93,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Gann and Fibonacci tools",
+        "aria": "Gann and Fibonacci tools",
+        "title": "Gann and Fibonacci tools",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          133,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Patterns",
+        "aria": "Patterns",
+        "title": "Patterns",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          173,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Forecasting and measurement tools",
+        "aria": "Forecasting and measurement tools",
+        "title": "Forecasting and measurement tools",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          213,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Geometric shapes",
+        "aria": "Geometric shapes",
+        "title": "Geometric shapes",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          253,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Text and notes",
+        "aria": "Text and notes",
+        "title": "Text and notes",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          293,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Emojis & Icons",
+        "aria": "Emojis & Icons",
+        "title": "Emojis & Icons",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          333,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Measure (Shift + Click)",
+        "aria": "Measure (Shift + Click)",
+        "title": "Measure (Shift + Click)",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          376,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Zoom In (drag a region)",
+        "aria": "Zoom In (drag a region)",
+        "title": "Zoom In (drag a region)",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          416,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Magnet Mode",
+        "aria": "Magnet Mode",
+        "title": "Magnet Mode",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          459,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Stay in Drawing Mode (Off)",
+        "aria": "Stay in Drawing Mode (Off)",
+        "title": "Stay in Drawing Mode (Off)",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          499,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Lock All Drawings",
+        "aria": "Lock All Drawings",
+        "title": "Lock All Drawings",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          539,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Hide Drawings",
+        "aria": "Hide Drawings",
+        "title": "Hide Drawings",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          579,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Remove Drawings & Indicators",
+        "aria": "Remove Drawings & Indicators",
+        "title": "Remove Drawings & Indicators",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          622,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Star a tool in a submenu to fill the favourites toolbar",
+        "aria": "Star a tool in a submenu to fill the favourites toolbar",
+        "title": "Star a tool in a submenu to fill the favourites toolbar",
+        "cls": "bv-rail-btn",
+        "rect": [
+          8,
+          918,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Hide indicator legend",
+        "aria": "Hide indicator legend",
+        "title": "Hide indicator legend",
+        "cls": "bv-legend-collapse",
+        "rect": [
+          56,
+          829,
+          24,
+          16
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Zoom out (⌘ + ↓)",
+        "aria": "Zoom out (⌘ + ↓)",
+        "title": "Zoom out (⌘ + ↓)",
+        "cls": "bv-bottom-nav-btn",
+        "rect": [
+          520,
+          839,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Zoom in (⌘ + ↑)",
+        "aria": "Zoom in (⌘ + ↑)",
+        "title": "Zoom in (⌘ + ↑)",
+        "cls": "bv-bottom-nav-btn",
+        "rect": [
+          551,
+          839,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Scroll left (←)",
+        "aria": "Scroll left (←)",
+        "title": "Scroll left (←)",
+        "cls": "bv-bottom-nav-btn",
+        "rect": [
+          582,
+          839,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Scroll right (→)",
+        "aria": "Scroll right (→)",
+        "title": "Scroll right (→)",
+        "cls": "bv-bottom-nav-btn",
+        "rect": [
+          613,
+          839,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Reset chart view (⌥ + R)",
+        "aria": "Reset chart view (⌥ + R)",
+        "title": "Reset chart view (⌥ + R)",
+        "cls": "bv-bottom-nav-btn",
+        "rect": [
+          644,
+          839,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "A",
+        "aria": "Auto (fits data to screen)",
+        "title": "Auto (fits data to screen)",
+        "cls": "bv-price-scale-btn",
+        "rect": [
+          1077,
+          770,
+          22,
+          22
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "L",
+        "aria": "Logarithmic",
+        "title": "Logarithmic",
+        "cls": "bv-price-scale-btn",
+        "rect": [
+          1103,
+          770,
+          22,
+          22
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "A",
+        "aria": "Auto (fits data to screen)",
+        "title": "Auto (fits data to screen)",
+        "cls": "bv-price-scale-btn",
+        "rect": [
+          1077,
+          871,
+          22,
+          22
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "L",
+        "aria": "Logarithmic",
+        "title": "Logarithmic",
+        "cls": "bv-price-scale-btn",
+        "rect": [
+          1103,
+          871,
+          22,
+          22
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "The Free Chart",
+        "aria": "",
+        "title": "The Free Chart",
+        "cls": "bv-kline-watermark__link",
+        "rect": [
+          66,
+          853,
+          139,
+          38
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Go to",
+        "aria": "Go to",
+        "title": "Go to (Alt + G)",
+        "cls": "bv-chart-bottombar-icon-btn",
+        "rect": [
+          62,
+          927,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Premium $0.25/day",
+        "aria": "Premium $0.25/day",
+        "title": "Premium $0.25/day",
+        "cls": "upgrade-plan-btn is-bar",
+        "rect": [
+          691,
+          930,
+          157,
+          26
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "YouTube",
+        "aria": "YouTube",
+        "title": "YouTube",
+        "cls": "bv-chart-bottombar-social-btn is-youtube",
+        "rect": [
+          856,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "X (Twitter)",
+        "aria": "X (Twitter)",
+        "title": "X (Twitter)",
+        "cls": "bv-chart-bottombar-social-btn is-x",
+        "rect": [
+          894,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Telegram Community",
+        "aria": "Telegram Community",
+        "title": "Telegram Community",
+        "cls": "bv-chart-bottombar-social-btn is-telegram",
+        "rect": [
+          932,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Discord Community",
+        "aria": "Discord Community",
+        "title": "Discord Community",
+        "cls": "bv-chart-bottombar-social-btn is-discord",
+        "rect": [
+          970,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "05:08:08 UTC",
+        "aria": "",
+        "title": "Timezone - UTC (UTC)",
+        "cls": "bv-chart-tz-trigger ",
+        "rect": [
+          1012,
+          929,
+          124,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Sign in with Google",
+        "aria": "",
+        "title": "",
+        "cls": "login-promo-btn",
+        "rect": [
+          1165,
+          664,
+          199,
+          40
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Watchlist",
+        "aria": "",
+        "title": "Watchlist",
+        "cls": "sidebar-icon-btn active",
+        "rect": [
+          1399,
+          52,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Trade",
+        "aria": "",
+        "title": "Trade",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          92,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Build Indicators",
+        "aria": "",
+        "title": "Build Indicators",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          132,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Community",
+        "aria": "",
+        "title": "Community",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          172,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Contests",
+        "aria": "",
+        "title": "Contests",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          212,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Journal",
+        "aria": "",
+        "title": "Journal",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          252,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Economic Calendar",
+        "aria": "",
+        "title": "Economic Calendar",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          778,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Object tree",
+        "aria": "",
+        "title": "Object tree",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          814,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Lot Calculator",
+        "aria": "",
+        "title": "Lot Calculator",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          850,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Chat",
+        "aria": "",
+        "title": "Chat",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          886,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "v0.4",
+        "aria": "",
+        "title": "Version history",
+        "cls": "sidebar-version-btn",
+        "rect": [
+          1394,
+          920,
+          41,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Close",
+        "aria": "Close",
+        "title": "",
+        "cls": "inline-flex items-center justify-center w-control-sm h-control-sm -mr-1 text-slate-400 hover:text-slate-700 transition-colors rounded-lg hov",
+        "rect": [
+          1375,
+          759,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Cookies Policy",
+        "aria": "",
+        "title": "",
+        "cls": "text-emerald-600 hover:text-emerald-700 hover:underline font-semibold",
+        "rect": [
+          992,
+          842,
+          99,
+          17
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Privacy Policy",
+        "aria": "",
+        "title": "",
+        "cls": "text-emerald-600 hover:text-emerald-700 hover:underline font-semibold",
+        "rect": [
+          1124,
+          842,
+          95,
+          17
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Customize",
+        "aria": "",
+        "title": "",
+        "cls": "text-xs sm:text-sm text-slate-500 hover:text-slate-900 font-medium py-1.5 transition-colors underline-offset-4 hover:underline cursor-pointe",
+        "rect": [
+          929,
+          883,
+          71,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Essential only",
+        "aria": "",
+        "title": "",
+        "cls": "h-control-md sm:h-control-lg px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 borde",
+        "rect": [
+          1168,
+          879,
+          124,
+          40
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Accept all",
+        "aria": "",
+        "title": "",
+        "cls": "h-control-md sm:h-control-lg px-4 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-all ",
+        "rect": [
+          1300,
+          879,
+          99,
+          40
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "tag": "div",
+        "cls": "chart-app fixed inset-0 flex flex-col",
+        "rect": [
+          0,
+          0,
+          1440,
+          960
+        ],
+        "bg": "rgb(15, 23, 41)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "bv-chart-bottombar",
+        "rect": [
+          52,
+          925,
+          1088,
+          35
+        ],
+        "bg": "rgba(11, 16, 32, 0.85)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "bv-chart-bottombar-left",
+        "rect": [
+          62,
+          927,
+          625,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "button",
+        "cls": "bv-chart-bottombar-icon-btn",
+        "rect": [
+          62,
+          927,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "div",
+        "cls": "bv-chart-bottombar-social",
+        "rect": [
+          856,
+          929,
+          142,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "a",
+        "cls": "bv-chart-bottombar-social-btn is-youtube",
+        "rect": [
+          856,
+          929,
+          28,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "a",
+        "cls": "bv-chart-bottombar-social-btn is-x",
+        "rect": [
+          894,
+          929,
+          28,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "a",
+        "cls": "bv-chart-bottombar-social-btn is-telegram",
+        "rect": [
+          932,
+          929,
+          28,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "a",
+        "cls": "bv-chart-bottombar-social-btn is-discord",
+        "rect": [
+          970,
+          929,
+          28,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "button",
+        "cls": "bv-chart-tz-trigger ",
+        "rect": [
+          1012,
+          929,
+          124,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.72)"
+      },
+      {
+        "tag": "span",
+        "cls": "bv-chart-tz-clock",
+        "rect": [
+          1024,
+          936,
+          69,
+          15
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.72)"
+      },
+      {
+        "tag": "span",
+        "cls": "bv-chart-tz-zone",
+        "rect": [
+          1101,
+          936,
+          29,
+          14
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.72)"
+      },
+      {
+        "tag": "div",
+        "cls": "bv-kline-grid-sidebar",
+        "rect": [
+          1140,
+          42,
+          300,
+          918
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "watchlist-sidebar expanded ",
+        "rect": [
+          1140,
+          42,
+          300,
+          918
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "sidebar-panel ",
+        "rect": [
+          1140,
+          42,
+          248,
+          918
+        ],
+        "bg": "rgba(11, 16, 32, 0.85)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "sidebar-icons",
+        "rect": [
+          1388,
+          42,
+          52,
+          918
+        ],
+        "bg": "rgba(11, 16, 32, 0.85)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "div",
+        "cls": "sidebar-icons-top",
+        "rect": [
+          1389,
+          50,
+          51,
+          236
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn active",
+        "rect": [
+          1399,
+          52,
+          32,
+          32
+        ],
+        "bg": "rgb(28, 132, 101)",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          92,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          132,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          172,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          212,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          252,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "div",
+        "cls": "sidebar-icons-bottom",
+        "rect": [
+          1389,
+          772,
+          51,
+          180
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          778,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          814,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          850,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-icon-btn ",
+        "rect": [
+          1399,
+          886,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(245, 242, 237, 0.88)"
+      },
+      {
+        "tag": "button",
+        "cls": "sidebar-version-btn",
+        "rect": [
+          1394,
+          920,
+          41,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "aside",
+        "cls": "fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md md:max-w-lg z-banner pointer-events-auto",
+        "rect": [
+          908,
+          738,
+          512,
+          202
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(224, 224, 224)"
+      }
+    ],
+    "cssVars": {
+      "--toastify-color-light": "#fff",
+      "--toastify-color-dark": "#121212",
+      "--toastify-color-info": "#3498db",
+      "--toastify-color-success": "#07bc0c",
+      "--toastify-color-warning": "#f1c40f",
+      "--toastify-color-error": "hsl(6, 78%, 57%)",
+      "--toastify-color-transparent": "rgba(255, 255, 255, .7)",
+      "--toastify-icon-color-info": "var(--toastify-color-info)",
+      "--toastify-icon-color-success": "var(--toastify-color-success)",
+      "--toastify-icon-color-warning": "var(--toastify-color-warning)",
+      "--toastify-icon-color-error": "var(--toastify-color-error)",
+      "--toastify-container-width": "fit-content",
+      "--toastify-toast-width": "320px",
+      "--toastify-toast-offset": "16px",
+      "--toastify-toast-top": "max(var(--toastify-toast-offset), env(safe-area-inset-top))",
+      "--toastify-toast-right": "max(var(--toastify-toast-offset), env(safe-area-inset-right))",
+      "--toastify-toast-left": "max(var(--toastify-toast-offset), env(safe-area-inset-left))",
+      "--toastify-toast-bottom": "max(var(--toastify-toast-offset), env(safe-area-inset-bottom))",
+      "--toastify-toast-background": "#fff",
+      "--toastify-toast-padding": "14px",
+      "--toastify-toast-min-height": "64px",
+      "--toastify-toast-max-height": "800px",
+      "--toastify-toast-bd-radius": "6px",
+      "--toastify-toast-shadow": "0px 4px 12px rgba(0, 0, 0, .1)",
+      "--toastify-font-family": "sans-serif",
+      "--toastify-z-index": "9999",
+      "--toastify-text-color-light": "#757575",
+      "--toastify-text-color-dark": "#fff",
+      "--toastify-text-color-info": "#fff",
+      "--toastify-text-color-success": "#fff",
+      "--toastify-text-color-warning": "#fff",
+      "--toastify-text-color-error": "#fff",
+      "--toastify-spinner-color": "#616161",
+      "--toastify-spinner-color-empty-area": "#e0e0e0",
+      "--toastify-color-progress-light": "linear-gradient(to right, #4cd964, #5ac8fa, #007aff, #34aadc, #5856d6, #ff2d55)",
+      "--toastify-color-progress-dark": "#bb86fc",
+      "--toastify-color-progress-info": "var(--toastify-color-info)",
+      "--toastify-color-progress-success": "var(--toastify-color-success)",
+      "--toastify-color-progress-warning": "var(--toastify-color-warning)",
+      "--toastify-color-progress-error": "var(--toastify-color-error)",
+      "--toastify-color-progress-bgo": ".2",
+      "--bv-bg": "#0b1020",
+      "--bv-bg-2": "#0f1729",
+      "--bv-surface": "#131b2f",
+      "--bv-surface-1": "#131b2f",
+      "--bv-surface-2": "#1a233a",
+      "--bv-surface-hover": "#1a233a",
+      "--bv-line": "rgba(255,255,255,.07)",
+      "--bv-line-2": "rgba(255,255,255,.12)",
+      "--bv-border": "rgba(255,255,255,.07)",
+      "--bv-text": "#f5f2ed",
+      "--bv-text-1": "#f5f2ed",
+      "--bv-text-2": "rgba(245,242,237,.88)",
+      "--bv-text-3": "rgba(245,242,237,.72)",
+      "--bv-pos": "#10b981",
+      "--bv-pos-soft": "rgba(16,185,129,.12)",
+      "--bv-neg": "#f43f5e",
+      "--bv-neg-soft": "rgba(244,63,94,.12)",
+      "--bv-accent": "#10b981",
+      "--bv-warn": "#f59e0b",
+      "--bv-warn-soft": "rgba(245,158,11,.1)",
+      "--bv-info": "#60a5fa",
+      "--bv-info-strong": "#93c5fd",
+      "--bv-info-soft": "rgba(59,130,246,.15)",
+      "--bv-secondary": "#a78bfa",
+      "--bv-secondary-strong": "#c4b5fd",
+      "--bv-secondary-soft": "rgba(139,92,246,.1)",
+      "--bv-fill": "rgba(255,255,255,.05)",
+      "--bv-btn-primary-bg": "#1c8465",
+      "--bv-btn-primary-bg-hover": "#19765a",
+      "--bv-btn-primary-fg": "#ffffff",
+      "--bv-btn-danger-bg": "#d53852",
+      "--bv-btn-danger-bg-hover": "#c42a43",
+      "--bv-btn-danger-fg": "#ffffff",
+      "--bv-btn-buy-bg": "var(--bv-btn-primary-bg)",
+      "--bv-btn-buy-bg-hover": "var(--bv-btn-primary-bg-hover)",
+      "--bv-btn-sell-bg": "var(--bv-btn-danger-bg)",
+      "--bv-btn-sell-bg-hover": "var(--bv-btn-danger-bg-hover)",
+      "--bv-btn-danger-ink": "#fb7185",
+      "--bv-font": "\"Inter\",\"SF Pro Text\",system-ui,-apple-system,sans-serif",
+      "--bv-font-mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "--bv-radius-sm": "2px",
+      "--bv-radius": "6px",
+      "--bv-radius-lg": "8px",
+      "--bv-radius-pill": "999px",
+      "--bv-icon-stroke": "1.75",
+      "--bv-control-xs": "24px",
+      "--bv-control-sm": "28px",
+      "--bv-control-md": "32px",
+      "--bv-control-lg": "40px",
+      "--bv-bar-h": "42px",
+      "--bv-shadow-sm": "0 1px 3px rgba(0,0,0,.3)",
+      "--bv-shadow-md": "0 4px 16px rgba(0,0,0,.3)",
+      "--bv-shadow-lg": "0 24px 48px -12px rgba(0,0,0,.4)",
+      "--bv-shadow-xl": "0 20px 60px rgba(0,0,0,.5)",
+      "--bv-shadow-hero": "0 48px 120px -24px rgba(0,0,0,.45)",
+      "--bv-z-chrome": "100",
+      "--bv-z-sidebar": "110",
+      "--bv-z-header": "120",
+      "--bv-z-float": "200",
+      "--bv-z-popover": "300",
+      "--bv-z-sheet": "400",
+      "--bv-z-dialog": "500",
+      "--bv-z-banner": "90000",
+      "--bv-z-panel": "100000",
+      "--bv-z-modal": "100100",
+      "--bv-z-lightbox": "100200",
+      "--bv-z-popper": "100300",
+      "--bv-z-confirm": "100350",
+      "--bv-z-toast": "100400",
+      "--bv-z-tour": "999999",
+      "--bv-z-maintenance": "1000000",
+      "--bv-space-05": "2px",
+      "--bv-space-1": "4px",
+      "--bv-space-2": "8px",
+      "--bv-space-3": "12px",
+      "--bv-space-4": "16px",
+      "--bv-space-5": "20px",
+      "--bv-space-6": "24px",
+      "--bv-space-7": "28px",
+      "--bv-space-8": "32px",
+      "--bv-space-10": "40px",
+      "--bv-space-12": "48px",
+      "--bv-fs-micro": "10px",
+      "--bv-fs-caption": "11px",
+      "--bv-fs-dense": "12px",
+      "--bv-fs-body": "13px",
+      "--bv-fs-body-lg": "14px",
+      "--bv-fs-title": "16px",
+      "--bv-fs-title-lg": "18px",
+      "--bv-fs-display": "22px",
+      "--bv-transition-fast": ".12s",
+      "--bv-transition": ".15s",
+      "--bv-transition-slow": ".25s",
+      "--bv-scrollbar-thumb": "rgba(255,255,255,.12)",
+      "--bv-scrollbar-thumb-hover": "rgba(255,255,255,.2)",
+      "--bv-scrollbar-track": "transparent",
+      "--bv-chrome-bg": "rgba(11,16,32,.85)",
+      "--bv-rail-size": "52px",
+      "--bv-modal-bg": "var(--bv-bg-2)",
+      "--bv-scrim-bg": "rgba(0, 0, 0, .5)",
+      "--bv-input-bg": "rgba(255,255,255,.02)",
+      "--bv-input-border": "rgba(255,255,255,.18)",
+      "--bv-focus-ring-w": "2px",
+      "--bv-focus-ring-w-thin": "1px",
+      "--bv-focus-ring-color": "var(--bv-accent)",
+      "--bg-primary": "#0a0a0f",
+      "--bg-surface": "rgba(15, 15, 20, .95)",
+      "--bg-surface-solid": "#0f0f14",
+      "--bg-surface-hover": "rgba(255, 255, 255, .08)",
+      "--bg-elevated": "rgba(255, 255, 255, .06)",
+      "--border-subtle": "rgba(255, 255, 255, .1)",
+      "--border-default": "rgba(255, 255, 255, .12)",
+      "--border-hover": "rgba(255, 255, 255, .18)",
+      "--border-active": "rgba(255, 255, 255, .25)",
+      "--color-primary": "#10b981",
+      "--color-primary-hover": "#059669",
+      "--color-primary-muted": "rgba(16, 185, 129, .15)",
+      "--color-secondary": "#8b5cf6",
+      "--color-secondary-hover": "#7c3aed",
+      "--color-secondary-muted": "rgba(139, 92, 246, .15)",
+      "--text-primary": "#f6f6f6",
+      "--text-secondary": "rgba(255, 255, 255, .6)",
+      "--text-muted": "rgba(255, 255, 255, .4)",
+      "--text-dim": "rgba(255, 255, 255, .25)",
+      "--color-success": "#10b981",
+      "--color-danger": "#f43f5e",
+      "--color-warning": "#fbbf24",
+      "--glass-blur": "blur(20px)",
+      "--gradient-primary": "linear-gradient(135deg, #10b981, #059669)",
+      "--radius-sm": "var(--bv-radius)",
+      "--radius-md": "var(--bv-radius)",
+      "--radius-lg": "var(--bv-radius)",
+      "--radius-xl": "var(--bv-radius)",
+      "--brand-navy-950": "#0b1222",
+      "--brand-navy-900": "#0f1729",
+      "--brand-navy-800": "#141d33",
+      "--brand-navy-700": "#1c2947",
+      "--brand-navy-600": "#2a3b5f",
+      "--brand-cream": "#f5f2ed",
+      "--brand-cream-soft": "#ecebe6",
+      "--brand-accent": "#10b981",
+      "--brand-accent-hover": "#059669",
+      "--brand-accent-soft": "rgba(16, 185, 129, .14)",
+      "--bv-supporter-flow": "linear-gradient(90deg, #f3ba2f, #ec4899, #8b5cf6, #38bdf8, #34d399, #f3ba2f)",
+      "--bv-rail-icon-size": "24px"
+    },
+    "errors": [],
+    "requests": [
+      "https://thefreechart.com/chart",
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "https://thefreechart.com/assets/index-BQBG4UyG.js",
+      "https://thefreechart.com/assets/vendor-react-ChoiNbhy.js",
+      "https://thefreechart.com/assets/vendor-i18n-DGw7QtDC.js",
+      "https://thefreechart.com/assets/vendor-ui-_EFozlXu.js",
+      "https://thefreechart.com/assets/vendor-axios-2kvIU5bl.js",
+      "https://thefreechart.com/assets/vendor-router-DrvTM7yF.js",
+      "https://thefreechart.com/assets/vendor-headlessui-DMOB2v_9.js",
+      "https://thefreechart.com/assets/index-DHsGU2xc.css",
+      "https://cdn.socket.io/4.7.2/socket.io.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "https://www.googletagmanager.com/gtag/js?id=G-PQPTXBQ6Q9",
+      "https://analytics.thefreechart.com/api/script.js",
+      "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js",
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8636280346050414",
+      "https://s.clickiocdn.com/t/251185/di.js",
+      "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202611110101/show_ads_impl_fy2021.js",
+      "https://analytics.thefreechart.com/api/site/tracking-config/ed54ea993020",
+      "blob:https://thefreechart.com/a5e62852-3751-4313-aa15-22e225fb5364",
+      "https://thefreechart.com/api/method/trading_replay.api.get_pairs",
+      "https://thefreechart.com/assets/firstWindowPrefetch-DuwcuvHJ.js",
+      "https://thefreechart.com/assets/utils-DS-VbU8x.js",
+      "https://thefreechart.com/assets/vendor-kline-CZ3-rmPj.js",
+      "https://manage.thefreechart.com/api/data/auth/ticket?ek=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQkuyBUPzvpqiyYyK9JWBvghIEe8Cd69_ctK_i1auzTuezRey5KAN4AnOPl-6piby6yLkAPu-ojVeZ1XZmSuvlw",
+      "https://thefreechart.com/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a60e9cabfd72663c",
+      "https://thefreechart.com/locales/en/common.json?v=mwychjfo",
+      "https://thefreechart.com/locales/en/toast.json?v=mwychjfo",
+      "https://cdn.mxpnl.com/libs/mixpanel-recorder-DddVDjoQ.min.js",
+      "https://thefreechart.com/cdn-cgi/challenge-platform/h/g/scripts/jsd/b9d4778be3d9/main.js?ray=a60e9cabfd72663c",
+      "https://thefreechart.com/locales/en/chart.json?v=mwychjfo",
+      "https://thefreechart.com/locales/en/nav.json?v=mwychjfo",
+      "https://thefreechart.com/locales/en/community.json?v=mwychjfo",
+      "https://thefreechart.com/cdn-cgi/challenge-platform/h/g/jsd/oneshot/b9d4778be3d9/0.4366085475913749:1795753530:EUkPBvxqNuDoLDrKx9fAhyYspfe29ryrjoaivFW8Anc/a60e9cabfd72663c",
+      "https://thefreechart.com/maintenance.json?t=1795756079314",
+      "https://thefreechart.com/app-update.json?t=1795756079316",
+      "https://thefreechart.com/queue.json?t=1795756079318",
+      "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "https://googleads.g.doubleclick.net/pagead/html/r20261118/r20190131/zrt_lookup_fy2021.html",
+      "https://pagead2.googlesyndication.com/pagead/gen_204?id=ach_evt&tn=DIV&cls=bv-admission&ign=false&pw=1440&ph=960&x=0&y=820.8",
+      "https://pagead2.googlesyndication.com/pagead/gen_204?id=ach_evt&tn=DIV&cls=bv-admission&ign=false&pw=1440&ph=960&x=0&y=0",
+      "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-8636280346050414&output=html&adk=1812271804&adf=3025194257&abgtt=6&lmt=1795745509&plat=1%3A16777216%2C2%3A16777216%2C3%3A16%2C4%3A16%2C9%3A32%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C30%3A1081344%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&format=0x0&url=https%3A%2F%2Fthefreechart.com%2Fchart&pra=5&aiof=14&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJtYWNPUyIsIjEwXzE1XzciLCJ4ODYiLCIiLCIxNTguMC44MTI3Ljg4IixudWxsLDAsbnVsbCwiNjQiLFtbIkNocm9taXVtIiwiMTU4LjAuODEyNy44OCJdLFsiTm90LkEvQnJhbmQiLCIyNC4wLjAuMCJdLFsiR29vZ2xlIENocm9tZSIsIjE1OC4wLjgxMjcuODgiXV0sMF0.&dt=1795756076842&bpp=2&bdt=677&idt=2480&shv=r20261118&mjsv=m202611110101&ptt=9&saldr=aa&abxe=1&cookie_enabled=1&eoidce=1&nras=1&correlator=501078590373&frm=20&pv=2&u_tz=-300&u_his=2&u_h=960&u_w=1440&u_ah=960&u_aw=1440&u_cd=24&u_sd=1&dmc=16&adx=-12245933&ady=-12245933&biw=1440&bih=960&scr_x=0&scr_y=0&eid=95404669%2C95408439%2C95409873%2C95410046&oid=2&pvsid=1748117301308114&tmod=80702252&uas=0&nvt=1&fsapi=1&fc=1920&brdim=22%2C22%2C22%2C22%2C1440%2C0%2C1440%2C960%2C1440%2C960&vis=1&rsz=%7C%7Cs%7C&abl=NS&fu=32768&bc=31&bz=1&pgls=CAk.&ifi=1&uci=a!1&fsb=1&dtd=2495",
+      "https://analytics.thefreechart.com/api/track",
+      "https://analytics.google.com/g/collect?v=2&tid=G-PQPTXBQ6Q9&gtm=45je6bh1v9238225377za208zd9238225377xf1&_p=1795756076184&_gaz=1&gcs=G111&gcd=13t3t3t3t5l1&npa=0&dma=0&_eu=AAAAAGAC&cid=782442515.1795756079&frm=0&pscdl=noapi&rcb=6&sr=1440x960&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.88%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.88&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385423~120469145~120469153~121049589~121246026~121246034~123785233&sid=1795756079&sct=1&seg=0&dl=https%3A%2F%2Fthefreechart.com%2Fchart&dt=Trading%20Chart%20%E2%80%94%20The%20Free%20Chart%20%7C%20Real-time%20Forex%20%26%20Crypto%20Charts&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=3643",
+      "https://stats.g.doubleclick.net/g/collect?v=2&tid=G-PQPTXBQ6Q9&cid=782442515.1795756079&gtm=45je6bh1v9238225377za208zd9238225377xf1&rcb=6&aip=1&dma=0&gcs=G111&gcd=13t3t3t3t5l1&npa=0&frm=0&tag_exp=115616985~115938466~115938468~120213116~120385423~120469145~120469153~121049589~121246026~121246034~123785233",
+      "https://www.google.com.ng/ads/ga-audiences?v=1&t=sr&slf_rd=1&_r=4&tid=G-PQPTXBQ6Q9&cid=782442515.1795756079&gtm=45je6bh1v9238225377za208zd9238225377xf1&rcb=6&aip=1&dma=0&gcs=G111&gcd=13t3t3t3t5l1&npa=0&frm=0&tag_exp=115616985~115938466~115938468~120213116~120385423~120469145~120469153~121049589~121246026~121246034~123785233&z=975722599",
+      "https://thefreechart.com/api/method/trading_replay.api.get_site_settings",
+      "https://thefreechart.com/assets/ChartPage-DVHmpwvG.js",
+      "https://thefreechart.com/assets/useNoTextSelect-C5KyZcKJ.js",
+      "https://thefreechart.com/assets/replayStore-Cq8Kc40o.js",
+      "https://thefreechart.com/assets/updateTrail-D0NFAyyM.js",
+      "https://thefreechart.com/assets/AdsterraPopunder-C-fsU1u_.js",
+      "https://thefreechart.com/assets/useQuoteRate-CrFMD7Fh.js",
+      "https://thefreechart.com/assets/BvDatePicker-ZXq5blgS.js",
+      "https://thefreechart.com/assets/BvDatePicker-DPUygi8o.css",
+      "https://thefreechart.com/assets/PlanPanel-CsdDq3Md.js",
+      "https://thefreechart.com/assets/InfiniTopUpCard-Dgs3U8eN.js",
+      "https://thefreechart.com/assets/InfiniTopUpCard-CYIL9QtS.css",
+      "https://thefreechart.com/assets/BvSelect2-DxqM0EM8.js",
+      "https://thefreechart.com/assets/BvSelect2-CuXYVq91.css",
+      "https://thefreechart.com/assets/PlanPanel-CXow5mDM.css",
+      "https://thefreechart.com/assets/PlanRedeemModal-BNnkgXZO.js",
+      "https://thefreechart.com/assets/PlanRedeemModal-DY7Hb3Mk.css",
+      "https://thefreechart.com/assets/AdsterraPopunder-CTNM1HgW.css",
+      "https://thefreechart.com/assets/vendor-acorn-BAyHkOx4.js",
+      "https://thefreechart.com/assets/journalApi-DOlhCqJY.js",
+      "https://thefreechart.com/assets/userColorPalettes-B8smv1mE.js",
+      "https://thefreechart.com/assets/chartReviewUrl-BdxStvb7.js",
+      "https://thefreechart.com/assets/GoogleLoginPopup-DZmF-ZBO.js",
+      "https://thefreechart.com/assets/affiliate-eUPIjIKJ.js",
+      "https://thefreechart.com/assets/PayPalReturnHost-OriNrW-5.js",
+      "https://thefreechart.com/assets/InfiniReturnHost-DmQsqMnG.js",
+      "https://thefreechart.com/assets/ChartPage-ER9-UM2o.css",
+      "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261118&st=env&sjk=1748117301308114",
+      "https://thefreechart.com/cdn-cgi/rum?",
+      "https://thefreechart.com/favicon.ico?v=9",
+      "https://thefreechart.com/assets/logowithname-dark-BxQUnj1e.png",
+      "https://thefreechart.com/assets/ChatPanel-3dbuX9j9.js",
+      "https://thefreechart.com/assets/vendor-socket-D4ojaD7v.js",
+      "https://thefreechart.com/assets/chatMessageCopy-DQS7RBNm.js"
+    ]
+  },
+  "openmarket": {
+    "title": "61,584.9 ▲ BTC-USD",
+    "url": "https://openmarket.xyz/chart/",
+    "text": "Guest Workspace Search or ask anything ⌘K Guest Mode COINBASE BTC-USD 1m 1h 6 1 , 5 8 3 4 . 1 9 + 1 . 1 9 % 24H VOLUME $328.22M Indicators 1/3 Panels O 61338.04 H 61662.06 L 61327.44 C 61583.05 +245.00 (+0.40%) Vol 3 6 . 5 1 1 indicator VWAP 61153.24 A L 1h BTC-USDBitcoin Chat TYO closes 52m UTC 05:08:23 111ms ✕ See what moves price. Make the chart make sense. Create a free account and see the real buying and selling behind every candle. Join for free",
+    "buttons": [
+      {
+        "tag": "a",
+        "text": "",
+        "aria": "",
+        "title": "",
+        "cls": "global-nav__logo",
+        "rect": [
+          16,
+          12,
+          82,
+          20
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Layouts",
+        "aria": "Layouts",
+        "title": "",
+        "cls": "top-bar-layouts__btn",
+        "rect": [
+          114,
+          8,
+          48,
+          28
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "Guest Workspace",
+        "aria": "Guest Workspace",
+        "title": "",
+        "cls": "workspace-tab workspace-tab--full workspace-tab--active",
+        "rect": [
+          170,
+          8,
+          156,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "New tab",
+        "aria": "New tab",
+        "title": "",
+        "cls": "workspace-tab-strip__new",
+        "rect": [
+          339,
+          11,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Search or ask anything ⌘K",
+        "aria": "Super Search",
+        "title": "",
+        "cls": "global-nav__search",
+        "rect": [
+          1032,
+          6,
+          214,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "aria": "",
+        "title": "",
+        "cls": "reach-out-btn",
+        "rect": [
+          1252,
+          5,
+          30,
+          30
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "aria": "",
+        "title": "",
+        "cls": "screenshot-btn",
+        "rect": [
+          1288,
+          5,
+          30,
+          30
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Guest Mode",
+        "aria": "",
+        "title": "",
+        "cls": "guest-pill",
+        "rect": [
+          1324,
+          7,
+          100,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "COINBASE BTC-USD",
+        "aria": "",
+        "title": "",
+        "cls": "tb-symbol__info tb-symbol__info--logo",
+        "rect": [
+          8,
+          44,
+          180,
+          36
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "1m",
+        "aria": "",
+        "title": "",
+        "cls": "tb-rung interval-btn",
+        "rect": [
+          202,
+          48,
+          36,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "1h",
+        "aria": "",
+        "title": "",
+        "cls": "tb-rung interval-btn is-active",
+        "rect": [
+          239,
+          48,
+          32,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Interval",
+        "aria": "Interval",
+        "title": "",
+        "cls": "tb-rung chevron-btn",
+        "rect": [
+          272,
+          48,
+          22,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Candle",
+        "aria": "Candle",
+        "title": "",
+        "cls": "tb-chart-type__trigger",
+        "rect": [
+          308,
+          48,
+          59,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Layout",
+        "aria": "Layout",
+        "title": "",
+        "cls": "tb-layout__trigger",
+        "rect": [
+          369,
+          48,
+          53,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Indicators 1/3",
+        "aria": "Indicators",
+        "title": "",
+        "cls": "tb-indicators has-active",
+        "rect": [
+          1009,
+          46,
+          128,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Heatmap",
+        "aria": "Heatmap",
+        "title": "",
+        "cls": "tb-standin",
+        "rect": [
+          1141,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Watchlist",
+        "aria": "Watchlist",
+        "title": "",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1177,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Orderbook",
+        "aria": "Orderbook",
+        "title": "",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1213,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "News",
+        "aria": "News",
+        "title": "",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1249,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Alerts",
+        "aria": "Alerts",
+        "title": "",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1285,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "aria": "",
+        "title": "",
+        "cls": "tb-editor",
+        "rect": [
+          1321,
+          46,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Panels",
+        "aria": "",
+        "title": "",
+        "cls": "tb-panels__trigger",
+        "rect": [
+          1357,
+          46,
+          75,
+          32
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Hide toolbar",
+        "aria": "Hide toolbar",
+        "title": "",
+        "cls": "tool-sidebar__hide-btn",
+        "rect": [
+          8,
+          892,
+          36,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Full chart",
+        "aria": "Full chart",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          1325,
+          92,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "1 indicator",
+        "aria": "",
+        "title": "",
+        "cls": "titan-charts-legend-collapse-button",
+        "rect": [
+          69,
+          176,
+          92,
+          18
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "A",
+        "aria": "Auto scale",
+        "title": "",
+        "cls": "price-scale-corner__toggle price-scale-corner__toggle--lit",
+        "rect": [
+          1374,
+          901,
+          16,
+          16
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "L",
+        "aria": "Logarithmic scale",
+        "title": "",
+        "cls": "price-scale-corner__toggle",
+        "rect": [
+          1392,
+          901,
+          16,
+          16
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Candle countdown",
+        "aria": "Candle countdown",
+        "title": "",
+        "cls": "price-scale-corner__toggle price-scale-corner__toggle--lit",
+        "rect": [
+          1410,
+          901,
+          16,
+          16
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Zoom out",
+        "aria": "Zoom out",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          664,
+          858,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Zoom in",
+        "aria": "Zoom in",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          694,
+          858,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Scroll to the left",
+        "aria": "Scroll to the left",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          734,
+          858,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Scroll to the right",
+        "aria": "Scroll to the right",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          764,
+          858,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Reset chart",
+        "aria": "Reset chart",
+        "title": "",
+        "cls": "action-btn",
+        "rect": [
+          804,
+          858,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "aria": "",
+        "title": "",
+        "cls": "tc-watermark__pill",
+        "rect": [
+          68,
+          836,
+          38,
+          38
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Undo",
+        "aria": "Undo",
+        "title": "",
+        "cls": "footer-undo-redo__btn is-empty",
+        "rect": [
+          29,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Redo",
+        "aria": "Redo",
+        "title": "",
+        "cls": "footer-undo-redo__btn is-empty",
+        "rect": [
+          59,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Chat",
+        "aria": "",
+        "title": "",
+        "cls": "chat-toggle-btn",
+        "rect": [
+          959,
+          930,
+          52,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "TYO closes 52m",
+        "aria": "Market Sessions",
+        "title": "",
+        "cls": "session-strip-btn",
+        "rect": [
+          1028,
+          932,
+          161,
+          22
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Go to date",
+        "aria": "Go to date",
+        "title": "",
+        "cls": "footer-go-to-date__btn",
+        "rect": [
+          1195,
+          929,
+          28,
+          28
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "111ms",
+        "aria": "",
+        "title": "",
+        "cls": "connection-btn",
+        "rect": [
+          1351,
+          930,
+          77,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "✕",
+        "aria": "Close",
+        "title": "",
+        "cls": "guest-signup-card__close",
+        "rect": [
+          894,
+          267,
+          26,
+          26
+        ]
+      },
+      {
+        "tag": "button",
+        "text": "Join for free",
+        "aria": "",
+        "title": "",
+        "cls": "guest-signup-card__cta",
+        "rect": [
+          645,
+          635,
+          150,
+          44
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "tag": "header",
+        "cls": "global-nav navbar-content",
+        "rect": [
+          0,
+          0,
+          1440,
+          40
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "nav",
+        "cls": "workspace-tab-strip global-nav__tabs",
+        "rect": [
+          162,
+          0,
+          860,
+          40
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-shell",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-area-shell",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-workspace-row",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-workspace-stack",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-main-row",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-and-chat-column",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-area",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-layout",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-surfaces",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-with-toolbar",
+        "rect": [
+          0,
+          40,
+          1440,
+          920
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "ticker-bar__chart-controls",
+        "rect": [
+          308,
+          48,
+          114,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "tb-chart-type",
+        "rect": [
+          308,
+          48,
+          59,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-chart-type__trigger",
+        "rect": [
+          308,
+          48,
+          59,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "span",
+        "cls": "tb-chart-type__trigger-icon",
+        "rect": [
+          318,
+          55,
+          22,
+          14
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          345,
+          56,
+          12,
+          12
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1177,
+          46,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          1185,
+          54,
+          16,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1213,
+          46,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          1221,
+          54,
+          16,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1249,
+          46,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          1257,
+          54,
+          16,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-panel-toggle",
+        "rect": [
+          1285,
+          46,
+          32,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          1293,
+          54,
+          16,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "tb-panels",
+        "rect": [
+          1357,
+          46,
+          75,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "button",
+        "cls": "tb-panels__trigger",
+        "rect": [
+          1357,
+          46,
+          75,
+          32
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "svg",
+        "cls": "[object SVGAnimatedString]",
+        "rect": [
+          1367,
+          55,
+          14,
+          14
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "span",
+        "cls": "tb-panels__word",
+        "rect": [
+          1387,
+          57,
+          35,
+          11
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-with-toolbar-content",
+        "rect": [
+          0,
+          84,
+          1440,
+          840
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "tool-sidebar",
+        "rect": [
+          0,
+          84,
+          53,
+          840
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "tool-sidebar-container",
+        "rect": [
+          3,
+          88,
+          49,
+          803
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "separator-chart-horizontal",
+        "rect": [
+          12,
+          521,
+          28,
+          1
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "separator-chart-horizontal",
+        "rect": [
+          12,
+          800,
+          28,
+          1
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "separator-chart-horizontal",
+        "rect": [
+          12,
+          847,
+          28,
+          1
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "button",
+        "cls": "tool-sidebar__hide-btn",
+        "rect": [
+          8,
+          892,
+          36,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "tool-sidebar__show-tab-bar",
+        "rect": [
+          7,
+          490,
+          3,
+          28
+        ],
+        "bg": "rgb(109, 112, 123)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-column",
+        "rect": [
+          53,
+          84,
+          1387,
+          840
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "main-chart",
+        "rect": [
+          53,
+          84,
+          1387,
+          840
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-main-container",
+        "rect": [
+          53,
+          84,
+          1387,
+          840
+        ],
+        "bg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-main-area",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-tools-grid",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-main-grid",
+        "rect": [
+          53,
+          84,
+          1306,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-heatmap-profile",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-heatmap-text",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-stats-strip",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-top-layer-shader",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-top-layer",
+        "rect": [
+          53,
+          84,
+          1306,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-sections-pane",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-section titan-charts-main-section",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-section",
+        "rect": [
+          53,
+          84,
+          1306,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-area titan-charts-legend-area--settings",
+        "rect": [
+          69,
+          134,
+          474,
+          20
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-values",
+        "rect": [
+          75,
+          136,
+          410,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-area",
+        "rect": [
+          69,
+          154,
+          142,
+          20
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "span",
+        "cls": "titan-charts-legend-title-text",
+        "rect": [
+          75,
+          156,
+          16,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(68, 64, 60)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-values",
+        "rect": [
+          95,
+          157,
+          34,
+          13
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-collapse-container titan-charts-legend-summary",
+        "rect": [
+          53,
+          176,
+          1306,
+          18
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-collapse-indicator",
+        "rect": [
+          69,
+          176,
+          92,
+          18
+        ],
+        "bg": "rgba(255, 255, 255, 0.6)",
+        "color": "rgb(107, 107, 107)"
+      },
+      {
+        "tag": "button",
+        "cls": "titan-charts-legend-collapse-button",
+        "rect": [
+          69,
+          176,
+          92,
+          18
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(107, 107, 107)"
+      },
+      {
+        "tag": "span",
+        "cls": "titan-charts-legend-veil",
+        "rect": [
+          53,
+          128,
+          480,
+          94
+        ],
+        "bg": "color(srgb 1 1 1 / 0.72)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-area titan-charts-legend-area--settings",
+        "rect": [
+          69,
+          194,
+          205,
+          20
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "span",
+        "cls": "titan-charts-legend-title-text",
+        "rect": [
+          75,
+          196,
+          32,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(68, 64, 60)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-legend-values",
+        "rect": [
+          111,
+          196,
+          57,
+          16
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-scale-section",
+        "rect": [
+          1359,
+          84,
+          81,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-side-bar titan-charts-main",
+        "rect": [
+          1359,
+          84,
+          81,
+          809
+        ],
+        "bg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-side-bar-canvas titan-charts-sidebar-main",
+        "rect": [
+          1360,
+          84,
+          80,
+          809
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "canvas",
+        "cls": "titan-charts-side-bar-shader titan-charts-shader-main",
+        "rect": [
+          1354,
+          84,
+          86,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "figure",
+        "cls": "titan-charts-crosshair-container",
+        "rect": [
+          53,
+          84,
+          1387,
+          809
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "titan-charts-bottom-area",
+        "rect": [
+          53,
+          893,
+          1387,
+          30
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "ks-viewport-mini-charts",
+        "rect": [
+          53,
+          84,
+          1387,
+          840
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-nav-overlay",
+        "rect": [
+          53,
+          84,
+          1387,
+          840
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "chart-symbol-interval-wrapper",
+        "rect": [
+          63,
+          98,
+          184,
+          28
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "tag": "div",
+        "cls": "toolbar-sep footer-undo-redo__sep",
+        "rect": [
+          20,
+          936,
+          1,
+          14
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "toolbar-online-dot",
+        "rect": [
+          967,
+          940,
+          6,
+          6
+        ],
+        "bg": "rgb(109, 112, 123)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "toolbar-sep",
+        "rect": [
+          1019,
+          936,
+          1,
+          14
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(109, 112, 123)"
+      },
+      {
+        "tag": "div",
+        "cls": "toolbar-sep",
+        "rect": [
+          1342,
+          936,
+          1,
+          14
+        ],
+        "bg": "rgb(224, 227, 235)",
+        "color": "rgb(109, 112, 123)"
+      }
+    ],
+    "cssVars": {
+      "--initial-page-bg": "#0f0f11",
+      "--canvas-bg": "#121214",
+      "--chart-bg": "var(--canvas-bg)",
+      "--animate-duration": ".3s",
+      "--animate-delay": ".3s",
+      "--animate-repeat": "1",
+      "--q-primary": "#1976D2",
+      "--q-secondary": "#26A69A",
+      "--q-accent": "#9C27B0",
+      "--q-positive": "#21BA45",
+      "--q-negative": "#C10015",
+      "--q-info": "#31CCEC",
+      "--q-warning": "#F2C037",
+      "--q-dark": "#1d1d1d",
+      "--q-dark-page": "#121212",
+      "--q-shadow-color": "#000",
+      "--q-dark-shadow-color": "#fff",
+      "--q-shadow-umbra": "color-mix(in srgb, var(--q-shadow-color) 20%, transparent)",
+      "--q-shadow-penumbra": "color-mix(in srgb, var(--q-shadow-color) 14%, transparent)",
+      "--q-shadow-ambient": "color-mix(in srgb, var(--q-shadow-color) 12%, transparent)",
+      "--q-shadow-inset": "color-mix(in srgb, var(--q-shadow-color) 70%, transparent)",
+      "--q-shadow-layout": "color-mix(in srgb, var(--q-shadow-color) 24%, transparent)",
+      "--q-dark-shadow-umbra": "color-mix(in srgb, var(--q-dark-shadow-color) 20%, transparent)",
+      "--q-dark-shadow-penumbra": "color-mix(in srgb, var(--q-dark-shadow-color) 14%, transparent)",
+      "--q-dark-shadow-ambient": "color-mix(in srgb, var(--q-dark-shadow-color) 12%, transparent)",
+      "--q-dark-shadow-inset": "color-mix(in srgb, var(--q-dark-shadow-color) 70%, transparent)",
+      "--q-dark-shadow-layout": "color-mix(in srgb, var(--q-dark-shadow-color) 24%, transparent)",
+      "--q-size-xs": "0",
+      "--q-size-sm": "600px",
+      "--q-size-md": "1024px",
+      "--q-size-lg": "1440px",
+      "--q-size-xl": "1920px",
+      "--q-transition-duration": ".3s",
+      "--Color-Grey-20": "#f4f4f4",
+      "--Color-Grey-60": "#8f8f8f",
+      "--Color-Grey-80": "#2b2b2b",
+      "--Color-Grey-90": "#1e1e1e",
+      "--Color-Grey-100": "#0f0f0f",
+      "--Color-Red-80": "#ec221f",
+      "--Neutral_White": "#f4f4f4",
+      "--misc-red": "rgba(236, 34, 31, 1)",
+      "--Color-Orange-60": "var(--brand-accent)",
+      "--cex-binance": "#f3ba2f",
+      "--cex-hyperliquid": "#00d4aa",
+      "--cex-gateio": "#00bfff",
+      "--cex-coinbase": "#0052ff",
+      "--cex-status-pending": "#b7410e",
+      "--cex-status-finished": "#808080",
+      "--cex-status-cancelled": "#ff003c",
+      "--cex-status-expired": "#666666",
+      "--cex-stats-bg": "#ffffff",
+      "--cex-stats-header-bg": "#f5f5f7",
+      "--cex-stats-border": "#e0e0e0",
+      "--cex-stats-text": "#1d1d1f",
+      "--cex-stats-text-secondary": "#86868b",
+      "--cex-stats-hover": "#f5f5f7",
+      "--cex-stats-tab-active": "#b7410e",
+      "--cex-stats-tab-active-bg": "rgba(183, 65, 14, .1)",
+      "--cex-table-header-bg": "#fafafa",
+      "--cex-table-row-hover": "#f5f5f7",
+      "--cex-table-border": "#e0e0e0",
+      "--cex-badge-bg": "rgba(0, 0, 0, .05)",
+      "--cex-badge-text": "#1d1d1f",
+      "--cex-badge-border": "rgba(0, 0, 0, .1)",
+      "--scrollbar-size": "6px",
+      "--desktop-footer-height": "36px",
+      "--mobile-footer-height": "50px",
+      "--z-chart-hover": "100",
+      "--z-dropdown": "1000",
+      "--z-sticky": "1000",
+      "--z-navbar": "1000",
+      "--z-popover": "2000",
+      "--z-tooltip": "2000",
+      "--z-modal": "5000",
+      "--z-dialog": "5000",
+      "--z-overlay": "9000",
+      "--z-alert": "9000",
+      "--z-popup": "9500",
+      "--z-toast": "9500",
+      "--z-loading": "9999",
+      "--z-context-menu": "10000",
+      "--z-floating-panel": "10000",
+      "--z-image-viewer": "10000",
+      "--z-max": "99999",
+      "--radius-xs": "4px",
+      "--radius-sm": "6px",
+      "--radius-md": "8px",
+      "--radius-lg": "12px",
+      "--radius-xl": "16px",
+      "--super-search-pill-top": "calc(clamp(16px, (100vh - 724px) / 2, 22vh) + 56px)",
+      "--chat-sender-public": "#e8e6e3",
+      "--chat-sender-clan": "#a78bfa",
+      "--chat-sender-dm": "#a5f3fc",
+      "--chat-sender-system": "#fef9c3",
+      "--chat-sender-bot": "#60a5fa",
+      "--chat-sender-self": "#e8e6e3",
+      "--chat-dm-indicator": "#a5f3fc",
+      "--chat-clan-tag": "#a594f9",
+      "--chat-line-public": "#c2c0bd",
+      "--chat-line-dm": "#67e8f9",
+      "--chat-line-clan": "#c2c0bd",
+      "--chat-line-system": "#fef08a",
+      "--chat-line-bot": "#fb923c",
+      "--chat-text-public": "#c2c0bd",
+      "--chat-text-dm": "#67e8f9",
+      "--chat-text-clan": "#d8b4fe",
+      "--chat-text-bot": "#fb923c",
+      "--chat-text-system": "#fef08a",
+      "--chat-input-global": "rgba(255, 255, 255, .3)",
+      "--chat-input-global-hover": "rgba(255, 255, 255, .6)",
+      "--chat-input-clan": "#a880a8",
+      "--chat-input-clan-hover": "#c8a0c8",
+      "--chat-input-dm": "#6090a0",
+      "--chat-input-dm-pending": "#f87171",
+      "--chat-bg-main": "#0f0f11",
+      "--chat-bg-input": "#0f0f11",
+      "--chat-bg-input-box": "#0f0f11",
+      "--chat-input-text": "#e8e6e3",
+      "--chat-input-placeholder": "#706f6c",
+      "--chat-link": "#45acd3",
+      "--chat-link-hover": "#67e8f9",
+      "--chat-border": "rgba(255, 255, 255, .09)",
+      "--chat-border-sub": "rgba(255, 255, 255, .06)",
+      "--chat-text-muted": "#706f6c",
+      "--chat-text-sub": "#c2c0bd",
+      "--chat-bg-sub": "rgba(255, 255, 255, .025)",
+      "--chat-bg-hover": "rgba(255, 255, 255, .05)",
+      "--chat-bg-active": "rgba(255, 255, 255, .09)",
+      "--chat-effect-yellow": "#fde047",
+      "--chat-effect-red": "#ef4444",
+      "--chat-effect-green": "#22c55e",
+      "--chat-effect-cyan": "#67e8f9",
+      "--chat-effect-purple": "#c084fc",
+      "--chat-effect-magenta": "#ec4899",
+      "--chat-bot-typing": "#45acd3",
+      "--chat-reply-border": "rgba(255, 255, 255, .09)",
+      "--chat-reply-bg": "rgba(255, 255, 255, .04)",
+      "--chat-reply-text": "#706f6c",
+      "--chat-reply-icon": "#fbbf24",
+      "--chat-reply-sender": "#fde047",
+      "--chat-header-bg": "#0f0f11",
+      "--chat-header-border": "rgba(255, 255, 255, .09)",
+      "--chat-header-btn-color": "#706f6c",
+      "--chat-header-btn-hover-bg": "rgba(255, 255, 255, .05)",
+      "--chat-header-btn-hover-color": "#c2c0bd",
+      "--chat-header-separator": "rgba(255, 255, 255, .06)",
+      "--chat-empty-state": "#706f6c",
+      "--chat-loading": "#706f6c",
+      "--chat-typing-indicator": "#706f6c",
+      "--chat-context-badge": "#706f6c",
+      "--chat-context-badge-border": "rgba(255, 255, 255, .09)",
+      "--chat-highlight-bg": "rgba(74, 222, 128, .2)",
+      "--chat-font-size-small": "12px",
+      "--chat-font-size-medium": "14px",
+      "--chat-font-size-large": "16px",
+      "--chat-tutorial-bg": "#2b2b2b",
+      "--chat-tutorial-text": "#d1d5db",
+      "--chat-tutorial-text-muted": "#9ca3af",
+      "--chat-tutorial-accent": "#fb923c",
+      "--chat-tutorial-example-bg": "#1a1a1a",
+      "--chat-tutorial-example-border": "#3a3a3a",
+      "--chat-tutorial-btn-bg": "#3a3a3a",
+      "--chat-tutorial-btn-hover": "#4a4a4a",
+      "--chat-tutorial-btn-primary": "#ca8a04",
+      "--chat-tutorial-btn-primary-hover": "#eab308",
+      "--chat-tutorial-dot-active": "#eab308",
+      "--chat-tutorial-dot-inactive": "#4b5563",
+      "--chat-tutorial-highlight": "#facc15",
+      "--chat-tutorial-text-white": "#ffffff",
+      "--chat-tutorial-text-black": "#000000",
+      "--chat-accent": "var(--mode-accent, var(--brand-accent))"
+    },
+    "errors": [],
+    "requests": [
+      "https://openmarket.xyz/chart/",
+      "https://openmarket.xyz/chart/fonts/fonts.css",
+      "https://openmarket.xyz/api/v1/auth-v2/refresh-token",
+      "https://assets.openmarket.xyz/chart/assets/preload-table-M8tDHWdc.js",
+      "https://assets.openmarket.xyz/chart/assets/rolldown-runtime-DH2i6sH1.js",
+      "https://assets.openmarket.xyz/chart/assets/vue-pinia-DEEoXjeT.js",
+      "https://assets.openmarket.xyz/chart/assets/build-helpers-DEACr4Vo.js",
+      "https://assets.openmarket.xyz/chart/assets/quasar-CiDyv4v_.js",
+      "https://assets.openmarket.xyz/chart/assets/other-constants-CuQRs62m.js",
+      "https://assets.openmarket.xyz/chart/assets/vue-router-D65jAPCm.js",
+      "https://assets.openmarket.xyz/chart/assets/stable-boot-JDWz2jM_.js",
+      "https://assets.openmarket.xyz/chart/assets/app-core-DFn-2veK.js",
+      "https://assets.openmarket.xyz/chart/assets/worker-manager-C3nsdM5b.js",
+      "https://assets.openmarket.xyz/chart/assets/boot-lane-D47G5fos.js",
+      "https://assets.openmarket.xyz/chart/assets/boot-shared-XbPDf5Z9.js",
+      "https://assets.openmarket.xyz/chart/assets/router-7V6eafPS.js",
+      "https://assets.openmarket.xyz/chart/assets/Button-B1dKbIM4.js",
+      "https://assets.openmarket.xyz/chart/assets/CloseButton-BxxPv473.js",
+      "https://assets.openmarket.xyz/chart/assets/Dialog-B5SMStT8.js",
+      "https://assets.openmarket.xyz/chart/assets/NetworkErrorDialog-BwoQqWLx.js",
+      "https://assets.openmarket.xyz/chart/assets/LoadingTimeoutDialog-ChbpRgwa.js",
+      "https://assets.openmarket.xyz/chart/assets/useDialogs-_PPpFMJh.js",
+      "https://assets.openmarket.xyz/chart/assets/chart-engine-CvMcRpNo.js",
+      "https://assets.openmarket.xyz/chart/assets/titan-constants-BCdN_nUV.js",
+      "https://assets.openmarket.xyz/chart/assets/titan-core-B1KUZfTn.js",
+      "https://assets.openmarket.xyz/chart/assets/titan-shared-CJw7OF6E.js",
+      "https://assets.openmarket.xyz/chart/assets/chart-BD61OoV0.css",
+      "https://assets.openmarket.xyz/chart/assets/ChartLoadingOverlay-DSkZIxLB.css",
+      "https://assets.openmarket.xyz/chart/assets/CmeDelayHoverCard-Cp0sSQBO.css",
+      "https://assets.openmarket.xyz/chart/assets/HLAddressAvatar-eCMuoJ-Y.css",
+      "https://assets.openmarket.xyz/chart/assets/HLVenueMark-CfXBI03_.css",
+      "https://assets.openmarket.xyz/chart/assets/LiveCameraMark-nIOD4Ixk.css",
+      "https://assets.openmarket.xyz/chart/assets/LogoImage-DqOclGbx.css",
+      "https://assets.openmarket.xyz/chart/assets/MarketSessionGlyph-B8vqE-Lt.css",
+      "https://assets.openmarket.xyz/chart/assets/MobileCbchcSheet-nXyK3h6s.css",
+      "https://assets.openmarket.xyz/chart/assets/Navbar-3PbSG6Bp.css",
+      "https://assets.openmarket.xyz/chart/assets/NumberInput-CaPZdKQ3.css",
+      "https://assets.openmarket.xyz/chart/assets/OmMarkLoader-CO6_kZ5r.css",
+      "https://assets.openmarket.xyz/chart/assets/OnOffToggle-C9o37ycC.css",
+      "https://assets.openmarket.xyz/chart/assets/OpenMarketPlusMark-ChsMYEDC.css",
+      "https://assets.openmarket.xyz/chart/assets/OpraDelayDoor-Dtjd7D0B.css",
+      "https://assets.openmarket.xyz/chart/assets/PulseMark-CKgiGiYD.css",
+      "https://assets.openmarket.xyz/chart/assets/PulseTokenImage-seK95rmS.css",
+      "https://assets.openmarket.xyz/chart/assets/ScrollableContainer-CcCLOjxV.css",
+      "https://assets.openmarket.xyz/chart/assets/ScrubNumber-DFC96Vh2.css",
+      "https://assets.openmarket.xyz/chart/assets/SearchField-BkKA0MMr.css",
+      "https://assets.openmarket.xyz/chart/assets/SegmentedControl-CAFJKPTA.css",
+      "https://assets.openmarket.xyz/chart/assets/SettingSelector-ChAF3Amd.css",
+      "https://assets.openmarket.xyz/chart/assets/SettingsPageSkeleton-CcjiqSi8.css",
+      "https://assets.openmarket.xyz/chart/assets/SettingsPagesFrame-CHqAJzzs.css",
+      "https://assets.openmarket.xyz/chart/assets/SignalGlyph-BZaBAd9m.css",
+      "https://assets.openmarket.xyz/chart/assets/SliderInput-CjjHkhCD.css",
+      "https://assets.openmarket.xyz/chart/assets/TBPanelWrapper-Dp0aHEPy.css",
+      "https://assets.openmarket.xyz/chart/assets/TBSensitivityBar-DSsxmGCQ.css",
+      "https://assets.openmarket.xyz/chart/assets/TradeRailShell-CKFS0PUZ.css",
+      "https://assets.openmarket.xyz/chart/assets/TrialChip-CYsyu5_N.css",
+      "https://assets.openmarket.xyz/chart/assets/TrialStatusPill-BqkTjFT8.css",
+      "https://assets.openmarket.xyz/chart/assets/quasar-C_QyFWwL.css",
+      "https://assets.openmarket.xyz/chart/assets/boot-shared-A70YbkaS.css",
+      "https://assets.openmarket.xyz/chart/assets/router-wAwrtlw_.css",
+      "https://assets.openmarket.xyz/chart/assets/Button-BJfi6eX2.css",
+      "https://assets.openmarket.xyz/chart/assets/CloseButton-BppqOcmN.css",
+      "https://assets.openmarket.xyz/chart/assets/Dialog-B-aQQUkH.css",
+      "https://assets.openmarket.xyz/chart/assets/NetworkErrorDialog-DmBWhTPE.css",
+      "https://assets.openmarket.xyz/chart/assets/LoadingTimeoutDialog-DsYL3rjV.css",
+      "https://assets.openmarket.xyz/chart/assets/index-prSJ_S_2.css",
+      "https://openmarket.xyz/chart/fonts/files/inter-v20-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "https://assets.openmarket.xyz/chart/assets/index-C19e8pgY.js",
+      "https://assets.openmarket.xyz/chart/assets/wrun-hosted-wire-caps-CKxacfN-.js",
+      "https://assets.openmarket.xyz/chart/assets/tools-B_zbVGbw.js",
+      "https://assets.openmarket.xyz/chart/assets/gl-discard-experiment.util-BcWhydko.js",
+      "https://assets.openmarket.xyz/chart/assets/browser-family.util-DZVW0LQx.js",
+      "https://assets.openmarket.xyz/chart/assets/gl-drawing-buffer-mode.leaf-CGAfGMHo.js",
+      "https://assets.openmarket.xyz/chart/assets/chart-area-image.util-BG21fSLi.js",
+      "https://assets.openmarket.xyz/chart/assets/engine-arm-draw-C0Iop4cP.js",
+      "https://assets.openmarket.xyz/chart/assets/reach-out-deflect-DOei0_mL.js",
+      "https://assets.openmarket.xyz/chart/assets/indicator-sentence.util-CNByILMG.js",
+      "https://assets.openmarket.xyz/chart/assets/reach-out-deflect-source-CzLlx5Y0.js",
+      "https://assets.openmarket.xyz/chart/assets/gok-H7zzDkdnRel8-DQ6KAXJ69wP1tGnf4ZGhUcel5euIg-DZhiGvEA.woff2",
+      "https://assets.openmarket.xyz/chart/assets/route-core-D3p--3OX.js"
+    ]
+  }
+}

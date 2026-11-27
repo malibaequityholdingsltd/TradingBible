@@ -1,26 +1,43 @@
 // Terminal 2.0 focus chrome.
 //
-// The fullscreen terminal is a single, deliberate surface: a command deck at
-// the top, the chart at the centre, a market/execution rail on the right and
-// a quiet status line at the bottom. Everything here is presentational; the
-// chart engine and the desk state stay in TradingBibleChart and
-// TerminalPremiumPage.
+// The fullscreen terminal is a chart-first workstation: a compact command
+// deck with workspace tabs, an instrument strip with the quote and chart
+// controls, the chart at the centre, a market/news/execution rail on the
+// right and a quiet status line at the bottom. Everything here is
+// presentational; the chart engine and desk state stay in
+// TradingBibleChart and TerminalPremiumPage.
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowUpRight, Bell, Camera, ChevronDown, CircleDot, Layers,
-  Minimize2, PanelRight, Share2, Wallet, X,
+  ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, CircleDot,
+  Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered,
+  MessageSquare, Minimize2, Newspaper, PanelRight, Redo2, RotateCcw,
+  Save, Settings2, Share2, Square, Star, Wallet, X, ZoomIn, ZoomOut,
+  Crosshair,
 } from 'lucide-react';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
 import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import TerminalHeaderTools from '@/terminal/focus/TerminalHeaderTools';
+import DomPanel from '@/terminal/panels/DomPanel';
+import NewsPanel from '@/terminal/panels/NewsPanel';
 
 const QUICK_TFS = ['1m', '5m', '15m', '1h', '4h', '1d'];
+const LAYOUTS = [
+  { id: 'single', label: 'Single chart', icon: Square },
+  { id: 'split', label: 'Two charts', icon: Columns2 },
+  { id: 'quad', label: 'Four charts', icon: Grid2x2 },
+];
 
 function fmtPx(value) {
   const n = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(n)) return '—';
   return n.toLocaleString('en-US', { maximumFractionDigits: n >= 100 ? 2 : 5 });
+}
+
+function fmtCompact(value) {
+  const n = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(n)) return '—';
+  return n.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 }
 
 function fmtMoney(value) {
@@ -35,6 +52,15 @@ function changeText(change) {
   return `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`;
 }
 
+function useUtcClock() {
+  const [clock, setClock] = useState(() => new Date().toISOString().slice(11, 19));
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(new Date().toISOString().slice(11, 19)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return clock;
+}
+
 export function FocusTopBar({
   brandHref = '',
   symbol,
@@ -47,6 +73,10 @@ export function FocusTopBar({
   showSim = false,
   showClosed = false,
   indicators = 0,
+  candle = null,
+  tabs = [],
+  activeTab = 'chart',
+  onTabChange,
   onSymbolChange,
   onTimeframeChange,
   onChartTypeChange,
@@ -56,115 +86,231 @@ export function FocusTopBar({
   onExit,
   onOpenMarket,
   alertHref = '',
+  replayActive = false,
+  onReplay,
+  onUndo,
+  onRedo,
+  canUndo = false,
+  canRedo = false,
+  onSettings,
+  onCompare,
+  compareSymbol = '',
+  layout = 'single',
+  onLayoutChange,
+  onSaveLayout,
 }) {
   const up = (Number(change) || 0) >= 0;
+  const clock = useUtcClock();
+
   return (
-    <header className="tb-focus-top">
-      <div className="tb-focus-top__lead">
-        {brandHref ? (
-          <Link to={brandHref} className="tb-focus-brand" aria-label="Open the TradingBible public terminal">
-            <img src={TRADINGBIBLE_LOGO} alt="TradingBible" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-          </Link>
-        ) : (
-          <span className="tb-focus-brand" aria-hidden>
-            <img src={TRADINGBIBLE_LOGO} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-          </span>
-        )}
-        <div className="tb-focus-top__titles">
-          <span className="tb-focus-kicker"><BrandName name="TradingBible" /> <b>TERMINAL</b></span>
-          <div className="tb-focus-top__symbol-row">
-            <SymbolSearchPicker
-              value={symbol}
-              onChange={onSymbolChange}
-              buttonClassName="tb-focus-symbol-picker"
-              dropdownClassName="!z-[170]"
-            />
-            <span className="tb-focus-name">{symbolName}</span>
-            {showSim && <span className="tb-focus-tag is-sim">SIM</span>}
-            {showClosed && <span className="tb-focus-tag is-closed">CLOSED</span>}
-          </div>
+    <>
+      <header className="tb-focus-top">
+        <div className="tb-focus-top__lead">
+          {brandHref ? (
+            <Link to={brandHref} className="tb-focus-brand" aria-label="Open the TradingBible public terminal">
+              <img src={TRADINGBIBLE_LOGO} alt="TradingBible" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+            </Link>
+          ) : (
+            <span className="tb-focus-brand" aria-hidden>
+              <img src={TRADINGBIBLE_LOGO} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+            </span>
+          )}
+          <span className="tb-focus-wordmark"><BrandName name="TradingBible" /> <b>TERMINAL</b></span>
         </div>
-      </div>
 
-      <div className="tb-focus-top__quote" aria-label={`${symbol} ${fmtPx(price)} ${changeText(change)}`}>
-        <span className="tb-focus-price">{fmtPx(price)}</span>
-        <span className={`tb-focus-change ${up ? 'is-up' : 'is-down'}`}>{changeText(change)}</span>
-        <span className={`tb-focus-pulse ${status === 'live' ? 'is-live' : ''}`}>
-          <i aria-hidden /> {status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}
-        </span>
-      </div>
+        {tabs.length > 0 ? (
+          <nav className="tb-focus-workspaces" role="tablist" aria-label="Terminal workspaces">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => onTabChange?.(tab.id)}
+                  className={active ? 'is-active' : ''}
+                >
+                  {Icon ? <Icon aria-hidden /> : null}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        ) : <span className="tb-focus-workspaces tb-focus-workspaces--empty" aria-hidden />}
 
-      <div className="tb-focus-top__controls">
-        <div className="tb-focus-tfs" role="group" aria-label="Chart timeframe">
-          {QUICK_TFS.map((tf) => (
+        <div className="tb-focus-top__controls">
+          {onReplay ? (
             <button
-              key={tf}
               type="button"
-              onClick={() => onTimeframeChange(tf)}
-              className={timeframe === tf ? 'is-active' : ''}
-              aria-pressed={timeframe === tf}
+              onClick={onReplay}
+              className={`tb-focus-tool tb-focus-tool--replay${replayActive ? ' is-on' : ''}`}
+              title={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'}
+              aria-pressed={replayActive}
             >
-              {tf}
+              <History aria-hidden />
+              <span className="tb-focus-tool__label">{replayActive ? 'Exit replay' : 'Replay'}</span>
             </button>
-          ))}
+          ) : null}
+          <div className="tb-focus-history" role="group" aria-label="Chart history">
+            <button type="button" onClick={onUndo} disabled={!canUndo} title="Undo drawing" aria-label="Undo drawing">
+              <RotateCcw aria-hidden />
+            </button>
+            <button type="button" onClick={onRedo} disabled={!canRedo} title="Redo drawing" aria-label="Redo drawing">
+              <Redo2 aria-hidden />
+            </button>
+          </div>
+          {onLayoutChange ? (
+            <div className="tb-focus-layouts" role="group" aria-label="Chart layout">
+              {LAYOUTS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onLayoutChange(item.id)}
+                  className={layout === item.id ? 'is-active' : ''}
+                  title={item.label}
+                  aria-label={item.label}
+                  aria-pressed={layout === item.id}
+                >
+                  <item.icon aria-hidden />
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {onSaveLayout ? (
+            <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSaveLayout} title="Save this layout" aria-label="Save this layout">
+              <Save aria-hidden />
+            </button>
+          ) : null}
+          {onSettings ? (
+            <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSettings} title="Chart settings" aria-label="Chart settings">
+              <Settings2 aria-hidden />
+            </button>
+          ) : null}
+          <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSnapshot} title="Snapshot to journal" aria-label="Snapshot to journal">
+            <Camera aria-hidden />
+          </button>
+          <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onShare} title="Share this view" aria-label="Share this view">
+            <Share2 aria-hidden />
+          </button>
+          {alertHref ? (
+            <Link to={alertHref} className="tb-focus-tool tb-focus-tool--icon" title="Price alerts" aria-label="Price alerts">
+              <Bell aria-hidden />
+            </Link>
+          ) : null}
+          <span className="tb-focus-divider tb-focus-divider--tools" aria-hidden />
+          <TerminalHeaderTools className="tb-focus-account" />
+          <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen and show desk panels" aria-label="Exit fullscreen and show desk panels">
+            <Minimize2 aria-hidden />
+          </button>
+          <button type="button" className="tb-focus-market-btn" onClick={onOpenMarket} aria-label="Open market and order panel">
+            <PanelRight aria-hidden />
+            <span>Markets</span>
+          </button>
         </div>
-        <label className="tb-focus-select-wrap">
-          <span className="sr-only">Chart type</span>
-          <select value={chartType} onChange={(event) => onChartTypeChange(event.target.value)} className="tb-focus-select">
-            <option value="candle">Candles</option>
-            <option value="hollow">Hollow</option>
-            <option value="bar">Bars</option>
-            <option value="line">Line</option>
-            <option value="area">Area</option>
-            <option value="baseline">Baseline</option>
-          </select>
-          <ChevronDown aria-hidden />
-        </label>
-        <button type="button" className="tb-focus-tool tb-focus-tool--label" onClick={onIndicators} title="Indicators">
-          <Layers aria-hidden />
-          <span>Indicators</span>
-          <b>{indicators}</b>
-        </button>
-        <span className="tb-focus-divider" aria-hidden />
-        <button type="button" className="tb-focus-tool tb-focus-tool--optional" onClick={onSnapshot} title="Snapshot to journal" aria-label="Snapshot to journal">
-          <Camera aria-hidden />
-        </button>
-        <button type="button" className="tb-focus-tool tb-focus-tool--optional" onClick={onShare} title="Share this view" aria-label="Share this view">
-          <Share2 aria-hidden />
-        </button>
-        {alertHref ? (
-          <Link to={alertHref} className="tb-focus-tool" title="Price alerts" aria-label="Price alerts">
-            <Bell aria-hidden />
-          </Link>
-        ) : null}
-        <span className="tb-focus-divider tb-focus-divider--tools" aria-hidden />
-        <TerminalHeaderTools className="tb-focus-account" />
-        <button type="button" className="tb-focus-tool tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen and show desk panels" aria-label="Exit fullscreen and show desk panels">
-          <Minimize2 aria-hidden />
-        </button>
-        <button type="button" className="tb-focus-market-btn" onClick={onOpenMarket} aria-label="Open market and order panel">
-          <PanelRight aria-hidden />
-          <span>Markets</span>
-        </button>
+      </header>
+
+      <div className="tb-focus-quote">
+        <div className="tb-focus-quote__identity">
+          <SymbolSearchPicker
+            value={symbol}
+            onChange={onSymbolChange}
+            buttonClassName="tb-focus-symbol-picker"
+            dropdownClassName="!z-[170]"
+          />
+          <span className="tb-focus-name">{symbolName}</span>
+          {showSim && <span className="tb-focus-tag is-sim">SIM</span>}
+          {showClosed && <span className="tb-focus-tag is-closed">CLOSED</span>}
+        </div>
+
+        <div className="tb-focus-quote__price" aria-label={`${symbol} ${fmtPx(price)} ${changeText(change)}`}>
+          <span className="tb-focus-price">{fmtPx(price)}</span>
+          <span className={`tb-focus-change ${up ? 'is-up' : 'is-down'}`}>{changeText(change)}</span>
+          <span className={`tb-focus-pulse ${status === 'live' ? 'is-live' : ''}`}>
+            <i aria-hidden /> {status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}
+          </span>
+        </div>
+
+        <div className="tb-focus-quote__controls">
+          <div className="tb-focus-tfs" role="group" aria-label="Chart timeframe">
+            {QUICK_TFS.map((tf) => (
+              <button
+                key={tf}
+                type="button"
+                onClick={() => onTimeframeChange(tf)}
+                className={timeframe === tf ? 'is-active' : ''}
+                aria-pressed={timeframe === tf}
+              >
+                {tf}
+              </button>
+            ))}
+          </div>
+          <label className="tb-focus-select-wrap">
+            <span className="sr-only">Chart type</span>
+            <select value={chartType} onChange={(event) => onChartTypeChange(event.target.value)} className="tb-focus-select">
+              <option value="candle">Candles</option>
+              <option value="hollow">Hollow</option>
+              <option value="bar">Bars</option>
+              <option value="line">Line</option>
+              <option value="area">Area</option>
+              <option value="baseline">Baseline</option>
+            </select>
+            <ChevronDown aria-hidden />
+          </label>
+          <button type="button" className="tb-focus-tool tb-focus-tool--label" onClick={onIndicators} title="Indicators">
+            <Layers aria-hidden />
+            <span>Indicators</span>
+            <b>{indicators}</b>
+          </button>
+          {onCompare ? (
+            <button type="button" className={`tb-focus-tool tb-focus-tool--label${compareSymbol ? ' is-on' : ''}`} onClick={onCompare} title="Compare or add an overlay">
+              <ArrowLeftRight aria-hidden />
+              <span>{compareSymbol || 'Compare'}</span>
+            </button>
+          ) : null}
+        </div>
+
+        <div className="tb-focus-quote__stats">
+          {candle ? (
+            <>
+              <span>O <b>{fmtPx(candle.open)}</b></span>
+              <span>H <b>{fmtPx(candle.high)}</b></span>
+              <span>L <b>{fmtPx(candle.low)}</b></span>
+              <span>C <b>{fmtPx(candle.close)}</b></span>
+              <span>V <b>{fmtCompact(candle.volume)}</b></span>
+            </>
+          ) : null}
+          <span className="tb-focus-quote__clock"><Clock3 aria-hidden /> {clock} UTC</span>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
 
-export function FocusStatusBar({ status, source, bars, objects, timeframe, chartType, viewLabel = '', workspace }) {
+export function FocusStatusBar({
+  status, source, bars, totalBars = 0, replayActive = false, objects, timeframe,
+  chartType, viewLabel = '', workspace, onZoomIn, onZoomOut, onResetView,
+}) {
+  const clock = useUtcClock();
   return (
     <footer className="tb-focus-status">
       <span className="tb-focus-status__feed">
         <i className={status === 'live' ? 'is-live' : ''} aria-hidden />
-        <b>{status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}</b>
-        <span>{source}</span>
+        <b>{replayActive ? 'REPLAY' : status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}</b>
+        <span>{replayActive ? 'practice' : source}</span>
       </span>
-      <span>{bars} bars</span>
+      <span>{bars}{totalBars ? `/${totalBars}` : ''} bars</span>
       <span>{objects} objects</span>
       <span className="tb-focus-status__mid">PAPER DESK <em>·</em> MARKET DATA ONLY</span>
       <span>{viewLabel ? viewLabel.toUpperCase() : `${timeframe} · ${chartType}`}</span>
       <span className="tb-focus-status__workspace">{workspace === 'synced' ? 'WORKSPACE SAVED' : String(workspace || 'LOCAL').toUpperCase()}</span>
-      <span className="tb-focus-status__keys"><kbd>⌘</kbd><kbd>K</kbd></span>
+      <div className="tb-focus-status__tools">
+        {onZoomOut ? <button type="button" onClick={onZoomOut} title="Zoom out" aria-label="Zoom out"><ZoomOut aria-hidden /></button> : null}
+        {onResetView ? <button type="button" onClick={onResetView} title="Fit chart" aria-label="Fit chart"><Crosshair aria-hidden /></button> : null}
+        {onZoomIn ? <button type="button" onClick={onZoomIn} title="Zoom in" aria-label="Zoom in"><ZoomIn aria-hidden /></button> : null}
+        <span className="tb-focus-status__clock">{clock} UTC</span>
+      </div>
     </footer>
   );
 }
@@ -174,6 +320,8 @@ function RailTabs({ tab, onChange }) {
     <div className="tb-focus-rail__tabs" role="tablist" aria-label="Market panel">
       {[
         ['markets', 'Markets'],
+        ['orderbook', 'Book'],
+        ['news', 'News'],
         ['trade', 'Trade'],
         ['info', 'Info'],
       ].map(([id, label]) => (
@@ -192,8 +340,47 @@ function RailTabs({ tab, onChange }) {
   );
 }
 
-export function FocusMarketRail({ desk, activeSymbol, onSelectSymbol, onClose, mobile = false }) {
-  const [tab, setTab] = useState('markets');
+export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) {
+  const items = [
+    ['markets', 'Watchlist', Star],
+    ['orderbook', 'Order book', ListOrdered],
+    ['news', 'News', Newspaper],
+    ['info', 'Session', Info],
+  ];
+  return (
+    <nav className="tb-focus-side-rail" aria-label="Chart panels">
+      {items.map(([id, label, Icon]) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => onChange?.(id)}
+          className={active === id ? 'is-active' : ''}
+          title={label}
+          aria-label={label}
+          aria-pressed={active === id}
+        >
+          <Icon aria-hidden />
+        </button>
+      ))}
+      <span className="tb-focus-side-rail__sep" aria-hidden />
+      {alertHref ? (
+        <Link to={alertHref} title="Price alerts" aria-label="Price alerts">
+          <Bell aria-hidden />
+        </Link>
+      ) : null}
+      <Link to="/app/support" title="Contact support" aria-label="Contact support">
+        <MessageSquare aria-hidden />
+      </Link>
+    </nav>
+  );
+}
+
+export function FocusMarketRail({
+  desk, activeSymbol, onSelectSymbol, onClose, mobile = false, panel, onPanelChange, alertHref = '',
+}) {
+  const [localTab, setLocalTab] = useState('markets');
+  const tab = panel || localTab;
+  const setTab = onPanelChange || setLocalTab;
   const [qty, setQty] = useState(() => String(desk?.qty || '0.10'));
   useEffect(() => { setQty(String(desk?.qty || '0.10')); }, [desk?.qty]);
   if (!desk) return null;
@@ -202,6 +389,13 @@ export function FocusMarketRail({ desk, activeSymbol, onSelectSymbol, onClose, m
   const accounts = Array.isArray(desk.accounts) ? desk.accounts : [];
   const positions = Array.isArray(desk.positions) ? desk.positions : [];
   const selectedAccount = desk.accountId || '';
+  const titles = {
+    markets: 'Markets',
+    orderbook: 'Order book',
+    news: 'News',
+    trade: 'Execute',
+    info: 'Session',
+  };
 
   const submit = (side) => {
     const amount = Number(qty);
@@ -214,7 +408,7 @@ export function FocusMarketRail({ desk, activeSymbol, onSelectSymbol, onClose, m
       <div className="tb-focus-rail__head">
         <div>
           <span className="tb-focus-rail__eyebrow">DESK</span>
-          <strong>{tab === 'markets' ? 'Markets' : tab === 'trade' ? 'Execute' : 'Session'}</strong>
+          <strong>{titles[tab] || 'Markets'}</strong>
         </div>
         {onClose ? (
           <button type="button" onClick={onClose} aria-label="Close market panel" className="tb-focus-rail__close">
@@ -266,6 +460,18 @@ export function FocusMarketRail({ desk, activeSymbol, onSelectSymbol, onClose, m
               <span>{desk.feed || 'Live feed'}</span>
             </div>
           </>
+        )}
+
+        {tab === 'orderbook' && (
+          desk.onPaperOrder ? (
+            <DomPanel symbol={activeSymbol} price={desk.price} onPaperOrder={desk.onPaperOrder} compact />
+          ) : (
+            <p className="tb-focus-empty">Connect a paper or challenge account to unlock the ladder.</p>
+          )
+        )}
+
+        {tab === 'news' && (
+          <NewsPanel symbol={activeSymbol} headlineLimit={4} channelLimit={4} />
         )}
 
         {tab === 'trade' && (
@@ -353,6 +559,9 @@ export function FocusMarketRail({ desk, activeSymbol, onSelectSymbol, onClose, m
             <button type="button" className="tb-focus-data-btn" onClick={desk.onOpenData}>
               <Wallet aria-hidden /> Open desk data
             </button>
+            {alertHref ? (
+              <Link to={alertHref} className="tb-focus-ticket-link">Manage price alerts <ArrowUpRight aria-hidden /></Link>
+            ) : null}
           </div>
         )}
       </div>

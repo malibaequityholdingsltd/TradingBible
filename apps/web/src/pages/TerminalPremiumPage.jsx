@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
-  CandlestickChart, Layers, Grid2x2, ListOrdered, History,
+  CandlestickChart, Layers, Grid2x2, ListOrdered,
   Bell, CircleDot, Save, Tv, Camera, Plus, X, ArrowUpRight,
   Square, Columns2, ChevronDown, Newspaper, Gauge, Share2,
   PanelLeft, PanelRight, PanelBottom, SlidersHorizontal,
@@ -31,7 +31,6 @@ import { usePremiumWorkspace } from '@/terminal/premiumStore';
 import AccountPanel from '@/terminal/panels/AccountPanel';
 import RiskPanel from '@/terminal/panels/RiskPanel';
 import DomPanel from '@/terminal/panels/DomPanel';
-import ReplayPanel from '@/terminal/panels/ReplayPanel';
 import BottomDock from '@/terminal/panels/BottomDock';
 import CommandPalette from '@/terminal/panels/CommandPalette';
 import PromptDialog from '@/components/PromptDialog';
@@ -43,7 +42,6 @@ const CENTER_TABS = [
   { id: 'footprint', label: 'Footprint', icon: Grid2x2, feature: 'footprint' },
   { id: 'heatmap', label: 'Heatmap', icon: Grid2x2, feature: 'heatmap' },
   { id: 'dom', label: 'DOM', icon: ListOrdered, feature: 'dom' },
-  { id: 'replay', label: 'Replay', icon: History, feature: 'replay' },
   { id: 'indicators', label: 'Indicators', icon: Gauge, feature: 'indicators' },
   { id: 'news', label: 'News', icon: Newspaper, feature: 'news' },
 ];
@@ -57,7 +55,6 @@ const FULL_VIEW = {
   footprint: () => '/app/orderflow',
   heatmap: () => '/app/heatmaps',
   dom: () => '/app/orderflow',
-  replay: () => '/app/backtest',
   indicators: (symbol) => `/app/indicators?symbol=${encodeURIComponent(symbol)}`,
   news: () => '/tv',
 };
@@ -110,9 +107,9 @@ function nameOf(sym) {
 
 function SectionTitle({ children, right }) {
   return (
-    <div className="mb-2.5 flex items-center gap-2">
-      <span className="h-4 w-[3px] shrink-0 rounded-full bg-gradient-to-b from-[#f4e6a8] to-[#a67c1e]" aria-hidden />
-      <span className="term-label term-faint flex-1">{children}</span>
+    <div className="mb-2.5 flex min-w-0 items-center gap-2">
+      <span className="h-4 w-[3px] shrink-0 rounded-full bg-gradient-to-b from-[#4da3ff] to-[#0a84ff]" aria-hidden />
+      <span className="term-label term-faint min-w-0 flex-1 truncate">{children}</span>
       {right}
     </div>
   );
@@ -126,8 +123,12 @@ export default function TerminalPremiumPage() {
   const { symbol, timeframe, chartType, centerTab, watchlist, features } = workspace;
   const [params, setParams] = useSearchParams();
   const location = useLocation();
+  const viewParam = (params.get('view') || '').toLowerCase();
   const wantsFullscreen = params.get('fullscreen') === '1'
-    || (params.get('desk') !== '1' && (!params.get('view') || params.get('view') === 'chart'));
+    || (params.get('desk') !== '1' && (!viewParam || viewParam === 'chart' || viewParam === 'replay'));
+  // A deep link such as ?view=replay opens the chart and asks it to enter
+  // replay mode. The location key makes a second navigation a fresh signal.
+  const replaySignal = viewParam === 'replay' ? `${location.key}:replay` : 0;
   const [focusNonce, setFocusNonce] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [chartLayout, setChartLayout] = useState('single'); // single | split | quad
@@ -181,10 +182,13 @@ export default function TerminalPremiumPage() {
   // Param-reactive (not once-on-mount) so sidebar links switch views even
   // when already on Terminal Pro; in-page tab clicks never touch the URL,
   // so the workspace is never fought.
-  const viewParam = (params.get('view') || '').toLowerCase();
   const symParam = (params.get('symbol') || '').toUpperCase();
   useEffect(() => {
-    const valid = ['chart', 'orderflow', 'footprint', 'heatmap', 'dom', 'replay', 'indicators', 'news'];
+    if (viewParam === 'replay') {
+      if (centerTab !== 'chart') patch({ centerTab: 'chart' });
+      return;
+    }
+    const valid = ['chart', 'orderflow', 'footprint', 'heatmap', 'dom', 'indicators', 'news'];
     const feat = viewParam === 'chart' ? 'charts' : viewParam;
     if (valid.includes(viewParam) && viewParam !== centerTab && hasFeature(features, feat)) {
       patch({ centerTab: viewParam });
@@ -404,11 +408,18 @@ export default function TerminalPremiumPage() {
 
   const visibleTabs = useMemo(() => CENTER_TABS.filter((t) => hasFeature(features, t.feature)), [features]);
 
+  // Replay is no longer a desk tab; it lives on the chart. Migrate any
+  // workspace restored with the old tab so the stage never opens blank.
+  useEffect(() => {
+    if (centerTab === 'replay') patch({ centerTab: 'chart' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [centerTab]);
+
   // Floating-cluster controls per view: symbol picker only where the view
   // follows the symbol, timeframe pills only where they refetch anything,
   // snapshot + share alone everywhere else (heatmap, news).
-  const SYMBOL_TABS = ['chart', 'orderflow', 'footprint', 'dom', 'replay', 'indicators'];
-  const TF_TABS = ['chart', 'indicators', 'replay'];
+  const SYMBOL_TABS = ['chart', 'orderflow', 'footprint', 'dom', 'indicators'];
+  const TF_TABS = ['chart', 'indicators'];
   const needsSymbol = SYMBOL_TABS.includes(centerTab);
   const needsTF = TF_TABS.includes(centerTab);
   const bareCluster = !needsSymbol && !needsTF;
@@ -423,6 +434,7 @@ export default function TerminalPremiumPage() {
   // Shared state for the fullscreen Terminal 2.0 rail. The chart owns the
   // presentation; the page owns the watchlist and paper-account actions.
   const focusDesk = {
+    symbol,
     watchlist: stripSyms.map((s) => ({
       symbol: s,
       name: nameOf(s) || baseOf(s),
@@ -433,6 +445,8 @@ export default function TerminalPremiumPage() {
     accountId: tradeAccountId,
     onAccountChange: setTradeAccountId,
     onTrade: (side, qty) => placeChartTrade(side, qty),
+    onPaperOrder: paperOrder,
+    onSaveLayout: () => saveVersion('Chart layout'),
     busy: tradeBusy,
     message: tradeMsg,
     qty: tradeQty,
@@ -468,9 +482,6 @@ export default function TerminalPremiumPage() {
     }
     if (tab === 'dom' && hasFeature(features, 'dom')) {
       return <div className={wrap}><DomPanel symbol={symbol} price={price} onPaperOrder={paperOrder} /></div>;
-    }
-    if (tab === 'replay' && hasFeature(features, 'replay')) {
-      return <div className={wrap}><ReplayPanel symbol={symbol} timeframe={timeframe} /></div>;
     }
     if (tab === 'indicators' && hasFeature(features, 'indicators')) {
       return <div className={wrap}><TBIndicators symbol={symbol} timeframe={timeframe} /></div>;
@@ -601,7 +612,7 @@ export default function TerminalPremiumPage() {
                 <button type="button" onClick={() => setWatchlistOpen(false)} aria-label="Close watchlist" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
               </div>
               <Card className="term-panel min-w-0 !p-3">
-                <SectionTitle right={<Link to="/app/watchlists" className="text-xs font-semibold text-[#d4af37] hover:underline">Manage</Link>}>
+                <SectionTitle right={<Link to="/app/watchlists" className="shrink-0 text-[10px] font-semibold text-[#0a84ff] hover:underline">Manage</Link>}>
                   Watchlist · {managedList ? managedList.name : 'local'}
                 </SectionTitle>
                 <div className="max-h-64 space-y-1 overflow-y-auto pr-0.5">
@@ -610,22 +621,21 @@ export default function TerminalPremiumPage() {
                     const qUp = (numOrNull(q?.changePercent) ?? 0) >= 0;
                     const active = s === symbol;
                     return (
-                      <div key={s} className={`group flex items-center gap-1 rounded-2xl border py-1.5 pl-1.5 pr-1 transition ${active ? 'term-row-active border-[#d4af37]/55 bg-[#d4af37]/[0.08]' : 'border-white/8 bg-black/20 hover:border-[#d4af37]/30'}`}>
-                        <button onClick={() => patch({ symbol: s })} className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5 py-1 text-left">
-                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl font-mono text-sm font-extrabold shadow-[0_2px_8px_rgba(0,0,0,0.35)]" style={{ background: tileOf(s).bg, color: tileOf(s).fg }}>{glyphOf(s)}</span>
+                      <div key={s} className={`group flex min-w-0 items-center gap-0.5 rounded-xl border py-1 pl-1 pr-0.5 transition ${active ? 'border-[#0a84ff]/45 bg-[#0a84ff]/10' : 'border-white/8 bg-black/20 hover:border-[#0a84ff]/30'}`}>
+                        <button onClick={() => patch({ symbol: s })} className="flex min-w-0 flex-1 items-center gap-2 px-0.5 py-0.5 text-left">
+                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-xs font-extrabold shadow-[0_2px_8px_rgba(0,0,0,0.28)]" style={{ background: tileOf(s).bg, color: tileOf(s).fg }}>{glyphOf(s)}</span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate font-mono text-[13px] font-bold leading-tight text-[#f5f5f7]">{s}</span>
-                            <span className="block truncate text-[10px] leading-tight text-[#8e8e93]">{nameOf(s) || baseOf(s)}</span>
+                            <span className="block truncate font-mono text-[11px] font-bold leading-tight text-[#f5f5f7]">{s}</span>
+                            <span className="block truncate text-[9px] leading-tight text-[#8e8e93]">{nameOf(s) || baseOf(s)}</span>
                           </span>
-                          <span className="term-data shrink-0 text-right">
-                            <span className="block font-mono text-xs text-[#f5f5f7]">{q ? fmtPx(q.price) : '—'}</span>
-                            <span className={`mt-0.5 inline-block rounded-full px-1.5 py-px font-mono text-[10px] font-bold ${qUp ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400'}`}>{(() => { const c = numOrNull(q?.changePercent); return c == null ? '···' : `${c >= 0 ? '+' : ''}${c.toFixed(2)}%`; })()}</span>
+                          <span className="term-data min-w-[3.6rem] shrink-0 text-right">
+                            <span className="block font-mono text-[11px] leading-tight text-[#f5f5f7]">{q ? fmtPx(q.price) : '—'}</span>
+                            <span className={`mt-0.5 inline-block rounded-full px-1 py-px font-mono text-[9px] font-bold leading-tight ${qUp ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400'}`}>{(() => { const c = numOrNull(q?.changePercent); return c == null ? '···' : `${c >= 0 ? '+' : ''}${c.toFixed(2)}%`; })()}</span>
                           </span>
-                          <span className="shrink-0 font-mono text-sm text-[#636366]">›</span>
                         </button>
                         {stripSyms.length > 1 && (
                           <button aria-label={`Remove ${s}`} onClick={() => removeFromStrip(s)} className="hidden shrink-0 rounded-md p-1 text-[#8e8e93] hover:text-red-400 group-hover:block">
-                            <X className="h-3.5 w-3.5" />
+                            <X className="h-3 w-3" />
                           </button>
                         )}
                       </div>
@@ -692,7 +702,7 @@ export default function TerminalPremiumPage() {
                             onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }}
                             onTimeframeChange={(tf) => { patch({ timeframe: tf }); log(`timeframe → ${tf}`); }}
                             onChartTypeChange={(ct) => { patch({ chartType: ct }); log(`chart type → ${ct}`); }}
-                            onOpenReplay={() => patch({ centerTab: 'replay' })}
+                            replaySignal={replaySignal}
                             layout={chartLayout}
                             onLayoutChange={setChartLayout}
                             height="h-full"

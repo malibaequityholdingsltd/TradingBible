@@ -486,12 +486,21 @@ html.light [class*="text-[#e8c95a]"]:not([data-force-dark] *) {
   color: #8a6508 !important;
 }
 
-/* Small gold tints around icons are converted to the system fill in light
-   appearance. Solid gold buttons are excluded. */
-html.light [class*="bg-[#d4af37]/10"]:not([class*="text-"]),
-html.light [class*="bg-[#d4af37]/15"]:not([class*="text-"]),
-html.light [class*="bg-[#d4af37]/[0.06]"] {
+/* Every translucent gold wash is a surface, not brand ink. In light
+   appearance they resolve to the grouped system fill so badges, icon tiles,
+   selected rows and empty states never read as cream or yellow. Solid gold
+   buttons (`bg-[#d4af37]`) keep their brand fill. */
+html.light [class*="bg-[#d4af37]/"],
+html.light [class*="bg-[#e8c95a]/"],
+html.light [class*="bg-[#f4e6a8]/"] {
   background-color: var(--ios-fill-2) !important;
+}
+
+/* The legacy page wash mixed an 8% gold radial with warm cream. The final
+   shell is the grouped iOS canvas; cards provide the white surfaces. */
+html.light .tb-page {
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 /* ── Terminal ────────────────────────────────────────────────────────── */
@@ -536,8 +545,8 @@ html.light .tb-focus-status__keys kbd {
 }
 
 html.light .tb-focus-brand {
-  border-color: transparent !important;
-  background: transparent !important;
+  border-color: #000000 !important;
+  background: #000000 !important;
   box-shadow: none !important;
 }
 
@@ -839,6 +848,7 @@ html.light .at-scope {
   --at-line-soft: rgba(60, 60, 67, 0.14);
   --at-soft: rgba(120, 120, 128, 0.08);
   --at-soft-2: rgba(120, 120, 128, 0.14);
+  --at-gold-soft: rgba(120, 120, 128, 0.10);
   --at-rail-bg: linear-gradient(180deg, #ffffff, #f2f2f7);
   --at-card-bg: linear-gradient(180deg, #ffffff, #ffffff);
   --at-card-bg-hover: linear-gradient(180deg, #ffffff, #f2f2f7);
@@ -856,6 +866,43 @@ html.light .at-shell::after {
 
 html.light .at-shell {
   background: var(--ios-bg) !important;
+}
+
+/* The admin console had its own gold wash and gold active rows on top of
+   Atelier. Neutralise both in light appearance; selected controls use the
+   system blue and hover states use the grouped fill. */
+html.light .adm-console::before {
+  background:
+    radial-gradient(900px 320px at 85% -80px, rgba(10, 132, 255, 0.05), transparent 60%),
+    radial-gradient(700px 420px at -10% 20%, rgba(120, 120, 128, 0.05), transparent 60%) !important;
+}
+html.light .adm-console .tbl-row--active {
+  background: var(--ios-blue-soft) !important;
+  border-color: rgba(10, 132, 255, 0.28) !important;
+}
+html.light .adm-console .tbl-row--active::before {
+  background: var(--ios-blue) !important;
+}
+html.light .adm-console .tb-hero {
+  border-top-color: rgba(10, 132, 255, 0.45) !important;
+}
+html.light .adm-console .tb-card-hover:hover {
+  border-color: var(--ios-separator) !important;
+}
+html.light .adm-console thead th {
+  border-bottom-color: var(--ios-separator) !important;
+}
+html.light .adm-console tbody tr:hover {
+  background: var(--ios-fill-3) !important;
+}
+html.light .adm-console input:focus,
+html.light .adm-console select:focus,
+html.light .adm-console textarea:focus {
+  border-color: rgba(10, 132, 255, 0.55) !important;
+  box-shadow: 0 0 0 3px var(--ios-blue-soft) !important;
+}
+html.light .adm-console .at-scope [class*="bg-[#d4af37]"] {
+  background-color: var(--ios-fill-2) !important;
 }
 
 /* Academy studio uses its own scoped tokens; keep the light canvas grouped

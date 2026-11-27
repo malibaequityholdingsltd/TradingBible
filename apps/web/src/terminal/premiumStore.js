@@ -81,7 +81,7 @@ function readLS() {
     // required TradingView branding, which does not belong on our display.
     const VALID_TYPES = ['candle', 'hollow', 'bar', 'line', 'area', 'baseline'];
     if (!VALID_TYPES.includes(ws.chartType)) ws.chartType = 'candle';
-    if (typeof ws.centerTab !== 'string') ws.centerTab = 'chart';
+    if (typeof ws.centerTab !== 'string' || ws.centerTab === 'replay') ws.centerTab = 'chart';
     if (Array.isArray(ws.watchlist)) {
       const seen = new Set();
       ws.watchlist = ws.watchlist.map((x) => strSym(x)).filter((sym) => {

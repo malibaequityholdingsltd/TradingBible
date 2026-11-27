@@ -81,7 +81,7 @@ import TradingViewChart from '@/components/TradingViewChart';
 import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { DrawingPrimitive } from '@/chart/drawing/DrawingPrimitive';
 import { useDrawingInteraction } from '@/chart/drawing/useDrawingInteraction';
-import { FocusMarketRail, FocusStatusBar, FocusTopBar } from '@/terminal/focus/FocusChrome';
+import { FocusMarketRail, FocusSideRail, FocusStatusBar, FocusTopBar } from '@/terminal/focus/FocusChrome';
 
 const CHART_TYPES = [
   { id: 'candle', label: 'Candles', icon: CandlestickChart },
@@ -436,6 +436,7 @@ export default function TradingBibleChart({
   const [actionsOpen, setActionsOpen] = useState(false);
   const [fullscreen, setFullscreen] = useState(() => Boolean(fullscreenSignal));
   const [focusRailOpen, setFocusRailOpen] = useState(false);
+  const [focusPanel, setFocusPanel] = useState('markets');
   const [tool, setTool] = useState('cursor');
   const [pending, setPending] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -488,7 +489,10 @@ export default function TradingBibleChart({
   const lockedRef = useRef(false);
   const hideDrawingsRef = useRef(false);
   const timeframeRef = useRef(activeTimeframe);
-  const candlesRef = useRef(candles);
+  // Replay hides the future from every consumer of the feed, including
+  // drawings, zoom limits and the last-price line. The ref therefore tracks
+  // the visible slice rather than the raw feed.
+  const candlesRef = useRef(visibleCandles);
   const mainDataRef = useRef([]);
   const volDataRef = useRef([]);
   const dataKeyRef = useRef('');
@@ -546,8 +550,8 @@ export default function TradingBibleChart({
   }, [activeTimeframe]);
 
   useEffect(() => {
-    candlesRef.current = candles;
-  }, [candles]);
+    candlesRef.current = visibleCandles;
+  }, [visibleCandles]);
 
   // Build the chart canvas. Rebuilt only when the engine, theme or fullscreen
   // host changes; data, indicators and settings update in place.
@@ -732,7 +736,7 @@ export default function TradingBibleChart({
     const chart = chartApi.current;
     const series = mainSeries.current;
     if (!chart || !series) return;
-    if (!candles.length) {
+    if (!visibleCandles.length) {
       // The feed clears its candles on symbol/interval changes. Clear the
       // canvas too, otherwise a failed or empty request leaves the previous
       // instrument's prices under the new label.
@@ -760,7 +764,7 @@ export default function TradingBibleChart({
       return;
     }
 
-    const clean = candles.filter((candle) => [candle.open, candle.high, candle.low, candle.close]
+    const clean = visibleCandles.filter((candle) => [candle.open, candle.high, candle.low, candle.close]
       .every((value) => Number.isFinite(Number(value)) && Number(value) > 0));
     if (!clean.length) return;
 
@@ -901,7 +905,7 @@ export default function TradingBibleChart({
     try {
       chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.12, bottom: settings.showVolume ? 0.18 : 0.08 } });
     } catch { /* ignore */ }
-  }, [candles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, compact, settings.showVolume, chartEpoch, fullscreen]);
+  }, [visibleCandles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, compact, settings.showVolume, chartEpoch, fullscreen]);
 
   // Apply display settings in place so toggling them never resets zoom.
   useEffect(() => {
@@ -1364,18 +1368,25 @@ export default function TradingBibleChart({
     return () => window.removeEventListener('keydown', onKey);
   }, [railPanel, textPrompt, pickerOpen, settingsOpen, objectsOpen, templatesOpen, actionsOpen, pending, tool, fullscreen, selected, selectedDrawing, locked, removeSelected, undo, redo, cancelInteraction, finishPath, toggleFullscreen]);
 
-  const lastCandle = candles.length ? candles[candles.length - 1] : null;
+  const lastCandle = visibleCandles.length ? visibleCandles[visibleCandles.length - 1] : null;
   const quotePrice = Number(quote?.price);
-  const displayPrice = Number.isFinite(quotePrice) && quotePrice > 0 ? quotePrice : (lastCandle ? Number(lastCandle.close) : null);
+  // While replay is active the live quote belongs to the future. The chart
+  // price, change, legend and last-price line must all resolve from the
+  // replay cursor instead.
+  const displayPrice = replayActive
+    ? (lastCandle ? Number(lastCandle.close) : null)
+    : (Number.isFinite(quotePrice) && quotePrice > 0 ? quotePrice : (lastCandle ? Number(lastCandle.close) : null));
   const rawQuoteChange = quote?.changePercent;
   const quoteChange = rawQuoteChange == null || rawQuoteChange === ''
     ? NaN
     : Number(String(rawQuoteChange).replace('%', ''));
-  const previousClose = candles.length > 1 ? Number(candles[candles.length - 2].close) : NaN;
-  const computedChange = Number.isFinite(previousClose) && previousClose > 0
+  const previousClose = visibleCandles.length > 1 ? Number(visibleCandles[visibleCandles.length - 2].close) : NaN;
+  const computedChange = Number.isFinite(previousClose) && previousClose > 0 && lastCandle
     ? ((Number(lastCandle.close) - previousClose) / previousClose) * 100
     : null;
-  const displayChange = Number.isFinite(quoteChange) ? quoteChange : computedChange;
+  const displayChange = replayActive
+    ? computedChange
+    : (Number.isFinite(quoteChange) ? quoteChange : computedChange);
   const up = (displayChange ?? 0) >= 0;
   const isSynthetic = quote?.source === 'synthetic' || source === 'synthetic';
   const hovered = hover || lastCandle;
@@ -1517,8 +1528,8 @@ export default function TradingBibleChart({
             </button>
           )}
           {!publicMode && (
-            <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); handleReplay(); }}>
-              <History className="h-3.5 w-3.5 text-[#d4af37]" /> Replay
+            <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); toggleReplay(); }}>
+              <History className="h-3.5 w-3.5 text-[#d4af37]" /> {replayActive ? 'Exit replay' : 'Replay'}
             </button>
           )}
           {!publicMode && (
@@ -2069,9 +2080,9 @@ export default function TradingBibleChart({
 
   const footer = !compact && !isTv && !fullscreen ? (
     <div className="hidden flex-wrap items-center gap-x-3 gap-y-0.5 border-t border-white/5 bg-[#0c0c11]/80 px-2 py-1 font-mono text-[10px] text-[#636366] sm:flex">
-      <span>{candles.length} bars</span>
-      <span>{sourceLabel(source)}</span>
-      <span>{status}</span>
+      <span>{visibleCandles.length}{replayActive ? ` / ${candles.length}` : ''} bars</span>
+      <span>{replayActive ? 'Replay' : sourceLabel(source)}</span>
+      <span>{replayActive ? (replayPlaying ? 'playing' : 'paused') : status}</span>
       {compareSymbol && <span className="text-[#60a5fa]">vs {compareSymbol}</span>}
       <span className="ml-auto">{dz.drawings.length} objects · {locked ? 'locked' : 'editable'}</span>
     </div>
@@ -2101,6 +2112,10 @@ export default function TradingBibleChart({
       showSim={showSim}
       showClosed={showClosed}
       indicators={indicators.length}
+      candle={lastCandle}
+      tabs={focusTabs}
+      activeTab={activeDeskTab}
+      onTabChange={onDeskTabChange}
       onSymbolChange={changeSymbol}
       onTimeframeChange={changeTimeframe}
       onChartTypeChange={changeChartType}
@@ -2110,6 +2125,18 @@ export default function TradingBibleChart({
       onExit={toggleFullscreen}
       onOpenMarket={() => setFocusRailOpen(true)}
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+      replayActive={replayActive}
+      onReplay={publicMode ? undefined : toggleReplay}
+      onUndo={undo}
+      onRedo={redo}
+      canUndo={dz.canUndo}
+      canRedo={dz.canRedo}
+      onSettings={() => setSettingsOpen(true)}
+      onCompare={() => setActionsOpen(true)}
+      compareSymbol={compareSymbol}
+      layout={layout}
+      onLayoutChange={onLayoutChange}
+      onSaveLayout={desk?.onSaveLayout}
     />
   ) : null;
 
@@ -2117,12 +2144,17 @@ export default function TradingBibleChart({
     <FocusStatusBar
       status={status}
       source={sourceLabel(source)}
-      bars={candles.length}
+      bars={visibleCandles.length}
+      totalBars={candles.length}
+      replayActive={replayActive}
       objects={dz.drawings.length}
       timeframe={activeTimeframe}
       chartType={effectiveType}
       viewLabel={activeDeskTabLabel}
       workspace={desk?.workspace}
+      onZoomIn={zoomInView}
+      onZoomOut={zoomOutView}
+      onResetView={resetView}
     />
   ) : null;
 
@@ -2136,6 +2168,28 @@ export default function TradingBibleChart({
     symbolName: symbolName(activeSymbol),
     onSelectSymbol: desk.onSelectSymbol || changeSymbol,
   } : null;
+
+  const replayBar = replayActive && !publicMode ? (
+    <ChartReplayBar
+      symbol={activeSymbol}
+      timeframe={activeTimeframe}
+      candle={lastCandle}
+      playing={replayPlaying}
+      cursor={replayCursor || visibleCandles.length}
+      total={candles.length}
+      speed={replaySpeed}
+      simCount={replayJournal.filter((entry) => entry.symbol === activeSymbol && entry.timeframe === activeTimeframe).length}
+      onTogglePlay={toggleReplayPlay}
+      onStepBack={() => stepReplay(-1)}
+      onStepForward={() => stepReplay(1)}
+      onSeek={seekReplay}
+      onSpeedChange={setReplaySpeed}
+      onRestart={restartReplay}
+      onExit={exitReplay}
+      onSim={simReplayTrade}
+      onClearSim={clearReplayJournal}
+    />
+  ) : null;
 
   const zoomDock = fullscreen && showingChart ? (
     <div className="tb-chart-zoom-dock tb-focus-zoom" role="group" aria-label="Chart zoom">
@@ -2152,32 +2206,12 @@ export default function TradingBibleChart({
       {fullscreen ? (
         <>
           {focusTop}
-          {focusTabs.length > 0 ? (
-            <div className="tb-focus-tabs" role="tablist" aria-label="Terminal views">
-              {focusTabs.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeDeskTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => onDeskTabChange?.(tab.id)}
-                    className={`tb-focus-tab${active ? ' is-active' : ''}`}
-                  >
-                    {Icon ? <Icon aria-hidden /> : null}
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
           <div className="tb-focus-body">
             {showingChart ? chartRail : null}
             <div className={`tb-focus-stage${showingChart ? '' : ' tb-focus-stage--panel'}`}>
               {showingChart ? railPanelNode : null}
               {showingChart ? drawingToolbar : null}
+              {showingChart ? replayBar : null}
               {chartBody}
               {!showingChart ? (
                 <div className="tb-focus-panel-overlay">
@@ -2187,7 +2221,23 @@ export default function TradingBibleChart({
                 </div>
               ) : null}
             </div>
-            {focusDesk ? <FocusMarketRail desk={focusDesk} activeSymbol={activeSymbol} onSelectSymbol={focusDesk.onSelectSymbol} /> : null}
+            {focusDesk ? (
+              <div className="tb-focus-side">
+                <FocusMarketRail
+                  desk={focusDesk}
+                  activeSymbol={activeSymbol}
+                  onSelectSymbol={focusDesk.onSelectSymbol}
+                  panel={focusPanel}
+                  onPanelChange={setFocusPanel}
+                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                />
+                <FocusSideRail
+                  active={focusPanel}
+                  onChange={setFocusPanel}
+                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                />
+              </div>
+            ) : null}
           </div>
           {focusStatus}
           {zoomDock}
@@ -2199,6 +2249,9 @@ export default function TradingBibleChart({
                 activeSymbol={activeSymbol}
                 onSelectSymbol={(next) => { focusDesk.onSelectSymbol?.(next); setFocusRailOpen(false); }}
                 onClose={() => setFocusRailOpen(false)}
+                panel={focusPanel}
+                onPanelChange={setFocusPanel}
+                alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
                 mobile
               />
             </div>
@@ -2211,6 +2264,7 @@ export default function TradingBibleChart({
             {railPanelNode}
             {toolbar}
             {drawingToolbar}
+            {replayBar}
             {chartBody}
             {footer}
             {tvNote}

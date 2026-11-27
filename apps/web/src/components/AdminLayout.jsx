@@ -313,7 +313,7 @@ function AdminLayoutContent({ children, title }) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button className="flex items-center gap-1.5 rounded-lg py-0.5 pl-0.5 pr-1 text-left transition hover:bg-[var(--at-soft-2)]">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-[#f4e6a8] to-[#a67c1e] text-[11px] font-bold tabular-nums text-[#0a0a0f] ring-1 ring-[#d4af37]/40">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-[#4da3ff] to-[#0a84ff] text-[11px] font-bold tabular-nums text-white ring-1 ring-[#0a84ff]/30">
                         {initial}
                       </span>
                       <ChevronDown className="h-3 w-3 text-[var(--tb-nav-glyph)]" />
@@ -448,7 +448,7 @@ function AdminLayoutContent({ children, title }) {
               </div>
 
               <div className="mb-4 flex items-center gap-3 rounded-[18px] border border-[var(--at-line-soft)] bg-[var(--at-soft)] p-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-[#f4e6a8] to-[#a67c1e] text-sm font-bold text-[#0a0a0f] ring-1 ring-[#d4af37]/40">{initial}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-[#4da3ff] to-[#0a84ff] text-sm font-bold text-white ring-1 ring-[#0a84ff]/30">{initial}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-[var(--at-ink)]">{user?.name || 'Operator'}</span>
                   <span className="block truncate text-[11px] text-[var(--at-mut)]">{user?.email || 'Administrator'}</span>
@@ -479,7 +479,7 @@ function AdminLayoutContent({ children, title }) {
                           to={to}
                           end={end}
                           onClick={() => setOpen(false)}
-                          className={({ isActive }) => `sheet-row flex min-h-[64px] items-center gap-2.5 rounded-[16px] border px-3 py-2.5 text-left text-[11px] font-semibold ${isActive ? 'sheet-on border-[#d4af37]/40 bg-[#d4af37]/[0.10] text-[#f5f5f7] ring-1 ring-inset ring-[#d4af37]/25' : 'border-[var(--at-line-soft)] bg-[var(--at-soft)] text-[var(--at-ink-2)]'}`}
+                          className={({ isActive }) => `sheet-row flex min-h-[64px] items-center gap-2.5 rounded-[16px] border px-3 py-2.5 text-left text-[11px] font-semibold ${isActive ? 'sheet-on border-[#0a84ff]/40 bg-[#0a84ff]/10 text-[var(--at-ink)] ring-1 ring-inset ring-[#0a84ff]/25' : 'border-[var(--at-line-soft)] bg-[var(--at-soft)] text-[var(--at-ink-2)]'}`}
                         >
                           <IosIcon icon={Icon} tone="theme" glyph="contrast" size="sm" className="nav-medallion nav-medallion--sm shrink-0" />
                           <span className="min-w-0 flex-1 leading-tight">{label}</span>
