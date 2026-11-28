@@ -74,32 +74,21 @@
         "x": 0,
         "y": 0,
         "w": 1440,
-        "h": 62
+        "h": 48
       },
       "display": "flex",
       "visibility": "visible",
       "backgroundColor": "rgb(255, 255, 255)",
-      "height": "62px",
+      "height": "48px",
       "flexWrap": "nowrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 214,
-        "y": 18,
-        "w": 238,
-        "h": 26
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(0, 0, 0)",
-      "borderLeftColor": "rgba(60, 60, 67, 0.24)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
-        "x": 1142,
-        "y": 101,
-        "w": 298,
-        "h": 852
+        "x": 1106,
+        "y": 90,
+        "w": 288,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -120,9 +109,9 @@
     "chartRail": {
       "rect": {
         "x": 0,
-        "y": 101,
-        "w": 54,
-        "h": 852
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -154,44 +143,34 @@
       "visibility": "visible",
       "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 1302,
-          "y": 185,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 6,
       "avatar": {
         "rect": {
-          "x": 1372,
-          "y": 185,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -212,7 +191,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -292,32 +271,21 @@
         "x": 0,
         "y": 0,
         "w": 1280,
-        "h": 62
+        "h": 48
       },
       "display": "flex",
       "visibility": "visible",
       "backgroundColor": "rgb(255, 255, 255)",
-      "height": "62px",
+      "height": "48px",
       "flexWrap": "nowrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 214,
-        "y": 18,
-        "w": 228,
-        "h": 26
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(0, 0, 0)",
-      "borderLeftColor": "rgba(60, 60, 67, 0.24)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
-        "x": 982,
-        "y": 101,
-        "w": 298,
-        "h": 852
+        "x": 946,
+        "y": 90,
+        "w": 288,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -338,9 +306,9 @@
     "chartRail": {
       "rect": {
         "x": 0,
-        "y": 101,
-        "w": 54,
-        "h": 852
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -372,44 +340,34 @@
       "visibility": "visible",
       "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 1142,
-          "y": 185,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 6,
       "avatar": {
         "rect": {
-          "x": 1212,
-          "y": 185,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -430,7 +388,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -510,32 +468,21 @@
         "x": 0,
         "y": 0,
         "w": 1024,
-        "h": 99
+        "h": 48
       },
       "display": "flex",
       "visibility": "visible",
       "backgroundColor": "rgb(255, 255, 255)",
-      "height": "99px",
-      "flexWrap": "wrap"
+      "height": "48px",
+      "flexWrap": "nowrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 208,
-        "y": 16,
-        "w": 222,
-        "h": 26
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(0, 0, 0)",
-      "borderLeftColor": "rgba(60, 60, 67, 0.24)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
-        "x": 726,
-        "y": 138,
-        "w": 298,
-        "h": 815
+        "x": 690,
+        "y": 90,
+        "w": 288,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -556,9 +503,9 @@
     "chartRail": {
       "rect": {
         "x": 0,
-        "y": 138,
-        "w": 54,
-        "h": 815
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -590,44 +537,34 @@
       "visibility": "visible",
       "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 886,
-          "y": 230,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 6,
       "avatar": {
         "rect": {
-          "x": 956,
-          "y": 230,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -648,7 +585,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -771,28 +708,27 @@
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 1287,
-          "y": 185,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 3,
       "avatar": {
         "rect": {
-          "x": 1357,
-          "y": 185,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -936,28 +872,27 @@
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 871,
-          "y": 230,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 3,
       "avatar": {
         "rect": {
-          "x": 941,
-          "y": 230,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -989,7 +924,7 @@
       "rect": {
         "x": 0,
         "y": 0,
-        "w": 1425,
+        "w": 1440,
         "h": 980
       },
       "display": "block",
@@ -1000,7 +935,7 @@
       "rect": {
         "x": 0,
         "y": 0,
-        "w": 1425,
+        "w": 1440,
         "h": 980
       },
       "display": "block",
@@ -1012,7 +947,7 @@
       "rect": {
         "x": 0,
         "y": 0,
-        "w": 1425,
+        "w": 1440,
         "h": 980
       },
       "display": "block",
@@ -1035,23 +970,56 @@
       "rect": {
         "x": 232,
         "y": 36,
-        "w": 1193,
+        "w": 1208,
         "h": 56
       },
       "display": "flex",
       "visibility": "visible",
       "backgroundColor": "color(srgb 0.109804 0.109804 0.117647 / 0.84)"
     },
-    "focusRoot": null,
-    "focusTop": null,
+    "focusRoot": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 980
+      },
+      "display": "flex",
+      "visibility": "visible",
+      "backgroundColor": "rgb(0, 0, 0)"
+    },
+    "focusTop": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 48
+      },
+      "display": "flex",
+      "visibility": "visible",
+      "backgroundColor": "rgb(28, 28, 30)",
+      "height": "48px",
+      "flexWrap": "nowrap"
+    },
     "focusQuote": null,
-    "focusRail": null,
+    "focusRail": {
+      "rect": {
+        "x": 1106,
+        "y": 90,
+        "w": 288,
+        "h": 860
+      },
+      "display": "flex",
+      "visibility": "visible",
+      "backgroundColor": "rgb(28, 28, 30)",
+      "borderLeftColor": "rgba(84, 84, 88, 0.55)"
+    },
     "chart": {
       "rect": {
-        "x": 68,
-        "y": 48,
-        "w": 1085,
-        "h": 902
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 980
       },
       "display": "flex",
       "visibility": "visible",
@@ -1059,61 +1027,77 @@
     },
     "chartRail": {
       "rect": {
-        "x": 68,
-        "y": 48,
-        "w": 48,
-        "h": 902
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "backgroundColor": "rgb(26, 26, 26)",
-      "borderRightColor": "rgb(64, 64, 64)"
-    },
-    "pubTerm": {
-      "rect": {
         "x": 0,
-        "y": 0,
-        "w": 1425,
-        "h": 980
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "rgb(10, 10, 10)",
-      "color": "rgb(255, 255, 255)"
+      "backgroundColor": "rgb(28, 28, 30)",
+      "borderRightColor": "rgba(84, 84, 88, 0.55)"
     },
-    "pubHeader": {
+    "pubTerm": null,
+    "pubHeader": null,
+    "pubAside": null,
+    "leftDesk": {
       "rect": {
-        "x": 0,
-        "y": 0,
-        "w": 1425,
-        "h": 48
+        "x": 256,
+        "y": 238,
+        "w": 240,
+        "h": 697
       },
-      "display": "flex",
+      "display": "grid",
       "visibility": "visible",
-      "backgroundColor": "rgba(10, 10, 15, 0.95)",
-      "borderBottomColor": "rgba(255, 255, 255, 0.08)"
+      "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "pubAside": {
+    "rightDesk": {
       "rect": {
-        "x": 0,
-        "y": 48,
-        "w": 68,
-        "h": 902
+        "x": 1144,
+        "y": 238,
+        "w": 272,
+        "h": 697
       },
-      "display": "flex",
+      "display": "block",
       "visibility": "visible",
-      "backgroundColor": "rgb(9, 9, 13)"
+      "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "leftDesk": null,
-    "rightDesk": null,
     "focusTabs": [],
-    "deskTabs": [],
+    "deskTabs": [
+      "Chart",
+      "Order Flow",
+      "Footprint",
+      "Heatmap",
+      "DOM",
+      "Indicators",
+      "News"
+    ],
     "accountTools": {
-      "wrapper": null,
-      "buttons": 0,
-      "avatar": null,
-      "theme": false,
-      "language": false
+      "wrapper": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "display": "none",
+        "visibility": "visible"
+      },
+      "buttons": 6,
+      "avatar": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "display": "grid",
+        "visibility": "visible",
+        "backgroundColor": "rgb(44, 44, 46)",
+        "borderRadius": "50%"
+      },
+      "theme": true,
+      "language": true
     },
     "logo": {
       "src": "/logos/tradingbible-logo-256.png",
@@ -1127,7 +1111,7 @@
     },
     "brandText": "TradingBible",
     "focusKicker": "",
-    "overflow": -15,
+    "overflow": 0,
     "login": false,
     "errors": []
   },
@@ -1206,32 +1190,21 @@
         "x": 0,
         "y": 0,
         "w": 1280,
-        "h": 62
+        "h": 48
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "color(srgb 0.109804 0.109804 0.117647 / 0.94)",
-      "height": "62px",
+      "backgroundColor": "rgb(28, 28, 30)",
+      "height": "48px",
       "flexWrap": "nowrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 214,
-        "y": 18,
-        "w": 228,
-        "h": 26
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(245, 245, 247)",
-      "borderLeftColor": "rgba(84, 84, 88, 0.55)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
-        "x": 982,
-        "y": 101,
-        "w": 298,
-        "h": 852
+        "x": 946,
+        "y": 90,
+        "w": 288,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -1252,13 +1225,13 @@
     "chartRail": {
       "rect": {
         "x": 0,
-        "y": 101,
-        "w": 54,
-        "h": 852
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundColor": "rgb(28, 28, 30)",
       "borderRightColor": "rgba(84, 84, 88, 0.55)"
     },
     "pubTerm": null,
@@ -1286,44 +1259,34 @@
       "visibility": "visible",
       "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 1142,
-          "y": 185,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 6,
       "avatar": {
         "rect": {
-          "x": 1212,
-          "y": 185,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -1344,7 +1307,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -1424,32 +1387,21 @@
         "x": 0,
         "y": 0,
         "w": 1024,
-        "h": 99
+        "h": 48
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "color(srgb 0.109804 0.109804 0.117647 / 0.94)",
-      "height": "99px",
-      "flexWrap": "wrap"
+      "backgroundColor": "rgb(28, 28, 30)",
+      "height": "48px",
+      "flexWrap": "nowrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 208,
-        "y": 16,
-        "w": 222,
-        "h": 26
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(245, 245, 247)",
-      "borderLeftColor": "rgba(84, 84, 88, 0.55)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
-        "x": 726,
-        "y": 138,
-        "w": 298,
-        "h": 815
+        "x": 690,
+        "y": 90,
+        "w": 288,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
@@ -1470,13 +1422,13 @@
     "chartRail": {
       "rect": {
         "x": 0,
-        "y": 138,
-        "w": 54,
-        "h": 815
+        "y": 90,
+        "w": 46,
+        "h": 860
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundColor": "rgb(28, 28, 30)",
       "borderRightColor": "rgba(84, 84, 88, 0.55)"
     },
     "pubTerm": null,
@@ -1504,44 +1456,34 @@
       "visibility": "visible",
       "backgroundColor": "rgba(0, 0, 0, 0)"
     },
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 886,
-          "y": 230,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 6,
       "avatar": {
         "rect": {
-          "x": 956,
-          "y": 230,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -1562,7 +1504,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -1685,28 +1627,27 @@
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 1287,
-          "y": 185,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 3,
       "avatar": {
         "rect": {
-          "x": 1357,
-          "y": 185,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -1850,28 +1791,27 @@
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
     "accountTools": {
       "wrapper": {
         "rect": {
-          "x": 871,
-          "y": 230,
-          "w": 101,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
-        "display": "flex",
+        "display": "none",
         "visibility": "visible"
       },
       "buttons": 3,
       "avatar": {
         "rect": {
-          "x": 941,
-          "y": 230,
-          "w": 31,
-          "h": 31
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
         },
         "display": "grid",
         "visibility": "visible",
@@ -1972,26 +1912,15 @@
         "x": 0,
         "y": 0,
         "w": 390,
-        "h": 93
+        "h": 117
       },
       "display": "flex",
       "visibility": "visible",
       "backgroundColor": "rgb(255, 255, 255)",
-      "height": "93px",
+      "height": "117px",
       "flexWrap": "wrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 215,
-        "y": 17,
-        "w": 166,
-        "h": 20
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(0, 0, 0)",
-      "borderLeftColor": "rgba(60, 60, 67, 0.24)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
         "x": 0,
@@ -2021,23 +1950,13 @@
     "pubAside": null,
     "leftDesk": null,
     "rightDesk": null,
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
@@ -2079,7 +1998,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []
@@ -2159,26 +2078,15 @@
         "x": 0,
         "y": 0,
         "w": 390,
-        "h": 93
+        "h": 117
       },
       "display": "flex",
       "visibility": "visible",
-      "backgroundColor": "color(srgb 0.109804 0.109804 0.117647 / 0.94)",
-      "height": "93px",
+      "backgroundColor": "rgb(28, 28, 30)",
+      "height": "117px",
       "flexWrap": "wrap"
     },
-    "focusQuote": {
-      "rect": {
-        "x": 215,
-        "y": 17,
-        "w": 166,
-        "h": 20
-      },
-      "display": "flex",
-      "visibility": "visible",
-      "color": "rgb(245, 245, 247)",
-      "borderLeftColor": "rgb(245, 245, 247)"
-    },
+    "focusQuote": null,
     "focusRail": {
       "rect": {
         "x": 0,
@@ -2208,23 +2116,13 @@
     "pubAside": null,
     "leftDesk": null,
     "rightDesk": null,
-    "focusTabs": [
-      "Chart",
-      "Order Flow",
-      "Footprint",
-      "Heatmap",
-      "DOM",
-      "Replay",
-      "Indicators",
-      "News"
-    ],
+    "focusTabs": [],
     "deskTabs": [
       "Chart",
       "Order Flow",
       "Footprint",
       "Heatmap",
       "DOM",
-      "Replay",
       "Indicators",
       "News"
     ],
@@ -2266,7 +2164,7 @@
       "color": "rgb(212, 175, 55)"
     },
     "brandText": "TradingBible",
-    "focusKicker": "TradingBible TERMINAL",
+    "focusKicker": "",
     "overflow": 0,
     "login": false,
     "errors": []

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  CandlestickChart, Flame, Gauge, Grid2x2, History, Home, Layers,
+  CandlestickChart, Flame, Gauge, Grid2x2, Home, Layers,
   LockKeyhole, LogIn, Maximize2, Minimize2, Newspaper, PanelRight,
   ShieldCheck, X,
 } from 'lucide-react';
@@ -16,7 +16,6 @@ import { TIMEFRAMES } from '@/lib/chartTimeframes';
 import {
   TBFootprint, TBHeatmap, TBIndicators, TBNews, TBOrderflow,
 } from '@/terminal/TradingBibleTerminal';
-import ReplayPanel from '@/terminal/panels/ReplayPanel';
 
 const PUBLIC_WATCHLIST = ['BTCUSD', 'ETHUSD', 'XAUUSD', 'EURUSD', 'NAS100', 'SPX', 'AAPL', 'NVDA'];
 const NAME_BY_SYMBOL = new Map(ALL_SYMBOLS.map((item) => [item.symbol, item.name]));
@@ -26,7 +25,6 @@ const TABS = [
   { id: 'orderflow', label: 'Order Flow', icon: Layers },
   { id: 'footprint', label: 'Footprint', icon: Grid2x2 },
   { id: 'heatmap', label: 'Heatmap', icon: Flame },
-  { id: 'replay', label: 'Replay', icon: History },
   { id: 'indicators', label: 'Indicators', icon: Gauge },
   { id: 'news', label: 'News & Calendar', icon: Newspaper },
 ];
@@ -79,7 +77,11 @@ export default function PublicTerminalPage() {
   const isPhone = useIsPhone();
   const [params, setParams] = useSearchParams();
   const initial = String(params.get('symbol') || 'BTCUSD').toUpperCase();
-  const initialTab = TABS.some((item) => item.id === params.get('view')) ? params.get('view') : 'chart';
+  // Replay is a chart mode, never a standalone public desk. A shared
+  // ?view=replay link opens the chart and the chart consumes the signal.
+  const requestedView = params.get('view') === 'replay' ? 'chart' : params.get('view');
+  const initialTab = TABS.some((item) => item.id === requestedView) ? requestedView : 'chart';
+  const replaySignal = params.get('view') === 'replay' ? `public:${params.toString()}:replay` : 0;
   const [symbol, setSymbol] = useState(initial);
   const [timeframe, setTimeframe] = useState('1h');
   const [chartType, setChartType] = useState('candle');
@@ -320,6 +322,7 @@ export default function PublicTerminalPage() {
                   brandHref="/app/terminal"
                   compact={isPhone}
                   publicMode
+                  replaySignal={replaySignal}
                   fullscreenSignal={params.get('fullscreen') === '1' ? 'public-fullscreen' : ''}
                   onFullscreenExit={exitFullscreen}
                   className="!h-full !rounded-none !border-0"
@@ -331,7 +334,6 @@ export default function PublicTerminalPage() {
                 {tab === 'orderflow' && <TBOrderflow symbol={symbol} onSymbolChange={setSymbol} />}
                 {tab === 'footprint' && <TBFootprint symbol={symbol} onSymbolChange={selectSymbol} />}
                 {tab === 'heatmap' && <TBHeatmap onSelect={(next) => selectSymbol(next?.symbol || next)} />}
-                {tab === 'replay' && <ReplayPanel symbol={symbol} timeframe={timeframe} />}
                 {tab === 'indicators' && <TBIndicators symbol={symbol} timeframe={timeframe} />}
                 {tab === 'news' && <TBNews symbol={symbol} />}
               </div>

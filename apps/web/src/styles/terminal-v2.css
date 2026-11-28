@@ -1773,7 +1773,9 @@ html.light .tb-term-avatar { background: #f2f2f7; border-color: var(--tbv-line);
   padding: 0 6px;
   border-radius: 6px;
   font-size: 10px;
+  white-space: nowrap;
 }
+.tb-focus-tool--replay { width: auto; min-width: 30px; padding: 0 8px; }
 .tb-focus-tool svg { width: 14px; height: 14px; }
 .tb-focus-tool--label { width: auto; min-width: 0; padding: 0 8px; }
 .tb-focus-tool__label { display: inline; }
@@ -2041,6 +2043,18 @@ html.light .tb-term-avatar { background: #f2f2f7; border-color: var(--tbv-line);
 .tb-replay-bar__sim-clear { display: inline-flex; height: 26px; align-items: center; gap: 3px; border-radius: 5px; padding: 0 6px; color: var(--tbv-faint); font: inherit; font-size: 8px; }
 .tb-replay-bar__sim-clear:hover { background: var(--tbv-panel-2); color: var(--tbv-text); }
 .tb-replay-bar__sim-clear svg { width: 11px; height: 11px; }
+.tb-replay-bar__readonly {
+  flex: 0 0 auto;
+  border: 1px solid var(--tbv-line);
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: var(--tbv-faint);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .tb-replay-bar__exit { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border-radius: 5px; color: var(--tbv-muted); }
 .tb-replay-bar__exit:hover { background: color-mix(in srgb, var(--tbv-down) 12%, transparent); color: var(--tbv-down); }
 .tb-replay-bar__exit svg { width: 13px; height: 13px; }
@@ -2086,18 +2100,25 @@ html.light .tb-replay-bar__btn--play { background: #007aff; color: #ffffff; }
 @media (max-width: 1439px) {
   .tb-focus-tool__label { display: none; }
   .tb-focus-tool--label { width: 30px; padding: 0; }
+  .tb-focus-tool--replay { width: 30px; padding: 0; }
+  /* At 1280–1439 the OHLC strip steals the space the timeframe and
+     indicator controls need. Keep the instrument, price and controls
+     visible; the chart legend already carries O/H/L/C/V. */
+  .tb-focus-quote__stats { display: none; }
+  /* The top-bar label clamp above must not clamp the quote strip: there
+     is enough room at 1280 for "Indicators" and "Compare". */
+  .tb-focus-quote__controls .tb-focus-tool--label { width: auto; padding: 0 8px; }
 }
 @media (max-width: 1279px) {
-  .tb-focus-quote__stats { display: none; }
-  .tb-focus-workspaces button span { display: none; }
-  .tb-focus-workspaces button { padding: 0 9px; }
+  .tb-focus-workspaces button { padding: 0 7px; font-size: 9.5px; }
   .tb-focus-wordmark { display: none; }
   .tb-focus-layouts { display: none; }
+  .tb-focus-quote__controls .tb-focus-tool--label span,
+  .tb-focus-quote__controls .tb-focus-tool--label b { display: none; }
+  .tb-focus-quote__controls .tb-focus-tool--label { width: 30px; padding: 0; }
 }
 @media (max-width: 1023px) {
   .tb-focus-side-rail { display: none; }
-  .tb-focus-quote__controls .tb-focus-tool--label span { display: none; }
-  .tb-focus-quote__controls .tb-focus-tool--label { width: 30px; padding: 0; }
   .tb-focus-quote { gap: 8px; }
   .tb-focus-quote__price { padding-left: 7px; }
 }

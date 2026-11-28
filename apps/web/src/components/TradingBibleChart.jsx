@@ -1311,11 +1311,16 @@ export default function TradingBibleChart({
     const frame = requestAnimationFrame(() => {
       const chart = chartApi.current;
       if (!chart) return;
-      const width = Math.max(30, Math.min(150, visibleCandles.length));
+      // The chart drops invalid OHLC rows, so its logical index space is
+      // the clean series length, not the raw visible-candle count. Using the
+      // raw count pushed the replay viewport past the last valid bar and
+      // left the canvas blank on long histories with provider gaps.
+      const chartBars = Math.max(1, mainDataRef.current.length || visibleCandles.length);
+      const width = Math.max(30, Math.min(150, chartBars));
       try {
         chart.timeScale().setVisibleLogicalRange({
-          from: Math.max(0, visibleCandles.length - width),
-          to: visibleCandles.length + 4,
+          from: Math.max(0, chartBars - width),
+          to: chartBars + 4,
         });
       } catch { /* the chart may still be rebuilding */ }
     });
@@ -1338,7 +1343,32 @@ export default function TradingBibleChart({
           setTool('cursor');
           return;
         }
+        if (replayActive) { exitReplay(); return; }
         if (fullscreen) { toggleFullscreen(); return; }
+      }
+      // Replay transport works from the chart surface as well as the bar:
+      // Space toggles play, arrows step one candle, R restarts.
+      if (replayActive) {
+        if (event.key === ' ' || event.code === 'Space') {
+          event.preventDefault();
+          toggleReplayPlay();
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepReplay(-1);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepReplay(1);
+          return;
+        }
+        if (event.key.toLowerCase() === 'r' && !event.metaKey && !event.ctrlKey) {
+          event.preventDefault();
+          restartReplay();
+          return;
+        }
       }
       if (event.key === 'Enter' && tool === 'path') {
         event.preventDefault();
@@ -1366,7 +1396,7 @@ export default function TradingBibleChart({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [railPanel, textPrompt, pickerOpen, settingsOpen, objectsOpen, templatesOpen, actionsOpen, pending, tool, fullscreen, selected, selectedDrawing, locked, removeSelected, undo, redo, cancelInteraction, finishPath, toggleFullscreen]);
+  }, [railPanel, textPrompt, pickerOpen, settingsOpen, objectsOpen, templatesOpen, actionsOpen, pending, tool, fullscreen, selected, selectedDrawing, locked, removeSelected, undo, redo, cancelInteraction, finishPath, toggleFullscreen, replayActive, exitReplay, toggleReplayPlay, stepReplay, restartReplay]);
 
   const lastCandle = visibleCandles.length ? visibleCandles[visibleCandles.length - 1] : null;
   const quotePrice = Number(quote?.price);
@@ -1527,11 +1557,9 @@ export default function TradingBibleChart({
               <Settings2 className="h-3.5 w-3.5 text-[#d4af37]" /> Settings
             </button>
           )}
-          {!publicMode && (
-            <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); toggleReplay(); }}>
-              <History className="h-3.5 w-3.5 text-[#d4af37]" /> {replayActive ? 'Exit replay' : 'Replay'}
-            </button>
-          )}
+          <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); toggleReplay(); }}>
+            <History className="h-3.5 w-3.5 text-[#d4af37]" /> {replayActive ? 'Exit replay' : 'Replay chart'}
+          </button>
           {!publicMode && (
             <Link to={`/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`} onClick={() => setActionsOpen(false)} className={actionButton}>
               <Bell className="h-3.5 w-3.5 text-[#d4af37]" /> Price alert
@@ -1770,6 +1798,11 @@ export default function TradingBibleChart({
             <button type="button" onClick={() => setRailPanel((value) => (value === 'market' ? null : 'market'))} title={`Timeframe ${activeTimeframe}`} aria-label={`Timeframe ${activeTimeframe}`} className="grid h-7 w-10 shrink-0 place-items-center rounded-md border border-[#d4af37]/15 font-mono text-[9px] font-bold text-[#d4af37] hover:border-[#d4af37]/40">
               {activeTimeframe}
             </button>
+            {!fullscreen && (
+              <button type="button" onClick={toggleReplay} title={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'} aria-label={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'} aria-pressed={replayActive} className={railIconClass(replayActive)}>
+                <History className="h-4 w-4" />
+              </button>
+            )}
           </>
         )}
         {showDrawingToolbar && (
@@ -1896,6 +1929,10 @@ export default function TradingBibleChart({
             <span className="hidden sm:inline">({indicators.length})</span>
           </button>
         )}
+        <button type="button" onClick={toggleReplay} className={`flex h-7 w-7 shrink-0 items-center justify-center gap-1 rounded-lg border text-[11px] ${replayActive ? 'border-[#0a84ff]/45 bg-[#0a84ff]/10 text-[#0a84ff]' : 'border-[#d4af37]/15 text-[#d4af37] hover:border-[#d4af37]/40'}`} title={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'} aria-label={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'} aria-pressed={replayActive}>
+          <History className="h-3.5 w-3.5" />
+          <span className="hidden lg:inline">{replayActive ? 'Exit replay' : 'Replay'}</span>
+        </button>
         {!compact && (
           <>
             <button type="button" onClick={handleSnapshot} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/30 text-[#d4af37] hover:bg-[#d4af37]/10" title="Snapshot to journal and download PNG">
@@ -2126,7 +2163,7 @@ export default function TradingBibleChart({
       onOpenMarket={() => setFocusRailOpen(true)}
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
       replayActive={replayActive}
-      onReplay={publicMode ? undefined : toggleReplay}
+      onReplay={toggleReplay}
       onUndo={undo}
       onRedo={redo}
       canUndo={dz.canUndo}
@@ -2169,7 +2206,7 @@ export default function TradingBibleChart({
     onSelectSymbol: desk.onSelectSymbol || changeSymbol,
   } : null;
 
-  const replayBar = replayActive && !publicMode ? (
+  const replayBar = replayActive ? (
     <ChartReplayBar
       symbol={activeSymbol}
       timeframe={activeTimeframe}
@@ -2178,6 +2215,7 @@ export default function TradingBibleChart({
       cursor={replayCursor || visibleCandles.length}
       total={candles.length}
       speed={replaySpeed}
+      readOnly={publicMode}
       simCount={replayJournal.filter((entry) => entry.symbol === activeSymbol && entry.timeframe === activeTimeframe).length}
       onTogglePlay={toggleReplayPlay}
       onStepBack={() => stepReplay(-1)}

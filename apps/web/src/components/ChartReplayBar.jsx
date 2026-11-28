@@ -34,6 +34,7 @@ export default function ChartReplayBar({
   cursor,
   total,
   speed,
+  readOnly = false,
   simCount = 0,
   onTogglePlay,
   onStepBack,
@@ -102,15 +103,19 @@ export default function ChartReplayBar({
         </select>
       </label>
 
-      <div className="tb-replay-bar__sim" role="group" aria-label="Practice replay trade">
-        <button type="button" onClick={() => onSim?.('buy')} className="tb-replay-bar__sim-btn is-buy">Sim buy</button>
-        <button type="button" onClick={() => onSim?.('sell')} className="tb-replay-bar__sim-btn is-sell">Sim sell</button>
-        {simCount > 0 ? (
-          <button type="button" onClick={onClearSim} className="tb-replay-bar__sim-clear" title="Clear practice journal" aria-label="Clear practice journal">
-            {simCount} <Trash2 aria-hidden />
-          </button>
-        ) : null}
-      </div>
+      {readOnly ? (
+        <span className="tb-replay-bar__readonly">Read-only replay</span>
+      ) : (
+        <div className="tb-replay-bar__sim" role="group" aria-label="Practice replay trade">
+          <button type="button" onClick={() => onSim?.('buy')} className="tb-replay-bar__sim-btn is-buy">Sim buy</button>
+          <button type="button" onClick={() => onSim?.('sell')} className="tb-replay-bar__sim-btn is-sell">Sim sell</button>
+          {simCount > 0 ? (
+            <button type="button" onClick={onClearSim} className="tb-replay-bar__sim-clear" title="Clear practice journal" aria-label="Clear practice journal">
+              {simCount} <Trash2 aria-hidden />
+            </button>
+          ) : null}
+        </div>
+      )}
 
       <button type="button" onClick={onExit} className="tb-replay-bar__exit" title="Exit replay and return to the live chart" aria-label="Exit replay and return to the live chart">
         <X aria-hidden />
