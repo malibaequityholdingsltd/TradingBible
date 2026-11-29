@@ -5,7 +5,7 @@
 // It is read-only market data and never touches accounts or execution.
 
 import { binanceSymbolFor } from './candles.js';
-import { fetchTimeout } from '../utils/fetchTimeout.js';
+import { fetchBinanceJson } from '../utils/binanceFetch.js';
 
 // data-api is the reliable public mirror for market data. The main API host
 // is geo-blocked in some regions and binance.us rejects non-US locations, so
@@ -41,9 +41,7 @@ async function binanceGet(path) {
 	let lastError = null;
 	for (const host of HOSTS) {
 		try {
-			const res = await fetchTimeout(`${host.base}${path}`, { timeoutMs: host.timeoutMs });
-			if (!res.ok) throw new Error(`http ${res.status}`);
-			return await res.json();
+			return await fetchBinanceJson(`${host.base}${path}`, { timeoutMs: host.timeoutMs });
 		} catch (err) {
 			lastError = err;
 		}
