@@ -2155,3 +2155,102 @@ html.light .tb-replay-bar__btn--play { background: #007aff; color: #ffffff; }
   .tb-replay-bar__sim-btn { padding: 0 5px; }
   .tb-replay-bar__speed { display: none; }
 }
+
+/* ── Command deck responsive fit ───────────────────────────────────────
+ * Between tablet and small laptop widths the 48px single-row deck cannot
+ * hold the brand, seven workspace tabs and the account/tool cluster at
+ * once. Keep the compact reference geometry by wrapping the workspaces
+ * onto a second 34px row; every control stays reachable instead of being
+ * pushed off the right edge. */
+@media (min-width: 768px) and (max-width: 1299px) {
+  .tb-focus-top {
+    height: auto !important;
+    min-height: 48px;
+    flex-wrap: wrap !important;
+    gap: 0 8px !important;
+    padding: 6px 8px 0 !important;
+  }
+  .tb-focus-top__lead { order: 1; flex: 0 0 auto; }
+  .tb-focus-top__controls { order: 2; margin-left: auto; }
+  .tb-focus-workspaces {
+    order: 3;
+    width: 100%;
+    flex: 1 1 100%;
+    height: 34px;
+    border-top: 1px solid var(--tbv-line);
+  }
+}
+
+/* Phone deck: keep the primary replay, alerts, appearance, account, exit
+   and Markets controls. The duplicated desktop-only history/layout/save/
+   capture/share tools remain available in the chart rail and desk. */
+@media (max-width: 767px) {
+  .tb-focus-tool--desktop { display: none !important; }
+}
+
+/* Narrow replay: the one-line transport overflowed and hid the exit and
+   practice controls in the desk and on phones. Wrap into identity + exit,
+   then transport + seek + practice fills. */
+@media (max-width: 1199px) {
+  .tb-replay-bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    overflow: visible;
+  }
+  .tb-replay-bar__identity { flex: 1 1 auto; min-width: 0; }
+  .tb-replay-bar__instrument { overflow: hidden; text-overflow: ellipsis; }
+  .tb-replay-bar__exit { order: 2; margin-left: auto; }
+  .tb-replay-bar__transport { order: 3; }
+  .tb-replay-bar__range { order: 4; flex: 1 1 70px; min-width: 60px; }
+  .tb-replay-bar__count { order: 5; min-width: 44px; }
+  .tb-replay-bar__sim,
+  .tb-replay-bar__readonly { order: 6; margin-left: auto; }
+}
+
+/* The public terminal is a fixed, edge-to-edge workspace. Do not inherit
+   the app shell's mobile page gutter or leave a scrollbar strip beside it. */
+html:has(.tb-pub-term),
+body:has(.tb-pub-term) {
+  overflow: hidden !important;
+}
+@media (max-width: 767px) {
+  .tb-pub-term main { padding: 0 !important; }
+  .tb-pub-term > div,
+  .tb-pub-term__header { width: 100%; }
+}
+html:has(.tb-pub-term) {
+  scrollbar-gutter: auto !important;
+}
+
+/* ── 1024–1279 terminal desk: icon navigation rail ─────────────────────
+ * At this width the labelled app sidebar, the watchlist rail and the order
+ * ticket together left the chart canvas only ~114px wide. Keep the app
+ * navigation available as a compact icon rail (titles remain), keep both
+ * trading rails visible, and give the chart the room it needs. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body:has(.tb-term) .ex-sidebar {
+    width: var(--ex-sidebar-collapsed) !important;
+  }
+  body:has(.tb-term) .ex-sidebar .ex-sidebar__brand-text,
+  body:has(.tb-term) .ex-sidebar .ex-nav-group__label,
+  body:has(.tb-term) .ex-sidebar .ex-nav-item__label,
+  body:has(.tb-term) .ex-sidebar .ex-nav-item__badge,
+  body:has(.tb-term) .ex-sidebar .ex-sidebar__footer-text {
+    display: none !important;
+  }
+  body:has(.tb-term) .ex-sidebar .ex-sidebar__brand {
+    justify-content: center;
+    padding: 0;
+  }
+  body:has(.tb-term) .ex-sidebar .ex-nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+  body:has(.tb-term) .ex-sidebar .ex-nav-group { margin-top: 10px; }
+  body:has(.tb-term) .ex-sidebar .ex-nav-item.is-active::before {
+    inset: 9px auto 9px 2px;
+  }
+  body:has(.tb-term) .ex-sidebar ~ .ex-topbar { left: var(--ex-sidebar-collapsed) !important; }
+  body:has(.tb-term) .ex-sidebar ~ .ex-main { margin-left: var(--ex-sidebar-collapsed) !important; }
+  body:has(.tb-term) .ex-topbar__lead .ex-icon-btn { display: none !important; }
+}

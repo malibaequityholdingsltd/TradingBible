@@ -1004,3 +1004,75 @@ html {
   accent-color: var(--ios-blue);
   scrollbar-color: var(--ios-fill) transparent;
 }
+
+/* ── Light appearance: gold is ink, never a surface ─────────────────────
+   Brand gold may colour a wordmark, icon, border or chart annotation. It
+   must not tint a card, chip, button, badge or panel in light mode: those
+   read as yellow/cream. These selectors cover both the utility classes
+   used by older pages and inline gold washes from data-driven badges. */
+html.light [class^="bg-[#d4af37]"],
+html.light [class*=" bg-[#d4af37]"],
+html.light [class^="bg-[#f4e6a8]"],
+html.light [class*=" bg-[#f4e6a8]"],
+html.light [class^="bg-[#c99a25]"],
+html.light [class*=" bg-[#c99a25]"],
+html.light [class^="bg-[#e8c95a]"],
+html.light [class*=" bg-[#e8c95a]"],
+html.light [class^="bg-[#a67c1e]"],
+html.light [class*=" bg-[#a67c1e]"],
+html.light [class*="bg-[rgba(212,175,55"],
+html.light [class*="bg-[rgba(212, 175, 55"] {
+  background-color: rgba(60, 60, 67, 0.08) !important;
+  background-image: none !important;
+}
+
+/* The old pages also use bright gold gradients for selected controls and
+   primary calls to action. Keep the control, swap the yellow wash for the
+   system blue. Exclude gradient text so gold wordmarks stay gold. */
+html.light [class*="from-[#f4e6a8]"]:not([class*="bg-clip-text"]),
+html.light [class*="to-[#c99a25]"]:not([class*="bg-clip-text"]),
+html.light [class*="from-[#d4af37]"]:not([class*="bg-clip-text"]),
+html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]),
+html.light [class*="from-[#e8c95a]"]:not([class*="bg-clip-text"]),
+html.light [class*="to-[#e8c95a]"]:not([class*="bg-clip-text"]) {
+  background-image: none !important;
+  background-color: rgba(0, 122, 255, 0.10) !important;
+}
+
+/* Opted-in light utilities in the Academy and a few older cards. */
+html.light [class*="[html.light_&]:bg-[#d4af37]"] {
+  background-color: rgba(60, 60, 67, 0.08) !important;
+  background-image: none !important;
+}
+
+/* Hover/focus washes must not reintroduce yellow in light mode. */
+html.light [class*="hover:bg-[#d4af37]"]:hover,
+html.light [class*="focus:bg-[#d4af37]"]:focus {
+  background-color: rgba(60, 60, 67, 0.10) !important;
+  background-image: none !important;
+}
+
+/* Inline gold washes (signal badges and legacy pages). */
+html.light [style*="background"][style*="rgba(212, 175, 55"],
+html.light [style*="background"][style*="rgba(212,175,55"],
+html.light [style*="background"][style*="#d4af37"],
+html.light [style*="background"][style*="#f4e6a8"],
+html.light [style*="background"][style*="#c99a25"],
+html.light [style*="background"][style*="#e8c95a"] {
+  background-color: rgba(60, 60, 67, 0.10) !important;
+  background-image: none !important;
+}
+
+/* Dock hero orb: the legacy gold ring read as a cream halo around the
+   black logo tile in light mode. Use the system blue accent instead. */
+html.light .ex-mobile-dock__orb {
+  border-color: var(--ios-blue) !important;
+  background: var(--ios-surface-2) !important;
+  box-shadow:
+    0 10px 26px -10px rgba(0, 122, 255, 0.32),
+    0 0 0 5px var(--ios-surface) !important;
+}
+html.light .ex-mobile-dock__item--hero.is-active .ex-mobile-dock__orb {
+  border-color: var(--ios-blue) !important;
+  background: rgba(0, 122, 255, 0.10) !important;
+}

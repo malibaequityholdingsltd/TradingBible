@@ -131,9 +131,19 @@ export default function TerminalPremiumPage() {
   const replaySignal = viewParam === 'replay' ? `${location.key}:replay` : 0;
   const [focusNonce, setFocusNonce] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [chartLayout, setChartLayout] = useState('single'); // single | split | quad
-  const [panes, setPanes] = useState(QUAD_DEFAULTS);
+  const [chartLayout, setChartLayoutState] = useState(() => (
+    ['single', 'split', 'quad'].includes(workspace.chartLayout) ? workspace.chartLayout : 'single'
+  )); // single | split | quad
+  const setChartLayout = useCallback((next) => {
+    if (!['single', 'split', 'quad'].includes(next)) return;
+    setChartLayoutState(next);
+    patch({ chartLayout: next });
+  }, [patch]);
+  const [panes, setPanes] = useState(() => (
+    Array.isArray(workspace.panes) && workspace.panes.length === 4 ? workspace.panes : QUAD_DEFAULTS
+  ));
   const setPane = (i, patchPane) => setPanes((ps) => ps.map((pn, j) => (j === i ? { ...pn, ...patchPane } : pn)));
+  useEffect(() => { patch({ panes }); }, [panes, patch]);
   const splitPanes = [{ symbol, tf: timeframe }, panes[1] || QUAD_DEFAULTS[1]];
   const quadPanes = panes.slice(0, 4);
   const [verOpen, setVerOpen] = useState(false);
@@ -216,6 +226,17 @@ export default function TerminalPremiumPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantsFullscreen, location.key, focusNonce]);
   const fullscreenSignal = wantsFullscreen ? `${location.key}:${focusNonce}` : '';
+  // A split/quad layout is a desk layout, not a fullscreen chart. Choosing
+  // one from the focus deck exits to the desk so the extra panes are visible.
+  const handleChartLayoutChange = useCallback((next) => {
+    setChartLayout(next);
+    if (next !== 'single' && wantsFullscreen) {
+      const p = new URLSearchParams(params);
+      p.delete('fullscreen');
+      p.set('desk', '1');
+      setParams(p, { replace: true });
+    }
+  }, [params, setChartLayout, setParams, wantsFullscreen]);
   const exitFullscreen = useCallback(() => {
     const next = new URLSearchParams(params);
     if (next.get('desk') === '1' && !next.has('fullscreen')) return;
@@ -446,7 +467,7 @@ export default function TerminalPremiumPage() {
     onAccountChange: setTradeAccountId,
     onTrade: (side, qty) => placeChartTrade(side, qty),
     onPaperOrder: paperOrder,
-    onSaveLayout: () => saveVersion('Chart layout'),
+    onSaveLayout: () => saveVersion('Chart layout', { chartLayout, panes }),
     busy: tradeBusy,
     message: tradeMsg,
     qty: tradeQty,
@@ -678,13 +699,16 @@ export default function TerminalPremiumPage() {
                   {centerTab === 'chart' && chartLayout !== 'single' && (
                     <div className="flex items-center justify-between gap-2 border-b border-white/5 px-2 py-1.5">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8e8e93]">Chart layout</span>
-                      <div className="flex items-center gap-0.5 rounded-xl border border-white/10 p-0.5" role="group" aria-label="Chart layout">
-                        {CHART_LAYOUTS.map((l) => (
-                          <button key={l.id} title={`${l.id} layout`} onClick={() => setChartLayout(l.id)}
-                            className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${chartLayout === l.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
-                            <l.icon className="h-3.5 w-3.5" /> <span className="capitalize">{l.id}</span>
-                          </button>
-                        ))}
+                      <div className="flex items-center gap-1.5">
+                        <button type="button" onClick={() => saveVersion('Chart layout', { chartLayout, panes })} className="rounded-lg border border-white/10 px-2 py-1 text-[10px] font-semibold text-[#8e8e93] transition hover:text-[#f5f5f7]" aria-label="Save this layout">Save layout</button>
+                        <div className="flex items-center gap-0.5 rounded-xl border border-white/10 p-0.5" role="group" aria-label="Chart layout">
+                          {CHART_LAYOUTS.map((l) => (
+                            <button key={l.id} title={`${l.id} layout`} onClick={() => setChartLayout(l.id)}
+                              className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${chartLayout === l.id ? 'bg-[#d4af37]/20 text-[#d4af37]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>
+                              <l.icon className="h-3.5 w-3.5" /> <span className="capitalize">{l.id}</span>
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
@@ -704,7 +728,7 @@ export default function TerminalPremiumPage() {
                             onChartTypeChange={(ct) => { patch({ chartType: ct }); log(`chart type → ${ct}`); }}
                             replaySignal={replaySignal}
                             layout={chartLayout}
-                            onLayoutChange={setChartLayout}
+                            onLayoutChange={handleChartLayoutChange}
                             height="h-full"
                             hidePicker={false}
                             brandHref="/app/terminal"

@@ -436,6 +436,7 @@ export default function TradingBibleChart({
   const [actionsOpen, setActionsOpen] = useState(false);
   const [fullscreen, setFullscreen] = useState(() => Boolean(fullscreenSignal));
   const [focusRailOpen, setFocusRailOpen] = useState(false);
+  const [focusRailVisible, setFocusRailVisible] = useState(true);
   const [focusPanel, setFocusPanel] = useState('markets');
   const [tool, setTool] = useState('cursor');
   const [pending, setPending] = useState([]);
@@ -510,7 +511,10 @@ export default function TradingBibleChart({
   }, [fullscreenSignal]);
 
   useEffect(() => {
-    if (!fullscreen) setFocusRailOpen(false);
+    if (!fullscreen) {
+      setFocusRailOpen(false);
+      setFocusRailVisible(true);
+    }
   }, [fullscreen]);
 
   useEffect(() => {
@@ -2160,7 +2164,15 @@ export default function TradingBibleChart({
       onSnapshot={handleSnapshot}
       onShare={handleShare}
       onExit={toggleFullscreen}
-      onOpenMarket={() => setFocusRailOpen(true)}
+      onOpenMarket={() => {
+        // Desktop: the rail is already inline, so this button shows/hides it.
+        // Tablet/phone: it opens the same rail as a dismissible drawer.
+        if (typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches) {
+          setFocusRailOpen(true);
+        } else {
+          setFocusRailVisible((value) => !value);
+        }
+      }}
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
       replayActive={replayActive}
       onReplay={toggleReplay}
@@ -2259,7 +2271,7 @@ export default function TradingBibleChart({
                 </div>
               ) : null}
             </div>
-            {focusDesk ? (
+            {focusDesk && focusRailVisible ? (
               <div className="tb-focus-side">
                 <FocusMarketRail
                   desk={focusDesk}

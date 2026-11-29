@@ -147,13 +147,14 @@ export function FocusTopBar({
               onClick={onReplay}
               className={`tb-focus-tool tb-focus-tool--replay${replayActive ? ' is-on' : ''}`}
               title={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'}
+              aria-label={replayActive ? 'Exit chart replay' : 'Replay candles on this chart'}
               aria-pressed={replayActive}
             >
               <History aria-hidden />
               <span className="tb-focus-tool__label">{replayActive ? 'Exit replay' : 'Replay'}</span>
             </button>
           ) : null}
-          <div className="tb-focus-history" role="group" aria-label="Chart history">
+          <div className="tb-focus-history tb-focus-tool--desktop" role="group" aria-label="Chart history">
             <button type="button" onClick={onUndo} disabled={!canUndo} title="Undo drawing" aria-label="Undo drawing">
               <RotateCcw aria-hidden />
             </button>
@@ -179,19 +180,19 @@ export function FocusTopBar({
             </div>
           ) : null}
           {onSaveLayout ? (
-            <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSaveLayout} title="Save this layout" aria-label="Save this layout">
+            <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--desktop" onClick={onSaveLayout} title="Save this layout" aria-label="Save this layout">
               <Save aria-hidden />
             </button>
           ) : null}
           {onSettings ? (
-            <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSettings} title="Chart settings" aria-label="Chart settings">
+            <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--desktop" onClick={onSettings} title="Chart settings" aria-label="Chart settings">
               <Settings2 aria-hidden />
             </button>
           ) : null}
-          <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onSnapshot} title="Snapshot to journal" aria-label="Snapshot to journal">
+          <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--desktop" onClick={onSnapshot} title="Snapshot to journal" aria-label="Snapshot to journal">
             <Camera aria-hidden />
           </button>
-          <button type="button" className="tb-focus-tool tb-focus-tool--icon" onClick={onShare} title="Share this view" aria-label="Share this view">
+          <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--desktop" onClick={onShare} title="Share this view" aria-label="Share this view">
             <Share2 aria-hidden />
           </button>
           {alertHref ? (

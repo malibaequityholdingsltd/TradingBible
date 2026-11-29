@@ -41,6 +41,8 @@ function defaultWorkspace() {
     symbol: 'XAUUSD',
     timeframe: '15m',
     chartType: 'candle',
+    chartLayout: 'single', // single | split | quad
+    panes: null,
     centerTab: 'chart', // chart | orderflow | footprint | heatmap | dom | replay
     watchlist: ['XAUUSD', 'BTCUSD', 'NAS100', 'EURUSD'],
     features: [...PREMIUM_FEATURES],
@@ -82,6 +84,8 @@ function readLS() {
     const VALID_TYPES = ['candle', 'hollow', 'bar', 'line', 'area', 'baseline'];
     if (!VALID_TYPES.includes(ws.chartType)) ws.chartType = 'candle';
     if (typeof ws.centerTab !== 'string' || ws.centerTab === 'replay') ws.centerTab = 'chart';
+    if (!['single', 'split', 'quad'].includes(ws.chartLayout)) ws.chartLayout = 'single';
+    if (ws.panes != null && (!Array.isArray(ws.panes) || ws.panes.length !== 4)) ws.panes = null;
     if (Array.isArray(ws.watchlist)) {
       const seen = new Set();
       ws.watchlist = ws.watchlist.map((x) => strSym(x)).filter((sym) => {
@@ -149,10 +153,11 @@ export function usePremiumWorkspace({ autosave = true, restoreWorkspace = true }
     setWorkspace((w) => ({ ...w, ...p, updatedAt: new Date().toISOString() }));
   }, []);
 
-  const saveVersion = useCallback((label) => {
+  const saveVersion = useCallback((label, overrides = null) => {
     const name = (label || '').trim() || `Version ${new Date().toLocaleString()}`;
+    const snapshot = overrides ? { ...workspace, ...overrides } : workspace;
     setVersions((vs) => {
-      const next = [{ id: `${Date.now()}`, name, snapshot: workspace, created: new Date().toISOString() }, ...vs].slice(0, 20);
+      const next = [{ id: `${Date.now()}`, name, snapshot, created: new Date().toISOString() }, ...vs].slice(0, 20);
       try { localStorage.setItem(LS_VERSIONS, JSON.stringify(next)); } catch { /* ignore */ }
       return next;
     });
