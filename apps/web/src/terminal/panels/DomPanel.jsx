@@ -52,7 +52,7 @@ export default function DomPanel({ symbol, price, onPaperOrder, compact = false,
         {rows.length === 0 && <p className="term-help term-faint">Waiting for a live quote…</p>}
         {rows.map((r, i) => (
           <div key={i} className={`relative flex min-h-[40px] items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-1.5 ${r.side === 'mid' ? 'bg-[#d4af37]/15 font-bold text-[#d4af37]' : 'text-[#c7c7cc]'}${fill ? ' flex-1' : ''}`}>
-            <span className="absolute inset-y-0 left-0 opacity-20" style={{ width: `${r.depth}%`, background: r.side === 'ask' ? '#fb7185' : r.side === 'bid' ? '#34d399' : '#d4af37' }} />
+            <span className="absolute inset-y-0 left-0 opacity-20" style={{ width: `${r.depth}%`, background: r.side === 'ask' ? '#fb7185' : r.side === 'bid' ? '#34d399' : 'var(--tb-gold)' }} />
             <span className="relative">{r.price.toFixed(2)}</span>
             <span className="relative">
               {r.side !== 'mid' && onPaperOrder ? (

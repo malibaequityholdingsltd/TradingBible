@@ -12,23 +12,23 @@
 
 .tb-focus-root,
 .tb-app-shell .tb-term.tb-term--fixed {
-  --tbv-void: #000000;
-  --tbv-bg: #000000;
-  --tbv-panel: #1c1c1e;
-  --tbv-panel-2: #2c2c2e;
-  --tbv-panel-3: #3a3a3c;
-  --tbv-line: rgba(84, 84, 88, 0.55);
-  --tbv-line-2: rgba(120, 120, 128, 0.45);
-  --tbv-text: #f5f5f7;
-  --tbv-text-2: #c7c7cc;
-  --tbv-muted: #8e8e93;
+  --tbv-void: var(--tb-bg, #000000);
+  --tbv-bg: var(--tb-bg, #000000);
+  --tbv-panel: var(--tb-panel, #1c1c1e);
+  --tbv-panel-2: var(--tb-panel-2, #2c2c2e);
+  --tbv-panel-3: var(--tb-panel-3, #3a3a3c);
+  --tbv-line: var(--tb-line, rgba(84, 84, 88, 0.55));
+  --tbv-line-2: var(--tb-line-2, rgba(120, 120, 128, 0.45));
+  --tbv-text: var(--wl-ink, #f5f5f7);
+  --tbv-text-2: var(--wl-body, #c7c7cc);
+  --tbv-muted: var(--wl-muted, #8e8e93);
   --tbv-faint: #636366;
   --tbv-gold: var(--tb-gold, #d4af37);
   --tbv-gold-2: var(--tb-gold-hi, #e8c95a);
   --tbv-gold-soft: rgba(120, 120, 128, 0.16);
   --tbv-up: #30d158;
   --tbv-down: #ff453a;
-  --tbv-blue: #0a84ff;
+  --tbv-blue: var(--tb-gold, #0a84ff);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -70,6 +70,31 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
   min-width: 0;
   align-items: center;
   gap: 11px;
+}
+
+.tb-focus-nav {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--tbv-line);
+  border-radius: 7px;
+  background: var(--tbv-panel-2);
+  color: var(--tbv-text-2);
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tb-focus-nav:hover {
+  border-color: color-mix(in srgb, var(--tbv-gold) 50%, var(--tbv-line));
+  background: color-mix(in srgb, var(--tbv-gold) 10%, var(--tbv-panel-2));
+  color: var(--tbv-gold);
+}
+
+.tb-focus-nav svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
 }
 
 .tb-focus-brand {
@@ -1012,7 +1037,7 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 
 .tb-chart-legend__id { display: inline-flex; align-items: baseline; gap: 5px; border-right: 1px solid rgba(255, 255, 255, 0.09); padding-right: 8px; }
 .tb-chart-legend__id b { color: #f5f5f7; font-size: 10px; font-weight: 800; }
-.tb-chart-legend__id span { color: #d4af37; font-size: 9px; font-weight: 700; }
+.tb-chart-legend__id span { color: var(--tbv-gold); font-size: 9px; font-weight: 700; }
 .tb-chart-legend__ohlc { display: inline-flex; flex-wrap: wrap; gap: 2px 7px; }
 .tb-chart-legend__ohlc b { color: #f5f5f7; font-weight: 600; }
 .tb-chart-legend__ohlc .is-up b { color: #30d158; }
@@ -1254,18 +1279,18 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 }
 .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab:hover { background: rgba(255, 255, 255, 0.045) !important; color: var(--tbv-text) !important; }
 .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active {
-  background: #0a84ff !important;
-  color: #ffffff !important;
+  background: color-mix(in srgb, var(--tbv-gold) 18%, transparent) !important;
+  color: var(--tbv-gold) !important;
 }
 html.light .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active {
-  background: #007aff !important;
+  background: color-mix(in srgb, var(--tbv-gold) 14%, transparent) !important;
 }
 .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active .ios-icon {
   border-color: transparent !important;
-  background: rgba(255, 255, 255, 0.18) !important;
+  background: color-mix(in srgb, var(--tbv-gold) 16%, transparent) !important;
 }
 .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active .ios-icon .ios-icon-glyph {
-  color: #ffffff !important;
+  color: var(--tbv-gold) !important;
 }
 .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab .ios-icon { display: grid; width: 13px; height: 13px; }
 
@@ -1302,7 +1327,7 @@ html.light .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active {
   letter-spacing: 0.13em !important;
 }
 .tb-app-shell .tb-term.tb-term--fixed .tb-desk-rail .term-label::before {
-  background: linear-gradient(180deg, var(--tbv-gold-2), #a67c1e) !important;
+  background: linear-gradient(180deg, var(--tbv-gold-2), var(--tbv-gold)) !important;
 }
 
 /* Desk status */
@@ -1447,7 +1472,7 @@ html.light .tb-app-shell .tb-term.tb-term--fixed {
   --tbv-gold-soft: #e5e5ea;
   --tbv-up: #0a7f4b;
   --tbv-down: #d70015;
-  --tbv-blue: #007aff;
+  --tbv-blue: var(--tb-gold-deep, #007aff);
   background: #f2f2f7 !important;
   color: #000000;
 }
@@ -1565,14 +1590,16 @@ html.light .tb-app-shell .tb-term.tb-term--fixed .tb-term-tabs {
 html.light .tb-focus-drawer__backdrop { background: rgba(0, 0, 0, 0.32); }
 html.light .tb-focus-market-btn { background: #ffffff; border-color: var(--tbv-line-2); color: #1d1d1f; }
 
-/* Selected desk controls use the system blue in both appearances. */
+/* Selected desk controls use the active theme accent in both appearances. */
 html body .tb-term .tb-term-tab--active {
-  background: #0a84ff !important;
+  background: color-mix(in srgb, var(--tbv-gold) 18%, transparent) !important;
   border-color: transparent !important;
-  color: #ffffff !important;
+  color: var(--tbv-gold) !important;
   box-shadow: none !important;
 }
-html.light body .tb-term .tb-term-tab--active { background: #007aff !important; }
+html.light body .tb-term .tb-term-tab--active {
+  background: color-mix(in srgb, var(--tbv-gold) 14%, transparent) !important;
+}
 
 /* ── Terminal utilities: appearance, language, profile ─────────────────
  * Mirror the dashboard header's account affordances without importing the
@@ -2127,18 +2154,19 @@ html.light .tb-focus-stage > .tb-focus-chart {
   border-color: var(--tbv-line);
 }
 html.light .tb-focus-brand { background: #000000 !important; border-color: #000000 !important; }
+html.light .tb-focus-nav { background: #f2f2f7; border-color: var(--tbv-line); color: #3c3c43; }
 html.light .tb-focus-wordmark { color: #1d1d1f; }
 html.light .tb-focus-workspaces button { color: #6e6e73; }
 html.light .tb-focus-workspaces button:hover { background: #f2f2f7; color: #1d1d1f; }
-html.light .tb-focus-workspaces button.is-active { color: #007aff; background: rgba(0, 122, 255, 0.08); border-bottom-color: #007aff; }
+html.light .tb-focus-workspaces button.is-active { color: var(--tbv-gold); background: color-mix(in srgb, var(--tbv-gold) 10%, transparent); border-bottom-color: var(--tbv-gold); }
 html.light .tb-focus-tool,
 html.light .tb-focus-history,
 html.light .tb-focus-layouts { background: #f2f2f7; border-color: var(--tbv-line); }
 html.light .tb-focus-tool:hover,
 html.light .tb-focus-history button:hover,
 html.light .tb-focus-layouts button:hover { background: #e5e5ea; color: #1d1d1f; }
-html.light .tb-focus-layouts button.is-active { background: #ffffff; color: #007aff; }
-html.light .tb-focus-tool.is-on { background: rgba(0, 122, 255, 0.10) !important; color: #007aff !important; border-color: rgba(0, 122, 255, 0.35) !important; }
+html.light .tb-focus-layouts button.is-active { background: #ffffff; color: var(--tbv-gold); }
+html.light .tb-focus-tool.is-on { background: color-mix(in srgb, var(--tbv-gold) 10%, transparent) !important; color: var(--tbv-gold) !important; border-color: color-mix(in srgb, var(--tbv-gold) 35%, transparent) !important; }
 html.light .tb-focus-quote__price { border-color: var(--tbv-line); }
 html.light .tb-focus-price { color: #000000; }
 html.light .tb-focus-quote__stats b { color: #3c3c43; }
@@ -2146,13 +2174,13 @@ html.light .tb-focus-quote__clock { color: #6e6e73; }
 html.light .tb-focus-side-rail { border-color: var(--tbv-line); }
 html.light .tb-focus-side-rail button:hover,
 html.light .tb-focus-side-rail a:hover { background: #f2f2f7; color: #1d1d1f; }
-html.light .tb-focus-side-rail button.is-active { background: rgba(0, 122, 255, 0.10); color: #007aff; }
+html.light .tb-focus-side-rail button.is-active { background: color-mix(in srgb, var(--tbv-gold) 10%, transparent); color: var(--tbv-gold); }
 html.light .tb-focus-status__tools button:hover { background: #f2f2f7; color: #1d1d1f; }
-html.light .tb-replay-bar__badge { background: rgba(0, 122, 255, 0.10); color: #007aff; }
+html.light .tb-replay-bar__badge { background: color-mix(in srgb, var(--tbv-gold) 10%, transparent); color: var(--tbv-gold); }
 html.light .tb-replay-bar__speed select { background: #f2f2f7; color: #1d1d1f; }
 html.light .tb-replay-bar__sim-btn.is-buy { background: rgba(10, 127, 75, 0.10); color: #0a7f4b; }
 html.light .tb-replay-bar__sim-btn.is-sell { background: rgba(215, 0, 21, 0.10); color: #d70015; }
-html.light .tb-replay-bar__btn--play { background: #007aff; color: #ffffff; }
+html.light .tb-replay-bar__btn--play { background: var(--tbv-gold); color: #ffffff; }
 
 @media (max-width: 1439px) {
   .tb-focus-tool__label { display: none; }

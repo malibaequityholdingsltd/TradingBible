@@ -10,7 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, ChevronLeft, CircleDot,
-  Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered,
+  Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered, Menu,
   MessageSquare, Minimize2, Newspaper, PanelRight, Redo2, RotateCcw,
   Save, Settings2, Share2, Square, Star, Wallet, X, ZoomIn, ZoomOut,
   Crosshair,
@@ -85,6 +85,7 @@ export function FocusTopBar({
   onShare,
   onExit,
   onOpenMarket,
+  onOpenNav,
   alertHref = '',
   replayActive = false,
   onReplay,
@@ -106,6 +107,18 @@ export function FocusTopBar({
     <>
       <header className="tb-focus-top">
         <div className="tb-focus-top__lead">
+          {onOpenNav ? (
+            <button
+              type="button"
+              className="tb-focus-nav"
+              onClick={onOpenNav}
+              title="All TradingBible sections"
+              aria-label="Open all TradingBible sections"
+              aria-haspopup="dialog"
+            >
+              <Menu aria-hidden />
+            </button>
+          ) : null}
           {brandHref ? (
             <Link to={brandHref} className="tb-focus-brand tb-header-logo" aria-label="Open the TradingBible public terminal">
               <img src={TRADINGBIBLE_LOGO} alt="TradingBible" onError={(event) => { event.currentTarget.style.display = 'none'; }} />

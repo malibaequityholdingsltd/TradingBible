@@ -162,6 +162,27 @@ function applyAccentOverride() {
     else if (kind === 'to') css += `[class*="${cls}"]{--tw-gradient-to:${mixed} var(--tw-gradient-to-position) !important;}\n`;
     else css += `[class*="${cls}"]{--tw-gradient-stops:var(--tw-gradient-from), ${mixed} var(--tw-gradient-via-position), var(--tw-gradient-to) !important;}\n`;
   }
+  // Legacy iOS-blue accent utilities follow the chosen theme too. The
+  // member shell, terminal chips and risk panels still contain a few
+  // hard-coded blue classes from the old system-accent pass.
+  for (const hex of ['#0a84ff', '#007aff', '#409cff', '#4da3ff']) {
+    const v = hex === '#4da3ff' ? 'var(--tb-gold-hi)' : 'var(--tb-gold)';
+    css += `[class*="text-[${hex}]"]:not([class*="text-[${hex}]/"]){color:${v} !important;}\n`;
+    css += `[class*="bg-[${hex}]"]:not([class*="bg-[${hex}]/"]){background-color:${v} !important;}\n`;
+    css += `[class*="border-[${hex}]"]:not([class*="border-[${hex}]/"]){border-color:${v} !important;}\n`;
+    css += `[class*="ring-[${hex}]"]:not([class*="ring-[${hex}]/"]){--tw-ring-color:${v} !important;}\n`;
+    css += `[class*="from-[${hex}]"]{--tw-gradient-from:${v} var(--tw-gradient-from-position) !important;}\n`;
+    css += `[class*="to-[${hex}]"]{--tw-gradient-to:${v} var(--tw-gradient-to-position) !important;}\n`;
+  }
+  for (const o of pct) {
+    css += `[class*="bg-[#0a84ff]/${o}"],[class*="bg-[#007aff]/${o}"]{background-color:color-mix(in srgb, var(--tb-gold) ${o}%, transparent) !important;}\n`;
+    css += `[class*="border-[#0a84ff]/${o}"],[class*="border-[#007aff]/${o}"]{border-color:color-mix(in srgb, var(--tb-gold) ${o}%, transparent) !important;}\n`;
+    css += `[class*="ring-[#0a84ff]/${o}"],[class*="ring-[#007aff]/${o}"]{--tw-ring-color:color-mix(in srgb, var(--tb-gold) ${o}%, transparent) !important;}\n`;
+  }
+  for (const [br, o] of bracket) {
+    css += `[class*="bg-[#0a84ff]/${br}"],[class*="bg-[#007aff]/${br}"]{background-color:color-mix(in srgb, var(--tb-gold) ${o}%, transparent) !important;}\n`;
+    css += `[class*="border-[#0a84ff]/${br}"],[class*="border-[#007aff]/${br}"]{border-color:color-mix(in srgb, var(--tb-gold) ${o}%, transparent) !important;}\n`;
+  }
   // Terminal segmented tabs: active segment follows the theme too
   css += `.tb-term-tab--active{color:var(--tb-gold) !important;background:linear-gradient(180deg,color-mix(in srgb,var(--tb-gold) 24%,transparent),color-mix(in srgb,var(--tb-gold) 12%,transparent)) !important;border-color:color-mix(in srgb,var(--tb-gold) 50%,transparent) !important;box-shadow:0 2px 10px -2px var(--tb-gold-glow),inset 0 1px 0 rgba(255,255,255,0.2) !important;}\n`;
   css += `html.light .tb-term-tab--active{color:#ffffff !important;background:linear-gradient(180deg,var(--tb-gold-deep),var(--tb-gold)) !important;border-color:var(--tb-gold-deep) !important;}\n`;

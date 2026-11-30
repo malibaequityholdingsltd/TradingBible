@@ -2184,6 +2184,9 @@ export default function TradingBibleChart({
           setFocusRailVisible((value) => !value);
         }
       }}
+      onOpenNav={publicMode ? undefined : () => {
+        try { window.dispatchEvent(new CustomEvent('tb:nav-open')); } catch { /* ignore */ }
+      }}
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
       replayActive={replayActive}
       onReplay={toggleReplay}

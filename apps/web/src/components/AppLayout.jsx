@@ -190,6 +190,7 @@ export default function AppLayout({ children, title }) {
 function AppLayoutContent({ children, title }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [tutorial, setTutorial] = useState(false);
   const [collapsed, setCollapsed] = useState(() => {
     try { return window.localStorage.getItem('tb:sidebar-collapsed') === '1'; } catch { return false; }
@@ -310,19 +311,31 @@ function AppLayoutContent({ children, title }) {
 
   const moreActive = moreOpen || !dockItems.some((item) => isActive(item));
 
+  // The fullscreen terminal sits above the app shell, so its chrome asks the
+  // mounted shell to raise the primary navigation drawer on demand. This keeps
+  // the complete section list reachable without permanently sacrificing chart
+  // width to a fourth sidebar.
+  useEffect(() => {
+    const open = () => setNavOpen(true);
+    window.addEventListener('tb:nav-open', open);
+    return () => window.removeEventListener('tb:nav-open', open);
+  }, []);
+
   useEffect(() => {
     setMoreOpen(false);
     setSearchOpen(false);
+    setNavOpen(false);
   }, [loc.pathname]);
 
   useEffect(() => {
-    if (!moreOpen && !searchOpen) return undefined;
+    if (!moreOpen && !searchOpen && !navOpen) return undefined;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (event) => {
       if (event.key === 'Escape') {
         setMoreOpen(false);
         setSearchOpen(false);
+        setNavOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -330,7 +343,7 @@ function AppLayoutContent({ children, title }) {
       document.body.style.overflow = previous;
       window.removeEventListener('keydown', onKey);
     };
-  }, [moreOpen, searchOpen]);
+  }, [moreOpen, searchOpen, navOpen]);
 
   const accountMenu = (
     <DropdownMenuContent align="end" sideOffset={8} className="tb-avatarmenu ex-menu w-60 rounded-[8px] border border-[var(--ex-line)] bg-[var(--ex-panel)] p-1 text-[var(--ex-text)] shadow-[var(--ex-shadow)]">
@@ -656,6 +669,64 @@ function AppLayoutContent({ children, title }) {
             <div className="mt-4 flex items-center justify-between border-t border-[var(--ex-line)] pt-3">
               <span className="text-[10px] text-[var(--ex-muted)]">Signed in as {user?.email || 'member'}</span>
               <span className="ex-badge ex-badge--accent"><Check className="h-2.5 w-2.5" /> {isAdmin ? 'Admin' : (user?.plan || 'Free')}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {navOpen && (
+        <div id="tb-app-nav" className="ex-nav-drawer" role="dialog" aria-modal="true" aria-label="All TradingBible sections">
+          <button
+            type="button"
+            className="ex-nav-drawer__backdrop"
+            aria-label="Close navigation"
+            onClick={() => setNavOpen(false)}
+          />
+          <div className="ex-nav-drawer__panel">
+            <div className="ex-nav-drawer__head">
+              <div className="ex-nav-drawer__heading">
+                <span className="ex-nav-drawer__eyebrow">TradingBible workspace</span>
+                <strong>All sections</strong>
+              </div>
+              <button type="button" onClick={() => setNavOpen(false)} className="ex-icon-btn" aria-label="Close navigation" autoFocus>
+                <X />
+              </button>
+            </div>
+            <div className="ex-nav-drawer__scroll">
+              {groups.map((group) => (
+                <div className="ex-nav-group" key={group.label}>
+                  <div className="ex-nav-group__label">{group.label}</div>
+                  {group.items.map((item) => (
+                    <NavItem
+                      key={item.to}
+                      item={{ ...item, label: item.label || t(item.labelKey, null, item.labelKey) }}
+                      active={isActive(item)}
+                      locked={item.locked}
+                      onLocked={() => { setNavOpen(false); goPricing(); }}
+                      onActivate={() => {
+                        setNavOpen(false);
+                        if (isTerminalLink(item.to)) focusTerminal();
+                      }}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="ex-nav-drawer__foot">
+              <Link to="/app/profile" onClick={() => setNavOpen(false)} className="ex-nav-drawer__account">
+                <span className="ex-avatar">
+                  {avatar ? <img src={avatar} alt="" /> : initial}
+                </span>
+                <span className="ex-nav-drawer__account-text">
+                  <strong>{displayName(user) || user?.username || 'Account'}</strong>
+                  <span>{isAdmin ? 'Administrator' : (user?.plan || 'Free')} · {isAdmin ? 'Full access' : (isSubscriber ? 'Active' : 'Upgrade')}</span>
+                </span>
+              </Link>
+              {!isSubscriber && (
+                <button type="button" onClick={() => { setNavOpen(false); goPricing(); }} className="ex-btn ex-btn--primary ex-btn--sm">
+                  <Crown /> Upgrade
+                </button>
+              )}
             </div>
           </div>
         </div>

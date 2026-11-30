@@ -59,24 +59,37 @@ html.light {
   --ios-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* The exchange shell is the member application's source of truth. The
-   accent is the system blue so every button, focus ring and active row
-   reads as an operating-system control, not a gold CTA. */
+/* The exchange shell is the member application's source of truth. Accent and
+   dark surfaces defer to the selected app theme (TradingBible Gold, Midnight,
+   Emerald, Crimson, Violet, Ash). Light mode stays a neutral paper canvas and
+   uses the darker accent mix so links and controls keep their contrast. */
 html:not(.light) {
-  --ex-bg: #000000;
-  --ex-bg-2: #000000;
-  --ex-panel: #1c1c1e;
-  --ex-panel-2: #2c2c2e;
-  --ex-panel-3: #3a3a3c;
+  --ios-bg: var(--tb-bg, #000000);
+  --ios-surface: var(--tb-panel, #1c1c1e);
+  --ios-surface-2: var(--tb-panel-2, #2c2c2e);
+  --ios-surface-3: var(--tb-panel-3, #3a3a3c);
+  --ios-label: var(--wl-ink, #f5f5f7);
+  --ios-label-2: var(--wl-body, #c7c7cc);
+  --ios-label-3: var(--wl-muted, #8e8e93);
+  --ios-separator: var(--tb-line, rgba(84, 84, 88, 0.55));
+  --ios-blue: var(--tb-gold, #0a84ff);
+  --ios-blue-2: var(--tb-gold-hi, #409cff);
+  --ios-blue-soft: color-mix(in srgb, var(--tb-gold, #0a84ff) 16%, transparent);
+
+  --ex-bg: var(--ios-bg);
+  --ex-bg-2: var(--tb-bg-2, #000000);
+  --ex-panel: var(--ios-surface);
+  --ex-panel-2: var(--ios-surface-2);
+  --ex-panel-3: var(--ios-surface-3);
   --ex-line: var(--ios-separator);
-  --ex-line-2: rgba(120, 120, 128, 0.46);
+  --ex-line-2: var(--tb-line-2, rgba(120, 120, 128, 0.46));
   --ex-text: var(--ios-label);
   --ex-text-2: var(--ios-label-2);
   --ex-muted: var(--ios-label-3);
   --ex-faint: #636366;
   --ex-accent: var(--ios-blue);
   --ex-accent-2: var(--ios-blue-2);
-  --ex-accent-ink: #ffffff;
+  --ex-accent-ink: #0b0e11;
   --ex-up: var(--ios-green);
   --ex-down: var(--ios-red);
   --ex-info: var(--ios-blue);
@@ -85,6 +98,12 @@ html:not(.light) {
 }
 
 html.light {
+  --ios-blue: var(--tb-gold-deep, #007aff);
+  --ios-blue-2: var(--tb-gold, #0a84ff);
+  /* Light appearance keeps selected rows on a grouped-grey fill. The accent
+     appears in the label, icon and rail marker, never as a cream surface. */
+  --ios-blue-soft: rgba(120, 120, 128, 0.12);
+
   --ex-bg: var(--ios-bg);
   --ex-bg-2: var(--ios-bg);
   --ex-panel: var(--ios-surface);
@@ -245,12 +264,18 @@ html .ex-sidebar .ex-nav-item.is-active::after {
 .ex-btn--primary:visited {
   border-color: transparent !important;
   background: var(--ios-blue) !important;
-  color: #ffffff !important;
+  color: var(--ex-accent-ink) !important;
   box-shadow: none !important;
 }
 
 .ex-btn--primary:hover {
   background: var(--ios-blue-2) !important;
+}
+
+/* On the light canvas the deep accent carries white labels. Hovering into the
+   bright brand gold would drop that contrast, so darken the deep accent. */
+html.light .ex-btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tb-gold-deep, #007aff) 84%, #000) !important;
 }
 
 .ex-btn--secondary,
@@ -483,7 +508,7 @@ html.light [class*="bg-black/95"] {
    the exact brand gold remains on dark. */
 html.light [class*="text-[#d4af37]"]:not([data-force-dark] *),
 html.light [class*="text-[#e8c95a]"]:not([data-force-dark] *) {
-  color: #8a6508 !important;
+  color: var(--tb-gold-deep, #8a6508) !important;
 }
 
 /* Every translucent gold wash is a surface, not brand ink. In light
@@ -809,7 +834,7 @@ html.light .pm-page {
 }
 
 html.light .pm-kicker {
-  color: #8a6508 !important;
+  color: var(--tb-gold-deep, #8a6508) !important;
 }
 
 html.light .tbc-public,
@@ -868,7 +893,7 @@ html.light .at-scope {
   --at-card-bg: linear-gradient(180deg, #ffffff, #ffffff);
   --at-card-bg-hover: linear-gradient(180deg, #ffffff, #f2f2f7);
   --at-hero-bg:
-    radial-gradient(100% 130% at 100% 0%, rgba(0, 122, 255, 0.06), transparent 54%),
+    radial-gradient(100% 130% at 100% 0%, color-mix(in srgb, var(--ios-blue) 6%, transparent), transparent 54%),
     linear-gradient(135deg, #ffffff 0%, #f2f2f7 55%, #f2f2f7 100%);
   --at-topbar-bg: rgba(255, 255, 255, 0.86);
   --at-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.2);
@@ -888,18 +913,18 @@ html.light .at-shell {
    system blue and hover states use the grouped fill. */
 html.light .adm-console::before {
   background:
-    radial-gradient(900px 320px at 85% -80px, rgba(10, 132, 255, 0.05), transparent 60%),
+    radial-gradient(900px 320px at 85% -80px, color-mix(in srgb, var(--ios-blue) 5%, transparent), transparent 60%),
     radial-gradient(700px 420px at -10% 20%, rgba(120, 120, 128, 0.05), transparent 60%) !important;
 }
 html.light .adm-console .tbl-row--active {
   background: var(--ios-blue-soft) !important;
-  border-color: rgba(10, 132, 255, 0.28) !important;
+  border-color: color-mix(in srgb, var(--ios-blue) 28%, transparent) !important;
 }
 html.light .adm-console .tbl-row--active::before {
   background: var(--ios-blue) !important;
 }
 html.light .adm-console .tb-hero {
-  border-top-color: rgba(10, 132, 255, 0.45) !important;
+  border-top-color: color-mix(in srgb, var(--ios-blue) 45%, transparent) !important;
 }
 html.light .adm-console .tb-card-hover:hover {
   border-color: var(--ios-separator) !important;
@@ -913,7 +938,7 @@ html.light .adm-console tbody tr:hover {
 html.light .adm-console input:focus,
 html.light .adm-console select:focus,
 html.light .adm-console textarea:focus {
-  border-color: rgba(10, 132, 255, 0.55) !important;
+  border-color: color-mix(in srgb, var(--ios-blue) 55%, transparent) !important;
   box-shadow: 0 0 0 3px var(--ios-blue-soft) !important;
 }
 html.light .adm-console .at-scope [class*="bg-[#d4af37]"] {
@@ -993,7 +1018,7 @@ html.light .brand-wordmark__tail {
    never becomes a surface. It is scoped to text only. */
 html.light .tb-gold-text,
 html.light .gold-text {
-  color: #8a6508;
+  color: var(--tb-gold-deep, #8a6508);
 }
 
 /* ── Motion / contrast accessibility ─────────────────────────────────── */
@@ -1041,7 +1066,7 @@ html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]),
 html.light [class*="from-[#e8c95a]"]:not([class*="bg-clip-text"]),
 html.light [class*="to-[#e8c95a]"]:not([class*="bg-clip-text"]) {
   background-image: none !important;
-  background-color: rgba(0, 122, 255, 0.10) !important;
+  background-color: color-mix(in srgb, var(--ios-blue) 10%, transparent) !important;
 }
 
 /* Opted-in light utilities in the Academy and a few older cards. */
@@ -1074,10 +1099,10 @@ html.light .ex-mobile-dock__orb {
   border-color: var(--ios-blue) !important;
   background: var(--ios-surface-2) !important;
   box-shadow:
-    0 10px 26px -10px rgba(0, 122, 255, 0.32),
+    0 10px 26px -10px color-mix(in srgb, var(--ios-blue) 32%, transparent),
     0 0 0 5px var(--ios-surface) !important;
 }
 html.light .ex-mobile-dock__item--hero.is-active .ex-mobile-dock__orb {
   border-color: var(--ios-blue) !important;
-  background: rgba(0, 122, 255, 0.10) !important;
+  background: color-mix(in srgb, var(--ios-blue) 10%, transparent) !important;
 }
