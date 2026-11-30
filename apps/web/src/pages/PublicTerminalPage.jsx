@@ -8,6 +8,7 @@ import {
 import TradingBibleChart from '@/components/TradingBibleChart';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
 import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { useAuth } from '@/hooks/useAuth';
 import { useQuotes } from '@/hooks/useQuotes';
 import { useIsPhone } from '@/hooks/use-mobile';
@@ -197,13 +198,13 @@ export default function PublicTerminalPage() {
           to="/app/terminal"
           aria-label="TradingBible public terminal"
           title="TradingBible public terminal"
-          className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg border border-[#d4af37]/25 bg-[#d4af37]/10 transition hover:border-[#d4af37]/60"
+          className="tb-header-logo grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg border border-[#d4af37]/25 transition hover:border-[#d4af37]/60"
         >
           <img src={TRADINGBIBLE_LOGO} alt="TradingBible" className="h-6 w-6 rounded object-contain" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
         </Link>
         <div className="hidden min-w-0 sm:block">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[11px] font-bold text-[#f5f5f7]"><BrandName name="TradingBible" /></span>
+            <span className="truncate text-[15px] font-bold text-[#f5f5f7] sm:text-base"><BrandName name="TradingBible" /></span>
             <span className="text-[11px] text-[#d4af37]">Terminal</span>
             <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-emerald-300">Public</span>
           </div>
@@ -221,6 +222,7 @@ export default function PublicTerminalPage() {
             <span className={`h-1.5 w-1.5 rounded-full ${status === 'live' ? 'bg-emerald-400' : 'bg-[#8e8e93]'}`} />
             {status === 'live' ? 'Feed live' : status === 'loading' ? 'Loading' : 'Delayed'}
           </span>
+          <ThemeSwitcher inline className="tb-pub-term__theme" />
           <button
             type="button"
             onClick={() => setWatchOpen(true)}

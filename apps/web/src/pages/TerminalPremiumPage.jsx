@@ -483,17 +483,20 @@ export default function TerminalPremiumPage() {
   // tab strip. `inFocus` lets the focus shell own scrolling while the
   // dashboard stage keeps its own scroll area.
   const renderDeskPanel = (tab, inFocus = false) => {
-    const wrap = inFocus ? 'p-2' : 'h-full min-h-0 overflow-y-auto p-2';
+    // The fullscreen stage is a fixed-height desk: let each panel own the
+    // free space instead of leaving a half-empty card floating at the top.
+    const wrap = inFocus ? 'flex h-full min-h-0 flex-col p-2' : 'h-full min-h-0 overflow-y-auto p-2';
     if (tab === 'orderflow' && hasFeature(features, 'orderflow')) {
-      return <div className={wrap}><TBOrderflow symbol={symbol} onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }} /></div>;
+      return <div className={wrap}><TBOrderflow fill={inFocus} symbol={symbol} onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }} /></div>;
     }
     if (tab === 'footprint' && hasFeature(features, 'footprint')) {
-      return <div className={wrap}><TBFootprint symbol={symbol} onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }} /></div>;
+      return <div className={wrap}><TBFootprint fill={inFocus} symbol={symbol} onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }} /></div>;
     }
     if (tab === 'heatmap' && hasFeature(features, 'heatmap')) {
       return (
         <div className={wrap}>
           <TBHeatmap
+            fill={inFocus}
             category={workspace.heatmap.category}
             period={workspace.heatmap.period}
             onSelect={(s) => patch({ symbol: typeof s === 'string' ? s : s?.symbol })}
@@ -502,13 +505,13 @@ export default function TerminalPremiumPage() {
       );
     }
     if (tab === 'dom' && hasFeature(features, 'dom')) {
-      return <div className={wrap}><DomPanel symbol={symbol} price={price} onPaperOrder={paperOrder} /></div>;
+      return <div className={wrap}><DomPanel fill={inFocus} symbol={symbol} price={price} onPaperOrder={paperOrder} /></div>;
     }
     if (tab === 'indicators' && hasFeature(features, 'indicators')) {
-      return <div className={wrap}><TBIndicators symbol={symbol} timeframe={timeframe} /></div>;
+      return <div className={wrap}><TBIndicators fill={inFocus} symbol={symbol} timeframe={timeframe} /></div>;
     }
     if (tab === 'news' && hasFeature(features, 'news')) {
-      return <div className={wrap}><TBNews symbol={symbol} /></div>;
+      return <div className={wrap}><TBNews fill={inFocus} symbol={symbol} /></div>;
     }
     return null;
   };
@@ -524,7 +527,7 @@ export default function TerminalPremiumPage() {
                 to="/app/terminal"
                 aria-label="Open the TradingBible terminal"
                 title="Open the TradingBible terminal"
-                className="tb-desk-brand"
+                className="tb-desk-brand tb-header-logo"
               >
                 <img
                   src={TRADINGBIBLE_LOGO}

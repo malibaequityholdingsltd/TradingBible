@@ -76,7 +76,7 @@ function InvestorShellContent({ children, contained = true, active = '' }) {
       <header ref={headerRef} className="ir-header cap-ir-header fixed inset-x-0 top-[var(--header-h)] z-40 border-b border-[var(--at-line-soft)]">
         <div className="cap-ir-top">
           <Link to={homeTo} className="cap-ir-brand" aria-label="TradingBible home">
-            <span className="cap-ir-mark">
+            <span className="cap-ir-mark tb-header-logo">
               <img src={TRADINGBIBLE_LOGO} alt="TradingBible" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             </span>
             <BrandName name="TradingBible" className="cap-ir-word" />

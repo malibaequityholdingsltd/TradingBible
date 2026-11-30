@@ -34,7 +34,7 @@ function fmtPx(p, tick) {
   return Number(p).toFixed(dec);
 }
 
-export default function FootprintChart({ symbol, onSymbolChange }) {
+export default function FootprintChart({ symbol, onSymbolChange, fill = false }) {
   const flow = isFlowSymbol(symbol);
   const [status, setStatus] = useState('idle');
   const [prints, setPrints] = useState(0);
@@ -50,10 +50,13 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
     if (!canvas || !wrap) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const W = Math.max(280, wrap.clientWidth);
+    // In a full-height desk the canvas owns the free space; otherwise keep
+    // the original fixed 380px stage used on the dashboard.
+    const H = fill ? Math.max(240, Math.round(canvas.clientHeight || 380)) : 380;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     canvas.style.width = `${W}px`;
-    canvas.style.height = `${H}px`;
+    if (!fill) canvas.style.height = `${H}px`;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.scale(dpr, dpr);
@@ -159,6 +162,19 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
     rafRef.current = requestAnimationFrame(draw);
   };
 
+  // The fullscreen desk changes height with the viewport and the focus rails.
+  // Redraw when the flex canvas gets its new box instead of waiting for a
+  // window resize.
+  useEffect(() => {
+    if (!fill) return undefined;
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ro = new ResizeObserver(() => schedule());
+    ro.observe(canvas);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fill]);
+
   // One print into the current 5-minute bucket (shared by tape + tick feeds).
   const pushPrint = (price, qty, side, ts) => {
     const d = dataRef.current;
@@ -241,7 +257,7 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
   const liveTag = tickMode ? status === 'live' : status === 'connected';
 
   return (
-    <div ref={wrapRef} className="w-full">
+    <div ref={wrapRef} className={`w-full${fill ? ' flex h-full min-h-0 flex-col' : ''}`}>
       <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8e8e93]">
         <span className={`font-bold ${liveTag ? 'text-emerald-400' : 'text-[#8e8e93]'}`}>
           {liveTag ? (tickMode ? '● LIVE FEED' : '● LIVE TAPE') : status.toUpperCase()}
@@ -254,7 +270,7 @@ export default function FootprintChart({ symbol, onSymbolChange }) {
         )}
         <span className="text-[#636366]">gold line = POC</span>
       </div>
-      <canvas ref={canvasRef} className="w-full rounded-lg" style={{ height: H }} />
+      <canvas ref={canvasRef} className={`w-full rounded-lg${fill ? ' min-h-[240px] flex-1' : ''}`} style={fill ? undefined : { height: H }} />
       <p className="mt-1 text-[11px] text-[#636366]">
         {tickMode
           ? 'Built from live feed ticks (up = buy, down = sell) — fills one print per refresh, never backfilled.'

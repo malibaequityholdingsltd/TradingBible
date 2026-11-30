@@ -75,14 +75,14 @@ export function TBChart({
   );
 }
 
-export function TBOrderflow({ symbol, onSymbolChange }) {
+export function TBOrderflow({ symbol, onSymbolChange, fill = false }) {
   return (
-    <div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
       {/* Order-flow canvas is engineered as a dark pro stage (like a
           Bloomberg panel) — intentionally dark in both themes so the
           heat cells, delta and auction graphics stay exactly calibrated. */}
-      <div className="term-stage overflow-hidden rounded-xl border border-[#d4af37]/25">
-        <OrderflowChart symbol={symbol} onSymbolChange={onSymbolChange} />
+      <div className={`term-stage overflow-hidden rounded-xl border border-[#d4af37]/25${fill ? ' flex min-h-0 flex-1 flex-col' : ''}`}>
+        <OrderflowChart fill={fill} symbol={symbol} onSymbolChange={onSymbolChange} />
       </div>
       <div className="mt-1.5 flex justify-between gap-2">
         <span className="term-faint text-xs">Pro dark stage · calibrated for microstructure contrast</span>
@@ -92,13 +92,13 @@ export function TBOrderflow({ symbol, onSymbolChange }) {
   );
 }
 
-export function TBFootprint({ symbol, onSymbolChange }) {
+export function TBFootprint({ symbol, onSymbolChange, fill = false }) {
   return (
-    <div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
       {/* Footprint is tape-built, not a second order-flow pane: each 5-minute
           candle stacks live bid x ask prints per price level with POC. */}
-      <div className="term-stage overflow-hidden rounded-xl border border-[#d4af37]/25 p-2">
-        <FootprintChart symbol={symbol} onSymbolChange={onSymbolChange} />
+      <div className={`term-stage overflow-hidden rounded-xl border border-[#d4af37]/25 p-2${fill ? ' flex min-h-0 flex-1 flex-col' : ''}`}>
+        <FootprintChart fill={fill} symbol={symbol} onSymbolChange={onSymbolChange} />
       </div>
       <div className="mt-1.5 flex justify-between gap-2">
         <span className="term-faint text-xs">Live tape · bid×ask per level · gold line = POC</span>
@@ -143,7 +143,7 @@ function lastTBValue(arr) {
 }
 
 // Indicators desk: full indicator chart + configure picker + live values.
-export function TBIndicators({ symbol, timeframe }) {
+export function TBIndicators({ symbol, timeframe, fill = false }) {
   const [chartType, setChartType] = React.useState('candle');
   const [pickerOpen, setPickerOpen] = React.useState(false);
   const [indicators, setIndicators] = React.useState(DEFAULT_TB_INDS);
@@ -164,16 +164,16 @@ export function TBIndicators({ symbol, timeframe }) {
     });
   }, [candles, indicators]);
   return (
-    <div>
-      <div className="grid gap-2 xl:grid-cols-3">
-        <div className="min-w-0 xl:col-span-2">
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
+      <div className={`grid gap-2 xl:grid-cols-3${fill ? ' min-h-0 flex-1' : ''}`}>
+        <div className={`min-w-0 xl:col-span-2${fill ? ' flex min-h-0 flex-col' : ''}`}>
           {status === 'error' && !candles.length
             ? <div className="grid h-64 place-items-center text-sm text-red-400/80">Could not load candles.</div>
-            : <AdvancedChart symbol={symbol} candles={candles} chartType={chartType} timeframe={timeframe}
+            : <AdvancedChart fill={fill} symbol={symbol} candles={candles} chartType={chartType} timeframe={timeframe}
                 indicators={indicators} onChartType={setChartType}
                 onOpenIndicators={() => setPickerOpen(true)} onRemoveIndicator={(id) => setIndicators(indicators.filter((i) => i.id !== id))} />}
         </div>
-        <div className="min-w-0 space-y-2">
+        <div className={`min-w-0 space-y-2${fill ? ' min-h-0 overflow-y-auto' : ''}`}>
           <button onClick={() => setPickerOpen(true)}
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#d4af37]/30 px-3 py-2.5 text-sm font-semibold text-[#d4af37]">
             Configure indicators ({indicators.length})

@@ -29,7 +29,7 @@ function fmt(n) {
 export default function AdvancedChart({
   symbol, candles, chartType, timeframe, indicators = [], compact = false,
   onChartType, onTimeframe, onOpenIndicators, onRemoveIndicator,
-  fullscreen = false, onToggleFullscreen, showControls = true,
+  fullscreen = false, onToggleFullscreen, showControls = true, fill = false,
 }) {
   const { theme } = useTheme();
   const { t } = useI18n();
@@ -48,13 +48,26 @@ export default function AdvancedChart({
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return undefined;
-    const ro = new ResizeObserver(() => {
+    const measure = () => {
       const rect = el.getBoundingClientRect();
-      setDims({ w: Math.max(320, rect.width), h: fullscreen ? Math.max(420, window.innerHeight - 220) : (compact ? 240 : 440) });
-    });
+      const w = Math.max(320, rect.width);
+      let h;
+      if (fill) {
+        // The fullscreen indicators desk gives the chart a fixed-height
+        // column. Measure the control chrome above the SVG so the plot (and
+        // its sub-panes) uses every remaining pixel.
+        const svg = svgRef.current;
+        const chrome = svg ? Math.max(0, svg.getBoundingClientRect().top - rect.top) : 96;
+        h = Math.max(280, Math.round(rect.height - chrome));
+      } else {
+        h = fullscreen ? Math.max(420, window.innerHeight - 220) : (compact ? 240 : 440);
+      }
+      setDims((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [compact, fullscreen]);
+  }, [compact, fullscreen, fill]);
 
   // Default view = last ~90 candles with air to breathe — fit once per
   // symbol/timeframe so bodies and wicks read instantly; the trader owns
@@ -106,7 +119,7 @@ export default function AdvancedChart({
   }, [dims, symbol, timeframe, isLight]);
 
   if (!candles.length || !view) {
-    return <div ref={wrapRef} className="grid h-64 place-items-center text-sm text-[#8e8e93]">{t('ch.loadingData')}</div>;
+    return <div ref={wrapRef} className={`grid place-items-center text-sm text-[#8e8e93] ${fill ? 'h-full min-h-0' : 'h-64'}`}>{t('ch.loadingData')}</div>;
   }
 
   const start = Math.max(0, Math.min(view.start, candles.length - 2));
@@ -225,7 +238,7 @@ export default function AdvancedChart({
   };
 
   return (
-    <div ref={wrapRef} className="w-full">
+    <div ref={wrapRef} className={`w-full${fill ? ' flex h-full min-h-0 flex-col' : ''}`}>
       {showControls && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-2">

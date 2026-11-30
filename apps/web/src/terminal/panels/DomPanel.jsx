@@ -16,7 +16,7 @@ function tickFor(p) {
   return 10 * base;
 }
 
-export default function DomPanel({ symbol, price, onPaperOrder, compact = false }) {
+export default function DomPanel({ symbol, price, onPaperOrder, compact = false, fill = false }) {
   const [qty, setQty] = useState('0.10');
   const count = compact ? 7 : 11;
   const midIdx = Math.floor(count / 2);
@@ -34,7 +34,7 @@ export default function DomPanel({ symbol, price, onPaperOrder, compact = false 
   }, [price, count]);
 
   return (
-    <div className={compact ? '' : 'term-inset rounded-xl border border-white/8 p-4'}>
+    <div className={`${compact ? '' : 'term-inset rounded-xl border border-white/8 p-4'}${fill ? ' flex h-full min-h-0 flex-col' : ''}`}>
       {!compact && (
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <span className="term-label text-[#d4af37]">DOM · {symbol}</span>
@@ -48,10 +48,10 @@ export default function DomPanel({ symbol, price, onPaperOrder, compact = false 
         </label>
         {compact && <span className="term-faint ml-auto flex items-center gap-1 text-xs"><Lock className="h-3.5 w-3.5" /> indicative</span>}
       </div>
-      <div className="term-data space-y-1 font-mono text-[13px]">
+      <div className={`term-data space-y-1 font-mono text-[13px]${fill ? ' flex min-h-0 flex-1 flex-col' : ''}`}>
         {rows.length === 0 && <p className="term-help term-faint">Waiting for a live quote…</p>}
         {rows.map((r, i) => (
-          <div key={i} className={`relative flex min-h-[40px] items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-1.5 ${r.side === 'mid' ? 'bg-[#d4af37]/15 font-bold text-[#d4af37]' : 'text-[#c7c7cc]'}`}>
+          <div key={i} className={`relative flex min-h-[40px] items-center justify-between gap-2 overflow-hidden rounded-lg px-3 py-1.5 ${r.side === 'mid' ? 'bg-[#d4af37]/15 font-bold text-[#d4af37]' : 'text-[#c7c7cc]'}${fill ? ' flex-1' : ''}`}>
             <span className="absolute inset-y-0 left-0 opacity-20" style={{ width: `${r.depth}%`, background: r.side === 'ask' ? '#fb7185' : r.side === 'bid' ? '#34d399' : '#d4af37' }} />
             <span className="relative">{r.price.toFixed(2)}</span>
             <span className="relative">

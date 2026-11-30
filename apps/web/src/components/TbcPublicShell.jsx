@@ -64,7 +64,7 @@ export default function TbcPublicShell({ children, active = '', contained = true
       <header ref={headerRef} className="fixed inset-x-0 top-[var(--header-h)] z-40 border-b border-[var(--at-line-soft)] bg-[var(--at-topbar-bg)] backdrop-blur-2xl">
         <div className="mx-auto flex max-w-none items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6">
           <Link to={homeTo} className="flex shrink-0 items-center gap-2.5" aria-label="TradingBible home">
-            <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-[var(--at-line-strong)] bg-[var(--at-gold-soft)]">
+            <span className="tb-header-logo relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-[var(--at-line-strong)]">
               <img src={TRADINGBIBLE_LOGO} alt="TradingBible" className="h-7 w-7 object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             </span>
             <BrandName name="TradingBible" className="hidden text-lg font-extrabold leading-none tracking-[-0.04em] sm:block" />

@@ -107,11 +107,11 @@ export function FocusTopBar({
       <header className="tb-focus-top">
         <div className="tb-focus-top__lead">
           {brandHref ? (
-            <Link to={brandHref} className="tb-focus-brand" aria-label="Open the TradingBible public terminal">
+            <Link to={brandHref} className="tb-focus-brand tb-header-logo" aria-label="Open the TradingBible public terminal">
               <img src={TRADINGBIBLE_LOGO} alt="TradingBible" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
             </Link>
           ) : (
-            <span className="tb-focus-brand" aria-hidden>
+            <span className="tb-focus-brand tb-header-logo" aria-hidden>
               <img src={TRADINGBIBLE_LOGO} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
             </span>
           )}
@@ -378,6 +378,7 @@ export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) 
 
 export function FocusMarketRail({
   desk, activeSymbol, onSelectSymbol, onClose, mobile = false, panel, onPanelChange, alertHref = '',
+  hideTabs = false,
 }) {
   const [localTab, setLocalTab] = useState('markets');
   const tab = panel || localTab;
@@ -417,7 +418,7 @@ export function FocusMarketRail({
           </button>
         ) : null}
       </div>
-      <RailTabs tab={tab} onChange={setTab} />
+      {hideTabs ? null : <RailTabs tab={tab} onChange={setTab} />}
 
       <div className="tb-focus-rail__body">
         {tab === 'markets' && (

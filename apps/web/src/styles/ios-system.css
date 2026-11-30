@@ -550,10 +550,6 @@ html.light .tb-focus-brand {
   box-shadow: none !important;
 }
 
-html.light .tb-focus-brand img {
-  background-color: #000000 !important;
-}
-
 html.light .tb-focus-top__quote {
   border-left-color: var(--ios-separator) !important;
 }
@@ -703,6 +699,25 @@ html.light .tb-pub-term [class*="text-[#8e8e93]"] {
 
 html.light .tb-pub-term .tb-chart-rail {
   background: var(--ios-surface) !important;
+}
+
+/* Public terminal appearance control, visible in both modes. */
+.tb-pub-term__theme {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #8e8e93;
+}
+.tb-pub-term__theme:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f5f5f7;
+}
+html.light .tb-pub-term__theme {
+  border-color: var(--ios-separator);
+  background: var(--ios-surface);
+  color: var(--ios-label-2);
+}
+html.light .tb-pub-term__theme:hover {
+  background: var(--ios-surface-2);
+  color: var(--ios-label);
 }
 
 /* In dark appearance selected public desks are iOS blue too, matching the
@@ -931,27 +946,17 @@ html.light .academy-studio {
 
 /* ── TradingBible mark ───────────────────────────────────────────────── */
 
-/* The image asset is transparent. It sits on a solid brand tile whose
-   value is the inverse of the page: black tile in light appearance, white
-   tile in dark appearance. The gold TB mark therefore reads on both. */
-img[src*="tradingbible-logo"] {
-  background-color: #ffffff !important;
-  background-clip: padding-box;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-
-html.light img[src*="tradingbible-logo"] {
+/* Header brand tiles only. Page/content artwork stays transparent — the
+   inverse tile is a header treatment, not a global image filter. */
+.tb-header-logo {
   background-color: #000000 !important;
+  background-clip: padding-box;
   box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.26);
 }
 
-/* Inline SVG logo: its background rect flips with appearance. */
-html:not(.light) .tb-brand-svg svg > rect:first-of-type {
-  fill: #ffffff;
-}
-
-html.light .tb-brand-svg svg > rect:first-of-type {
-  fill: #000000;
+html:not(.light) .tb-header-logo {
+  background-color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 /* "Bible" is always brand gold in every wordmark, on every page. The lead

@@ -66,7 +66,7 @@ function emptyCol(rows) {
 // canvas heatmap + VWAP + stats + (when expanded) ladder + tape.
 export default function OrderflowChart({
 	symbol, colSecs = 2, rows = 61, minTrade = 0, intensity = 1, paused = false, candleSecs = 60,
-	expanded, focused, onFocus, onRemove, canRemove, onSample, onSymbolChange,
+	expanded, focused, onFocus, onRemove, canRemove, onSample, onSymbolChange, fill = false,
 }) {
 	const [status, setStatus] = useState('idle');
 	const [stats, setStats] = useState({ last: 0, high: 0, low: 0, vol: 0, buyVol: 0, sellVol: 0, count: 0, biggest: 0, spread: 0, vwap: 0 });
@@ -466,7 +466,7 @@ export default function OrderflowChart({
 
 	if (!isFlowSymbol(symbol)) {
 		return (
-			<div className="glass flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#d4af37]/15 p-6 text-center">
+			<div className={`glass flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#d4af37]/15 p-6 text-center ${fill ? 'h-full min-h-0 flex-1' : 'min-h-[320px]'}`}>
 				<span className="term-label text-[#d4af37]">Order flow · crypto book</span>
 				<p className="max-w-md text-sm text-[#c7c7cc]">
 					{symbol.replace('USD', '/USD')} has no public order book. Order Flow needs a crypto
@@ -513,7 +513,7 @@ export default function OrderflowChart({
 			</div>
 
 			{/* Heatmap */}
-			<div ref={wrapRef} onMouseMove={onMouseMove} onMouseLeave={() => setCross(null)} className="relative h-[44vh] min-h-[340px] w-full cursor-crosshair touch-none select-none">
+			<div ref={wrapRef} onMouseMove={onMouseMove} onMouseLeave={() => setCross(null)} className={`relative w-full cursor-crosshair touch-none select-none ${fill ? 'min-h-0 flex-1' : 'h-[44vh] min-h-[340px]'}`}>
 				<canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 							{cross && (
 								<div className="pointer-events-none absolute inset-0">

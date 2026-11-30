@@ -169,7 +169,7 @@ function Nav({ homeTo, isAuthed, platformName }) {
     <header className={`landing-header fixed inset-x-0 top-[var(--header-h)] z-40 ${scrolled ? 'shadow-xl' : ''}`}>
       <div className="mx-auto flex w-full max-w-[110rem] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
         <Link to={homeTo} onClick={close} className="flex min-w-0 shrink-0 items-center gap-2.5">
-          <img src={LOGO} alt={`${brand} logo`} className="h-10 w-10 shrink-0 rounded-xl object-contain gold-glow sm:h-11 sm:w-11" />
+          <img src={LOGO} alt={`${brand} logo`} className="tb-header-logo h-10 w-10 shrink-0 rounded-xl object-contain sm:h-11 sm:w-11" />
           <BrandName name={brand} className="landing-word truncate text-lg font-extrabold tracking-tight sm:text-2xl" />
         </Link>
 

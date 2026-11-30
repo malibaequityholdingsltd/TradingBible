@@ -104,40 +104,12 @@
       {
         "tag": "SPAN",
         "cls": "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-        "bg": "rgba(212, 175, 55, 0.12)",
-        "area": 1313,
-        "text": "Neutral"
-      },
-      {
-        "tag": "SPAN",
-        "cls": "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-        "bg": "rgba(212, 175, 55, 0.12)",
-        "area": 1313,
-        "text": "Neutral"
-      },
-      {
-        "tag": "SPAN",
-        "cls": "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-        "bg": "rgba(212, 175, 55, 0.12)",
-        "area": 1313,
-        "text": "Neutral"
-      },
-      {
-        "tag": "SPAN",
-        "cls": "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-        "bg": "rgba(212, 175, 55, 0.12)",
-        "area": 1313,
-        "text": "Neutral"
-      },
-      {
-        "tag": "SPAN",
-        "cls": "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
         "bg": "rgba(248, 113, 113, 0.12)",
         "area": 962,
         "text": "Sell"
       }
     ],
-    "badCount": 5,
+    "badCount": 1,
     "h1": "Dashboard",
     "adminLayout": true,
     "loginForm": false,

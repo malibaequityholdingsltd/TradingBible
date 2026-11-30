@@ -45,7 +45,7 @@ const NAV_GROUPS = ADMIN_NAV_GROUPS;
 function Brand({ homeTo }) {
   return (
     <Link to={homeTo} className="group flex min-w-0 items-center gap-3">
-      <span className="at-rail-mark shrink-0">
+      <span className="at-rail-mark tb-header-logo shrink-0">
         <img
           src={TRADINGBIBLE_LOGO}
           alt="TradingBible"
@@ -235,7 +235,7 @@ function AdminLayoutContent({ children, title }) {
                 src={TRADINGBIBLE_LOGO}
                 alt=""
                 aria-hidden
-                className="h-10 w-10 shrink-0 rounded-[11px] border border-[var(--at-line-soft)] bg-[var(--at-gold-soft)] object-contain sm:hidden"
+                className="tb-header-logo h-10 w-10 shrink-0 rounded-[11px] border border-[var(--at-line-soft)] object-contain sm:hidden"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
               <div className="min-w-0">

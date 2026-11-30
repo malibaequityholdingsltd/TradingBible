@@ -136,7 +136,7 @@ function SidebarBrand({ homeTo }) {
   return (
     <div className="ex-sidebar__brand">
       <Link to={homeTo} className="flex min-w-0 items-center gap-2.5" aria-label="TradingBible home">
-        <span className="ex-sidebar__mark">
+        <span className="ex-sidebar__mark tb-header-logo">
           <img
             src={TRADINGBIBLE_LOGO}
             alt=""
@@ -461,7 +461,7 @@ function AppLayoutContent({ children, title }) {
 
       <header className="ex-mobile-bar">
         <div className="ex-mobile-bar__brand">
-          <Link to={homeTo} className="ex-sidebar__mark" aria-label="TradingBible home">
+          <Link to={homeTo} className="ex-sidebar__mark tb-header-logo" aria-label="TradingBible home">
             <img
               src={TRADINGBIBLE_LOGO}
               alt=""

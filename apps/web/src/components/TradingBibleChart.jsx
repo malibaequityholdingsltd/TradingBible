@@ -437,7 +437,14 @@ export default function TradingBibleChart({
   const [fullscreen, setFullscreen] = useState(() => Boolean(fullscreenSignal));
   const [focusRailOpen, setFocusRailOpen] = useState(false);
   const [focusRailVisible, setFocusRailVisible] = useState(true);
-  const [focusPanel, setFocusPanel] = useState('markets');
+  // On a wide desk the watchlist is docked on the left, so the right rail
+  // opens on execution. On tablets and phones the tabbed rail starts on the
+  // watchlist because it is the only market panel in view.
+  const [focusPanel, setFocusPanel] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)').matches) return 'trade';
+    return 'markets';
+  });
+  const [focusDrawerPanel, setFocusDrawerPanel] = useState('markets');
   const [tool, setTool] = useState('cursor');
   const [pending, setPending] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -2165,9 +2172,10 @@ export default function TradingBibleChart({
       onShare={handleShare}
       onExit={toggleFullscreen}
       onOpenMarket={() => {
-        // Desktop: the rail is already inline, so this button shows/hides it.
-        // Tablet/phone: it opens the same rail as a dismissible drawer.
-        if (typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches) {
+        // Desktop/tablet: the rails are already inline. Phone: open the
+        // watchlist in the dismissible drawer, always starting on Markets.
+        if (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches) {
+          setFocusDrawerPanel('markets');
           setFocusRailOpen(true);
         } else {
           setFocusRailVisible((value) => !value);
@@ -2258,6 +2266,18 @@ export default function TradingBibleChart({
           {focusTop}
           <div className="tb-focus-body">
             {showingChart ? chartRail : null}
+            {focusDesk ? (
+              <div className="tb-focus-watch">
+                <FocusMarketRail
+                  desk={focusDesk}
+                  activeSymbol={activeSymbol}
+                  onSelectSymbol={focusDesk.onSelectSymbol}
+                  panel="markets"
+                  hideTabs
+                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                />
+              </div>
+            ) : null}
             <div className={`tb-focus-stage${showingChart ? '' : ' tb-focus-stage--panel'}`}>
               {showingChart ? railPanelNode : null}
               {showingChart ? drawingToolbar : null}
@@ -2299,8 +2319,8 @@ export default function TradingBibleChart({
                 activeSymbol={activeSymbol}
                 onSelectSymbol={(next) => { focusDesk.onSelectSymbol?.(next); setFocusRailOpen(false); }}
                 onClose={() => setFocusRailOpen(false)}
-                panel={focusPanel}
-                onPanelChange={setFocusPanel}
+                panel={focusDrawerPanel}
+                onPanelChange={setFocusDrawerPanel}
                 alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
                 mobile
               />
