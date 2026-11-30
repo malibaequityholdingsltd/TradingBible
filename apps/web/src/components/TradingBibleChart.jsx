@@ -11,6 +11,7 @@ import {
   CandlestickChart,
   ChartNoAxesCombined,
   Check,
+  ChevronRight,
   Circle,
   Columns2,
   Copy,
@@ -437,6 +438,7 @@ export default function TradingBibleChart({
   const [fullscreen, setFullscreen] = useState(() => Boolean(fullscreenSignal));
   const [focusRailOpen, setFocusRailOpen] = useState(false);
   const [focusRailVisible, setFocusRailVisible] = useState(true);
+  const [focusWatchCollapsed, setFocusWatchCollapsed] = useState(false);
   // On a wide desk the watchlist is docked on the left, so the right rail
   // opens on execution. On tablets and phones the tabbed rail starts on the
   // watchlist because it is the only market panel in view.
@@ -521,6 +523,7 @@ export default function TradingBibleChart({
     if (!fullscreen) {
       setFocusRailOpen(false);
       setFocusRailVisible(true);
+      setFocusWatchCollapsed(false);
     }
   }, [fullscreen]);
 
@@ -2267,15 +2270,29 @@ export default function TradingBibleChart({
           <div className="tb-focus-body">
             {showingChart ? chartRail : null}
             {focusDesk ? (
-              <div className="tb-focus-watch">
-                <FocusMarketRail
-                  desk={focusDesk}
-                  activeSymbol={activeSymbol}
-                  onSelectSymbol={focusDesk.onSelectSymbol}
-                  panel="markets"
-                  hideTabs
-                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
-                />
+              <div className={`tb-focus-watch${focusWatchCollapsed ? ' is-collapsed' : ''}`}>
+                {focusWatchCollapsed ? (
+                  <button
+                    type="button"
+                    className="tb-focus-watch__expand"
+                    onClick={() => setFocusWatchCollapsed(false)}
+                    aria-label="Show watchlist"
+                    title="Show watchlist"
+                  >
+                    <ChevronRight aria-hidden />
+                    <span>Watchlist</span>
+                  </button>
+                ) : (
+                  <FocusMarketRail
+                    desk={focusDesk}
+                    activeSymbol={activeSymbol}
+                    onSelectSymbol={focusDesk.onSelectSymbol}
+                    onCollapse={() => setFocusWatchCollapsed(true)}
+                    panel="markets"
+                    hideTabs
+                    alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                  />
+                )}
               </div>
             ) : null}
             <div className={`tb-focus-stage${showingChart ? '' : ' tb-focus-stage--panel'}`}>

@@ -9,7 +9,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, CircleDot,
+  ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, ChevronLeft, CircleDot,
   Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered,
   MessageSquare, Minimize2, Newspaper, PanelRight, Redo2, RotateCcw,
   Save, Settings2, Share2, Square, Star, Wallet, X, ZoomIn, ZoomOut,
@@ -377,7 +377,7 @@ export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) 
 }
 
 export function FocusMarketRail({
-  desk, activeSymbol, onSelectSymbol, onClose, mobile = false, panel, onPanelChange, alertHref = '',
+  desk, activeSymbol, onSelectSymbol, onClose, onCollapse, mobile = false, panel, onPanelChange, alertHref = '',
   hideTabs = false,
 }) {
   const [localTab, setLocalTab] = useState('markets');
@@ -412,6 +412,11 @@ export function FocusMarketRail({
           <span className="tb-focus-rail__eyebrow">DESK</span>
           <strong>{titles[tab] || 'Markets'}</strong>
         </div>
+        {onCollapse ? (
+          <button type="button" onClick={onCollapse} aria-label="Collapse watchlist" title="Collapse watchlist" className="tb-focus-rail__close">
+            <ChevronLeft aria-hidden />
+          </button>
+        ) : null}
         {onClose ? (
           <button type="button" onClick={onClose} aria-label="Close market panel" className="tb-focus-rail__close">
             <X aria-hidden />
