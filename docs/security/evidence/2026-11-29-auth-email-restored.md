@@ -50,3 +50,9 @@ Public signup is still paused in the web bundle by
 `VITE_PUBLIC_SIGNUP_ENABLED=false` and in Supabase by `disable_signup: true`.
 Re-enabling both is a separate product decision and requires a fresh production
 web build. Email delivery itself is no longer the blocker.
+
+A direct `POST /auth/v1/signup` check still returns
+`422 signup_disabled`. The saved Supabase Management API token is invalid, so
+the Supabase-side switch could not be flipped from this session. A fresh
+management token (or a dashboard change) is required before the UI gate is
+opened.
