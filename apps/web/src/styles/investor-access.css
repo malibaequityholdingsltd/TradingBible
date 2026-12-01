@@ -264,7 +264,7 @@
   color: var(--at-gold);
 }
 .ia-boundary-card > div { min-width: 0; display: grid; gap: 3px; }
-.ia-boundary-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 650; color: var(--at-ink); }
+.ia-boundary-card strong { overflow-wrap: anywhere; white-space: normal; font-size: 10px; font-weight: 650; line-height: 1.35; color: var(--at-ink); }
 .ia-boundary-card p { margin: 0; font-size: 9px; line-height: 1.45; color: var(--at-mut); }
 
 .ia-main-grid {
@@ -661,8 +661,8 @@ html.light .ia-position { background: rgba(255, 255, 255, .88); }
   .ia-boundary { gap: 7px; margin-top: 9px; }
   .ia-boundary-card { border-radius: 12px; padding: 10px; gap: 7px; }
   .ia-boundary-icon { width: 25px; height: 25px; border-radius: 7px; }
-  .ia-boundary-card strong { font-size: 9px; }
-  .ia-boundary-card p { font-size: 8px; }
+  .ia-boundary-card strong { font-size: 10px; }
+  .ia-boundary-card p { font-size: 9px; }
   .ia-main-grid { gap: 10px; margin-top: 10px; }
   .ia-side-stack { gap: 9px; }
   .ia-panel { border-radius: 17px; padding: 17px; }

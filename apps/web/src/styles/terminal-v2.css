@@ -1556,7 +1556,7 @@ html.light .tb-app-shell .tb-term.tb-term--fixed {
   --tbv-gold: var(--tb-gold-deep, #8a6508);
   --tbv-gold-2: var(--tb-gold-deep, #a67c1e);
   --tbv-gold-soft: #e5e5ea;
-  --tbv-up: #047857;
+  --tbv-up: #036b4e;
   --tbv-down: #b91c1c;
   --tbv-blue: var(--tb-gold-deep, #007aff);
   background: #f2f2f7 !important;
@@ -2302,7 +2302,8 @@ html.light .tb-replay-bar__btn--play { background: var(--tbv-gold); color: #ffff
   .tb-focus-workspaces button { padding: 0 7px; font-size: 9.5px; }
   .tb-focus-wordmark { display: inline-flex; font-size: 12px; gap: 4px; }
   .tb-focus-wordmark b { font-size: 9px; }
-  .tb-focus-layouts { display: none; }
+  .tb-focus-layouts { height: 28px; }
+  .tb-focus-layouts button { width: 24px; height: 24px; }
   .tb-focus-quote__controls .tb-focus-tool--label span,
   .tb-focus-quote__controls .tb-focus-tool--label b { display: none; }
   .tb-focus-quote__controls .tb-focus-tool--label { width: 30px; padding: 0; }

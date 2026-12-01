@@ -1813,3 +1813,10 @@
     }
   }
 }
+
+@media (max-width: 480px) {
+  .ex-mobile-bar__title {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+}

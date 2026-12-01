@@ -125,11 +125,11 @@ export default function BrandingPage() {
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
             {WL_PRESETS.map((p) => (
               <button key={p.id} onClick={() => pickPreset(p)}
-                className={`group flex min-h-[56px] items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-left transition hover:-translate-y-px active:scale-[0.98] ${activePreset === p.id ? 'border-[#d4af37]/60 bg-gradient-to-b from-[#d4af37]/[0.12] to-[#d4af37]/[0.03] shadow-[0_0_20px_-8px_rgba(212,175,55,0.6)]' : 'border-white/10 bg-white/[0.02] hover:border-[#d4af37]/35'}`}>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-xs font-extrabold ring-1 ring-black/20" style={{ background: p.accentColor, color: p.primaryColor }}>Aa</span>
+                className={`brand-preset group flex min-h-[56px] items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-left transition hover:-translate-y-px active:scale-[0.98] ${activePreset === p.id ? 'is-active border-[#d4af37]/60 bg-gradient-to-b from-[#d4af37]/[0.12] to-[#d4af37]/[0.03] shadow-[0_0_20px_-8px_rgba(212,175,55,0.6)]' : 'border-white/10 bg-white/[0.02] hover:border-[#d4af37]/35'}`}>
+                <span className="brand-preset-swatch grid h-8 w-8 shrink-0 place-items-center rounded-lg font-mono text-xs font-extrabold ring-1 ring-black/20" style={{ background: p.accentColor, color: p.primaryColor, '--preset-ink': p.primaryColor }}>Aa</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-xs font-bold text-[#f5f5f7]">{p.label}</span>
-                  <span className="block font-mono text-[10px] text-[#6e6e73]">{p.accentColor}</span>
+                  <span className="brand-preset-label block text-xs font-bold leading-tight text-[#f5f5f7]">{p.label}</span>
+                  <span className="brand-preset-hex block font-mono text-[10px] text-[#6e6e73]">{p.accentColor}</span>
                 </span>
                 {activePreset === p.id && <span className="ml-auto grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d4af37]"><Check className="h-3 w-3 text-[#0a0a0f]" strokeWidth={3} /></span>}
               </button>

@@ -143,6 +143,17 @@ html.light {
   --impact-medium-bg: rgba(146, 64, 14, 0.10);
   --impact-low: #475569;
   --impact-low-bg: rgba(71, 85, 105, 0.10);
+
+  /* API method chips and risk-heat labels. */
+  --api-get: #036b4e;
+  --api-get-bg: rgba(3, 107, 78, 0.10);
+  --api-post: #75601e;
+  --api-post-bg: rgba(117, 96, 30, 0.10);
+  --api-delete: #b91c1c;
+  --api-delete-bg: rgba(185, 28, 28, 0.10);
+  --risk-low: #047857;
+  --risk-medium: #75601e;
+  --risk-high: #b91c1c;
 }
 
 /* ── Document canvas ─────────────────────────────────────────────────── */
@@ -903,7 +914,7 @@ html.light .at-scope {
   --at-ink: var(--ios-label);
   --at-ink-2: var(--ios-label-2);
   --at-mut: var(--ios-label-3);
-  --at-mut-2: #8e8e93;
+  --at-mut-2: #5f6368;
   --at-line: var(--ios-separator);
   --at-line-soft: rgba(60, 60, 67, 0.14);
   --at-soft: rgba(120, 120, 128, 0.08);
@@ -1121,6 +1132,30 @@ html.light a[class*="from-[#e8c95a]"] :is(span, svg, b, strong, small),
 html.light button[class*="from-[#d4af37]"] :is(span, svg, b, strong, small),
 html.light a[class*="from-[#d4af37]"] :is(span, svg, b, strong, small) {
   color: #ffffff !important;
+}
+
+/* Branding preset cards are selectable options, not solid gold CTAs. Keep
+   the light card neutral and the swatch ink dark so nothing is washed out. */
+html.light button.brand-preset {
+  background: #f2f2f7 !important;
+  background-image: none !important;
+  border-color: #d9d9de !important;
+  color: #1d1d1f !important;
+}
+html.light button.brand-preset.is-active {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: var(--tb-gold-deep, #75601e) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tb-gold-deep, #75601e) 22%, transparent) !important;
+}
+html.light button.brand-preset .brand-preset-label {
+  color: #1d1d1f !important;
+}
+html.light button.brand-preset .brand-preset-hex {
+  color: #5f6368 !important;
+}
+html.light button.brand-preset .brand-preset-swatch {
+  color: var(--preset-ink, #0a0a0f) !important;
 }
 
 /* Opted-in light utilities in the Academy and a few older cards. */

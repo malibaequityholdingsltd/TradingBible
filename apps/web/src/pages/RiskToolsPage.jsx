@@ -31,8 +31,8 @@ function Section({ icon: Icon, title, sub, children }) {
 function Result({ l, v, tone }) {
   return (
     <div className="min-w-0 rounded-xl bg-[#d4af37]/[0.06] p-3 text-center">
-      <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-[#8e8e93]">{l}</div>
-      <div className={`mt-1 truncate font-mono text-sm font-bold sm:text-base ${tone || 'text-[#d4af37]'}`}>{v}</div>
+      <div className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-[#8e8e93]">{l}</div>
+      <div className={`mt-1 break-words font-mono text-sm font-bold sm:text-base ${tone || 'text-[#d4af37]'}`}>{v}</div>
     </div>
   );
 }

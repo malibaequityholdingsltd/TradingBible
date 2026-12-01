@@ -607,7 +607,7 @@ html.light [class*="text-[#8e8e93]"] { color: #3c3c43; }
 html.light [class*="text-[#c7c7cc]"] { color: #3c3c43; }
 html.light [class*="text-[#aeaeb2]"] { color: #55503f; }
 html.light [class*="text-[#7dd3fc]"] { color: #0369a1; }
-html.light [class*="text-[#fdba74]"] { color: #c2410c; }
+html.light [class*="text-[#fdba74]"] { color: #9a3412; }
 html.light [class*="text-[#f472b6]"] { color: #be185d; }
 
 /* White text on colored fills must stay white (badges, brand buttons). */

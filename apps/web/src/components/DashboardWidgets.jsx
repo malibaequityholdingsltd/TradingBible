@@ -142,7 +142,7 @@ function CalendarWidget() {
           {events.map((e) => (
             <div key={e.id} className="ex-widget__row">
               <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${IMPACT_DOT[e.impact] || IMPACT_DOT.low}`} />
-              <span className="ex-widget__symbol flex-1">{txt(e.country, '')} · {txt(e.name, '—')}</span>
+              <span className="ex-widget__symbol ex-widget__symbol--wrap flex-1">{txt(e.country, '')} · {txt(e.name, '—')}</span>
               <span className="ex-widget__value text-[9px] text-[var(--ex-muted)]">{new Date(e.time).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit' })}</span>
             </div>
           ))}

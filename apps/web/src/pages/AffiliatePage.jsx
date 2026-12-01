@@ -118,7 +118,7 @@ export default function AffiliatePage() {
           <Card>
             <SectionHead icon={Link2} title={t('afl.refLink')} />
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <code className="min-w-0 flex-1 truncate rounded-xl border border-white/[0.07] bg-black/30 px-4 py-3 font-mono text-sm text-[#f5f5f7]">{link}</code>
+              <code className="min-w-0 flex-1 break-all rounded-xl border border-white/[0.07] bg-black/30 px-4 py-3 font-mono text-sm leading-relaxed text-[#f5f5f7]">{link}</code>
               <GoldButton onClick={copy} className="shrink-0">
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? t('afl.copied') : t('afl.copyLink')}
               </GoldButton>

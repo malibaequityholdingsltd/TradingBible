@@ -163,7 +163,7 @@ export default function ProGuidePage() {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#d4af37]/12 text-[#d4af37]"><Icon className="h-5 w-5" /></span>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-[#f5f5f7]">{ch.title}</h3>
-                    <p className="truncate text-xs text-[#8e8e93]">{ch.sub}</p>
+                    <p className="text-xs leading-relaxed text-[#8e8e93]">{ch.sub}</p>
                   </div>
                   <span className="shrink-0 font-mono text-xs font-bold text-[#d4af37]">{chDone}/{ch.steps.length}</span>
                 </div>

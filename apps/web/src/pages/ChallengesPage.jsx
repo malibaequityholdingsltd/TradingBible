@@ -528,7 +528,7 @@ export default function ChallengesPage() {
               <div key={f.q}>
                 <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center gap-4 py-3.5 text-left">
                   <span className="font-mono text-[11px] text-[#636366]">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#f5f5f7] sm:whitespace-normal">{f.q}</span>
+                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-[#f5f5f7]">{f.q}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-[#d4af37] transition ${faqOpen === i ? 'rotate-180' : ''}`} />
                 </button>
                 {faqOpen === i && <p className="pb-4 pl-9 pr-2 text-sm leading-relaxed text-[#8e8e93]">{f.a}</p>}

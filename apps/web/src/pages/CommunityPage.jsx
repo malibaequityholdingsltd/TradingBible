@@ -149,7 +149,7 @@ function Forum() {
               <Avatar src={th.authorAvatar} letter={th.authorName} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2"><span className="rounded-full bg-[#d4af37]/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-[#d4af37]">{t(`com.cat_${(th.category || 'General').toLowerCase()}`, null, th.category || 'General')}</span></div>
-                <div className="mt-1 truncate font-medium text-[#f5f5f7]">{th.title}</div>
+                <div className="mt-1 font-medium leading-snug text-[#f5f5f7]">{th.title}</div>
                 <div className="truncate text-xs text-[#8e8e93]">{th.authorName || t('com.trader')} · {timeAgo(th.created, t)}</div>
               </div>
               <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.06] px-2.5 py-1 text-xs text-[#c7c7cc]"><MessageSquare className="h-3.5 w-3.5 text-[#d4af37]" />{th.replyCount || 0}</div>

@@ -1121,11 +1121,9 @@ html.light .academy-studio .ac-progress-card {
 
 .academy-studio .ac-topic-item span {
   display: block;
-  overflow: hidden;
   font-size: 12px;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .academy-studio .ac-topic-item small {

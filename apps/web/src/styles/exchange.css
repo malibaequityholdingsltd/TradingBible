@@ -641,14 +641,12 @@ html:has(#app-bg) #root { position: relative; z-index: 0; }
 }
 
 .ex-stat__label {
-  overflow: hidden;
   color: var(--ex-muted);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  text-overflow: ellipsis;
+  line-height: 1.35;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .ex-stat__value {
@@ -2611,6 +2609,7 @@ html.light {
 }
 .ex-widget__row + .ex-widget__row { border-top: 1px solid color-mix(in srgb, var(--ex-line) 60%, transparent); }
 .ex-widget__symbol { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "JetBrains Mono", monospace; color: var(--ex-text); }
+.ex-widget__symbol--wrap { overflow: visible; text-overflow: clip; white-space: normal; line-height: 1.35; }
 .ex-widget__value { flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
 
 /* ── Themed surfaces ──────────────────────────────────────────────────

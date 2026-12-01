@@ -1476,7 +1476,7 @@ html.light .text-\[\#3a3a3a\] {
 }
 
 /* Status colors — darken for contrast on light surfaces */
-html.light .text-emerald-400 { color: #047857 !important; }
+html.light .text-emerald-400 { color: #036b4e !important; }
 html.light .text-emerald-300 { color: #065f46 !important; }
 html.light .text-red-400 { color: #b91c1c !important; }
 html.light .text-red-300 { color: #b91c1c !important; }
