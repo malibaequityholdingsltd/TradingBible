@@ -1,0 +1,16 @@
+{
+  cls: 'inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90',
+  bg: 'color(srgb 0.458824 0.376471 0.117647 / 0.1)',
+  bgImage: 'none',
+  color: 'rgb(255, 255, 255)',
+  html: '<button class="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90" data-edit-id="apps/web/src/pages/ChallengesPage.jsx:226:15" id="debug-btn">Start an evaluation <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>'
+}
+input, textarea, select, button :: color:fieldtext
+input[type="button" i], input[type="submit" i], input[type="reset" i], input[type="file" i]::-webkit-file-upload-button, button :: background-color:buttonface; color:buttontext
+button, input, optgroup, select, textarea :: color:inherit; color:inherit
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) :: background-color:transparent; background-image:none; background-color:transparent; background-image:none
+.bg-gradient-to-r :: background-image:linear-gradient(to right, var(--tw-gradient-stops)); background-image:linear-gradient(to right, var(--tw-gradient-stops))
+.text-\[\#0a0a0f\] :: color:rgb(10 10 15 / var(--tw-text-opacity, 1)); color:rgb(10 10 15 / var(--tw-text-opacity, 1))
+.tb-app-shell .btn-sheen, .tb-app-shell :is(button, a)[class*="from-[#f4e6a8]"], .tb-app-shell :is(button, a)[class*="from-[#e8c95a]"] :: background:var(--ex-accent) !important !important; color:var(--ex-accent-ink) !important !important; background-image: !important !important; background-color: !important !important; color:var(--ex-accent-ink) !important !important
+html.light button[class*="from-[#f4e6a8]"], html.light a[class*="from-[#f4e6a8]"], html.light button[class*="from-[#e8c95a]"], html.light a[class*="from-[#e8c95a]"], html.light button[class*="from-[#d4af37]"], html.light a[class*="from-[#d4af37]"] :: background:var(--ios-blue) !important !important; background-image:none !important !important; color:#ffffff !important !important; background-color: !important !important; background-image:none !important !important; color:rgb(255, 255, 255) !important !important
+html.light [class*="from-[#f4e6a8]"]:not([class*="bg-clip-text"]), html.light [class*="to-[#c99a25]"]:not([class*="bg-clip-text"]), html.light [class*="from-[#d4af37]"]:not([class*="bg-clip-text"]), html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]), html.light [class*="from-[#e8c95a]"] :: background-image:none !important !important; background-color:color-mix(in srgb, var(--ios-blue) 10%, transparent) !important !important; background-image:none !important !important; background-color:color-mix(in srgb, var(--ios-blue) 10%, transparent) !important !important

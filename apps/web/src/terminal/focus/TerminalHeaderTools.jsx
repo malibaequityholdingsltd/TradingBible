@@ -22,9 +22,13 @@ import {
  * terminal still needs appearance, language and profile controls, so they
  * live in the command deck itself — same actions, desk-sized controls.
  */
-export default function TerminalHeaderTools({ className = '' }) {
+export default function TerminalHeaderTools({ className = '', newTabLinks = false }) {
   const { user, logout } = useAuth();
   const nav = useNavigate();
+  const openAccountPage = (to) => {
+    if (newTabLinks) window.open(to, '_blank', 'noopener,noreferrer');
+    else nav(to);
+  };
   const avatar = avatarUrl(user);
   const initial = displayInitial(user) || 'T';
 
@@ -49,14 +53,14 @@ export default function TerminalHeaderTools({ className = '' }) {
               <span className="mt-0.5 block truncate text-[10px] text-[var(--ex-muted)]">{user.email || ''}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="my-1 bg-[var(--ex-line)]" />
-            <DropdownMenuItem onClick={() => nav('/app/profile')} className="tb-term-account-menu__item">
+            <DropdownMenuItem onClick={() => openAccountPage('/app/profile')} className="tb-term-account-menu__item">
               <User aria-hidden /> <span>Profile</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => nav('/app/billing')} className="tb-term-account-menu__item">
+            <DropdownMenuItem onClick={() => openAccountPage('/app/billing')} className="tb-term-account-menu__item">
               <CreditCard aria-hidden /> <span>Billing</span>
               <span className="ml-auto text-[9px] uppercase text-[var(--ex-faint)]">{user.plan || 'free'}</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => nav('/app/security')} className="tb-term-account-menu__item">
+            <DropdownMenuItem onClick={() => openAccountPage('/app/security')} className="tb-term-account-menu__item">
               <ShieldCheck aria-hidden /> <span>Security</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="my-1 bg-[var(--ex-line)]" />

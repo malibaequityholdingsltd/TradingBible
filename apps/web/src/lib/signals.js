@@ -112,10 +112,13 @@ export function analyzeSignal(candles) {
   };
 }
 
+// Signal chips use CSS tokens so the same markup stays legible on the dark
+// terminal and on white/grouped light cards. The fallbacks are the dark
+// palette; ios-system.css supplies the darker light-mode ink.
 export const SIGNAL_META = {
-  strong_buy: { label: 'Strong Buy', color: '#22c55e', bg: 'rgba(34,197,94,0.14)' },
-  buy: { label: 'Buy', color: '#34d399', bg: 'rgba(52,211,153,0.12)' },
-  hold: { label: 'Neutral', color: '#d4af37', bg: 'rgba(212,175,55,0.12)' },
-  sell: { label: 'Sell', color: '#f87171', bg: 'rgba(248,113,113,0.12)' },
-  strong_sell: { label: 'Strong Sell', color: '#ef4444', bg: 'rgba(239,68,68,0.14)' },
+  strong_buy: { label: 'Strong Buy', color: 'var(--signal-strong-buy, #22c55e)', bg: 'var(--signal-strong-buy-bg, rgba(34,197,94,0.14))' },
+  buy: { label: 'Buy', color: 'var(--signal-buy, #34d399)', bg: 'var(--signal-buy-bg, rgba(52,211,153,0.12))' },
+  hold: { label: 'Neutral', color: 'var(--signal-hold, #d4af37)', bg: 'var(--signal-hold-bg, rgba(212,175,55,0.12))' },
+  sell: { label: 'Sell', color: 'var(--signal-sell, #f87171)', bg: 'var(--signal-sell-bg, rgba(248,113,113,0.12))' },
+  strong_sell: { label: 'Strong Sell', color: 'var(--signal-strong-sell, #ef4444)', bg: 'var(--signal-strong-sell-bg, rgba(239,68,68,0.14))' },
 };

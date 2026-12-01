@@ -51,7 +51,7 @@ html.light {
   --ios-surface-3: #e5e5ea;
   --ios-label: #1d1d1f;
   --ios-label-2: #3c3c43;
-  --ios-label-3: #6e6e73;
+  --ios-label-3: #5f6368;
   --ios-separator: rgba(60, 60, 67, 0.24);
   --ios-fill: rgba(120, 120, 128, 0.16);
   --ios-fill-2: rgba(120, 120, 128, 0.10);
@@ -114,7 +114,7 @@ html.light {
   --ex-text: var(--ios-label);
   --ex-text-2: var(--ios-label-2);
   --ex-muted: var(--ios-label-3);
-  --ex-faint: #8e8e93;
+  --ex-faint: #5f6368;
   --ex-accent: var(--ios-blue);
   --ex-accent-2: var(--ios-blue-2);
   --ex-accent-ink: #ffffff;
@@ -123,6 +123,26 @@ html.light {
   --ex-info: var(--ios-blue);
   --ex-warning: #8a5a00;
   --ex-shadow: 0 10px 28px -22px rgba(0, 0, 0, 0.24);
+
+  /* Data-driven signal chips: dark ink on light grouped surfaces. */
+  --signal-strong-buy: #065f46;
+  --signal-strong-buy-bg: rgba(6, 95, 70, 0.12);
+  --signal-buy: #047857;
+  --signal-buy-bg: rgba(4, 120, 87, 0.10);
+  --signal-hold: #6f5a1b;
+  --signal-hold-bg: rgba(120, 120, 128, 0.12);
+  --signal-sell: #b91c1c;
+  --signal-sell-bg: rgba(185, 28, 28, 0.10);
+  --signal-strong-sell: #991b1b;
+  --signal-strong-sell-bg: rgba(153, 27, 27, 0.12);
+
+  /* Calendar impact pills. */
+  --impact-high: #b91c1c;
+  --impact-high-bg: rgba(185, 28, 28, 0.10);
+  --impact-medium: #92400e;
+  --impact-medium-bg: rgba(146, 64, 14, 0.10);
+  --impact-low: #475569;
+  --impact-low-bg: rgba(71, 85, 105, 0.10);
 }
 
 /* ── Document canvas ─────────────────────────────────────────────────── */
@@ -206,7 +226,7 @@ html.light #app-bg::after {
 
 html .ex-sidebar .ex-nav-item.is-active {
   background: var(--ios-blue-soft) !important;
-  color: var(--ios-blue) !important;
+  color: var(--ios-label) !important;
 }
 
 html .ex-sidebar .ex-nav-item.is-active svg,
@@ -437,26 +457,26 @@ html.light [class*="text-[#5f5b50]"]:not([data-force-dark] *) {
 html.light :is(
   .ex-btn--primary,
   .ex-btn--danger,
-  [class*="bg-[#007aff]"],
-  [class*="bg-[#0a84ff]"],
-  [class*="bg-[#34c759]"],
-  [class*="bg-[#30d158]"],
-  [class*="bg-[#ff3b30]"],
-  [class*="bg-[#ff453a]"],
-  [class*="bg-[#e50914]"],
-  [class*="bg-[#5865F2]"]
+  [class*="bg-[#007aff]"]:not([class*="bg-[#007aff]/"]),
+  [class*="bg-[#0a84ff]"]:not([class*="bg-[#0a84ff]/"]),
+  [class*="bg-[#34c759]"]:not([class*="bg-[#34c759]/"]),
+  [class*="bg-[#30d158]"]:not([class*="bg-[#30d158]/"]),
+  [class*="bg-[#ff3b30]"]:not([class*="bg-[#ff3b30]/"]),
+  [class*="bg-[#ff453a]"]:not([class*="bg-[#ff453a]/"]),
+  [class*="bg-[#e50914]"]:not([class*="bg-[#e50914]/"]),
+  [class*="bg-[#5865F2]"]:not([class*="bg-[#5865F2]/"])
 ) :is(span, svg, b, strong, small, p, div),
 html.light :is(
   .ex-btn--primary,
   .ex-btn--danger,
-  [class*="bg-[#007aff]"],
-  [class*="bg-[#0a84ff]"],
-  [class*="bg-[#34c759]"],
-  [class*="bg-[#30d158]"],
-  [class*="bg-[#ff3b30]"],
-  [class*="bg-[#ff453a]"],
-  [class*="bg-[#e50914]"],
-  [class*="bg-[#5865F2]"]
+  [class*="bg-[#007aff]"]:not([class*="bg-[#007aff]/"]),
+  [class*="bg-[#0a84ff]"]:not([class*="bg-[#0a84ff]/"]),
+  [class*="bg-[#34c759]"]:not([class*="bg-[#34c759]/"]),
+  [class*="bg-[#30d158]"]:not([class*="bg-[#30d158]/"]),
+  [class*="bg-[#ff3b30]"]:not([class*="bg-[#ff3b30]/"]),
+  [class*="bg-[#ff453a]"]:not([class*="bg-[#ff453a]/"]),
+  [class*="bg-[#e50914]"]:not([class*="bg-[#e50914]/"]),
+  [class*="bg-[#5865F2]"]:not([class*="bg-[#5865F2]/"])
 ) {
   color: #ffffff !important;
 }
@@ -1005,6 +1025,18 @@ html.light .brand-wordmark__lead {
   -webkit-text-fill-color: #d4af37 !important;
 }
 
+html.light .brand-wordmark__gold,
+html.light .brand-wordmark__gold * {
+  color: var(--tb-gold-deep, #80661a) !important;
+  -webkit-text-fill-color: var(--tb-gold-deep, #80661a) !important;
+}
+
+html.light [data-force-dark] .brand-wordmark__gold,
+html.light [data-force-dark] .brand-wordmark__gold * {
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+}
+
 .brand-wordmark__tail {
   color: #8e8e93;
   -webkit-text-fill-color: currentColor;
@@ -1059,14 +1091,36 @@ html.light [class*="bg-[rgba(212, 175, 55"] {
 /* The old pages also use bright gold gradients for selected controls and
    primary calls to action. Keep the control, swap the yellow wash for the
    system blue. Exclude gradient text so gold wordmarks stay gold. */
-html.light [class*="from-[#f4e6a8]"]:not([class*="bg-clip-text"]),
-html.light [class*="to-[#c99a25]"]:not([class*="bg-clip-text"]),
-html.light [class*="from-[#d4af37]"]:not([class*="bg-clip-text"]),
-html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]),
-html.light [class*="from-[#e8c95a]"]:not([class*="bg-clip-text"]),
-html.light [class*="to-[#e8c95a]"]:not([class*="bg-clip-text"]) {
+html.light [class*="from-[#f4e6a8]"]:not([class*="bg-clip-text"]):not(button):not(a),
+html.light [class*="to-[#c99a25]"]:not([class*="bg-clip-text"]):not(button):not(a),
+html.light [class*="from-[#d4af37]"]:not([class*="bg-clip-text"]):not(button):not(a),
+html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]):not(button):not(a),
+html.light [class*="from-[#e8c95a]"]:not([class*="bg-clip-text"]):not(button):not(a),
+html.light [class*="to-[#e8c95a]"]:not([class*="bg-clip-text"]):not(button):not(a) {
   background-image: none !important;
   background-color: color-mix(in srgb, var(--ios-blue) 10%, transparent) !important;
+}
+
+/* Real gradient CTAs keep a solid deep accent surface and white label.
+ * The generic wash above is for decorative gradient blocks, not buttons. */
+html.light button[class*="from-[#f4e6a8]"],
+html.light a[class*="from-[#f4e6a8]"],
+html.light button[class*="from-[#e8c95a]"],
+html.light a[class*="from-[#e8c95a]"],
+html.light button[class*="from-[#d4af37]"],
+html.light a[class*="from-[#d4af37]"] {
+  background: var(--ios-blue) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+html.light button[class*="from-[#f4e6a8]"] :is(span, svg, b, strong, small),
+html.light a[class*="from-[#f4e6a8]"] :is(span, svg, b, strong, small),
+html.light button[class*="from-[#e8c95a]"] :is(span, svg, b, strong, small),
+html.light a[class*="from-[#e8c95a]"] :is(span, svg, b, strong, small),
+html.light button[class*="from-[#d4af37]"] :is(span, svg, b, strong, small),
+html.light a[class*="from-[#d4af37]"] :is(span, svg, b, strong, small) {
+  color: #ffffff !important;
 }
 
 /* Opted-in light utilities in the Academy and a few older cards. */

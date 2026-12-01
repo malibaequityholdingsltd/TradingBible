@@ -209,8 +209,8 @@ function PortfolioHeat() {
   ]);
   const total = rows.reduce((s, r) => s + (parseFloat(r.risk) || 0), 0);
   const update = (i, k, val) => setRows(rows.map((r, idx) => idx === i ? { ...r, [k]: val } : r));
-  const barColor = (v) => (v || 0) <= 1 ? '#34d399' : (v || 0) <= 2 ? '#d4af37' : '#e06666';
-  const level = total <= 4 ? { t: t('risk.healthy'), c: '#34d399' } : total <= 7 ? { t: t('risk.elevated'), c: '#d4af37' } : { t: t('risk.overexposed'), c: '#e06666' };
+  const barColor = (v) => (v || 0) <= 1 ? 'var(--risk-low, #34d399)' : (v || 0) <= 2 ? 'var(--risk-medium, #d4af37)' : 'var(--risk-high, #e06666)';
+  const level = total <= 4 ? { t: t('risk.healthy'), c: 'var(--risk-low, #34d399)' } : total <= 7 ? { t: t('risk.elevated'), c: 'var(--risk-medium, #d4af37)' } : { t: t('risk.overexposed'), c: 'var(--risk-high, #e06666)' };
   return (
     <Section icon={Flame} title={t('risk.heatTitle')} sub={t('risk.heatSub')}>
       <div className="mb-2 grid grid-cols-[7rem_1fr_5.5rem_2.75rem] items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#8e8e93] sm:grid-cols-[9rem_1fr_6.5rem_2.75rem]">

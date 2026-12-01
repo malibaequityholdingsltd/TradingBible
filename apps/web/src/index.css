@@ -443,6 +443,13 @@ body {
 }
 .tb-ticker__set { min-width: max-content; }
 
+/* Fade the scrolling tape at the viewport edges. The marquee is clipped by
+ * design; a soft mask makes the cut read as a tape rather than broken text. */
+#tb-ticker > .flex.h-full {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
 /* Public marketing surfaces: replace hard paper outlines with soft glass
    edges and depth. The dense signed-in app keeps its own data-first tokens. */
 body:has(.landing-page) [class*="border-white/"],
@@ -570,7 +577,7 @@ html.light .at-shell:not(.tb-admin-shell) .at-hero {
 }
 
 html.light .ir-shell .cap-public-head-main::before {
-  background: linear-gradient(122deg, rgba(255, 252, 244, 0.7) 0%, rgba(255, 252, 244, 0.46) 60%, rgba(255, 252, 244, 0.18) 100%);
+  background: linear-gradient(122deg, rgba(242, 242, 247, 0.7) 0%, rgba(242, 242, 247, 0.46) 60%, rgba(242, 242, 247, 0.18) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 24px 70px -58px rgba(15, 23, 42, 0.22);
 }
 
@@ -789,6 +796,11 @@ html.light .bg-\[\#0f0f14\]\/90 { background-color: rgba(255, 255, 255, 0.92) !i
 html.light .app-header { background-color: rgba(255, 255, 255, 0.92) !important; border-bottom-color: color-mix(in srgb, var(--tb-gold-deep, #a67c1e) 30%, transparent) !important; }
 html.light .app-header-pill { background-color: rgba(45, 52, 64, 0.05) !important; border-color: rgba(45, 52, 64, 0.12) !important; }
 html.light .app-search-trigger { background-color: rgba(255, 255, 255, 0.7) !important; border-color: rgba(45, 52, 64, 0.14) !important; }
+html.light .app-search-trigger kbd {
+  background: #ffffff !important;
+  border-color: rgba(45, 52, 64, 0.16) !important;
+  color: #4a4a4f !important;
+}
 html.light .app-header .tb-title { color: #1d1d1f; }
 html.light .app-header .hdr-ic { color: #4d5563; }
 
@@ -1464,8 +1476,8 @@ html.light .text-\[\#3a3a3a\] {
 }
 
 /* Status colors — darken for contrast on light surfaces */
-html.light .text-emerald-400 { color: #059669 !important; }
-html.light .text-emerald-300 { color: #10b981 !important; }
+html.light .text-emerald-400 { color: #047857 !important; }
+html.light .text-emerald-300 { color: #065f46 !important; }
 html.light .text-red-400 { color: #b91c1c !important; }
 html.light .text-red-300 { color: #b91c1c !important; }
 html.light .text-red-400\/80 { color: rgba(220,38,38,0.85) !important; }
@@ -1496,10 +1508,10 @@ html.light .border-red-400\/20 { border-color: rgba(239,68,68,0.38) !important; 
 html.light .border-amber-400\/30 { border-color: rgba(180,83,9,0.35) !important; }
 
 /* Grey chips & strokes used for neutral pills */
-html.light .bg-\[\#8e8e93\] { background-color: #a8a194 !important; }
-html.light .bg-\[\#8e8e93\]\/10 { background-color: #ece7da !important; }
-html.light .bg-\[\#6e6e73\] { background-color: #a8a194 !important; }
-html.light .border-\[\#8e8e93\]\/30 { border-color: rgba(168,161,148,0.45) !important; }
+html.light .bg-\[\#8e8e93\] { background-color: #8e8e93 !important; }
+html.light .bg-\[\#8e8e93\]\/10 { background-color: rgba(120,120,128,0.12) !important; }
+html.light .bg-\[\#6e6e73\] { background-color: #8e8e93 !important; }
+html.light .border-\[\#8e8e93\]\/30 { border-color: rgba(120,120,128,0.35) !important; }
 html.light .border-\[\#0c0c11\],
 html.light .border-\[\#0a0a0f\] { border-color: #e4e7ec !important; }
 

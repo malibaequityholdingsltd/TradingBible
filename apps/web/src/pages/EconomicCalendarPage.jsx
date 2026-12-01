@@ -17,9 +17,9 @@ const TIMEZONES = [
 const PREF_KEY = 'tb_calendar_prefs';
 
 const IMPACT_META = {
-  high: { key: 'cal.high', color: '#ef4444', dot: 'bg-red-500' },
-  medium: { key: 'cal.medium', color: '#f59e0b', dot: 'bg-amber-500' },
-  low: { key: 'cal.low', color: '#64748b', dot: 'bg-slate-500' },
+  high: { key: 'cal.high', color: 'var(--impact-high, #ef4444)', bg: 'var(--impact-high-bg, rgba(239,68,68,0.12))', dot: 'bg-red-500' },
+  medium: { key: 'cal.medium', color: 'var(--impact-medium, #f59e0b)', bg: 'var(--impact-medium-bg, rgba(245,158,11,0.12))', dot: 'bg-amber-500' },
+  low: { key: 'cal.low', color: 'var(--impact-low, #64748b)', bg: 'var(--impact-low-bg, rgba(100,116,139,0.12))', dot: 'bg-slate-500' },
 };
 
 function fmtValue(v, unit) {
@@ -183,7 +183,7 @@ export default function EconomicCalendarPage() {
                             <td className="p-3 font-mono text-[#c7c7cc]">{tzFormat(e.time, tz, { hour: '2-digit', minute: '2-digit' })}</td>
                             <td className="p-3"><span className="text-[#f5f5f7]">{txt(e.country, '—')}</span></td>
                             <td className="p-3 text-[#f5f5f7]">{txt(e.name, '—')}</td>
-                            <td className="p-3 text-center"><span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]" style={{ color: im.color, background: `${im.color}1e` }}><span className={`h-1.5 w-1.5 rounded-full ${im.dot}`} />{imLabel}</span></td>
+                            <td className="p-3 text-center"><span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]" style={{ color: im.color, background: im.bg }}><span className={`h-1.5 w-1.5 rounded-full ${im.dot}`} />{imLabel}</span></td>
                             <td className="p-3 text-right font-mono text-[#8e8e93]">{fmtValue(e.previous, e.unit)}</td>
                             <td className="p-3 text-right font-mono text-[#c7c7cc]">{fmtValue(e.forecast, e.unit)}</td>
                             <td className={`p-3 text-right font-mono ${e.actual == null ? 'text-[#636366]' : beat ? 'text-emerald-400' : 'text-red-400'}`}>{fmtValue(e.actual, e.unit)}</td>

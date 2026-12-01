@@ -1,44 +1,26 @@
-const { chromium } = require('playwright');
-const fs = require('fs');
-const SESSION = '/private/var/folders/d8/r_3bqr_d3s38sf940z6fnn6w0000gn/T/opencode/admin-session.json';
-let session = null;
-try { session = JSON.parse(fs.readFileSync(SESSION, 'utf8')); } catch {}
-(async () => {
-  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
-  for (const width of [1440, 1280, 1024, 390]) {
-    const context = await browser.newContext({ viewport: { width, height: 980 } });
-    await context.addInitScript(({session}) => {
-      if (session) {
-        localStorage.setItem('sb-yxuzrishocchfbofqazt-auth-token', JSON.stringify(session));
-        localStorage.setItem('tb:admin-preview', '1');
-      }
-      localStorage.setItem('tb-theme', 'light');
-      localStorage.setItem('tb:tour-dismissed', '1');
-    }, {session});
-    const page = await context.newPage();
-    await page.goto('http://localhost:3002/app/terminal', {waitUntil:'domcontentloaded', timeout:60000});
-    await page.waitForTimeout(4500);
-    const data = await page.evaluate(() => {
-      const box = (sel) => {
-        const el = document.querySelector(sel); if (!el) return null;
-        const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
-        return {x:r.x,y:r.y,w:r.width,h:r.height,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,overflowX:s.overflowX,display:s.display,flex:s.flex,minWidth:s.minWidth,text:el.textContent.replace(/\s+/g,' ').trim().slice(0,120)};
-      };
-      const q = box('.tb-focus-quote');
-      const controls = box('.tb-focus-quote__controls');
-      const stats = box('.tb-focus-quote__stats');
-      const price = box('.tb-focus-quote__price');
-      const id = box('.tb-focus-quote__identity');
-      const tools = [...document.querySelectorAll('.tb-focus-quote__controls > *')].map(el => { const r=el.getBoundingClientRect(); return {tag:el.tagName, cls:el.className, x:Math.round(r.x), w:Math.round(r.width), text:el.textContent.replace(/\s+/g,' ').trim().slice(0,40), display:getComputedStyle(el).display}; });
-      const top = box('.tb-focus-top');
-      const topControls = box('.tb-focus-top__controls');
-      const workspaces = box('.tb-focus-workspaces');
-      const wsButtons = [...document.querySelectorAll('.tb-focus-workspaces button')].map(el => { const r=el.getBoundingClientRect(); return {text:el.textContent.trim(), x:Math.round(r.x), w:Math.round(r.width), display:getComputedStyle(el).display}; });
-      return { path:location.pathname, innerWidth:innerWidth, q, id, price, controls, stats, tools, top, topControls, workspaces, wsButtons, bodyOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-    });
-    console.log('\nWIDTH', width, JSON.stringify(data, null, 2));
-    await page.screenshot({path:`.tmp/inspect-focus-${width}.png`});
-    await context.close();
+const fs=require('fs'); const { chromium }=require('playwright');
+const webEnv=Object.fromEntries(fs.readFileSync('apps/web/.env','utf8').split(/\n/).filter(l=>l.includes('=')&&!l.trim().startsWith('#')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i).trim(),l.slice(i+1).trim().replace(/^['"]|['"]$/g,'')]}));
+const {email,password}=JSON.parse(fs.readFileSync('.tmp/test-user.json','utf8'));
+(async()=>{
+ const r=await fetch(`${webEnv.VITE_SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:webEnv.VITE_SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ const session=await r.json(); if(!session.expires_at) session.expires_at=Math.floor(Date.now()/1000)+session.expires_in;
+ const ref=new URL(webEnv.VITE_SUPABASE_URL).hostname.split('.')[0];
+ const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+ const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+ await ctx.addInitScript(({key,session})=>{localStorage.setItem(key,JSON.stringify(session));localStorage.setItem('tb-theme','light');localStorage.removeItem('tb-whitelabel');localStorage.setItem('tb:tour-dismissed','1')},{key:`sb-${ref}-auth-token`,session});
+ const page=await ctx.newPage(); await page.goto('http://localhost:3000/app/terminal',{waitUntil:'networkidle',timeout:60000}); await page.waitForTimeout(1200);
+ console.log('has focus', await page.locator('.tb-focus-root').count());
+ const data=await page.evaluate(()=>{
+  const root=document.querySelector('.tb-focus-root')||document.body;
+  const texts=['-1.70%','Connect account','NA','Au','Bible','Manage','Gold','Risk engine','Entry (live)','Balance','PAPER ACCOUNT','QUANTITY','Get a challenge account','Paper/challenge orders only','DESK','WATCHLIST','MARKET DATA','YAHOO FINANCE'];
+  const out=[];
+  for(const text of texts){
+   const els=[...root.querySelectorAll('*')].filter(el=>el.children.length===0 && el.textContent.trim()===text);
+   out.push({text, matches:els.slice(0,2).map(el=>{const cs=getComputedStyle(el);const r=el.getBoundingClientRect();let chain=[];let n=el;for(let i=0;i<5&&n;i++,n=n.parentElement){chain.push({tag:n.tagName,cls:n.className?.baseVal||n.className,style:n.getAttribute('style'),color:getComputedStyle(n).color,bg:getComputedStyle(n).backgroundColor})}return {cls:el.className?.baseVal||el.className,style:el.getAttribute('style'),color:cs.color,bg:cs.backgroundColor,fontSize:cs.fontSize,fontWeight:cs.fontWeight,rect:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)],chain};})});
   }
-  await browser.close();
-})();
+  return out;
+ });
+ console.log(JSON.stringify(data,null,1));
+ await page.screenshot({path:'.tmp/focus-light-current.png'});
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -91,12 +91,24 @@ const TILE_FALLBACK = ['#0A84FF', '#BF5AF2', '#FF9F0A', '#30D158', '#64D2FF', '#
 function baseOf(sym) {
   return String(sym || '').toUpperCase().replace(/(USDT|USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD)$/, '') || String(sym || '').toUpperCase();
 }
+function tileInk(bg, preferred = '#ffffff') {
+  const raw = String(bg || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(raw)) return preferred;
+  const channels = raw.match(/../g).map((part) => parseInt(part, 16) / 255)
+    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  if (contrast(luminance, 1) >= 4.5) return '#ffffff';
+  if (contrast(luminance, 0) >= 4.5) return '#0a0a0f';
+  return preferred;
+}
 function tileOf(sym) {
   const b = baseOf(sym);
-  if (COIN_TILE[b]) { const [bg, g, fg] = COIN_TILE[b]; return { bg, g, fg }; }
+  if (COIN_TILE[b]) { const [bg, g, fg] = COIN_TILE[b]; return { bg, g, fg: tileInk(bg, fg) }; }
   let h = 0;
   for (const c of b) h = (h * 31 + c.charCodeAt(0)) % 997;
-  return { bg: TILE_FALLBACK[h % TILE_FALLBACK.length], g: b.slice(0, 2) || '·', fg: '#fff' };
+  const bg = TILE_FALLBACK[h % TILE_FALLBACK.length];
+  return { bg, g: b.slice(0, 2) || '·', fg: tileInk(bg) };
 }
 function glyphOf(sym) {
   return tileOf(sym).g;
@@ -146,6 +158,27 @@ export default function TerminalPremiumPage() {
   useEffect(() => { patch({ panes }); }, [panes, patch]);
   const splitPanes = [{ symbol, tf: timeframe }, panes[1] || QUAD_DEFAULTS[1]];
   const quadPanes = panes.slice(0, 4);
+  // The immersive deck renders the same panes as the desk layout. Pane 0 is
+  // always the active market so the top quote, symbol picker and the first
+  // chart stay in sync; panes 1-3 keep their own saved symbols/timeframes.
+  const focusPanes = chartLayout === 'quad'
+    ? [{ symbol, tf: timeframe }, ...panes.slice(1, 4)]
+    : chartLayout === 'split'
+      ? [{ symbol, tf: timeframe }, panes[1] || QUAD_DEFAULTS[1]]
+      : [];
+  const changeFocusPane = (index, next) => {
+    if (index === 0) {
+      const update = {};
+      if (next.symbol) update.symbol = next.symbol;
+      if (next.tf) update.timeframe = next.tf;
+      if (Object.keys(update).length) patch(update);
+      return;
+    }
+    const update = {};
+    if (next.symbol) update.symbol = next.symbol;
+    if (next.tf) update.tf = next.tf;
+    if (Object.keys(update).length) setPane(index, update);
+  };
   const [verOpen, setVerOpen] = useState(false);
   const [saveVerOpen, setSaveVerOpen] = useState(false);
   const [watchlistOpen, setWatchlistOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1024));
@@ -221,22 +254,19 @@ export default function TerminalPremiumPage() {
   useEffect(() => {
     if (!wantsFullscreen) return;
     if (centerTab !== 'chart') patch({ centerTab: 'chart' });
-    if (chartLayout !== 'single') setChartLayout('single');
+    // Phones keep the immersive deck to one chart; split/quad are desk
+    // layouts that need the wider command surface. Desktops stay in
+    // fullscreen when the trader changes layout.
+    if (isPhone && chartLayout !== 'single') setChartLayout('single');
     setFocusTab('chart');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantsFullscreen, location.key, focusNonce]);
   const fullscreenSignal = wantsFullscreen ? `${location.key}:${focusNonce}` : '';
-  // A split/quad layout is a desk layout, not a fullscreen chart. Choosing
-  // one from the focus deck exits to the desk so the extra panes are visible.
+  // Layout is a workspace control, not a route change. Changing it must not
+  // tear down the immersive deck or send the trader back to the desk page.
   const handleChartLayoutChange = useCallback((next) => {
     setChartLayout(next);
-    if (next !== 'single' && wantsFullscreen) {
-      const p = new URLSearchParams(params);
-      p.delete('fullscreen');
-      p.set('desk', '1');
-      setParams(p, { replace: true });
-    }
-  }, [params, setChartLayout, setParams, wantsFullscreen]);
+  }, [setChartLayout]);
   const exitFullscreen = useCallback(() => {
     const next = new URLSearchParams(params);
     if (next.get('desk') === '1' && !next.has('fullscreen')) return;
@@ -716,7 +746,7 @@ export default function TerminalPremiumPage() {
                     </div>
                   )}
                   {centerTab === 'chart' && hasFeature(features, 'charts') && (
-                    chartLayout === 'single'
+                    (chartLayout === 'single' || wantsFullscreen)
                       ? (
                         <div className="h-full p-1.5 sm:p-2">
                           <TBChart
@@ -732,6 +762,8 @@ export default function TerminalPremiumPage() {
                             replaySignal={replaySignal}
                             layout={chartLayout}
                             onLayoutChange={handleChartLayoutChange}
+                            focusPanes={focusPanes}
+                            onFocusPaneChange={changeFocusPane}
                             height="h-full"
                             hidePicker={false}
                             brandHref="/app/terminal"
@@ -806,7 +838,7 @@ export default function TerminalPremiumPage() {
                         </button>
                       )}
                       {!bareCluster && centerTab !== 'chart' && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]" title="Full view">
+                        <Link to={FULL_VIEW[centerTab](symbol)} target="_blank" rel="noreferrer" className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]" title="Full view (opens in a new tab)">
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       )}
@@ -829,7 +861,7 @@ export default function TerminalPremiumPage() {
                         <Camera className={`h-4 w-4 ${snapBusy ? 'animate-pulse' : ''}`} />
                       </button>
                       {!bareCluster && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8e8e93]" title="Full view">
+                        <Link to={FULL_VIEW[centerTab](symbol)} target="_blank" rel="noreferrer" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8e8e93]" title="Full view (opens in a new tab)">
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       )}

@@ -209,12 +209,12 @@ export function FocusTopBar({
             <Share2 aria-hidden />
           </button>
           {alertHref ? (
-            <Link to={alertHref} className="tb-focus-tool tb-focus-tool--icon" title="Price alerts" aria-label="Price alerts">
+            <Link to={alertHref} target="_blank" rel="noreferrer" className="tb-focus-tool tb-focus-tool--icon" title="Price alerts (opens in a new tab)" aria-label="Price alerts (opens in a new tab)">
               <Bell aria-hidden />
             </Link>
           ) : null}
           <span className="tb-focus-divider tb-focus-divider--tools" aria-hidden />
-          <TerminalHeaderTools className="tb-focus-account" />
+          <TerminalHeaderTools className="tb-focus-account" newTabLinks />
           <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen and show desk panels" aria-label="Exit fullscreen and show desk panels">
             <Minimize2 aria-hidden />
           </button>
@@ -378,11 +378,11 @@ export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) 
       ))}
       <span className="tb-focus-side-rail__sep" aria-hidden />
       {alertHref ? (
-        <Link to={alertHref} title="Price alerts" aria-label="Price alerts">
+        <Link to={alertHref} target="_blank" rel="noreferrer" title="Price alerts (opens in a new tab)" aria-label="Price alerts (opens in a new tab)">
           <Bell aria-hidden />
         </Link>
       ) : null}
-      <Link to="/app/support" title="Contact support" aria-label="Contact support">
+      <Link to="/app/support" target="_blank" rel="noreferrer" title="Contact support (opens in a new tab)" aria-label="Contact support (opens in a new tab)">
         <MessageSquare aria-hidden />
       </Link>
     </nav>
@@ -443,7 +443,7 @@ export function FocusMarketRail({
           <>
             <div className="tb-focus-rail__section-head">
               <span>Watchlist</span>
-              {desk.manageHref ? <Link to={desk.manageHref}>Manage <ArrowUpRight aria-hidden /></Link> : null}
+              {desk.manageHref ? <Link to={desk.manageHref} target="_blank" rel="noreferrer" title="Manage watchlists (opens in a new tab)">Manage <ArrowUpRight aria-hidden /></Link> : null}
             </div>
             <div className="tb-focus-market-list">
               {watchlist.map((row) => {
@@ -542,7 +542,7 @@ export function FocusMarketRail({
             </div>
             {desk.message ? <p className="tb-focus-ticket-message">{desk.message}</p> : null}
             {!accounts.length ? (
-              <Link to="/app/challenges" className="tb-focus-ticket-link">Get a challenge account <ArrowUpRight aria-hidden /></Link>
+              <Link to="/app/challenges" target="_blank" rel="noreferrer" className="tb-focus-ticket-link">Get a challenge account <ArrowUpRight aria-hidden /></Link>
             ) : null}
             <p className="tb-focus-disclaimer">Paper/challenge orders only. Live brokerage execution is not connected in this workspace.</p>
           </>
@@ -580,7 +580,7 @@ export function FocusMarketRail({
               <Wallet aria-hidden /> Open desk data
             </button>
             {alertHref ? (
-              <Link to={alertHref} className="tb-focus-ticket-link">Manage price alerts <ArrowUpRight aria-hidden /></Link>
+              <Link to={alertHref} target="_blank" rel="noreferrer" className="tb-focus-ticket-link">Manage price alerts <ArrowUpRight aria-hidden /></Link>
             ) : null}
           </div>
         )}

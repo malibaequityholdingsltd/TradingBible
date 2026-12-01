@@ -1,0 +1,665 @@
+
+### /app/challenges
+{
+ "text": "Start an evaluation",
+ "info": [
+  {
+   "tag": "BUTTON",
+   "cls": "inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90",
+   "style": null,
+   "color": "rgb(255, 255, 255)",
+   "bg": "color(srgb 0.541176 0.447059 0.141176 / 0.1)",
+   "bgImage": "none",
+   "fontSize": "14px",
+   "rect": [
+    293,
+    347,
+    202,
+    48
+   ],
+   "parentCls": "relative mt-5 flex flex-wrap gap-2.5",
+   "parentStyle": null,
+   "html": "<button class=\"inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90\" data-edit-id=\"apps/web/src/pages/ChallengesPage.jsx:226:15\">Start an evaluation <svg xmlns=\"http://www.w3.org/2000/svg"
+  }
+ ]
+}
+{
+ "text": "Two-Step",
+ "info": [
+  {
+   "tag": "SPAN",
+   "cls": "text-xs font-extrabold",
+   "style": null,
+   "color": "rgb(255, 255, 255)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    582,
+    696,
+    60,
+    16
+   ],
+   "parentCls": "flex min-w-0 flex-col items-start gap-0.5 whitespace-nowrap rounded-[8px] px-3 py-2 text-left transition bg-gradient-to-b from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f] shadow-[0_4px_16px_-6px_rgba(212,175,55,0.6)]",
+   "parentStyle": null,
+   "html": "<span class=\"text-xs font-extrabold\" data-edit-disabled=\"true\">Two-Step</span>"
+  },
+  {
+   "tag": "H3",
+   "cls": "flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]",
+   "style": null,
+   "color": "rgb(29, 29, 31)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "14px",
+   "rect": [
+    256,
+    893,
+    103,
+    20
+   ],
+   "parentCls": "mt-4 flex scroll-mt-24 items-center gap-3",
+   "parentStyle": null,
+   "html": "<h3 class=\"flex items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-[#f5f5f7]\" data-edit-disabled=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke"
+  }
+ ]
+}
+{
+ "text": "One-Step",
+ "info": [
+  {
+   "tag": "SPAN",
+   "cls": "text-xs font-extrabold",
+   "style": null,
+   "color": "rgb(110, 110, 115)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    756,
+    696,
+    59,
+    16
+   ],
+   "parentCls": "flex min-w-0 flex-col items-start gap-0.5 whitespace-nowrap rounded-[8px] px-3 py-2 text-left transition text-[#8e8e93] hover:bg-white/5 hover:text-[#f5f5f7]",
+   "parentStyle": null,
+   "html": "<span class=\"text-xs font-extrabold\" data-edit-disabled=\"true\">One-Step</span>"
+  }
+ ]
+}
+{
+ "text": "Growth Evaluation",
+ "info": []
+}
+
+### /app/signals
+{
+ "text": "Neutral",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"hold\">Neutral</option>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(212, 175, 55); background: rgba(212, 175, 55, 0.12);",
+   "color": "rgb(212, 175, 55)",
+   "bg": "rgba(60, 60, 67, 0.1)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    547,
+    286,
+    82,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(212, 175, 55); background: rgba(212, 175, 55, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"curre"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(212, 175, 55); background: rgba(212, 175, 55, 0.12);",
+   "color": "rgb(212, 175, 55)",
+   "bg": "rgba(60, 60, 67, 0.1)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    933,
+    492,
+    82,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(212, 175, 55); background: rgba(212, 175, 55, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"curre"
+  }
+ ]
+}
+{
+ "text": "Buy",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"buy\">Buy</option>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(52, 211, 153); background: rgba(52, 211, 153, 0.12);",
+   "color": "rgb(52, 211, 153)",
+   "bg": "rgba(52, 211, 153, 0.12)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    568,
+    698,
+    60,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(52, 211, 153); background: rgba(52, 211, 153, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"curre"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(52, 211, 153); background: rgba(52, 211, 153, 0.12);",
+   "color": "rgb(52, 211, 153)",
+   "bg": "rgba(52, 211, 153, 0.12)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    1340,
+    904,
+    60,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(52, 211, 153); background: rgba(52, 211, 153, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"curre"
+  }
+ ]
+}
+{
+ "text": "Sell",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"sell\">Sell</option>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(248, 113, 113); background: rgba(248, 113, 113, 0.12);",
+   "color": "rgb(248, 113, 113)",
+   "bg": "rgba(248, 113, 113, 0.12)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    955,
+    286,
+    60,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(248, 113, 113); background: rgba(248, 113, 113, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+   "style": "color: rgb(248, 113, 113); background: rgba(248, 113, 113, 0.12);",
+   "color": "rgb(248, 113, 113)",
+   "bg": "rgba(248, 113, 113, 0.12)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    1340,
+    286,
+    60,
+    24
+   ],
+   "parentCls": "flex items-start justify-between gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold\" data-edit-disabled=\"true\" style=\"color: rgb(248, 113, 113); background: rgba(248, 113, 113, 0.12);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur"
+  }
+ ]
+}
+
+### /app/economic-calendar
+{
+ "text": "Medium",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"medium\">Medium</option>"
+  },
+  {
+   "tag": "TD",
+   "cls": "p-3 text-center",
+   "style": null,
+   "color": "rgb(29, 29, 31)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "14px",
+   "rect": [
+    924,
+    441,
+    150,
+    49
+   ],
+   "parentCls": "border-t border-white/5 opacity-90",
+   "parentStyle": null,
+   "html": "<td class=\"p-3 text-center\"><span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-amber-500\"></span>Medium</span></td>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]",
+   "style": "color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.118);",
+   "color": "rgb(245, 158, 11)",
+   "bg": "rgba(245, 158, 11, 0.118)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    967,
+    453,
+    64,
+    24
+   ],
+   "parentCls": "p-3 text-center",
+   "parentStyle": null,
+   "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(245, 158, 11); background: rgba(245, 158, 11, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-amber-500\"></span>Medium</span>"
+  }
+ ]
+}
+{
+ "text": "High",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"high\">High</option>"
+  },
+  {
+   "tag": "TD",
+   "cls": "p-3 text-center",
+   "style": null,
+   "color": "rgb(29, 29, 31)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "14px",
+   "rect": [
+    924,
+    931,
+    150,
+    49
+   ],
+   "parentCls": "border-t border-white/5 opacity-90",
+   "parentStyle": null,
+   "html": "<td class=\"p-3 text-center\"><span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(239, 68, 68); background: rgba(239, 68, 68, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-red-500\"></span>High</span></td>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]",
+   "style": "color: rgb(239, 68, 68); background: rgba(239, 68, 68, 0.118);",
+   "color": "rgb(239, 68, 68)",
+   "bg": "rgba(239, 68, 68, 0.118)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    975,
+    943,
+    48,
+    24
+   ],
+   "parentCls": "p-3 text-center",
+   "parentStyle": null,
+   "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(239, 68, 68); background: rgba(239, 68, 68, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-red-500\"></span>High</span>"
+  }
+ ]
+}
+{
+ "text": "Low",
+ "info": [
+  {
+   "tag": "OPTION",
+   "cls": "",
+   "style": null,
+   "color": "rgb(45, 52, 64)",
+   "bg": "rgb(255, 255, 255)",
+   "bgImage": "none",
+   "fontSize": "12px",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "parentCls": "rounded-xl border border-[#d4af37]/15 bg-[#0f0f14] px-2 py-2 text-xs text-[#f5f5f7] outline-none",
+   "parentStyle": null,
+   "html": "<option value=\"low\">Low</option>"
+  },
+  {
+   "tag": "TD",
+   "cls": "p-3 text-center",
+   "style": null,
+   "color": "rgb(29, 29, 31)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "14px",
+   "rect": [
+    924,
+    588,
+    150,
+    49
+   ],
+   "parentCls": "border-t border-white/5 opacity-90",
+   "parentStyle": null,
+   "html": "<td class=\"p-3 text-center\"><span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(100, 116, 139); background: rgba(100, 116, 139, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-slate-500\"></span>Low</span></td>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]",
+   "style": "color: rgb(100, 116, 139); background: rgba(100, 116, 139, 0.118);",
+   "color": "rgb(100, 116, 139)",
+   "bg": "rgba(100, 116, 139, 0.118)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    976,
+    600,
+    45,
+    24
+   ],
+   "parentCls": "p-3 text-center",
+   "parentStyle": null,
+   "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px]\" data-edit-disabled=\"true\" style=\"color: rgb(100, 116, 139); background: rgba(100, 116, 139, 0.118);\"><span class=\"h-1.5 w-1.5 rounded-full bg-slate-500\"></span>Low</span>"
+  }
+ ]
+}
+
+### /app/api-docs
+{
+ "text": "POST",
+ "info": [
+  {
+   "tag": "SPAN",
+   "cls": "rounded px-1.5 py-0.5 font-mono text-[10px] font-bold",
+   "style": "background: rgba(212, 175, 55, 0.1); color: rgb(212, 175, 55);",
+   "color": "rgb(212, 175, 55)",
+   "bg": "rgba(60, 60, 67, 0.1)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    1060,
+    313,
+    36,
+    19
+   ],
+   "parentCls": "flex items-center gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"rounded px-1.5 py-0.5 font-mono text-[10px] font-bold\" data-edit-disabled=\"true\" style=\"background: rgba(212, 175, 55, 0.1); color: rgb(212, 175, 55);\">POST</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "rounded px-1.5 py-0.5 font-mono text-[10px] font-bold",
+   "style": "background: rgba(212, 175, 55, 0.1); color: rgb(212, 175, 55);",
+   "color": "rgb(212, 175, 55)",
+   "bg": "rgba(60, 60, 67, 0.1)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    1060,
+    526,
+    36,
+    19
+   ],
+   "parentCls": "flex items-center gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"rounded px-1.5 py-0.5 font-mono text-[10px] font-bold\" data-edit-disabled=\"true\" style=\"background: rgba(212, 175, 55, 0.1); color: rgb(212, 175, 55);\">POST</span>"
+  }
+ ]
+}
+{
+ "text": "GET",
+ "info": [
+  {
+   "tag": "SPAN",
+   "cls": "rounded px-1.5 py-0.5 font-mono text-[10px] font-bold",
+   "style": "background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);",
+   "color": "rgb(52, 211, 153)",
+   "bg": "rgba(52, 211, 153, 0.1)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    1060,
+    171,
+    30,
+    19
+   ],
+   "parentCls": "flex items-center gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"rounded px-1.5 py-0.5 font-mono text-[10px] font-bold\" data-edit-disabled=\"true\" style=\"background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);\">GET</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "rounded px-1.5 py-0.5 font-mono text-[10px] font-bold",
+   "style": "background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);",
+   "color": "rgb(52, 211, 153)",
+   "bg": "rgba(52, 211, 153, 0.1)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    1060,
+    242,
+    30,
+    19
+   ],
+   "parentCls": "flex items-center gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"rounded px-1.5 py-0.5 font-mono text-[10px] font-bold\" data-edit-disabled=\"true\" style=\"background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);\">GET</span>"
+  },
+  {
+   "tag": "SPAN",
+   "cls": "rounded px-1.5 py-0.5 font-mono text-[10px] font-bold",
+   "style": "background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);",
+   "color": "rgb(52, 211, 153)",
+   "bg": "rgba(52, 211, 153, 0.1)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    1060,
+    384,
+    30,
+    19
+   ],
+   "parentCls": "flex items-center gap-2",
+   "parentStyle": null,
+   "html": "<span class=\"rounded px-1.5 py-0.5 font-mono text-[10px] font-bold\" data-edit-disabled=\"true\" style=\"background: rgba(52, 211, 153, 0.1); color: rgb(52, 211, 153);\">GET</span>"
+  }
+ ]
+}
+
+### /app/tools
+{
+ "text": "1.0",
+ "info": []
+}
+{
+ "text": "1.5",
+ "info": []
+}
+{
+ "text": "2.0",
+ "info": []
+}
+{
+ "text": "<0.05",
+ "info": []
+}
+
+### /app/wallet
+{
+ "text": "Asset",
+ "info": [
+  {
+   "tag": "DIV",
+   "cls": "",
+   "style": null,
+   "color": "rgb(142, 142, 147)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "8px",
+   "rect": [
+    275,
+    538,
+    237,
+    12
+   ],
+   "parentCls": "wv-holding wv-holding--head",
+   "parentStyle": null,
+   "html": "<div>Asset</div>"
+  }
+ ]
+}
+{
+ "text": "Network",
+ "info": [
+  {
+   "tag": "DIV",
+   "cls": "",
+   "style": null,
+   "color": "rgb(142, 142, 147)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "8px",
+   "rect": [
+    524,
+    538,
+    169,
+    12
+   ],
+   "parentCls": "wv-holding wv-holding--head",
+   "parentStyle": null,
+   "html": "<div>Network</div>"
+  }
+ ]
+}
+{
+ "text": "Balance",
+ "info": [
+  {
+   "tag": "DIV",
+   "cls": "wv-balance-cell",
+   "style": null,
+   "color": "rgb(29, 29, 31)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "11px",
+   "rect": [
+    706,
+    536,
+    136,
+    17
+   ],
+   "parentCls": "wv-holding wv-holding--head",
+   "parentStyle": null,
+   "html": "<div class=\"wv-balance-cell\">Balance</div>"
+  }
+ ]
+}
+{
+ "text": "Value",
+ "info": [
+  {
+   "tag": "DIV",
+   "cls": "wv-value-cell",
+   "style": null,
+   "color": "rgb(110, 110, 115)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "bgImage": "none",
+   "fontSize": "10px",
+   "rect": [
+    853,
+    537,
+    119,
+    15
+   ],
+   "parentCls": "wv-holding wv-holding--head",
+   "parentStyle": null,
+   "html": "<div class=\"wv-value-cell\">Value</div>"
+  }
+ ]
+}

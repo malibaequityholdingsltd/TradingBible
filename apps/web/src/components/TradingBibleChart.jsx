@@ -345,6 +345,9 @@ export default function TradingBibleChart({
   replaySignal = 0,
   layout = 'single',
   onLayoutChange,
+  focusPanes = [],
+  onFocusPaneChange,
+  showLegend = true,
   className = '',
   brandHref = '',
   publicMode = false,
@@ -1575,7 +1578,7 @@ export default function TradingBibleChart({
             <History className="h-3.5 w-3.5 text-[#d4af37]" /> {replayActive ? 'Exit replay' : 'Replay chart'}
           </button>
           {!publicMode && (
-            <Link to={`/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`} onClick={() => setActionsOpen(false)} className={actionButton}>
+            <Link to={`/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`} target="_blank" rel="noreferrer" onClick={() => setActionsOpen(false)} className={actionButton}>
               <Bell className="h-3.5 w-3.5 text-[#d4af37]" /> Price alert
             </Link>
           )}
@@ -1864,7 +1867,7 @@ export default function TradingBibleChart({
         <button type="button" onClick={handleShare} title="Share this chart view" aria-label="Share this chart view" className={railIconClass(false)}><Share2 className="h-4 w-4" /></button>
         <button type="button" onClick={resetView} title="Fit chart to screen" aria-label="Fit chart to screen" className={railIconClass(false)}><Crosshair className="h-4 w-4" /></button>
         {!publicMode && (
-          <Link to={`/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`} title="Price alert" aria-label="Price alert" className={railIconClass(false)}><Bell className="h-4 w-4" /></Link>
+          <Link to={`/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`} target="_blank" rel="noreferrer" title="Price alert (opens in a new tab)" aria-label="Price alert (opens in a new tab)" className={railIconClass(false)}><Bell className="h-4 w-4" /></Link>
         )}
       </div>
     </aside>
@@ -2018,7 +2021,7 @@ export default function TradingBibleChart({
     </div>
   ) : null;
 
-  const legend = !isTv ? (
+  const legend = !isTv && showLegend ? (
     <div className="tb-chart-legend">
       <div className="tb-chart-legend__id">
         <b>{activeSymbol}</b>
@@ -2149,6 +2152,9 @@ export default function TradingBibleChart({
   const activeDeskTab = focusTabs.some((tab) => tab.id === deskTab) ? deskTab : 'chart';
   const showingChart = activeDeskTab === 'chart';
   const activeDeskTabLabel = focusTabs.find((tab) => tab.id === activeDeskTab)?.label || '';
+  const focusPaneCount = fullscreen && showingChart && (layout === 'quad' || layout === 'split')
+    ? (layout === 'quad' ? 4 : 2)
+    : 1;
 
   const focusTop = fullscreen ? (
     <FocusTopBar
@@ -2189,7 +2195,7 @@ export default function TradingBibleChart({
       }}
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
       replayActive={replayActive}
-      onReplay={toggleReplay}
+      onReplay={focusPaneCount === 1 ? toggleReplay : undefined}
       onUndo={undo}
       onRedo={redo}
       canUndo={dz.canUndo}
@@ -2232,6 +2238,62 @@ export default function TradingBibleChart({
     onSelectSymbol: desk.onSelectSymbol || changeSymbol,
   } : null;
 
+  // Split/quad inside the immersive deck. Each pane is a real chart engine,
+  // not a screenshot, so symbols, timeframes, drawings and indicators keep
+  // working without leaving fullscreen.
+  const focusPaneItems = focusPaneCount > 1
+    ? Array.from({ length: focusPaneCount }, (_, index) => {
+        const pane = focusPanes?.[index];
+        return {
+          symbol: pane?.symbol || activeSymbol,
+          tf: pane?.tf || activeTimeframe,
+        };
+      })
+    : [];
+  const focusMultiChart = focusPaneCount > 1 ? (
+    <div className={`tb-focus-multi tb-focus-multi--${layout}`}>
+      {focusPaneItems.map((pane, index) => (
+        <section className="tb-focus-pane" key={index}>
+          <div className="tb-focus-pane__head">
+            <SymbolSearchPicker
+              value={pane.symbol}
+              onChange={(next) => onFocusPaneChange?.(index, { symbol: next })}
+              buttonClassName="tb-focus-pane__symbol"
+              dropdownClassName="!z-[180]"
+            />
+            <select
+              value={pane.tf}
+              onChange={(event) => onFocusPaneChange?.(index, { tf: event.target.value })}
+              aria-label={`Pane ${index + 1} timeframe`}
+              className="tb-focus-pane__tf"
+            >
+              {TIMEFRAME_GROUPS.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div className="tb-focus-pane__body">
+            <TradingBibleChart
+              symbol={pane.symbol}
+              timeframe={pane.tf}
+              chartType={effectiveType}
+              onSymbolChange={onFocusPaneChange ? (next) => onFocusPaneChange(index, { symbol: next }) : undefined}
+              onTimeframeChange={onFocusPaneChange ? (next) => onFocusPaneChange(index, { tf: next }) : undefined}
+              height="h-full"
+              compact
+              showToolbar={false}
+              showDrawingToolbar={false}
+              showLegend={false}
+              hidePicker
+            />
+          </div>
+        </section>
+      ))}
+    </div>
+  ) : null;
+
   const replayBar = replayActive ? (
     <ChartReplayBar
       symbol={activeSymbol}
@@ -2255,7 +2317,7 @@ export default function TradingBibleChart({
     />
   ) : null;
 
-  const zoomDock = fullscreen && showingChart ? (
+  const zoomDock = fullscreen && showingChart && focusPaneCount === 1 ? (
     <div className="tb-chart-zoom-dock tb-focus-zoom" role="group" aria-label="Chart zoom">
       <button type="button" onClick={zoomOutView} title="Zoom out" aria-label="Zoom out"><ZoomOut className="h-4 w-4" /></button>
       <button type="button" onClick={resetView} title="Fit chart to screen" aria-label="Fit chart to screen"><Crosshair className="h-4 w-4" /></button>
@@ -2299,10 +2361,10 @@ export default function TradingBibleChart({
               </div>
             ) : null}
             <div className={`tb-focus-stage${showingChart ? '' : ' tb-focus-stage--panel'}`}>
-              {showingChart ? railPanelNode : null}
-              {showingChart ? drawingToolbar : null}
-              {showingChart ? replayBar : null}
-              {chartBody}
+              {showingChart && focusPaneCount === 1 ? railPanelNode : null}
+              {showingChart && focusPaneCount === 1 ? drawingToolbar : null}
+              {showingChart && focusPaneCount === 1 ? replayBar : null}
+              {showingChart && focusPaneCount > 1 ? focusMultiChart : chartBody}
               {!showingChart ? (
                 <div className="tb-focus-panel-overlay">
                   <div className="tb-focus-panel">

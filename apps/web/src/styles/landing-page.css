@@ -140,13 +140,13 @@ html.light .landing-header .landing-login:hover {
 }
 
 html.light .public-page-head__copy::before {
-  background: linear-gradient(122deg, rgba(255, 252, 244, 0.7) 0%, rgba(255, 252, 244, 0.46) 60%, rgba(255, 252, 244, 0.18) 100%);
+  background: linear-gradient(122deg, rgba(242, 242, 247, 0.7) 0%, rgba(242, 242, 247, 0.46) 60%, rgba(242, 242, 247, 0.18) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 24px 70px -58px rgba(15, 23, 42, 0.22);
 }
 
 html.light .public-page-head__rail .pm-marquee {
   border-color: rgba(45, 52, 64, 0.1);
-  background: rgba(255, 252, 244, 0.5);
+  background: rgba(242, 242, 247, 0.5);
 }
 
 @media (max-width: 640px) {

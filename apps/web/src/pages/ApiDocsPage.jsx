@@ -38,7 +38,16 @@ const ENDPOINTS = [
   { m: 'POST', p: '/v1/webhooks', d: 'Register a webhook for trade & report events' },
 ];
 
-const MCOLOR = { GET: '#34d399', POST: '#d4af37', DELETE: '#e06666' };
+const MCOLOR = {
+  GET: 'var(--api-get, #34d399)',
+  POST: 'var(--api-post, #d4af37)',
+  DELETE: 'var(--api-delete, #e06666)',
+};
+const MBG = {
+  GET: 'var(--api-get-bg, rgba(52,211,153,0.12))',
+  POST: 'var(--api-post-bg, rgba(212,175,55,0.12))',
+  DELETE: 'var(--api-delete-bg, rgba(224,102,102,0.12))',
+};
 
 export default function ApiDocsPage() {
   return (
@@ -94,7 +103,7 @@ requests.post(
             <div className="space-y-2">
               {ENDPOINTS.map((e) => (
                 <div key={`${e.m} ${e.p}`} className="rounded-xl bg-white/[0.03] p-3">
-                  <div className="flex items-center gap-2"><span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ background: `${MCOLOR[e.m]}1a`, color: MCOLOR[e.m] }}>{e.m}</span><span className="font-mono text-xs text-[#f5f5f7]">{e.p}</span></div>
+                  <div className="flex items-center gap-2"><span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ background: MBG[e.m], color: MCOLOR[e.m] }}>{e.m}</span><span className="font-mono text-xs text-[#f5f5f7]">{e.p}</span></div>
                   <p className="mt-1 text-xs text-[#8e8e93]">{e.d}</p>
                 </div>
               ))}

@@ -83,8 +83,10 @@ html.light {
 .brand-wordmark__gold { color: #d4af37; }
 .brand-wordmark__tail { color: #8e8e93; }
 html.light .brand-wordmark__lead { color: #1d1d1f; }
-html.light .brand-wordmark__tail { color: #6e6e73; }
+html.light .brand-wordmark__gold { color: var(--tb-gold-deep, #8a6508); }
+html.light .brand-wordmark__tail { color: #5f6368; }
 html.light [data-force-dark] .brand-wordmark__lead { color: #f5f5f7; }
+html.light [data-force-dark] .brand-wordmark__gold { color: #d4af37; }
 html.light [data-force-dark] .brand-wordmark__tail { color: #8e8e93; }
 
 html.light .tb-hero {
