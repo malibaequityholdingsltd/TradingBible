@@ -82,6 +82,7 @@ const COLUMNS = [
       { label: 'Funded programs', to: '/programs' },
       { label: 'Affiliates', to: '/affiliates' },
       { label: 'Launch · 25 Dec 2026', to: '/launch' },
+      { label: 'Hedge funds', to: '/hedge-funds' },
       { label: 'TradingBible Capital', to: '/fund' },
       { labelKey: 'fot.l_our_mission', to: '/about#mission' },
       { labelKey: 'fot.l_blog', to: '/blog' },

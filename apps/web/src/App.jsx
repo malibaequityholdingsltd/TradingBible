@@ -64,6 +64,7 @@ const ProgramsPublicPage = lazy(() => import('./pages/ProgramsPublicPage'));
 const AffiliatesPublicPage = lazy(() => import('./pages/AffiliatesPublicPage'));
 const LaunchPublicPage = lazy(() => import('./pages/LaunchPublicPage'));
 const FundPage = lazy(() => import('./pages/FundPage'));
+const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
 const PublicFeaturesPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.FeatureHubPage })));
 const PublicFeatureDetailPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.PublicFeaturePage })));
@@ -430,6 +431,7 @@ function RoutesWithBoundary() {
                     <Route path="/programs" element={<ProgramsPublicPage />} />
                     <Route path="/affiliates" element={<AffiliatesPublicPage />} />
                     <Route path="/launch" element={<LaunchPublicPage />} />
+                    <Route path="/hedge-funds" element={<HedgeFundsPage />} />
                     <Route path="/fund" element={<FundPage />} />
                     <Route path="/fundraising" element={<FundraisingStatusPage />} />
                     <Route path="/guides" element={<GuidesPage />} />

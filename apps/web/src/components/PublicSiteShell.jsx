@@ -15,6 +15,7 @@ import '@/styles/landing-page.css';
 
 const NAV = [
   ['Platform', '/features'],
+  ['Hedge Funds', '/hedge-funds'],
   ['Public Terminal', '/app/terminal'],
   ['Programs', '/programs'],
   ['Affiliates', '/affiliates'],
