@@ -123,7 +123,7 @@ export default function HedgeFundsPage() {
         eyebrow="TradingBible for hedge funds"
         title={<>The market record, <span className="tb-gold-text">built for funds.</span></>}
         description="A terminal, journal, risk book and research desk for funds that have to defend every decision. This page maps what Andra Markets publishes, what TradingBible adds, and what neither of us has yet."
-        meta={['Institutional desk', 'No fund offering', 'No AUM claims', 'Public-site comparison']}
+        meta={['Institutional desk', 'No fund offering', 'No AUM claims']}
         actions={(
           <>
             <GoldButton to="/app/terminal">Open the terminal <ArrowRight className="h-4 w-4" /></GoldButton>
@@ -368,7 +368,7 @@ export default function HedgeFundsPage() {
           ))}
         </div>
         <div className="mt-4">
-          <PublicNotice tone="amber">
+          <PublicNotice>
             <span className="font-semibold text-[#f5f5f7]">No borrowed numbers.</span>{' '}
             The figures on Andra’s site belong to Andra. This page does not reproduce them as TradingBible data. A future feed would be labelled with its source, timestamp and methodology before it appeared in the terminal.
           </PublicNotice>
@@ -444,7 +444,7 @@ export default function HedgeFundsPage() {
         title="What is live, what is pilot, what needs a partner."
         sub="A fund does not become real because a dashboard exists. The software stack is one layer; the legal, custody and administration stack is another."
       >
-        <div className="grid gap-3 lg:grid-cols-3">
+        <div className="grid items-start gap-3 lg:grid-cols-3">
           {[
             ['Live today', FUND_STACK.live, 'green', 'Available inside the platform'],
             ['Pilot or design', FUND_STACK.pilot, 'blue', 'Scoped, not an open product'],
