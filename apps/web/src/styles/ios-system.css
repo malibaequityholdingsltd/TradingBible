@@ -1109,7 +1109,7 @@ html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]):not(button):not(
 html.light [class*="from-[#e8c95a]"]:not([class*="bg-clip-text"]):not(button):not(a),
 html.light [class*="to-[#e8c95a]"]:not([class*="bg-clip-text"]):not(button):not(a) {
   background-image: none !important;
-  background-color: color-mix(in srgb, var(--ios-blue) 10%, transparent) !important;
+  background-color: rgba(120, 120, 128, 0.08) !important;
 }
 
 /* Real gradient CTAs keep a solid deep accent surface and white label.

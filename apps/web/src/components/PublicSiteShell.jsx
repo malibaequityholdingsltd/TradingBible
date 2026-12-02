@@ -177,7 +177,7 @@ export function PublicCheckList({ items, columns = 2 }) {
 export function PublicCTA({ eyebrow = 'Start here', title, body, primaryTo = '/pricing', primaryHref, primary = 'Choose your plan', secondaryTo = '/contact', secondary = 'Talk to support' }) {
   return (
     <section className="mx-auto w-full max-w-[110rem] px-5 pb-16 sm:px-8 sm:pb-24">
-      <Card className="relative overflow-hidden rounded-2xl border-[#d4af37]/25 p-6 sm:p-10">
+      <Card hover className="relative overflow-hidden rounded-2xl border-[#d4af37]/25 p-6 sm:p-10">
         <div aria-hidden className="pointer-events-none absolute inset-0 tb-art-halo" style={{ background: 'radial-gradient(ellipse at top right, color-mix(in srgb, var(--tb-gold, #d4af37) 16%, transparent), transparent 55%)' }} />
         <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>

@@ -443,6 +443,269 @@ html.light .tb-share-orb__menu button {
   }
 }
 
+/* ── Shared premium surfaces: member, admin, auth and public ─────────── */
+
+/* Gold action shine. Applies to the shared GoldButton and the admin gold
+ * action without changing either component's markup. */
+.ex-btn--primary,
+.at-btn--gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ex-btn--primary::before,
+.at-btn--gold::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -85%;
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.52),
+    transparent
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 0.55s var(--tb-motion-ease),
+    opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ex-btn--primary:hover:not(:disabled)::before,
+  .at-btn--gold:hover:not(:disabled)::before {
+    left: 138%;
+    opacity: 1;
+  }
+}
+
+/* Stat tiles respond without moving the surrounding grid. */
+.ex-stat {
+  transition:
+    background-color var(--tb-motion-fast) ease,
+    box-shadow var(--tb-motion-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ex-stat:hover {
+    background: var(--ex-panel-2);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ex-accent) 14%, transparent);
+  }
+}
+
+/* Light mode keeps gold for type and rules, not for large tinted surfaces. */
+html.light .at-shell,
+html.light .at-scope {
+  --at-gold-soft: rgba(20, 24, 30, 0.045);
+}
+
+html.light .ex-notice--accent {
+  background: var(--ex-panel-2);
+  border-color: var(--ex-line);
+}
+
+html.light .ex-notice--accent > svg {
+  color: var(--ex-accent);
+}
+
+/* Public light mode: gold stays in type and rules, never in large washes. */
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#a9a494]"] {
+  color: #46515f !important;
+}
+
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#a8b8ff]"] {
+  color: #1d4ed8 !important;
+}
+
+html.light :where(.landing-page, .public-site-shell) [class*="text-[#34d399]"] {
+  color: #036b4e !important;
+}
+
+html.light :where(.landing-page, .public-site-shell) [class*="bg-[#d4af37]/[0.06]"] {
+  background-color: var(--ex-panel-2) !important;
+  border-color: var(--ex-line) !important;
+}
+
+html.light .landing-page .ex-card--hover[class*="from-[#d4af37]"] {
+  background: #ffffff !important;
+}
+
+html.light :where(.landing-page, .public-site-shell) :is(.price-card, .ex-card) div.absolute[class*="from-[#f4e6a8]"] {
+  background: #80661a !important;
+  color: #ffffff !important;
+}
+
+html.light .price-card.price-card-pop,
+html.light .public-site-shell .price-card.price-card-pop {
+  background: #ffffff !important;
+  border-color: color-mix(in srgb, var(--tb-gold-deep, #a67c1e) 45%, transparent) !important;
+}
+
+html.light .landing-page section[class*="bg-[#07070c]"] {
+  background: #ffffff !important;
+  border-color: #e4e7ec !important;
+}
+
+html.light .landing-page button span[class*="text-[#e8c95a]"] {
+  color: #6b5310 !important;
+}
+
+html.light body div.tb-art-halo[aria-hidden="true"] {
+  background-color: transparent !important;
+  background-image: radial-gradient(ellipse at top right, rgba(15, 23, 42, 0.045), transparent 58%) !important;
+}
+
+html.light .tb-topic-rail__label,
+html.light .at-chip--gold {
+  color: #5f4b12 !important;
+}
+
+html.light body .landing-page .at-scope,
+html.light body .landing-page.at-scope,
+html.light body .public-site-shell .at-scope,
+html.light body .public-site-shell.at-scope,
+html.light body .auth-shell .at-scope,
+html.light body .auth-shell.at-scope {
+  --at-mut-2: #4b5563;
+}
+
+/* Member sidebar follows the same glass language as the admin rail. */
+html:not(.light) .ex-sidebar {
+  background: color-mix(in srgb, var(--ex-panel) 90%, transparent);
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.2);
+}
+
+html.light .ex-sidebar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.1);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.1);
+}
+
+/* Admin rail and topbar use the same glass language as the member drawer. */
+html:not(.light) .tb-admin-shell .at-rail,
+html:not(.light) .tb-admin-shell .at-topbar {
+  background: color-mix(in srgb, var(--at-panel) 88%, transparent) !important;
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.25);
+}
+
+html.light .tb-admin-shell .at-rail,
+html.light .tb-admin-shell .at-topbar,
+html.light .at-shell.tb-admin-shell .at-rail,
+html.light .at-shell.tb-admin-shell .at-topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.15) !important;
+}
+
+html:not(.light) .tb-admin-shell :is(.at-card, .at-panel, .tb-card) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--at-accent) 3%, var(--at-panel)),
+    var(--at-panel) 58%
+  ) !important;
+}
+
+html.light .tb-admin-shell :is(.at-card, .at-panel, .tb-card) {
+  background: #ffffff !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not(.light) .tb-admin-shell .at-card:hover,
+  html:not(.light) .tb-admin-shell .at-kpi:hover {
+    transform: translateY(-2px) !important;
+    border-color: color-mix(in srgb, var(--at-accent) 28%, var(--at-line)) !important;
+    box-shadow: 0 18px 38px -30px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  html.light .tb-admin-shell .at-card:hover,
+  html.light .tb-admin-shell .at-kpi:hover {
+    transform: translateY(-2px) !important;
+    border-color: color-mix(in srgb, var(--at-accent) 28%, var(--at-line)) !important;
+    box-shadow: 0 18px 34px -30px rgba(30, 41, 59, 0.24) !important;
+  }
+}
+
+/* Public and landing cards get the same restrained lift. */
+html:not(.light) .public-site-shell .ex-card--hover,
+html:not(.light) .landing-page .ex-card--hover,
+html:not(.light) .tbc-public .ex-card--hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tb-gold, #d4af37) 4%, var(--ex-panel)),
+    var(--ex-panel) 58%
+  ) !important;
+}
+
+html.light .public-site-shell .ex-card--hover,
+html.light .landing-page .ex-card--hover,
+html.light .tbc-public .ex-card--hover {
+  background: #ffffff !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public-site-shell .ex-card--hover:hover,
+  .landing-page .ex-card--hover:hover,
+  .tbc-public .ex-card--hover:hover {
+    transform: translateY(-2px) !important;
+    border-color: color-mix(in srgb, var(--tb-gold, #d4af37) 30%, var(--ex-line)) !important;
+    box-shadow: 0 20px 44px -32px rgba(0, 0, 0, 0.62) !important;
+  }
+
+  html.light .public-site-shell .ex-card--hover:hover,
+  html.light .landing-page .ex-card--hover:hover,
+  html.light .tbc-public .ex-card--hover:hover {
+    box-shadow: 0 20px 40px -32px rgba(30, 41, 59, 0.24) !important;
+  }
+}
+
+/* Auth card and OTP: glass shell with a clear focus ring. */
+html:not(.light) .auth-shell :is(.tb-card, .ex-card),
+html:not(.light) .tb-auth-shell :is(.tb-card, .ex-card) {
+  background: color-mix(in srgb, var(--ex-panel) 90%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ex-accent) 16%, var(--ex-line)) !important;
+  box-shadow:
+    0 30px 70px -42px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.2);
+}
+
+html.light .auth-shell :is(.tb-card, .ex-card),
+html.light .tb-auth-shell :is(.tb-card, .ex-card) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: var(--ex-line) !important;
+  box-shadow: 0 24px 54px -34px rgba(30, 41, 59, 0.28) !important;
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.1);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.1);
+}
+
+.auth-otp-box {
+  transition:
+    border-color var(--tb-motion-fast) ease,
+    box-shadow var(--tb-motion-fast) ease,
+    transform var(--tb-motion-fast) var(--tb-motion-ease);
+}
+
+.auth-otp-box:focus {
+  border-color: color-mix(in srgb, var(--ex-accent) 58%, var(--ex-line)) !important;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--ex-accent) 18%, transparent),
+    0 12px 26px -20px color-mix(in srgb, var(--ex-accent) 70%, transparent) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .auth-otp-box:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--ex-accent) 36%, var(--ex-line));
+  }
+}
+
 /* ── Reduced motion ──────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -454,16 +717,27 @@ html.light .tb-share-orb__menu button {
 
   .tb-route-enter,
   .ex-nav-item,
+  .ex-stat,
+  .auth-otp-box,
   .tb-app-shell .tb-card-hover,
   .tb-share-orb__trigger,
   .tb-share-orb__menu {
     transition: none !important;
   }
 
+  .ex-btn--primary::before,
+  .at-btn--gold::before {
+    display: none !important;
+  }
+
   .ex-nav-item:hover,
+  .ex-stat:hover,
   .tb-app-shell .tb-card-hover:hover,
   .tb-share-orb__trigger:hover,
-  .tb-share-orb__trigger.is-open {
+  .tb-share-orb__trigger.is-open,
+  .public-site-shell .ex-card--hover:hover,
+  .landing-page .ex-card--hover:hover,
+  .tbc-public .ex-card--hover:hover {
     transform: none !important;
   }
 

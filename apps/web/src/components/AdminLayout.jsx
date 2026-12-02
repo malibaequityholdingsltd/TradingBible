@@ -198,7 +198,7 @@ function AdminLayoutContent({ children, title }) {
           <span className="tb-admin-identity-badge">{initial}</span>
           <span className="tb-admin-identity-copy">
             <strong>{user?.name || 'Operator'}</strong>
-            <span>{user?.email || user?.role || 'Admin'}</span>
+            <span title={user?.email || user?.role || 'Admin'}>{user?.email || user?.role || 'Admin'}</span>
           </span>
           <div className="tb-admin-sidefoot-tools">
             <ThemeSwitcher inline />
@@ -343,7 +343,7 @@ function AdminLayoutContent({ children, title }) {
         </header>
 
         <main className="mx-auto w-full max-w-none flex-1 px-1.5 pb-28 pt-[calc(4rem+1rem)] sm:px-2 sm:pb-8 lg:px-3 xl:px-4">
-          <div className="at-scope min-h-full">{children}</div>
+          <div key={loc.pathname} className="at-scope min-h-full tb-route-enter">{children}</div>
         </main>
 
         {!open && !searchOpen && (
