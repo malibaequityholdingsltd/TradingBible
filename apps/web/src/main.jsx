@@ -62,11 +62,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 );
 console.log('[main.jsx] App mounted');
 
-// Service workers are intentionally not registered. The old worker cached
-// market-data responses and could leave the terminal stuck on LOADING. The
-// deployed /sw.js is now a kill switch that unregisters existing workers.
+// The worker only caches the app shell and fingerprinted assets. It never
+// caches /api/ or market data; the update prompt in PwaStatus controls when a
+// waiting worker is allowed to take over.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-	navigator.serviceWorker.getRegistrations?.()
-		.then((regs) => Promise.all(regs.map((reg) => reg.unregister().catch(() => {}))))
-		.catch(() => {});
+	navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

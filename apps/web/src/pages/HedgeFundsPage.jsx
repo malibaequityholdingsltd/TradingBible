@@ -126,7 +126,8 @@ export default function HedgeFundsPage() {
         meta={null}
         actions={(
           <>
-            <GoldButton to="/app/terminal">Open the terminal <ArrowRight className="h-4 w-4" /></GoldButton>
+            <GoldButton to="/hedge-funds/portal">Open the fund portal <ArrowRight className="h-4 w-4" /></GoldButton>
+            <GhostButton to="/app/terminal" className="border px-5 py-3 text-[#f5f5f7]">Open the terminal</GhostButton>
             <GhostButton to="/contact" className="border px-5 py-3 text-[#f5f5f7]">Book a walkthrough</GhostButton>
           </>
         )}
@@ -142,6 +143,18 @@ export default function HedgeFundsPage() {
       </PublicPageHead>
 
       <section className="mx-auto w-full max-w-[110rem] px-5 pt-6 sm:px-8 sm:pt-8">
+        <Card className="mb-4 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0">
+            <Kicker>Operator portal</Kicker>
+            <h2 className="mt-2 text-balance text-xl font-extrabold tracking-[-0.035em] text-[#f5f5f7] sm:text-2xl">
+              This page explains the proposition. The portal is the product.
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#8e8e93]">
+              Open the full fund workspace: NAV and exposure, positions and risk, investor register, capital calls, research, compliance, documents, reports, operations and settings. It is a clearly marked demo, not a live fund.
+            </p>
+          </div>
+          <GoldButton to="/hedge-funds/portal" className="shrink-0">Open the fund portal <ArrowRight className="h-4 w-4" /></GoldButton>
+        </Card>
         <div className="grid gap-4 lg:grid-cols-[1.08fr_.92fr]">
           <Card className="relative overflow-hidden rounded-2xl p-5 sm:p-7">
             <div aria-hidden className="pointer-events-none absolute inset-0 tb-art-halo" style={{ background: 'radial-gradient(ellipse at top right, color-mix(in srgb, var(--tb-gold, #d4af37) 14%, transparent), transparent 55%)' }} />

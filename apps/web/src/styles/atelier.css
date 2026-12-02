@@ -450,10 +450,10 @@ html.light .at-card { box-shadow: 0 16px 46px -38px rgba(61, 48, 17, 0.5), inset
 .at-kpi::after {
   content: "";
   position: absolute;
-  right: -26px;
-  bottom: -36px;
-  width: 110px;
-  height: 110px;
+  right: 6px;
+  bottom: 6px;
+  width: 92px;
+  height: 92px;
   border-radius: 999px;
   background: radial-gradient(circle, color-mix(in srgb, var(--at-accent) 10%, transparent), transparent 68%);
   pointer-events: none;

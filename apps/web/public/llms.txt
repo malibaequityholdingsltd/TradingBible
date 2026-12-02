@@ -27,6 +27,7 @@
 - [Fundraising Status](/fundraising): TradingBible application page.
 - [Guides](/guides): TradingBible application page.
 - [Heatmaps](/app/heatmaps): TradingBible application page.
+- [Hedge Fund Portal](/hedge-funds/portal): TradingBible application page.
 - [Hedge Funds](/hedge-funds): TradingBible application page.
 - [Indicators](/app/indicators): TradingBible application page.
 - [Investor Relations](/investors/contact): TradingBible application page.

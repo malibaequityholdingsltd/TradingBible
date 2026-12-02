@@ -223,7 +223,7 @@ export function AtRing({ value, size = 64, stroke = 4, label, className = '' }) 
   );
 }
 
-export function AtSparkline({ data = [], width = 170, height = 46, color = 'var(--at-gold)', className = '' }) {
+export function AtSparkline({ data = [], width = 170, height = 46, color = 'var(--at-gold)', fillColor, className = '' }) {
   const id = useId().replace(/:/g, '');
   const values = data.map((v) => Number(v) || 0);
   if (!values.length) return <div className={className} style={{ height }} />;
@@ -237,11 +237,12 @@ export function AtSparkline({ data = [], width = 170, height = 46, color = 'var(
   });
   const line = pts.map(([x, y]) => `${x},${y}`).join(' ');
   const area = `0,${height} ${line} ${width},${height}`;
+  const fill = fillColor || color;
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className={className} style={{ width: '100%', height }} preserveAspectRatio="none" aria-hidden>
       <defs>
         <linearGradient id={`sp-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity=".28" />
+          <stop offset="0%" stopColor={fill} stopOpacity=".28" />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </linearGradient>
       </defs>

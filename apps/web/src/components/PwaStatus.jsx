@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { WifiOff, RefreshCw, Download } from 'lucide-react';
 
 // Offline indicator + service-worker update prompt. Purely additive overlay
@@ -7,6 +7,7 @@ export default function PwaStatus() {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   const [waitingWorker, setWaitingWorker] = useState(null);
   const [reloading, setReloading] = useState(false);
+  const updateRequested = useRef(false);
 
   useEffect(() => {
     const on = () => setOnline(true);
@@ -20,8 +21,9 @@ export default function PwaStatus() {
   }, []);
 
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) return;
+    if (!('serviceWorker' in navigator)) return undefined;
     let reg;
+    let cancelled = false;
 
     const trackWaiting = (registration) => {
       if (registration.waiting) setWaitingWorker(registration.waiting);
@@ -36,15 +38,22 @@ export default function PwaStatus() {
       });
     };
 
-    navigator.serviceWorker.getRegistration().then((registration) => {
-      if (registration) {
+    const setup = async () => {
+      try {
+        let registration = await navigator.serviceWorker.getRegistration();
+        if (!registration) registration = await navigator.serviceWorker.register('/sw.js');
+        if (cancelled) return;
         reg = registration;
         trackWaiting(registration);
-      }
-    });
+        registration.update().catch(() => {});
+      } catch { /* offline or service workers unavailable */ }
+    };
+    setup();
 
     const onControllerChange = () => {
-      if (reloading) return;
+      // The first install also claims clients. Only reload after the member
+      // explicitly accepted the update prompt.
+      if (!updateRequested.current || reloading) return;
       setReloading(true);
       window.location.reload();
     };
@@ -55,6 +64,7 @@ export default function PwaStatus() {
     navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
     document.addEventListener('visibilitychange', checkForUpdate);
     return () => {
+      cancelled = true;
       navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
       document.removeEventListener('visibilitychange', checkForUpdate);
     };
@@ -62,6 +72,7 @@ export default function PwaStatus() {
 
   const applyUpdate = () => {
     if (!waitingWorker) return;
+    updateRequested.current = true;
     waitingWorker.postMessage({ type: 'SKIP_WAITING' });
   };
 

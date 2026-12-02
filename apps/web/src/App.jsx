@@ -65,6 +65,7 @@ const AffiliatesPublicPage = lazy(() => import('./pages/AffiliatesPublicPage'));
 const LaunchPublicPage = lazy(() => import('./pages/LaunchPublicPage'));
 const FundPage = lazy(() => import('./pages/FundPage'));
 const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
+const HedgeFundPortalPage = lazy(() => import('./pages/HedgeFundPortalPage'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
 const PublicFeaturesPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.FeatureHubPage })));
 const PublicFeatureDetailPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.PublicFeaturePage })));
@@ -341,7 +342,7 @@ function AppChrome() {
     const { pathname, search } = useLocation();
     const embedded = new URLSearchParams(search).get('embed') === '1';
     const isPublicStaffProfile = isPublicStaffProfilePath(pathname);
-    const hideTicker = embedded || ['/login', '/signup', '/reset', '/onboarding'].includes(pathname) || isPublicStaffProfile;
+    const hideTicker = embedded || pathname.startsWith('/hedge-funds/portal') || ['/login', '/signup', '/reset', '/onboarding'].includes(pathname) || isPublicStaffProfile;
     // SI coach + TV widgets live here (above the per-route error boundary)
     // so they mount ONCE and survive page navigation without reloading
     // videos, chats, drag positions or panel state. App routes only —
@@ -402,6 +403,9 @@ function PersistentChrome({ children }) {
 function RoutesWithBoundary() {
     const { pathname } = useLocation();
     const { isAuthed, isAuthReady, user } = useAuth();
+    // The fund portal is one workspace with many section URLs. Keep its
+    // boundary stable so in-session demo edits survive section navigation.
+    const boundaryKey = pathname.startsWith('/hedge-funds/portal') ? 'hedge-fund-portal' : pathname;
     // Suspended accounts stay logged in but see only the suspended page
     // (support contact + live chat bubble, which mounts in AppChrome).
     // Admins are never gated here.
@@ -416,7 +420,7 @@ function RoutesWithBoundary() {
     }
     return (
         <PersistentChrome>
-        <ErrorBoundary key={pathname} showDetails={import.meta.env.DEV}>
+        <ErrorBoundary key={boundaryKey} showDetails={import.meta.env.DEV}>
             <Suspense fallback={<PageFallback />}>
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
@@ -432,6 +436,8 @@ function RoutesWithBoundary() {
                     <Route path="/affiliates" element={<AffiliatesPublicPage />} />
                     <Route path="/launch" element={<LaunchPublicPage />} />
                     <Route path="/hedge-funds" element={<HedgeFundsPage />} />
+                    <Route path="/hedge-funds/portal/*" element={<HedgeFundPortalPage />} />
+                    <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
                     <Route path="/fundraising" element={<FundraisingStatusPage />} />
                     <Route path="/guides" element={<GuidesPage />} />
@@ -580,7 +586,7 @@ function RoutesWithBoundary() {
 // The bull/bear artwork belongs to the public company site and the auth
 // surfaces. Member, admin, staff and student portals keep the clean mineral
 // canvas so charts, tables and cards never sit on a photographic backdrop.
-const PORTAL_ROOTS = ['/app', '/admin', '/staff', '/student', '/leaderboard', '/tv'];
+const PORTAL_ROOTS = ['/app', '/admin', '/staff', '/student', '/leaderboard', '/tv', '/hedge-funds/portal'];
 
 function AppBackdrop() {
     const { pathname } = useLocation();
