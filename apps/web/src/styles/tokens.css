@@ -606,7 +606,7 @@ html.light [class*="text-[#e8c95a]"] { color: var(--tb-gold-deep); }
 html.light [class*="text-[#8e8e93]"] { color: #3c3c43; }
 html.light [class*="text-[#c7c7cc]"] { color: #3c3c43; }
 html.light [class*="text-[#aeaeb2]"] { color: #55503f; }
-html.light [class*="text-[#7dd3fc]"] { color: #0369a1; }
+html.light [class*="text-[#7dd3fc]"] { color: #075985; }
 html.light [class*="text-[#fdba74]"] { color: #9a3412; }
 html.light [class*="text-[#f472b6]"] { color: #be185d; }
 
@@ -637,7 +637,7 @@ html.light :is([data-force-dark] [class*="text-[#c7c7cc]"],[data-force-dark][cla
 html.light :is([data-force-dark] [class*="text-[#8e8e93]"],[data-force-dark][class*="text-[#8e8e93]"],[class*="bg-black/70"][class*="text-[#8e8e93]"],[class*="bg-black/80"][class*="text-[#8e8e93]"],[class*="bg-[#e50914]"][class*="text-[#8e8e93]"]) { color: #8e8e93; }
 html.light :is([data-force-dark] [class*="text-[#6e6e73]"],[data-force-dark][class*="text-[#6e6e73]"],[class*="bg-black/70"][class*="text-[#6e6e73]"],[class*="bg-black/80"][class*="text-[#6e6e73]"],[class*="bg-[#e50914]"][class*="text-[#6e6e73]"]) { color: #6e6e73; }
 html.light :is([data-force-dark] [class*="text-[#636366]"],[data-force-dark][class*="text-[#636366]"],[class*="bg-black/70"][class*="text-[#636366]"],[class*="bg-black/80"][class*="text-[#636366]"],[class*="bg-[#e50914]"][class*="text-[#636366]"]) { color: #636366; }
-html.light :is([data-force-dark] [class*="text-[#d4af37]"],[data-force-dark][class*="text-[#d4af37]"],[class*="bg-black/70"][class*="text-[#d4af37]"],[class*="bg-black/80"][class*="text-[#d4af37]"],[class*="bg-[#e50914]"][class*="text-[#d4af37]"]) { color: var(--tb-gold, #d4af37); }
+html.light :is([data-force-dark] [class*="text-[#d4af37]"],[data-force-dark][class*="text-[#d4af37]"],[class*="bg-black/70"][class*="text-[#d4af37]"],[class*="bg-black/80"][class*="text-[#d4af37]"],[class*="bg-[#e50914]"][class*="text-[#d4af37]"]) { color: #d4af37; }
 html.light :is([data-force-dark] [class*="text-[#f0d675]"],[data-force-dark][class*="text-[#f0d675]"],[class*="bg-black/70"][class*="text-[#f0d675]"],[class*="bg-black/80"][class*="text-[#f0d675]"],[class*="bg-[#e50914]"][class*="text-[#f0d675]"]) { color: #f0d675; }
 html.light :is([data-force-dark] [class*="text-[#f4e6a8]"],[data-force-dark][class*="text-[#f4e6a8]"],[class*="bg-black/70"][class*="text-[#f4e6a8]"],[class*="bg-black/80"][class*="text-[#f4e6a8]"],[class*="bg-[#e50914]"][class*="text-[#f4e6a8]"]) { color: var(--tb-gold-hi, #f4e6a8); }
 html.light :is([data-force-dark] [class*="text-[#38bdf8]"],[data-force-dark][class*="text-[#38bdf8]"],[class*="bg-black/70"][class*="text-[#38bdf8]"],[class*="bg-black/80"][class*="text-[#38bdf8]"],[class*="bg-[#e50914]"][class*="text-[#38bdf8]"]) { color: #38bdf8; }

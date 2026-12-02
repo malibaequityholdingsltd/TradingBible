@@ -1,0 +1,479 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * Motion & glass layer
+ *
+ * Original TradingBible treatments inspired by the premium UI patterns the
+ * team wants: a glass navigation drawer, restrained card lift, a tilted card
+ * product preview, a staggered share menu and a short route transition.
+ *
+ * Everything is token-driven so light mode stays neutral (no cream or yellow
+ * washes) and the whole layer switches off for reduced-motion users.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --tb-motion-fast: 0.16s;
+  --tb-motion-med: 0.28s;
+  --tb-motion-slow: 0.42s;
+  --tb-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tb-glass-blur: 22px;
+}
+
+/* The TV theatre is a keep-dark surface in both site themes. The generic
+ * light-mode literal remaps are intentionally broad, so restate the stage
+ * with enough specificity to keep the boot screen and player dark. */
+html.light [data-force-dark].tb-tv-stage {
+  background-color: #0a0a0f !important;
+  color: #f5f5f7 !important;
+}
+
+/* The TV quick-nav pills sit on a dark translucent scrim. Keep their copy
+ * light in light mode even though the site-wide literal-colour remaps would
+ * otherwise turn it dark (or deep gold). */
+html.light [data-force-dark].tb-tv-stage .tv-pill {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f5f5f7 !important;
+}
+
+html.light [data-force-dark].tb-tv-stage .tv-pill:hover {
+  border-color: rgba(212, 175, 55, 0.52) !important;
+  color: #f2dfa0 !important;
+}
+
+html.light [data-force-dark].tb-tv-stage .tv-pill .brand-wordmark__lead {
+  color: #f5f5f7 !important;
+}
+
+html.light [data-force-dark].tb-tv-stage .tv-pill .brand-wordmark__gold {
+  color: #d4af37 !important;
+}
+
+html.light [data-force-dark].tb-tv-stage .tv-pill .brand-wordmark__tail,
+html.light [data-force-dark].tb-tv-stage .tv-pill .text-\[\#8e8e93\] {
+  color: #c7c7cc !important;
+}
+
+/* ── Route transition ─────────────────────────────────────────────────── */
+
+.tb-route-enter {
+  animation: tb-route-in var(--tb-motion-med) var(--tb-motion-ease) both;
+}
+
+@keyframes tb-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Navigation drawer: glass, accent hairline, staggered items ───────── */
+
+.ex-nav-drawer__panel {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ex-panel) 94%, transparent),
+      color-mix(in srgb, var(--ex-panel) 86%, transparent)
+    ) !important;
+  border-right-color: color-mix(in srgb, var(--ex-accent) 24%, var(--ex-line-2)) !important;
+  box-shadow:
+    24px 0 72px -38px rgba(0, 0, 0, 0.9),
+    inset -1px 0 0 color-mix(in srgb, var(--ex-accent) 10%, transparent);
+  backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--tb-glass-blur)) saturate(1.35);
+}
+
+.ex-nav-drawer__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ex-accent), transparent 62%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.ex-nav-drawer__scroll .ex-nav-item {
+  animation: tb-nav-item-in var(--tb-motion-med) var(--tb-motion-ease) both;
+}
+
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(2) { animation-delay: 24ms; }
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(3) { animation-delay: 48ms; }
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(4) { animation-delay: 72ms; }
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(5) { animation-delay: 96ms; }
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(6) { animation-delay: 120ms; }
+.ex-nav-drawer__scroll .ex-nav-item:nth-child(7) { animation-delay: 144ms; }
+
+@keyframes tb-nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Desktop sidebar: a hairline sheen and a small hover slide. */
+.ex-sidebar {
+  background: linear-gradient(
+    180deg,
+    var(--ex-panel),
+    color-mix(in srgb, var(--ex-panel) 97%, var(--ex-bg))
+  ) !important;
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ex-accent) 8%, transparent);
+}
+
+.ex-nav-item {
+  transition:
+    background-color var(--tb-motion-fast) ease,
+    color var(--tb-motion-fast) ease,
+    transform var(--tb-motion-fast) var(--tb-motion-ease),
+    box-shadow var(--tb-motion-fast) ease;
+}
+
+.ex-nav-item svg {
+  transition: color var(--tb-motion-fast) ease, transform var(--tb-motion-fast) var(--tb-motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ex-nav-item:hover {
+    transform: translateX(2px);
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--ex-accent) 34%, transparent);
+  }
+
+  .ex-nav-item:hover svg {
+    color: var(--ex-accent);
+    transform: scale(1.06);
+  }
+
+  .ex-sidebar.is-collapsed .ex-nav-item:hover {
+    transform: none;
+  }
+}
+
+/* Dark selected rows keep the accent wash. Light rows stay grouped grey so
+ * they never turn into a yellow or cream surface. */
+html:not(.light) .ex-nav-item.is-active {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ex-accent) 14%, transparent),
+    transparent 78%
+  ) !important;
+}
+
+html.light .ex-nav-item.is-active {
+  background: #f2f2f7 !important;
+  color: var(--ex-text) !important;
+}
+
+html.light .ex-nav-drawer__panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.9)) !important;
+  border-right-color: var(--ex-line-2) !important;
+  box-shadow:
+    24px 0 64px -38px rgba(30, 41, 59, 0.28),
+    inset -1px 0 0 rgba(15, 23, 42, 0.04);
+}
+
+html.light .ex-sidebar {
+  background: #ffffff !important;
+}
+
+/* ── Card lift and dashboard sheen ───────────────────────────────────── */
+
+.tb-app-shell .tb-card-hover {
+  position: relative;
+  transition:
+    transform var(--tb-motion-med) var(--tb-motion-ease),
+    border-color var(--tb-motion-med) ease,
+    box-shadow var(--tb-motion-med) ease,
+    background-color var(--tb-motion-med) ease;
+}
+
+html:not(.light) .tb-app-shell .tb-card-hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ex-accent) 4%, var(--ex-panel)),
+    var(--ex-panel) 58%
+  ) !important;
+}
+
+html.light .tb-app-shell .tb-card-hover {
+  background: #ffffff !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tb-app-shell .tb-card-hover:hover {
+    transform: translateY(-2px) !important;
+    border-color: color-mix(in srgb, var(--ex-accent) 30%, var(--ex-line)) !important;
+    box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  html.light .tb-app-shell .tb-card-hover:hover {
+    border-color: color-mix(in srgb, var(--ex-accent) 30%, var(--ex-line)) !important;
+    box-shadow: 0 18px 36px -30px rgba(30, 41, 59, 0.26) !important;
+  }
+}
+
+html:not(.light) .ex-dashboard__balance {
+  background:
+    radial-gradient(
+      120% 150% at 100% 0%,
+      color-mix(in srgb, var(--ex-accent) 9%, transparent),
+      transparent 54%
+    ),
+    var(--ex-panel);
+}
+
+html.light .ex-dashboard__balance {
+  background: #ffffff;
+}
+
+.ex-dashboard__metric {
+  transition: background-color var(--tb-motion-fast) ease;
+}
+
+.ex-dashboard__metric:hover {
+  background: var(--ex-panel-2);
+}
+
+/* ── Tilted card product preview ─────────────────────────────────────── */
+
+.tb-tilt {
+  --tb-tilt-x: 0deg;
+  --tb-tilt-y: 0deg;
+  --tb-tilt-scale: 1;
+  --tb-glow-x: 50%;
+  --tb-glow-y: 50%;
+  transform: perspective(1000px) rotateX(var(--tb-tilt-x)) rotateY(var(--tb-tilt-y)) scale(var(--tb-tilt-scale));
+  transition: transform 0.22s var(--tb-motion-ease), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tb-tilt.is-tilting {
+  will-change: transform;
+  transition-duration: 0.06s;
+}
+
+.tb-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--tb-glow-x) var(--tb-glow-y),
+    rgba(255, 255, 255, 0.18),
+    transparent 46%
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.tb-tilt.is-tilting::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tb-card-preview.tb-tilt:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow:
+      0 30px 58px -24px rgba(0, 0, 0, 0.72),
+      0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  }
+}
+
+/* ── Share orb ───────────────────────────────────────────────────────── */
+
+.tb-share-orb {
+  position: relative;
+  z-index: 30;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.tb-share-orb__trigger {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ex-accent) 22%, var(--ex-line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ex-accent) 8%, var(--ex-panel));
+  color: var(--ex-accent);
+  cursor: pointer;
+  transition:
+    transform var(--tb-motion-med) var(--tb-motion-ease),
+    background-color var(--tb-motion-fast) ease,
+    color var(--tb-motion-fast) ease,
+    box-shadow var(--tb-motion-med) ease;
+}
+
+.tb-share-orb__trigger svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tb-share-orb__trigger:hover {
+    transform: translateY(-1px) rotate(-5deg);
+    box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--ex-accent) 70%, transparent);
+  }
+}
+
+.tb-share-orb__trigger.is-open {
+  transform: rotate(45deg);
+  background: var(--ex-accent);
+  color: var(--ex-accent-ink);
+}
+
+.tb-share-orb__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  min-width: 176px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--ex-accent) 18%, var(--ex-line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ex-panel) 92%, transparent);
+  box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top left;
+  pointer-events: none;
+  transition:
+    opacity var(--tb-motion-fast) ease,
+    transform var(--tb-motion-med) var(--tb-motion-ease);
+}
+
+.tb-share-orb__menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.tb-share-orb__menu button {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  padding: 0 10px;
+  color: var(--ex-text-2);
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: background-color var(--tb-motion-fast) ease, color var(--tb-motion-fast) ease;
+}
+
+.tb-share-orb__menu.is-open button {
+  animation: tb-share-item-in var(--tb-motion-fast) var(--tb-motion-ease) forwards;
+  animation-delay: calc(var(--i) * 28ms);
+}
+
+@keyframes tb-share-item-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tb-share-orb__menu button svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: var(--ex-muted);
+}
+
+.tb-share-orb__menu button:hover {
+  background: color-mix(in srgb, var(--ex-accent) 10%, transparent);
+  color: var(--ex-text);
+}
+
+.tb-share-orb__menu button:hover svg {
+  color: var(--ex-accent);
+}
+
+html.light .tb-share-orb__trigger {
+  background: #ffffff;
+  border-color: var(--ex-line-2);
+}
+
+html.light .tb-share-orb__trigger.is-open {
+  background: var(--ex-accent) !important;
+  border-color: var(--ex-accent) !important;
+  color: var(--ex-accent-ink) !important;
+}
+
+html.light .tb-share-orb__menu {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--ex-line-2);
+  box-shadow: 0 24px 48px -30px rgba(30, 41, 59, 0.3);
+}
+
+html.light .tb-share-orb__menu button:hover {
+  background: #f2f2f7;
+}
+
+html.light .tb-share-orb__menu button {
+  color: var(--ex-text-2);
+}
+
+@media (max-width: 480px) {
+  .tb-share-orb__menu {
+    left: 0;
+    min-width: 158px;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-route-enter,
+  .ex-nav-drawer__scroll .ex-nav-item,
+  .tb-share-orb__menu.is-open button {
+    animation: none !important;
+  }
+
+  .tb-route-enter,
+  .ex-nav-item,
+  .tb-app-shell .tb-card-hover,
+  .tb-share-orb__trigger,
+  .tb-share-orb__menu {
+    transition: none !important;
+  }
+
+  .ex-nav-item:hover,
+  .tb-app-shell .tb-card-hover:hover,
+  .tb-share-orb__trigger:hover,
+  .tb-share-orb__trigger.is-open {
+    transform: none !important;
+  }
+
+  .tb-tilt,
+  .tb-tilt.is-tilting {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tb-tilt::after {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { MessageSquare, Trophy, Plus, Send, X } from 'lucide-react';
 import AppLayout from '@/components/AppLayout';
+import ShareOrb from '@/components/ShareOrb';
 import { Card, EmptyState, GoldButton, PageBar, Tabs } from '@/components/ui-kit';
 import { useI18n } from '@/lib/i18n';
 import pb from '@/lib/pocketbaseClient';
@@ -123,7 +124,10 @@ function Forum() {
     <div>
       <PageBar
         actions={(
-          <GoldButton onClick={() => setCreating(!creating)}><Plus className="h-4 w-4" /> {t('com.newThread')}</GoldButton>
+          <>
+            <ShareOrb label={t('com.sharePage', null, 'Share community')} />
+            <GoldButton onClick={() => setCreating(!creating)}><Plus className="h-4 w-4" /> {t('com.newThread')}</GoldButton>
+          </>
         )}
       />
 

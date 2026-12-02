@@ -2,6 +2,7 @@ import React from 'react';
 import { Wifi } from 'lucide-react';
 import { TBC_LOGO_URL } from '@/lib/tbc';
 import { TbcSign } from '@/components/TbcSign';
+import useTilt from '@/hooks/useTilt';
 
 /**
  * Card-product preview only.
@@ -13,10 +14,12 @@ import { TbcSign } from '@/components/TbcSign';
 export default function CardPreview({ variant = 'virtual' }) {
   const physical = variant === 'physical';
   const label = physical ? 'Physical card' : 'Virtual card';
+  const tiltRef = useTilt({ max: 6, scale: 1.012 });
 
   return (
     <div
-      className={`tb-card-preview tb-card-preview--${variant}`}
+      ref={tiltRef}
+      className={`tb-card-preview tb-card-preview--${variant} tb-tilt`}
       role="img"
       aria-label={`${label} design preview. Not issued. No card number, expiry, CVV or balance exists.`}
     >

@@ -543,7 +543,7 @@ export default function TvPage() {
       <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+10px)] z-30 flex items-start justify-between gap-2 px-4">
         <button
           onClick={() => nav(isAuthed ? '/app' : '/')}
-          className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-black tracking-tight text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50"
+          className="tv-pill pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-black tracking-tight text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50"
           aria-label="TradingBible home"
           title="TradingBible home"
         >
@@ -553,7 +553,7 @@ export default function TvPage() {
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             onClick={() => nav(isAuthed ? '/app' : '/')}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
+            className="tv-pill flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
             aria-label="Back to dashboard"
             title="Back to dashboard"
           >
@@ -564,7 +564,7 @@ export default function TvPage() {
             <>
               <button
                 onClick={() => openGuide('providers')}
-                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37] sm:pl-3.5 sm:pr-2.5"
+                className="tv-pill flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-2.5 pr-3.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37] sm:pl-3.5 sm:pr-2.5"
                 aria-label="TV providers"
                 title="TV providers"
               >
@@ -573,7 +573,7 @@ export default function TvPage() {
               </button>
               <button
                 onClick={() => openGuide('live')}
-                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-3.5 pr-2.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
+                className="tv-pill flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 py-2 pl-3.5 pr-2.5 text-xs font-bold text-[#f5f5f7] backdrop-blur-md transition hover:border-[#d4af37]/50 hover:text-[#d4af37]"
                 aria-label="All channels"
                 title="All channels"
               >

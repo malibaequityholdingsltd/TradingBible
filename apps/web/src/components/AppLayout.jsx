@@ -507,7 +507,10 @@ function AppLayoutContent({ children, title }) {
       </header>
 
       <main className={`ex-main${isTerminalRoute ? ' ex-main--terminal' : ''}`}>
-        <div className={`ex-main__inner${isTerminalRoute ? ' ex-main__inner--terminal' : ''}`}>
+        <div
+          key={isTerminalRoute ? 'terminal' : loc.pathname}
+          className={`ex-main__inner${isTerminalRoute ? ' ex-main__inner--terminal' : ' tb-route-enter'}`}
+        >
           {adminPreview && (
             <div className="ex-notice ex-notice--accent mb-3 flex items-center justify-between gap-3">
               <span className="min-w-0 truncate">Admin preview — you are viewing the member experience.</span>
