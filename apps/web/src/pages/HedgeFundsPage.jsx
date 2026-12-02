@@ -123,7 +123,7 @@ export default function HedgeFundsPage() {
         eyebrow="TradingBible for hedge funds"
         title={<>The market record, <span className="tb-gold-text">built for funds.</span></>}
         description="A terminal, journal, risk book and research desk for funds that have to defend every decision. This page maps what Andra Markets publishes, what TradingBible adds, and what neither of us has yet."
-        meta={['Institutional desk', 'No fund offering', 'No AUM claims']}
+        meta={null}
         actions={(
           <>
             <GoldButton to="/app/terminal">Open the terminal <ArrowRight className="h-4 w-4" /></GoldButton>
