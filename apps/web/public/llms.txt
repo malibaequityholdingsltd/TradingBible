@@ -22,6 +22,7 @@
 - [Dashboard](/app): TradingBible application page.
 - [Economic Calendar](/app/economic-calendar): TradingBible application page.
 - [Faq](/faq): TradingBible application page.
+- [Financial Services](/financial): TradingBible application page.
 - [Free Welcome](/app/welcome): TradingBible application page.
 - [Fund](/fund): TradingBible application page.
 - [Fundraising Status](/fundraising): TradingBible application page.

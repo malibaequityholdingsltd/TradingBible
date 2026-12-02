@@ -85,6 +85,7 @@ const COLUMNS = [
       { label: 'Hedge funds', to: '/hedge-funds' },
       { label: 'Fund portal', to: '/hedge-funds/portal' },
       { label: 'TradingBible Capital', to: '/fund' },
+      { label: 'TradingBible Financial', to: '/financial', badge: 'Proposed' },
       { labelKey: 'fot.l_our_mission', to: '/about#mission' },
       { labelKey: 'fot.l_blog', to: '/blog' },
       { labelKey: 'fot.l_help_center', to: '/faq' },

@@ -1526,6 +1526,9 @@ export default function WalletPage() {
                     </div>
                   </div>
                   <p className="wv-fine" style={{ marginTop: 10 }}>TBC remains fully available in your wallet now. Cards are a separate regulated programme; this page does not create, activate or fund one.</p>
+                  <Link to="/financial" className="wv-link" style={{ marginTop: 8 }}>
+                    Card-programme status and jurisdiction disclosure <ArrowRight />
+                  </Link>
                 </div>
               </section>
             </>

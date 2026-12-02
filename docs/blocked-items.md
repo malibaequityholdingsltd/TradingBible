@@ -121,6 +121,8 @@ No API key can substitute for this authorisation.
 
 **Recommended path:** Continue with Lithic for sandbox integration testing, then complete production programme approval, card-product configuration, KYC/AML, funding and webhook signing before any real card is issued. Stripe Issuing remains an alternative because Stripe is already integrated. Required for production: issuer approval, production API key, programme/card-product IDs, webhook secret, and authorisation to create cardholders/cards.
 
+**Network route:** Pursue an approved issuer/BIN sponsor and issuer processor first; do not represent TradingBible as a Mastercard participant or issuer. The internal assessment, four intake answers and readiness checklist are in `docs/financial/mastercard-card-program-blueprint.md`. No network partnership, programme approval or production card exists.
+
 ### 2.4 First real family/team purchase and seat redemption
 
 **Status:** Blocked — external.  

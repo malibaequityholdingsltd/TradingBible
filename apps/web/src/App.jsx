@@ -64,6 +64,7 @@ const ProgramsPublicPage = lazy(() => import('./pages/ProgramsPublicPage'));
 const AffiliatesPublicPage = lazy(() => import('./pages/AffiliatesPublicPage'));
 const LaunchPublicPage = lazy(() => import('./pages/LaunchPublicPage'));
 const FundPage = lazy(() => import('./pages/FundPage'));
+const FinancialServicesPage = lazy(() => import('./pages/FinancialServicesPage'));
 const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
 const HedgeFundPortalPage = lazy(() => import('./pages/HedgeFundPortalPage'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
@@ -439,6 +440,7 @@ function RoutesWithBoundary() {
                     <Route path="/hedge-funds/portal/*" element={<HedgeFundPortalPage />} />
                     <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
+                    <Route path="/financial" element={<FinancialServicesPage />} />
                     <Route path="/fundraising" element={<FundraisingStatusPage />} />
                     <Route path="/guides" element={<GuidesPage />} />
                     <Route path="/webinars" element={<WebinarsPage />} />
