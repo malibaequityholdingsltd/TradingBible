@@ -16,6 +16,8 @@ const ONLY_PATHS = process.env.AUDIT_PATHS
   ? process.env.AUDIT_PATHS.split(',').map((item) => item.trim()).filter(Boolean)
   : null;
 const REPORT_PATH = process.env.AUDIT_REPORT || path.join(process.cwd(), '.tmp', `public-audit-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+const DELAY_MS = Number(process.env.AUDIT_DELAY_MS || 250);
+const RETRIES = Number(process.env.AUDIT_RETRIES || 2);
 
 const routes = getSitemapRoutes().filter((route) => !ONLY_PATHS || ONLY_PATHS.includes(route.path));
 const failures = [];
@@ -142,11 +144,20 @@ async function auditRoute(browser, route, theme) {
   });
 
   const url = `${BASE_URL}${route.path === '/' ? '/' : route.path}`;
-  let response;
-  try {
-    response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  } catch (error) {
-    record(route, theme, `Navigation failed: ${error.message}`);
+  let response = null;
+  let lastError = null;
+  for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
+    try {
+      response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      if (attempt < RETRIES) await page.waitForTimeout(1000 * (attempt + 1));
+    }
+  }
+  if (!response) {
+    record(route, theme, `Navigation failed after ${RETRIES + 1} attempt(s): ${lastError?.message || 'no response'}`);
     await context.close();
     return;
   }
@@ -215,6 +226,7 @@ try {
     for (const route of routes) {
       await auditRoute(browser, route, theme);
       process.stdout.write('.');
+      if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
     }
     process.stdout.write(`\n${theme}: ${routes.length} routes checked\n`);
   }
