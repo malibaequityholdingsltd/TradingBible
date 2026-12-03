@@ -7,7 +7,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   CandlestickChart, Layers, Grid2x2, ListOrdered,
   Bell, CircleDot, Save, Tv, Camera, Plus, X, ArrowUpRight,
-  Square, Columns2, ChevronDown, Newspaper, Gauge, Share2,
+  Square, Columns2, ChevronDown, Newspaper, Share2,
   PanelLeft, PanelRight, PanelBottom, SlidersHorizontal,
 } from 'lucide-react';
 import AppLayout from '@/components/AppLayout';
@@ -26,7 +26,8 @@ import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { numOrNull } from '@/lib/safeRender';
 import { brandLogo } from '@/lib/brand';
 import { TIMEFRAMES } from '@/lib/chartTimeframes';
-import TradingBibleTerminal, { TBChart, TBOrderflow, TBFootprint, TBHeatmap, TBNews, TBIndicators, Attribution, hasFeature } from '@/terminal/TradingBibleTerminal';
+import TradingBibleTerminal, { TBChart, TBOrderflow, TBFootprint, TBHeatmap, TBNews, Attribution, hasFeature } from '@/terminal/TradingBibleTerminal';
+import TerminalTvPanel from '@/terminal/panels/TerminalTvPanel';
 import { usePremiumWorkspace } from '@/terminal/premiumStore';
 import AccountPanel from '@/terminal/panels/AccountPanel';
 import RiskPanel from '@/terminal/panels/RiskPanel';
@@ -42,7 +43,7 @@ const CENTER_TABS = [
   { id: 'footprint', label: 'Footprint', icon: Grid2x2, feature: 'footprint' },
   { id: 'heatmap', label: 'Heatmap', icon: Grid2x2, feature: 'heatmap' },
   { id: 'dom', label: 'DOM', icon: ListOrdered, feature: 'dom' },
-  { id: 'indicators', label: 'Indicators', icon: Gauge, feature: 'indicators' },
+  { id: 'tv', label: 'TV', icon: Tv, feature: 'tv' },
   { id: 'news', label: 'News', icon: Newspaper, feature: 'news' },
 ];
 
@@ -55,7 +56,7 @@ const FULL_VIEW = {
   footprint: () => '/app/orderflow',
   heatmap: () => '/app/heatmaps',
   dom: () => '/app/orderflow',
-  indicators: (symbol) => `/app/indicators?symbol=${encodeURIComponent(symbol)}`,
+  tv: () => '/tv',
   news: () => '/tv',
 };
 
@@ -66,10 +67,10 @@ const CHART_LAYOUTS = [
   { id: 'quad', icon: Grid2x2 },
 ];
 const QUAD_DEFAULTS = [
-  { symbol: 'BTCUSD', tf: '1h' },
-  { symbol: 'ETHUSD', tf: '1h' },
-  { symbol: 'XAUUSD', tf: '4h' },
-  { symbol: 'EURUSD', tf: '1h' },
+  { symbol: 'BTCUSD', tf: '1h', chartType: 'candle' },
+  { symbol: 'ETHUSD', tf: '1h', chartType: 'candle' },
+  { symbol: 'XAUUSD', tf: '4h', chartType: 'candle' },
+  { symbol: 'EURUSD', tf: '1h', chartType: 'candle' },
 ];
 
 // iOS-style coin tiles for the instrument list: each asset gets its own
@@ -136,12 +137,13 @@ export default function TerminalPremiumPage() {
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const viewParam = (params.get('view') || '').toLowerCase();
-  const wantsFullscreen = params.get('fullscreen') === '1'
-    || (params.get('desk') !== '1' && (!viewParam || viewParam === 'chart' || viewParam === 'replay'));
+  // /app/terminal is the fullscreen desk. The old ?desk=1 dashboard and the
+  // exit-fullscreen control are gone; every terminal URL resolves to the
+  // same chart-first workspace.
+  const wantsFullscreen = true;
   // A deep link such as ?view=replay opens the chart and asks it to enter
   // replay mode. The location key makes a second navigation a fresh signal.
   const replaySignal = viewParam === 'replay' ? `${location.key}:replay` : 0;
-  const [focusNonce, setFocusNonce] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [chartLayout, setChartLayoutState] = useState(() => (
     ['single', 'split', 'quad'].includes(workspace.chartLayout) ? workspace.chartLayout : 'single'
@@ -156,27 +158,29 @@ export default function TerminalPremiumPage() {
   ));
   const setPane = (i, patchPane) => setPanes((ps) => ps.map((pn, j) => (j === i ? { ...pn, ...patchPane } : pn)));
   useEffect(() => { patch({ panes }); }, [panes, patch]);
-  const splitPanes = [{ symbol, tf: timeframe }, panes[1] || QUAD_DEFAULTS[1]];
+  const splitPanes = [{ symbol, tf: timeframe, chartType }, panes[1] || QUAD_DEFAULTS[1]];
   const quadPanes = panes.slice(0, 4);
   // The immersive deck renders the same panes as the desk layout. Pane 0 is
   // always the active market so the top quote, symbol picker and the first
   // chart stay in sync; panes 1-3 keep their own saved symbols/timeframes.
   const focusPanes = chartLayout === 'quad'
-    ? [{ symbol, tf: timeframe }, ...panes.slice(1, 4)]
+    ? [{ symbol, tf: timeframe, chartType }, ...panes.slice(1, 4)]
     : chartLayout === 'split'
-      ? [{ symbol, tf: timeframe }, panes[1] || QUAD_DEFAULTS[1]]
+      ? [{ symbol, tf: timeframe, chartType }, panes[1] || QUAD_DEFAULTS[1]]
       : [];
   const changeFocusPane = (index, next) => {
     if (index === 0) {
       const update = {};
       if (next.symbol) update.symbol = next.symbol;
       if (next.tf) update.timeframe = next.tf;
+      if (next.chartType) update.chartType = next.chartType;
       if (Object.keys(update).length) patch(update);
       return;
     }
     const update = {};
     if (next.symbol) update.symbol = next.symbol;
     if (next.tf) update.tf = next.tf;
+    if (next.chartType) update.chartType = next.chartType;
     if (Object.keys(update).length) setPane(index, update);
   };
   const [verOpen, setVerOpen] = useState(false);
@@ -187,7 +191,7 @@ export default function TerminalPremiumPage() {
   const [ticketOpen, setTicketOpen] = useState(() => (typeof window === 'undefined' ? true : window.innerWidth >= 1024));
   // The fullscreen desk has its own active view so switching tabs never
   // unmounts the chart (and never leaves the immersive URL).
-  const [focusTab, setFocusTab] = useState('chart');
+  const [focusTab, setFocusTab] = useState(() => (CENTER_TABS.some((tab) => tab.id === centerTab) ? centerTab : 'chart'));
   const [dataOpen, setDataOpen] = useState(false);
   const [panelMenuOpen, setPanelMenuOpen] = useState(false);
   const [logs, setLogs] = useState([]);
@@ -231,7 +235,9 @@ export default function TerminalPremiumPage() {
       if (centerTab !== 'chart') patch({ centerTab: 'chart' });
       return;
     }
-    const valid = ['chart', 'orderflow', 'footprint', 'heatmap', 'dom', 'indicators', 'news'];
+    // Indicators live inside the chart, not as a separate desk page.
+    if (viewParam === 'indicators') { if (centerTab !== 'chart') patch({ centerTab: 'chart' }); return; }
+    const valid = ['chart', 'orderflow', 'footprint', 'heatmap', 'dom', 'tv', 'news'];
     const feat = viewParam === 'chart' ? 'charts' : viewParam;
     if (valid.includes(viewParam) && viewParam !== centerTab && hasFeature(features, feat)) {
       patch({ centerTab: viewParam });
@@ -243,46 +249,31 @@ export default function TerminalPremiumPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [symParam]);
 
-  // Opening Terminal from the app navigation is the immersive chart. The
-  // request lives in the URL so refresh and shared links keep working, while
-  // the nonce lets a second nav click restore fullscreen after an exit.
+  // Keep the visible fullscreen tab in lockstep with the workspace. Deep
+  // links, restored workspaces and top-bar tab clicks all land on the same
+  // desk view without forcing the trader back to Chart.
   useEffect(() => {
-    const focus = () => setFocusNonce((value) => value + 1);
-    window.addEventListener('tb:terminal-focus', focus);
-    return () => window.removeEventListener('tb:terminal-focus', focus);
-  }, []);
+    setFocusTab(CENTER_TABS.some((tab) => tab.id === centerTab) ? centerTab : 'chart');
+  }, [centerTab]);
+  // Phones keep the immersive deck to one chart; split/quad need the wider
+  // command surface.
   useEffect(() => {
-    if (!wantsFullscreen) return;
-    if (centerTab !== 'chart') patch({ centerTab: 'chart' });
-    // Phones keep the immersive deck to one chart; split/quad are desk
-    // layouts that need the wider command surface. Desktops stay in
-    // fullscreen when the trader changes layout.
     if (isPhone && chartLayout !== 'single') setChartLayout('single');
-    setFocusTab('chart');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wantsFullscreen, location.key, focusNonce]);
-  const fullscreenSignal = wantsFullscreen ? `${location.key}:${focusNonce}` : '';
+  }, [isPhone, chartLayout, setChartLayout]);
+  // Canonicalise the old dashboard/exit URLs. No ?desk=1 surface exists.
+  useEffect(() => {
+    if (!params.has('desk') && !params.has('fullscreen')) return;
+    const next = new URLSearchParams(params);
+    next.delete('desk');
+    next.delete('fullscreen');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
+  const fullscreenSignal = 'app-terminal';
   // Layout is a workspace control, not a route change. Changing it must not
   // tear down the immersive deck or send the trader back to the desk page.
   const handleChartLayoutChange = useCallback((next) => {
     setChartLayout(next);
   }, [setChartLayout]);
-  const exitFullscreen = useCallback(() => {
-    const next = new URLSearchParams(params);
-    if (next.get('desk') === '1' && !next.has('fullscreen')) return;
-    next.delete('fullscreen');
-    next.set('desk', '1');
-    setParams(next, { replace: true });
-  }, [params, setParams]);
-  // Leaving the immersive desk returns to the same tab on the dashboard.
-  const handleFullscreenExit = useCallback(() => {
-    const tab = focusTab;
-    exitFullscreen();
-    if (tab !== 'chart') {
-      patch({ centerTab: tab });
-      setFocusTab('chart');
-    }
-  }, [exitFullscreen, focusTab, patch]);
 
   // Phone chart: measure the space between the stage and the fixed dock. The
   // old viewport-minus-300 guess let the chart run under the tab bar; this
@@ -469,8 +460,8 @@ export default function TerminalPremiumPage() {
   // Floating-cluster controls per view: symbol picker only where the view
   // follows the symbol, timeframe pills only where they refetch anything,
   // snapshot + share alone everywhere else (heatmap, news).
-  const SYMBOL_TABS = ['chart', 'orderflow', 'footprint', 'dom', 'indicators'];
-  const TF_TABS = ['chart', 'indicators'];
+  const SYMBOL_TABS = ['chart', 'orderflow', 'footprint', 'dom'];
+  const TF_TABS = ['chart'];
   const needsSymbol = SYMBOL_TABS.includes(centerTab);
   const needsTF = TF_TABS.includes(centerTab);
   const bareCluster = !needsSymbol && !needsTF;
@@ -537,8 +528,8 @@ export default function TerminalPremiumPage() {
     if (tab === 'dom' && hasFeature(features, 'dom')) {
       return <div className={wrap}><DomPanel fill={inFocus} symbol={symbol} price={price} onPaperOrder={paperOrder} /></div>;
     }
-    if (tab === 'indicators' && hasFeature(features, 'indicators')) {
-      return <div className={wrap}><TBIndicators fill={inFocus} symbol={symbol} timeframe={timeframe} /></div>;
+    if (tab === 'tv' && hasFeature(features, 'tv')) {
+      return <div className={wrap}><TerminalTvPanel fill={inFocus} /></div>;
     }
     if (tab === 'news' && hasFeature(features, 'news')) {
       return <div className={wrap}><TBNews fill={inFocus} symbol={symbol} /></div>;
@@ -769,11 +760,10 @@ export default function TerminalPremiumPage() {
                             brandHref="/app/terminal"
                             compact={isPhone}
                             fullscreenSignal={fullscreenSignal}
-                            onFullscreenExit={handleFullscreenExit}
                             desk={focusDesk}
                             deskTabs={visibleTabs}
                             deskTab={focusTab}
-                            onDeskTabChange={(id) => { setFocusTab(id); log(`desk view → ${id}`); }}
+                            onDeskTabChange={(id) => { setFocusTab(id); patch({ centerTab: id }); log(`desk view → ${id}`); }}
                             deskPanel={focusTab !== 'chart' ? renderDeskPanel(focusTab, true) : null}
                           />
                         </div>
@@ -792,11 +782,11 @@ export default function TerminalPremiumPage() {
                               <TBChart
                                 symbol={pn.symbol}
                                 timeframe={pn.tf}
-                                chartType={chartType}
+                                chartType={pn.chartType || chartType}
                                 quote={quotes[pn.symbol]}
                                 onSymbolChange={(s) => setPane(i, { symbol: s })}
                                 onTimeframeChange={(tf) => setPane(i, { tf })}
-                                onChartTypeChange={(ct) => patch({ chartType: ct })}
+                                onChartTypeChange={(ct) => setPane(i, { chartType: ct })}
                                 height="h-[320px] sm:h-[420px]"
                                 compact
                                 showToolbar={false}

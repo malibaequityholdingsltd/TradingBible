@@ -11,8 +11,8 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, ChevronLeft, CircleDot,
   Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered, Menu,
-  MessageSquare, Minimize2, Newspaper, PanelRight, Redo2, RotateCcw,
-  Save, Settings2, Share2, Square, Star, Wallet, X, ZoomIn, ZoomOut,
+  MessageSquare, MonitorPlay, Newspaper, PanelRight, Redo2, RotateCcw,
+  Save, Settings2, Share2, Square, Wallet, X, ZoomIn, ZoomOut,
   Crosshair,
 } from 'lucide-react';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
@@ -83,7 +83,7 @@ export function FocusTopBar({
   onIndicators,
   onSnapshot,
   onShare,
-  onExit,
+  publicMode = false,
   onOpenMarket,
   onOpenNav,
   alertHref = '',
@@ -112,8 +112,8 @@ export function FocusTopBar({
               type="button"
               className="tb-focus-nav"
               onClick={onOpenNav}
-              title="All TradingBible sections"
-              aria-label="Open all TradingBible sections"
+              title="Open navigation"
+              aria-label="Open navigation"
               aria-haspopup="dialog"
             >
               <Menu aria-hidden />
@@ -128,7 +128,8 @@ export function FocusTopBar({
               <img src={TRADINGBIBLE_LOGO} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
             </span>
           )}
-          <span className="tb-focus-wordmark"><BrandName name="TradingBible" /> <b>TERMINAL</b></span>
+          <span className="tb-focus-wordmark"><BrandName name="TradingBible" /></span>
+          {publicMode ? <span className="tb-focus-public-tag">PUBLIC · READ-ONLY</span> : null}
         </div>
 
         {tabs.length > 0 ? (
@@ -215,9 +216,6 @@ export function FocusTopBar({
           ) : null}
           <span className="tb-focus-divider tb-focus-divider--tools" aria-hidden />
           <TerminalHeaderTools className="tb-focus-account" newTabLinks />
-          <button type="button" className="tb-focus-tool tb-focus-tool--icon tb-focus-tool--exit" onClick={onExit} title="Exit fullscreen and show desk panels" aria-label="Exit fullscreen and show desk panels">
-            <Minimize2 aria-hidden />
-          </button>
           <button type="button" className="tb-focus-market-btn" onClick={onOpenMarket} aria-label="Open market and order panel">
             <PanelRight aria-hidden />
             <span>Markets</span>
@@ -304,7 +302,7 @@ export function FocusTopBar({
 
 export function FocusStatusBar({
   status, source, bars, totalBars = 0, replayActive = false, objects, timeframe,
-  chartType, viewLabel = '', workspace, onZoomIn, onZoomOut, onResetView,
+  chartType, viewLabel = '', workspace, publicMode = false, onZoomIn, onZoomOut, onResetView,
 }) {
   const clock = useUtcClock();
   return (
@@ -316,7 +314,7 @@ export function FocusStatusBar({
       </span>
       <span>{bars}{totalBars ? `/${totalBars}` : ''} bars</span>
       <span>{objects} objects</span>
-      <span className="tb-focus-status__mid">PAPER DESK <em>·</em> MARKET DATA ONLY</span>
+      <span className="tb-focus-status__mid">{publicMode ? 'PUBLIC DESK' : 'PAPER DESK'} <em>·</em> MARKET DATA ONLY</span>
       <span>{viewLabel ? viewLabel.toUpperCase() : `${timeframe} · ${chartType}`}</span>
       <span className="tb-focus-status__workspace">{workspace === 'synced' ? 'WORKSPACE SAVED' : String(workspace || 'LOCAL').toUpperCase()}</span>
       <div className="tb-focus-status__tools">
@@ -329,16 +327,17 @@ export function FocusStatusBar({
   );
 }
 
-function RailTabs({ tab, onChange }) {
+function RailTabs({ tab, onChange, showMarkets = true }) {
+  const tabs = [
+    ...(showMarkets ? [['markets', 'Markets']] : []),
+    ['orderbook', 'Book'],
+    ['news', 'News'],
+    ['trade', 'Ticket'],
+    ['info', 'Account'],
+  ];
   return (
     <div className="tb-focus-rail__tabs" role="tablist" aria-label="Market panel">
-      {[
-        ['markets', 'Markets'],
-        ['orderbook', 'Book'],
-        ['news', 'News'],
-        ['trade', 'Trade'],
-        ['info', 'Info'],
-      ].map(([id, label]) => (
+      {tabs.map(([id, label]) => (
         <button
           key={id}
           type="button"
@@ -354,13 +353,19 @@ function RailTabs({ tab, onChange }) {
   );
 }
 
-export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) {
+export function FocusSideRail({ active = 'trade', onChange }) {
+  // The watchlist already lives in the docked left rail. Keeping it out of
+  // this rail removes the duplicated market list and leaves room for the
+  // desk-specific panels plus the two live utilities.
   const items = [
-    ['markets', 'Watchlist', Star],
+    ['trade', 'Ticket', Wallet],
     ['orderbook', 'Order book', ListOrdered],
     ['news', 'News', Newspaper],
-    ['info', 'Session', Info],
+    ['info', 'Account', Info],
   ];
+  const openUtility = (eventName) => {
+    try { window.dispatchEvent(new CustomEvent(eventName)); } catch { /* ignore */ }
+  };
   return (
     <nav className="tb-focus-side-rail" aria-label="Chart panels">
       {items.map(([id, label, Icon]) => (
@@ -377,21 +382,19 @@ export function FocusSideRail({ active = 'markets', onChange, alertHref = '' }) 
         </button>
       ))}
       <span className="tb-focus-side-rail__sep" aria-hidden />
-      {alertHref ? (
-        <Link to={alertHref} target="_blank" rel="noreferrer" title="Price alerts (opens in a new tab)" aria-label="Price alerts (opens in a new tab)">
-          <Bell aria-hidden />
-        </Link>
-      ) : null}
-      <Link to="/app/support" target="_blank" rel="noreferrer" title="Contact support (opens in a new tab)" aria-label="Contact support (opens in a new tab)">
+      <button type="button" onClick={() => openUtility('tb:open-tv')} title="TradingBible TV" aria-label="Open TradingBible TV">
+        <MonitorPlay aria-hidden />
+      </button>
+      <button type="button" onClick={() => openUtility('tb:open-live-chat')} title="Live chat and SI support" aria-label="Open live chat and SI support">
         <MessageSquare aria-hidden />
-      </Link>
+      </button>
     </nav>
   );
 }
 
 export function FocusMarketRail({
   desk, activeSymbol, onSelectSymbol, onClose, onCollapse, mobile = false, panel, onPanelChange, alertHref = '',
-  hideTabs = false,
+  hideTabs = false, showMarketsTab = true,
 }) {
   const [localTab, setLocalTab] = useState('markets');
   const tab = panel || localTab;
@@ -409,7 +412,7 @@ export function FocusMarketRail({
     orderbook: 'Order book',
     news: 'News',
     trade: 'Execute',
-    info: 'Session',
+    info: 'Account',
   };
 
   const submit = (side) => {
@@ -436,7 +439,7 @@ export function FocusMarketRail({
           </button>
         ) : null}
       </div>
-      {hideTabs ? null : <RailTabs tab={tab} onChange={setTab} />}
+      {hideTabs ? null : <RailTabs tab={tab} onChange={setTab} showMarkets={showMarketsTab} />}
 
       <div className="tb-focus-rail__body">
         {tab === 'markets' && (
@@ -495,6 +498,20 @@ export function FocusMarketRail({
         )}
 
         {tab === 'trade' && (
+          desk.publicMode ? (
+            <div className="tb-focus-public-card">
+              <div>
+                <span className="tb-focus-public-card__eyebrow">PUBLIC DESK</span>
+                <strong>Research access, not an account.</strong>
+                <p>Charts, order flow, footprint, heatmaps, DOM, TV and news are open read-only. Paper tickets, alerts and saved workspaces unlock with a member account.</p>
+              </div>
+              <div className="tb-focus-ticket-actions">
+                <Link to="/login" className="tb-focus-public-action is-buy">Sign in</Link>
+                <Link to="/pricing" className="tb-focus-public-action is-sell">View plans</Link>
+              </div>
+              <p className="tb-focus-disclaimer">No order is placed from this page. No live brokerage execution is connected.</p>
+            </div>
+          ) : (
           <>
             <div className="tb-focus-ticket-head">
               <div>
@@ -546,22 +563,29 @@ export function FocusMarketRail({
             ) : null}
             <p className="tb-focus-disclaimer">Paper/challenge orders only. Live brokerage execution is not connected in this workspace.</p>
           </>
+          )
         )}
 
         {tab === 'info' && (
           <div className="tb-focus-info">
-            {[
-              ['Feed', desk.feed || '—'],
-              ['Timeframe', desk.timeframe || '—'],
-              ['Chart', desk.chartType || '—'],
-              ['Workspace', desk.workspace || 'local'],
-              ['Challenge', desk.challenge || 'None'],
-            ].map(([label, value]) => (
-              <div key={label} className="tb-focus-info__row">
-                <span>{label}</span>
-                <b>{value}</b>
+            {desk.publicMode ? (
+              <div className="tb-focus-info__public">
+                <span className="tb-focus-rail__eyebrow">READ-ONLY SESSION</span>
+                <p>This is the public desk. No account, positions or saved workspace are attached.</p>
+                <Link to="/login" className="tb-focus-ticket-link">Sign in to load your desk <ArrowUpRight aria-hidden /></Link>
               </div>
-            ))}
+            ) : (
+              [
+                ['Desk', 'Paper / challenge'],
+                ['Workspace', desk.workspace || 'local'],
+                ['Challenge', desk.challenge || 'None'],
+              ].map(([label, value]) => (
+                <div key={label} className="tb-focus-info__row">
+                  <span>{label}</span>
+                  <b>{value}</b>
+                </div>
+              ))
+            )}
             <div className="tb-focus-info__block">
               <span>Open positions</span>
               {positions.length ? positions.slice(0, 4).map((position) => (
@@ -587,7 +611,7 @@ export function FocusMarketRail({
       </div>
 
       <div className="tb-focus-rail__foot">
-        <span><CircleDot aria-hidden /> PAPER</span>
+        <span><CircleDot aria-hidden /> {desk.publicMode ? 'READ-ONLY' : 'PAPER'}</span>
         <span>v2.0</span>
       </div>
     </aside>

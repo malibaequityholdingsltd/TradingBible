@@ -1,0 +1,26 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "generatedAt": "2026-12-03T05:50:25.468Z",
+  "routes": 2,
+  "themes": [
+    "light"
+  ],
+  "failures": [],
+  "consoleErrors": [
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (http://127.0.0.1:3000/faq:340:23)\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:115085)\n    at http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:114931\n    at aw.initialize (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:114992)\n    at i (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:119213)"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to fetch ads: TypeError: Failed to fetch\n    at window.fetch (http://127.0.0.1:3000/faq:340:23)\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:115085)\n    at http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:114931\n    at aw.initialize (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:114992)\n    at i (http://127.0.0.1:3000/assets/index-AXNoMrxk.js:133:119213)"
+    }
+  ]
+}

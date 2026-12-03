@@ -1,0 +1,2737 @@
+{
+  "baseUrl": "https://tradingbible.app",
+  "generatedAt": "2026-12-03T07:06:27.551Z",
+  "routes": 72,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "failures": [],
+  "consoleErrors": [
+    {
+      "path": "/app/terminal",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-journal",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/si-coach",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-integrations",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/market-data",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/performance-analytics",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trading-overview",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/broker-connections",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/strategy-analysis",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/strategy-analysis",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/strategy-analysis",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/strategy-analysis",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/strategy-analysis",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/risk-management",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/risk-management",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/risk-management",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/risk-management",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/risk-management",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/features/trade-history",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/community",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/about",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/team",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/challenges/products: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/programs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/affiliates",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/launch",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/hedge-funds",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/methodology",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/markets",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/a-backtest-is-not-a-track-record",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/five-traded-markets-one-risk-book",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/research/delaware-is-not-a-licence",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/research/read-only-is-a-feature",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/data-sources",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/changelog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/financial",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/fundraising",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/guides",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/webinars",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/academy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/blog",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/jobs: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/careers",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/terms",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/privacy",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/cookies",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/risk",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/refund",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/faq",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/security",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/roadmap",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/tokenomics",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/tokenomics",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/tokenomics",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/tokenomics",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/utility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/risks",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/purchases",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/eligibility",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/compliance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/separation",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tbc/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/tbc/faqs",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/explorer",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/chain/validators",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tb-stock/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/tb-stock/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/channels/live: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    }
+  ]
+}

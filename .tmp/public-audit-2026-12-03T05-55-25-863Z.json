@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "generatedAt": "2026-12-03T05:56:03.694Z",
+  "routes": 20,
+  "themes": [
+    "light"
+  ],
+  "failures": [],
+  "consoleErrors": []
+}

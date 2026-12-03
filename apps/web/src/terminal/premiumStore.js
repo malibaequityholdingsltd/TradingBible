@@ -11,7 +11,7 @@ const LS_KEY = 'tb:terminal-premium:v1';
 const LS_VERSIONS = 'tb:terminal-premium:versions:v1';
 
 export const PREMIUM_FEATURES = [
-  'charts', 'orderflow', 'footprint', 'heatmap', 'dom', 'replay', 'indicators', 'news', 'journal', 'alerts',
+  'charts', 'orderflow', 'footprint', 'heatmap', 'dom', 'tv', 'replay', 'indicators', 'news', 'journal', 'alerts',
 ];
 
 export const DESK_PRESETS = {

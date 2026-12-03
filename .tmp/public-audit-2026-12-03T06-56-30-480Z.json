@@ -1,0 +1,198 @@
+{
+  "baseUrl": "https://tradingbible.app",
+  "generatedAt": "2026-12-03T07:01:09.075Z",
+  "routes": 72,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "failures": [
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Meta description is missing or too short"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Expected at least one H2"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Page body looks too thin: 121 characters"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Canonical path missing does not match /features"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Structured data is missing WebPage"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Structured data is missing BreadcrumbList"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/chain/governance",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 ()"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from https://tradingbible.app/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115124)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:133:114920"
+    },
+    {
+      "path": "/pricing",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "path": "/app/terminal",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/app/terminal:340:23)\n    at U (https://tradingbible.app/assets/YoutubePlayer-NOo_ud3q.js:1:1823)\n    at V (https://tradingbible.app/assets/YoutubePlayer-NOo_ud3q.js:1:2356)\n    at https://tradingbible.app/assets/YoutubePlayer-NOo_ud3q.js:1:3635\n    at Rl (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:24392)\n    at $n (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:42609)\n    at https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:40897\n    at ie (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9003)\n    at MessagePort.nt (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9375)"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at Object.fetch (https://tradingbible.app/assets/index-BLf81h0d.js:2:125003)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:2:221879\n    at h (https://tradingbible.app/assets/index-BLf81h0d.js:2:222269)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:2:222392\n    at Rl (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:24392)\n    at $n (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:42609)\n    at https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:40897\n    at ie (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9003)\n    at MessagePort.nt (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9375)"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:2:210461\n    at https://tradingbible.app/assets/index-BLf81h0d.js:2:210708\n    at Rl (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:24392)\n    at $n (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:42609)\n    at https://tradingbible.app/assets/vendor-react-CjowsL-8.js:8:40897\n    at ie (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9003)\n    at MessagePort.nt (https://tradingbible.app/assets/vendor-react-CjowsL-8.js:1:9375)"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch dynamically imported module: https://tradingbible.app/assets/PublicFeaturePages-DajU8gFr.js"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Page crashed: TypeError: Failed to fetch dynamically imported module: https://tradingbible.app/assets/PublicFeaturePages-DajU8gFr.js {componentStack: \n    at Lazy\n    at Fp (https://tradingbible.app/a….app/assets/index-BLf81h0d.js:2:209779)\n    at e1}"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at https://tradingbible.app/assets/vendor-supabase-CQXP7jER.js:29:52489\n    at https://tradingbible.app/assets/vendor-supabase-CQXP7jER.js:29:52473\n    at https://tradingbible.app/assets/vendor-supabase-CQXP7jER.js:29:53621\n    at async dr (https://tradingbible.app/assets/vendor-supabase-CQXP7jER.js:1:5313)\n    at async https://tradingbible.app/assets/vendor-supabase-CQXP7jER.js:1:7438\n    at async Object.getFirstListItem (https://tradingbible.app/assets/index-BLf81h0d.js:2:114947)\n    at async https://tradingbible.app/assets/index-BLf81h0d.js:2:213520"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115085)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:133:114931\n    at aw.initialize (https://tradingbible.app/assets/index-BLf81h0d.js:133:114992)\n    at i (https://tradingbible.app/assets/index-BLf81h0d.js:133:119213)"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to fetch ads: TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at aw.fetchAds (https://tradingbible.app/assets/index-BLf81h0d.js:133:115085)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:133:114931\n    at aw.initialize (https://tradingbible.app/assets/index-BLf81h0d.js:133:114992)\n    at i (https://tradingbible.app/assets/index-BLf81h0d.js:133:119213)"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at aw.fetchPlacements (https://tradingbible.app/assets/index-BLf81h0d.js:133:115423)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:133:114953"
+    },
+    {
+      "path": "/features",
+      "theme": "dark",
+      "message": "Failed to fetch placements: TypeError: Failed to fetch\n    at window.fetch (https://tradingbible.app/features:340:23)\n    at aw.fetchPlacements (https://tradingbible.app/assets/index-BLf81h0d.js:133:115423)\n    at https://tradingbible.app/assets/index-BLf81h0d.js:133:114953"
+    }
+  ]
+}

@@ -8,27 +8,33 @@ import pb from '@/lib/pocketbaseClient';
 // write-through on every update + hydrate before cloud load, so refresh
 // survives logged-out / offline / RLS failures. Cloud wins when it loads
 // with data; local is kept as fallback.
-function lsKey(symbol, uid) {
-  return `tb:drawings:v1:${uid || 'anon'}:${String(symbol || '').toUpperCase()}`;
+function lsKey(symbol, uid, instanceKey = 'main') {
+  const scope = instanceKey && instanceKey !== 'main' ? `${instanceKey}:` : '';
+  return `tb:drawings:v1:${uid || 'anon'}:${scope}${String(symbol || '').toUpperCase()}`;
 }
 
-function readLocal(symbol, uid) {
+function readLocal(symbol, uid, instanceKey = 'main') {
   try {
-    const raw = localStorage.getItem(lsKey(symbol, uid));
+    const raw = localStorage.getItem(lsKey(symbol, uid, instanceKey));
     const arr = raw ? JSON.parse(raw) : [];
     return Array.isArray(arr) ? arr : [];
   } catch { return []; }
 }
 
-function writeLocal(symbol, uid, next) {
+function writeLocal(symbol, uid, next, instanceKey = 'main') {
   try {
-    localStorage.setItem(lsKey(symbol, uid), JSON.stringify(next.slice(0, 500)));
+    localStorage.setItem(lsKey(symbol, uid, instanceKey), JSON.stringify(next.slice(0, 500)));
   } catch { /* storage full — keep in memory */ }
 }
 
-export function useDrawings(symbol) {
+export function useDrawings(symbol, instanceKey = 'main') {
+  // Split/quad panes are independent work surfaces. Their drawing sets live
+  // in a pane-scoped local key; the main chart keeps the synchronized cloud
+  // record per symbol. This prevents two panes on the same symbol from
+  // editing each other's drawings.
+  const scoped = instanceKey && instanceKey !== 'main';
   const [uid, setUid] = useState(() => pb.authStore.record?.id || null);
-  const [drawings, setDrawings] = useState(() => readLocal(symbol, pb.authStore.record?.id || null));
+  const [drawings, setDrawings] = useState(() => readLocal(symbol, pb.authStore.record?.id || null, instanceKey));
   const [recordId, setRecordId] = useState(null);
   const [templates, setTemplates] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -51,13 +57,14 @@ export function useDrawings(symbol) {
     return unsub;
   }, []);
 
-  // Re-hydrate local mirror when symbol/uid changes (before cloud load).
+  // Re-hydrate the local mirror when symbol, uid or pane instance changes
+  // (before cloud load).
   useEffect(() => {
     history.current = { past: [], future: [] };
     forceHistoryRender((value) => value + 1);
-    setDrawings(readLocal(symbol, uid));
+    setDrawings(readLocal(symbol, uid, instanceKey));
     setRecordId(null);
-  }, [symbol, uid]);
+  }, [symbol, uid, instanceKey]);
 
   const loadTemplates = useCallback(async () => {
     if (!uid) return;
@@ -77,7 +84,9 @@ export function useDrawings(symbol) {
     let active = true;
     setLoaded(false);
     (async () => {
-      if (!uid) { if (active) setLoaded(true); return; }
+      // Scoped panes are intentionally local-first; they must never read or
+      // overwrite the account-level drawing record of the main chart.
+      if (!uid || scoped) { if (active) setLoaded(true); return; }
       try {
         const rec = await pb.collection('chart_drawings').getFirstListItem(
           `owner = "${uid}" && symbol = "${symbol}" && is_template = false`,
@@ -88,27 +97,27 @@ export function useDrawings(symbol) {
         const cloud = Array.isArray(rec.data) ? rec.data : [];
         if (cloud.length) {
           setDrawings(cloud);
-          writeLocal(symbol, uid, cloud);
+          writeLocal(symbol, uid, cloud, instanceKey);
         } else {
           // Cloud empty — keep local mirror (may hold unsynced work).
-          setDrawings(readLocal(symbol, uid));
+          setDrawings(readLocal(symbol, uid, instanceKey));
         }
         setSaveError(null);
       } catch {
         if (!active) return;
         // No cloud row / RLS / offline — keep local mirror as-is.
         setRecordId(null);
-        setDrawings(readLocal(symbol, uid));
+        setDrawings(readLocal(symbol, uid, instanceKey));
       }
       if (active) setLoaded(true);
     })();
-    loadTemplates();
+    if (!scoped) loadTemplates();
     return () => { active = false; };
-  }, [symbol, uid, loadTemplates]);
+  }, [symbol, uid, loadTemplates, instanceKey, scoped]);
 
   // Debounced cloud auto-save (local already written synchronously).
   const persist = useCallback((next) => {
-    if (!uid) return;
+    if (!uid || scoped) return;
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(async () => {
       try {
@@ -137,10 +146,10 @@ export function useDrawings(symbol) {
     }
     drawingsRef.current = safe;
     setDrawings(safe);
-    writeLocal(symbol, pb.authStore.record?.id || uid, safe);
+    writeLocal(symbol, pb.authStore.record?.id || uid, safe, instanceKey);
     persist(safe);
     forceHistoryRender((value) => value + 1);
-  }, [persist, symbol, uid]);
+  }, [persist, symbol, uid, instanceKey]);
 
   const update = useCallback((updater) => {
     const next = typeof updater === 'function' ? updater(drawingsRef.current) : updater;
@@ -153,10 +162,10 @@ export function useDrawings(symbol) {
     history.current.future.push(drawingsRef.current);
     drawingsRef.current = previous;
     setDrawings(previous);
-    writeLocal(symbol, pb.authStore.record?.id || uid, previous);
+    writeLocal(symbol, pb.authStore.record?.id || uid, previous, instanceKey);
     persist(previous);
     forceHistoryRender((value) => value + 1);
-  }, [persist, symbol, uid]);
+  }, [persist, symbol, uid, instanceKey]);
 
   const redo = useCallback(() => {
     const next = history.current.future.pop();
@@ -165,10 +174,10 @@ export function useDrawings(symbol) {
     if (history.current.past.length > 50) history.current.past.shift();
     drawingsRef.current = next;
     setDrawings(next);
-    writeLocal(symbol, pb.authStore.record?.id || uid, next);
+    writeLocal(symbol, pb.authStore.record?.id || uid, next, instanceKey);
     persist(next);
     forceHistoryRender((value) => value + 1);
-  }, [persist, symbol, uid]);
+  }, [persist, symbol, uid, instanceKey]);
 
   const saveTemplate = useCallback(async (name, shared) => {
     if (!uid) return;

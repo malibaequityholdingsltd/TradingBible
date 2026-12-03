@@ -167,8 +167,13 @@ function styleForTool(styles, tool) {
   return { ...DEFAULT_TOOL_STYLE, ...(styles?.[tool] && typeof styles[tool] === 'object' ? styles[tool] : {}) };
 }
 
-function readIndicators(symbol) {
-  const saved = readJson(`tb:indicators:v1:${String(symbol || '').toUpperCase()}`, []);
+function indicatorStorageKey(symbol, instanceKey = 'main') {
+  const scope = instanceKey && instanceKey !== 'main' ? `${instanceKey}:` : '';
+  return `tb:indicators:v1:${scope}${String(symbol || '').toUpperCase()}`;
+}
+
+function readIndicators(symbol, instanceKey = 'main') {
+  const saved = readJson(indicatorStorageKey(symbol, instanceKey), []);
   return Array.isArray(saved) ? saved : [];
 }
 
@@ -182,12 +187,34 @@ function readReplayJournal() {
   return Array.isArray(saved) ? saved : [];
 }
 
-function writeIndicators(symbol, indicators) {
+function writeIndicators(symbol, indicators, instanceKey = 'main') {
   try {
-    localStorage.setItem(`tb:indicators:v1:${String(symbol || '').toUpperCase()}`, JSON.stringify((indicators || []).slice(0, 50)));
+    localStorage.setItem(indicatorStorageKey(symbol, instanceKey), JSON.stringify((indicators || []).slice(0, 50)));
   } catch {
     /* storage full — keep in memory */
   }
+}
+
+// The viewport is part of the desk state, not a transient render artefact.
+// Persist per pane/symbol/timeframe/type so a reload never refits the chart.
+const RANGE_KEY = 'tb:chart-range:v1';
+function chartRangeKey(instanceKey, symbol, timeframe, chartType) {
+  return `${RANGE_KEY}:${instanceKey || 'main'}:${String(symbol || '').toUpperCase()}:${timeframe || '1h'}:${chartType || 'candle'}`;
+}
+function readChartRange(key) {
+  const saved = readJson(key, null);
+  if (!saved || typeof saved !== 'object') return null;
+  const from = Number(saved.from);
+  const to = Number(saved.to);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) return null;
+  return { from, to };
+}
+function writeChartRange(key, range) {
+  if (!key || !range) return;
+  const from = Number(range.from);
+  const to = Number(range.to);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) return;
+  try { localStorage.setItem(key, JSON.stringify({ from, to })); } catch { /* storage full */ }
 }
 
 function fmtPrice(value) {
@@ -337,6 +364,9 @@ export default function TradingBibleChart({
   hidePicker = true,
   showToolbar = true,
   showDrawingToolbar = true,
+  allowFullscreen = true,
+  paneMode = false,
+  instanceKey = 'main',
   onSymbolChange,
   onTimeframeChange,
   onChartTypeChange,
@@ -409,18 +439,18 @@ export default function TradingBibleChart({
   }, [activeSymbol]);
   const compareFeedSymbol = compareSymbol && compareSymbol !== activeSymbol ? compareSymbol : null;
   const { candles: compareCandles } = useCandles(isTv ? null : compareFeedSymbol, activeTimeframe, { limit: 2000, full: true, refreshMs: 30000 });
-  const dz = useDrawings(activeSymbol);
+  const dz = useDrawings(activeSymbol, instanceKey);
 
-  const [indicators, setIndicators] = useState(() => readIndicators(symbol));
+  const [indicators, setIndicators] = useState(() => readIndicators(symbol, instanceKey));
   const [indicatorSymbol, setIndicatorSymbol] = useState(symbol);
   useEffect(() => {
-    setIndicators(readIndicators(activeSymbol));
+    setIndicators(readIndicators(activeSymbol, instanceKey));
     setIndicatorSymbol(activeSymbol);
-  }, [activeSymbol]);
+  }, [activeSymbol, instanceKey]);
   useEffect(() => {
     if (indicatorSymbol !== activeSymbol) return;
-    writeIndicators(activeSymbol, indicators);
-  }, [indicators, activeSymbol, indicatorSymbol]);
+    writeIndicators(activeSymbol, indicators, instanceKey);
+  }, [indicators, activeSymbol, indicatorSymbol, instanceKey]);
 
   const [settings, setSettings] = useState(readSettings);
   useEffect(() => {
@@ -492,6 +522,8 @@ export default function TradingBibleChart({
   const watermark = useRef(null);
   const lastPriceLine = useRef(null);
   const lastView = useRef('');
+  const rangeKeyRef = useRef('');
+  const rangeSaveTimer = useRef(null);
   const hoverTime = useRef(null);
   const primitiveRef = useRef(null);
   const drawingsRef = useRef(dz.drawings);
@@ -512,14 +544,9 @@ export default function TradingBibleChart({
 
   useEffect(() => {
     if (!fullscreenSignal) return;
-    lastView.current = '';
+    // Enter the immersive deck, but never refit here. The saved viewport is
+    // restored by the data effect below; a reload must keep the trader's zoom.
     setFullscreen(true);
-    // A second Terminal tap while already fullscreen should still return to
-    // the zoomed-out context view instead of keeping a manual zoom.
-    const frame = requestAnimationFrame(() => {
-      try { chartApi.current?.timeScale().fitContent(); } catch { /* ignore */ }
-    });
-    return () => cancelAnimationFrame(frame);
   }, [fullscreenSignal]);
 
   useEffect(() => {
@@ -604,6 +631,13 @@ export default function TradingBibleChart({
       crosshair: { mode: CrosshairMode.Magnet },
     });
     chartApi.current = chart;
+    rangeKeyRef.current = chartRangeKey(instanceKey, activeSymbol, activeTimeframe, effectiveType);
+    const saveRange = (range) => {
+      if (!range || !rangeKeyRef.current) return;
+      clearTimeout(rangeSaveTimer.current);
+      rangeSaveTimer.current = setTimeout(() => writeChartRange(rangeKeyRef.current, range), 180);
+    };
+    try { chart.timeScale().subscribeVisibleLogicalRangeChange(saveRange); } catch { /* older engine */ }
     mainDataRef.current = [];
     volDataRef.current = [];
     dataKeyRef.current = '';
@@ -730,6 +764,8 @@ export default function TradingBibleChart({
     setChartEpoch((value) => value + 1);
 
     return () => {
+      clearTimeout(rangeSaveTimer.current);
+      try { chart.timeScale().unsubscribeVisibleLogicalRangeChange(saveRange); } catch { /* ignore */ }
       try { series.detachPrimitive(primitive); } catch { /* ignore */ }
       primitiveRef.current = null;
       try { watermark.current?.detach(); } catch { /* ignore */ }
@@ -744,7 +780,7 @@ export default function TradingBibleChart({
       lastPriceLine.current = null;
       lastView.current = '';
     };
-  }, [effectiveType, isLight, accentTick, compact, isTv, fullscreen]);
+  }, [effectiveType, isLight, accentTick, compact, isTv, fullscreen, instanceKey, activeSymbol, activeTimeframe]);
 
   // Push price data, volume, compare overlay, indicators and the last-price
   // line whenever the feed changes. The main viewport is fitted once per
@@ -912,17 +948,26 @@ export default function TradingBibleChart({
     const viewKey = `${activeSymbol}-${activeTimeframe}-${effectiveType}`;
     if (viewKey !== lastView.current && data.length > 10) {
       lastView.current = viewKey;
-      // Fullscreen is the context view: open fully zoomed out so the whole
-      // loaded history is visible. The trader can zoom in from the dock.
-      const visibleBars = fullscreen ? data.length : 120;
+      rangeKeyRef.current = chartRangeKey(instanceKey, activeSymbol, activeTimeframe, effectiveType);
+      const saved = readChartRange(rangeKeyRef.current);
       try {
-        chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, data.length - visibleBars), to: data.length + 7 });
+        if (saved && saved.to <= data.length + 24) {
+          const from = Math.max(0, saved.from);
+          const to = Math.max(from + 10, Math.min(data.length + 12, saved.to));
+          chart.timeScale().setVisibleLogicalRange({ from, to });
+        } else {
+          // First visit only: fullscreen opens on the loaded context, while
+          // embedded charts start with a readable window. Once the trader
+          // moves it, the saved range above wins on every reload.
+          const visibleBars = fullscreen ? data.length : 120;
+          chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, data.length - visibleBars), to: data.length + 7 });
+        }
       } catch { /* ignore */ }
     }
     try {
       chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.12, bottom: settings.showVolume ? 0.18 : 0.08 } });
     } catch { /* ignore */ }
-  }, [visibleCandles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, compact, settings.showVolume, chartEpoch, fullscreen]);
+  }, [visibleCandles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, compact, settings.showVolume, chartEpoch, fullscreen, instanceKey]);
 
   // Apply display settings in place so toggling them never resets zoom.
   useEffect(() => {
@@ -1064,8 +1109,11 @@ export default function TradingBibleChart({
   }, [dz, locked, selectedDrawing]);
 
   const resetView = useCallback(() => {
+    try {
+      localStorage.removeItem(chartRangeKey(instanceKey, activeSymbol, activeTimeframe, effectiveType));
+    } catch { /* ignore */ }
     try { chartApi.current?.timeScale().fitContent(); } catch { /* ignore */ }
-  }, []);
+  }, [instanceKey, activeSymbol, activeTimeframe, effectiveType]);
 
   const zoomView = useCallback((factor) => {
     const scale = chartApi.current?.timeScale();
@@ -1361,7 +1409,6 @@ export default function TradingBibleChart({
           return;
         }
         if (replayActive) { exitReplay(); return; }
-        if (fullscreen) { toggleFullscreen(); return; }
       }
       // Replay transport works from the chart surface as well as the bar:
       // Space toggles play, arrows step one candle, R restarts.
@@ -1919,7 +1966,7 @@ export default function TradingBibleChart({
         </div>
       )}
       <div className="ml-auto flex shrink-0 items-center justify-end gap-1">
-        <select
+        {!paneMode && <select
           value={activeTimeframe}
           onChange={(event) => changeTimeframe(event.target.value)}
           aria-label="Chart timeframe"
@@ -1930,15 +1977,15 @@ export default function TradingBibleChart({
               {group.options.map((option) => <option key={option} value={option}>{option}</option>)}
             </optgroup>
           ))}
-        </select>
-        <select
+        </select>}
+        {!paneMode && <select
           value={effectiveType}
           onChange={(event) => changeChartType(event.target.value)}
           aria-label="Chart type"
           className="h-7 w-[7.75rem] shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] pl-1.5 pr-5 text-[10px] text-[#f5f5f7] outline-none sm:w-auto sm:px-1.5 sm:text-[11px]"
         >
           {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
-        </select>
+        </select>}
         {!isTv && (
           <button type="button" onClick={() => setPickerOpen(true)} className="flex h-7 w-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#d4af37]/15 text-[11px] text-[#d4af37] hover:border-[#d4af37]/40 sm:w-auto sm:px-2" title="Configure indicators">
             <Layers className="h-3.5 w-3.5" />
@@ -1961,7 +2008,7 @@ export default function TradingBibleChart({
             </button>
           </>
         )}
-        {!fullscreen && (
+        {!fullscreen && allowFullscreen && (
           <button type="button" onClick={toggleFullscreen} className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#d4af37]/15 text-[#8e8e93] hover:text-[#f5f5f7]" title="Fullscreen" aria-label="Fullscreen">
             <Maximize2 className="h-3.5 w-3.5" />
           </button>
@@ -2179,7 +2226,7 @@ export default function TradingBibleChart({
       onIndicators={() => setPickerOpen(true)}
       onSnapshot={handleSnapshot}
       onShare={handleShare}
-      onExit={toggleFullscreen}
+      publicMode={publicMode}
       onOpenMarket={() => {
         // Desktop/tablet: the rails are already inline. Phone: open the
         // watchlist in the dismissible drawer, always starting on Markets.
@@ -2221,6 +2268,7 @@ export default function TradingBibleChart({
       chartType={effectiveType}
       viewLabel={activeDeskTabLabel}
       workspace={desk?.workspace}
+      publicMode={publicMode}
       onZoomIn={zoomInView}
       onZoomOut={zoomOutView}
       onResetView={resetView}
@@ -2247,6 +2295,7 @@ export default function TradingBibleChart({
         return {
           symbol: pane?.symbol || activeSymbol,
           tf: pane?.tf || activeTimeframe,
+          chartType: pane?.chartType || effectiveType,
         };
       })
     : [];
@@ -2273,18 +2322,30 @@ export default function TradingBibleChart({
                 </optgroup>
               ))}
             </select>
+            <select
+              value={pane.chartType}
+              onChange={(event) => onFocusPaneChange?.(index, { chartType: event.target.value })}
+              aria-label={`Pane ${index + 1} chart type`}
+              className="tb-focus-pane__tf"
+            >
+              {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+            </select>
           </div>
           <div className="tb-focus-pane__body">
             <TradingBibleChart
               symbol={pane.symbol}
               timeframe={pane.tf}
-              chartType={effectiveType}
+              chartType={pane.chartType}
+              instanceKey={`pane-${index + 1}`}
               onSymbolChange={onFocusPaneChange ? (next) => onFocusPaneChange(index, { symbol: next }) : undefined}
               onTimeframeChange={onFocusPaneChange ? (next) => onFocusPaneChange(index, { tf: next }) : undefined}
+              onChartTypeChange={onFocusPaneChange ? (next) => onFocusPaneChange(index, { chartType: next }) : undefined}
               height="h-full"
               compact
-              showToolbar={false}
-              showDrawingToolbar={false}
+              paneMode
+              allowFullscreen={false}
+              showToolbar
+              showDrawingToolbar
               showLegend={false}
               hidePicker
             />
@@ -2322,8 +2383,6 @@ export default function TradingBibleChart({
       <button type="button" onClick={zoomOutView} title="Zoom out" aria-label="Zoom out"><ZoomOut className="h-4 w-4" /></button>
       <button type="button" onClick={resetView} title="Fit chart to screen" aria-label="Fit chart to screen"><Crosshair className="h-4 w-4" /></button>
       <button type="button" onClick={zoomInView} title="Zoom in" aria-label="Zoom in"><ZoomIn className="h-4 w-4" /></button>
-      <span className="tb-chart-zoom-dock__sep" aria-hidden />
-      <button type="button" onClick={toggleFullscreen} title="Exit fullscreen" aria-label="Exit fullscreen"><Minimize2 className="h-4 w-4" /></button>
     </div>
   ) : null;
 
@@ -2380,13 +2439,21 @@ export default function TradingBibleChart({
                   activeSymbol={activeSymbol}
                   onSelectSymbol={focusDesk.onSelectSymbol}
                   panel={focusPanel}
-                  onPanelChange={setFocusPanel}
+                  onPanelChange={(next) => { setFocusPanel(next); setFocusRailVisible(true); }}
+                  onClose={() => setFocusRailVisible(false)}
                   alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                  showMarketsTab={false}
                 />
                 <FocusSideRail
-                  active={focusPanel}
-                  onChange={setFocusPanel}
-                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                  active={focusRailVisible ? focusPanel : ''}
+                  onChange={(next) => {
+                    if (focusRailVisible && focusPanel === next) {
+                      setFocusRailVisible(false);
+                      return;
+                    }
+                    setFocusPanel(next);
+                    setFocusRailVisible(true);
+                  }}
                 />
               </div>
             ) : null}

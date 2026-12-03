@@ -1,0 +1,467 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "generatedAt": "2026-12-03T05:58:14.976Z",
+  "routes": 72,
+  "themes": [
+    "light"
+  ],
+  "failures": [
+    {
+      "path": "/tbc/whitepaper",
+      "theme": "light",
+      "message": "Low-contrast text: [{\"text\":\"Read in app\",\"ratio\":1,\"foreground\":\"rgb(255, 255, 255)\",\"background\":\"rgb(255, 255, 255)\",\"tag\":\"button\",\"className\":\"inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#d4af37] px-3 text-xs font-bold text-[#0a0a0f]\"}]"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/developers/tbc",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/tb-stock/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/tb-stock/documents: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/stock/TB/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/financials",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/governance",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/ipo",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/news",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/documents",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/investor/public/overview: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"Too many requests, please try again later\"}"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to fetch ads: Error: Failed to fetch ads\n    at aw.fetchAds (http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:115124)\n    at async http://127.0.0.1:3000/assets/index-WmDyo3Ku.js:133:114920"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "path": "/investors/contact",
+      "theme": "light",
+      "message": "Fetch error from http://127.0.0.1:3000/hcgi/api/ads/placements: {\"error\":\"Too many requests, please try again later\"}"
+    }
+  ]
+}

@@ -2445,3 +2445,92 @@ html:has(.tb-pub-term) {
   body:has(.tb-term) .ex-sidebar ~ .ex-main { margin-left: var(--ex-sidebar-collapsed) !important; }
   body:has(.tb-term) .ex-topbar__lead .ex-icon-btn { display: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * TERMINAL POLISH — single black canvas, read-only public desk, live utilities
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+/* The single chart is the same canvas as every pane in split/quad: pure
+   black behind transparent candles, never a warm page gradient. */
+html:not(.light) .tb-focus-stage { background: #000 !important; }
+html:not(.light) .tb-focus-stage > .tb-focus-chart { background: #000 !important; }
+html:not(.light) .tb-focus-pane { background: #000 !important; }
+html.light .tb-focus-stage { background: #f7f7f9 !important; }
+html.light .tb-focus-stage > .tb-focus-chart,
+html.light .tb-focus-pane { background: #ffffff !important; }
+
+/* Logo + company name sit in the command deck. "TERMINAL" is not a second
+   brand and no longer repeats in the middle of the terminal. */
+.tb-focus-wordmark { display: inline-flex; align-items: center; gap: 6px; }
+.tb-focus-public-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--tbv-gold) 38%, var(--tbv-line));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tbv-gold) 9%, transparent);
+  padding: 2px 5px;
+  color: var(--tbv-gold);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+html.light .tb-focus-public-tag { color: #7d5a10; background: rgba(166, 124, 30, 0.07); }
+
+/* The pane header carries the controls that matter per chart. Keep the
+   symbol flexible and the two compact selects from pushing the header out. */
+.tb-focus-pane__head { flex-wrap: nowrap; }
+.tb-focus-pane__head .tb-focus-pane__tf { max-width: 5.2rem; }
+.tb-focus-pane__head .tb-focus-pane__tf:last-child { max-width: 7.4rem; }
+
+/* Public ticket and account surfaces are honest about their limits. */
+.tb-focus-public-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--tbv-line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tbv-gold) 5%, transparent), transparent 52%), var(--tbv-panel);
+  padding: 13px;
+}
+.tb-focus-public-card__eyebrow {
+  display: block;
+  color: var(--tbv-gold);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.tb-focus-public-card strong { display: block; margin-top: 4px; color: var(--tbv-text); font-size: 13px; }
+.tb-focus-public-card p { margin-top: 5px; color: var(--tbv-muted); font-size: 10.5px; line-height: 1.5; }
+.tb-focus-public-action {
+  display: grid;
+  min-height: 38px;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--tbv-line);
+  color: var(--tbv-text);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+.tb-focus-public-action.is-buy { border-color: rgba(48, 209, 88, 0.35); background: rgba(48, 209, 88, 0.09); color: #30d158; }
+.tb-focus-public-action.is-sell { border-color: color-mix(in srgb, var(--tbv-gold) 35%, var(--tbv-line)); background: color-mix(in srgb, var(--tbv-gold) 8%, transparent); color: var(--tbv-gold); }
+.tb-focus-info__public { border-bottom: 1px solid var(--tbv-line); padding-bottom: 10px; }
+.tb-focus-info__public p { margin: 5px 0 8px; color: var(--tbv-muted); font-size: 10.5px; line-height: 1.5; }
+
+/* Terminal TV and live chat are not page decorations: they must remain
+   reachable above the fixed terminal, including the expanded player. */
+body:has(.tb-focus-root) .tv-tv-btn,
+body:has(.tb-focus-root) .tv-chat-btn,
+body:has(.tb-focus-root) .tv-widget-panel,
+body:has(.tb-focus-root) .tv-chat-panel { z-index: 150 !important; }
+body:has(.tb-focus-root) .tv-widget-panel,
+body:has(.tb-focus-root) .tv-chat-panel { pointer-events: auto; }
+
+@media (max-width: 767px) {
+  .tb-focus-public-tag { display: none; }
+  .tb-focus-pane__head .tb-focus-pane__tf { max-width: 4.6rem; }
+  .tb-focus-pane__head .tb-focus-pane__tf:last-child { display: none; }
+}
