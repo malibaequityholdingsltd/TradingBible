@@ -127,47 +127,44 @@ function hasType(types, type) {
   return types.some((item) => item === type || (Array.isArray(item) && item.includes(type)));
 }
 
-async function auditRoute(browser, route, theme) {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    colorScheme: theme,
-    reducedMotion: 'reduce',
-  });
-  await context.addInitScript((value) => {
-    try { window.localStorage.setItem('tb-theme', value); } catch (error) { /* ignore */ }
-  }, theme);
-  const page = await context.newPage();
+async function auditRoute(page, route, theme) {
   const pageErrors = [];
-  page.on('pageerror', (error) => pageErrors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrors.push({ path: route.path, theme, message: message.text() });
-  });
+  const onPageError = (error) => pageErrors.push(error.message);
+  page.on('pageerror', onPageError);
+  await page.setViewportSize({ width: 390, height: 844 });
 
   const url = `${BASE_URL}${route.path === '/' ? '/' : route.path}`;
   let response = null;
   let lastError = null;
+  let data = null;
   for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
+    pageErrors.length = 0;
     try {
       response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
       lastError = null;
-      break;
+      if (!response) throw new Error('No response');
+      await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(400);
+      data = await readPage(page);
+      // A 200 response can still be an empty SPA shell if a route chunk or the
+      // API health call failed. Retry the document before judging the page.
+      const hydrated = data.textLength >= 180 && data.h1.length > 0 && data.canonical;
+      if (hydrated || attempt === RETRIES) break;
+      await page.waitForTimeout(1000 * (attempt + 1));
     } catch (error) {
       lastError = error;
       if (attempt < RETRIES) await page.waitForTimeout(1000 * (attempt + 1));
     }
   }
-  if (!response) {
+  if (!data) {
     record(route, theme, `Navigation failed after ${RETRIES + 1} attempt(s): ${lastError?.message || 'no response'}`);
-    await context.close();
+    page.off('pageerror', onPageError);
     return;
   }
-  await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
-  await page.waitForTimeout(500);
 
   if (!response || response.status() >= 400) {
     record(route, theme, `HTTP ${response ? response.status() : 'no response'}`);
   }
-  const data = await readPage(page);
   const expectedPath = route.canonical || route.path;
   let canonicalPath = null;
   try { canonicalPath = data.canonical ? new URL(data.canonical).pathname : null; } catch (error) { canonicalPath = null; }
@@ -212,7 +209,20 @@ async function auditRoute(browser, route, theme) {
   const desktopOverflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
   if (desktopOverflow > 1) record(route, theme, `Desktop horizontal overflow: ${desktopOverflow}px`);
 
-  await context.close();
+  page.off('pageerror', onPageError);
+}
+
+function writeReport() {
+  const report = {
+    baseUrl: BASE_URL,
+    generatedAt: new Date().toISOString(),
+    routes: routes.length,
+    themes: THEMES,
+    failures,
+    consoleErrors,
+  };
+  fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+  fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
 }
 
 let browser;
@@ -221,30 +231,48 @@ try {
 } catch (error) {
   browser = await chromium.launch({ headless: true });
 }
+
+let auditError = null;
 try {
   for (const theme of THEMES) {
+    // One context per theme keeps the browser cache warm across routes without
+    // carrying page state or a failed document into the next route.
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      colorScheme: theme,
+      reducedMotion: 'reduce',
+    });
+    await context.addInitScript((value) => {
+      try { window.localStorage.setItem('tb-theme', value); } catch (error) { /* ignore */ }
+    }, theme);
     for (const route of routes) {
-      await auditRoute(browser, route, theme);
+      const page = await context.newPage();
+      page.on('console', (message) => {
+        if (message.type() === 'error') consoleErrors.push({ path: route.path, theme, message: message.text() });
+      });
+      try {
+        await auditRoute(page, route, theme);
+      } catch (error) {
+        record(route, theme, `Audit error: ${error.message}`);
+      } finally {
+        await page.close().catch(() => {});
+      }
       process.stdout.write('.');
       if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
     }
+    await context.close().catch(() => {});
     process.stdout.write(`\n${theme}: ${routes.length} routes checked\n`);
   }
+} catch (error) {
+  auditError = error;
 } finally {
-  await browser.close();
+  await browser.close().catch(() => {});
+  writeReport();
 }
 
-const report = {
-  baseUrl: BASE_URL,
-  generatedAt: new Date().toISOString(),
-  routes: routes.length,
-  themes: THEMES,
-  failures,
-  consoleErrors,
-};
-fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
-fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
-
+if (auditError) {
+  console.error(`\nPublic audit stopped: ${auditError.message}`);
+}
 if (failures.length) {
   console.error(`\nPublic audit failed with ${failures.length} issue(s):`);
   for (const failure of failures.slice(0, 40)) {
@@ -253,6 +281,7 @@ if (failures.length) {
   if (failures.length > 40) console.error(`...and ${failures.length - 40} more in ${REPORT_PATH}`);
   process.exit(1);
 }
+if (auditError) process.exit(1);
 
 console.log(`\nPublic audit passed: ${routes.length} routes × ${THEMES.length} theme(s). Report: ${REPORT_PATH}`);
 if (consoleErrors.length) console.log(`Console errors recorded (not fatal): ${consoleErrors.length}. See report.`);
