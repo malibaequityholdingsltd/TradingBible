@@ -1674,7 +1674,7 @@ export const DEFAULT_CURRICULA = {
 					},
 					{
 						"lessonKey": "one-book",
-						"title": "One book: sizing across six markets",
+						"title": "One book: sizing across five traded markets",
 						"minutes": 21,
 						"tags": [
 							"multi"
