@@ -102,7 +102,7 @@ export default function FinancialServicesPage() {
       <div className="mx-auto w-full max-w-[110rem] px-5 pt-4 sm:px-8">
         <PublicNotice>
           <span className="font-semibold text-[#f5f5f7]">Delaware incorporation is not a financial-services licence.</span>{' '}
-          {FINANCIAL_ENTITY.legalName} (filed name: {FINANCIAL_ENTITY.filedName}; a certificate of correction is pending) is a Delaware stock corporation (file no. {FINANCIAL_ENTITY.fileNumber}). That corporate status does not authorise wallet, stored-value, e-money or card issuance in the United States, Nigeria or any other market. Financial services may be offered only where the operating entity and its licensed partners hold the required approvals. The board direction is all markets, sequenced by licensing readiness. No card programme is live.
+          {FINANCIAL_ENTITY.legalName} (the filed name; intended commercial form: {FINANCIAL_ENTITY.preferredName}; a certificate of correction is pending) is a Delaware stock corporation (file no. {FINANCIAL_ENTITY.fileNumber}). That corporate status does not authorise wallet, stored-value, e-money or card issuance in the United States, Nigeria or any other market. Financial services may be offered only where the operating entity and its licensed partners hold the required approvals. The board direction is all markets, sequenced by licensing readiness. No card programme is live.
         </PublicNotice>
       </div>
 

@@ -120,14 +120,14 @@ export default function HedgeFundsPage() {
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Kicker>The record</Kicker>
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Product workflow</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">Example workflow</span>
               </div>
               <h2 className="mt-3 text-balance text-2xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-3xl">One trade. Five surfaces. No orphaned decision.</h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#8e8e93]">The terminal, broker fill, journal, risk book and review all point at the same record. That is the product a fund can diligence.</p>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#8e8e93]">An example operating loop, not a live log. The terminal, broker fill, journal, risk book and review all point at the same record. That is the product a fund can diligence.</p>
               <div className="mt-5 grid gap-2">
                 {FUND_RECORD_STEPS.map((step) => (
-                  <div key={step.time} className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-[#d4af37]/25 hover:bg-white/[0.035]">
-                    <span className="mt-1 w-10 shrink-0 font-mono text-[9px] font-bold tracking-[0.04em] text-[#d4af37]">{step.time}</span>
+                  <div key={step.step} className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition hover:border-[#d4af37]/25 hover:bg-white/[0.035]">
+                    <span className="mt-1 w-10 shrink-0 font-mono text-[9px] font-bold tracking-[0.04em] text-[#d4af37]">{step.step}</span>
                     <IconBox name={step.icon} size="sm" />
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-[#f5f5f7]">{step.title}</div>

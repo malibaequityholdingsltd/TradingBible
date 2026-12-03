@@ -10,11 +10,11 @@ export const HERO_STATS = [
 ];
 
 export const FUND_RECORD_STEPS = [
-  { time: '07:10', title: 'Pre-trade', body: 'Mandate, exposure and event checks before the order exists.', icon: 'ShieldCheck' },
-  { time: '09:31', title: 'Execution', body: 'The broker fill is recorded against the connected account.', icon: 'Terminal' },
-  { time: '13:05', title: 'Journal', body: 'Thesis, risk, screenshot and decision attach to the same record.', icon: 'BookOpen' },
-  { time: '16:10', title: 'Risk review', body: 'Exposure, concentration and drawdown read from the same book.', icon: 'Gauge' },
-  { time: '18:00', title: 'Review', body: 'What worked, what did not, and the one change for tomorrow.', icon: 'Sparkles' },
+  { step: '01', title: 'Pre-trade', body: 'Mandate, exposure and event checks before the order exists.', icon: 'ShieldCheck' },
+  { step: '02', title: 'Execution', body: 'The broker fill is recorded against the connected account.', icon: 'Terminal' },
+  { step: '03', title: 'Journal', body: 'Thesis, risk, screenshot and decision attach to the same record.', icon: 'BookOpen' },
+  { step: '04', title: 'Risk review', body: 'Exposure, concentration and drawdown read from the same book.', icon: 'Gauge' },
+  { step: '05', title: 'Review', body: 'What worked, what did not, and the one change for tomorrow.', icon: 'Sparkles' },
 ];
 
 export const DESK_SNAPSHOT = [

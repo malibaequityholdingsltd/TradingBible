@@ -1,5 +1,6 @@
 export const FINANCIAL_ENTITY = {
-  legalName: 'TradingBible Holdings, Inc.',
+  legalName: 'TradingBible Holdings. Inc.',
+  preferredName: 'TradingBible Holdings, Inc.',
   filedName: 'TradingBible Holdings. Inc.',
   jurisdiction: 'Delaware, United States',
   fileNumber: '10821679',
@@ -223,7 +224,7 @@ export const FINANCIAL_FAQ = [
   },
   {
     q: 'Is TradingBible a bank?',
-    a: 'No. TradingBible Holdings, Inc. is a Delaware technology company. It is not a bank, card issuer, e-money institution or payment institution.',
+    a: 'No. TradingBible is a Delaware technology company. It is not a bank, card issuer, e-money institution or payment institution.',
   },
   {
     q: 'Does Delaware incorporation allow card issuance in Nigeria?',
