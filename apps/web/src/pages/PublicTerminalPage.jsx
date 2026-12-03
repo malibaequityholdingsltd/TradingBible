@@ -208,7 +208,7 @@ export default function PublicTerminalPage() {
             <span className="text-[11px] text-[#d4af37]">Terminal</span>
             <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-emerald-300">Public</span>
           </div>
-          <div className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-[#6f6a5e]">Read-only market workspace</div>
+          <h2 className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-[#6f6a5e]">Read-only market workspace</h2>
         </div>
         <div className="mx-1 hidden h-5 w-px shrink-0 bg-white/10 sm:block" />
         <div className="min-w-0 flex-1">

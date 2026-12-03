@@ -22,7 +22,7 @@ const STATUS_TONE = {
 
 function StatusPill({ children, tone = 'amber' }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] ${STATUS_TONE[tone] || STATUS_TONE.amber}`}>
+    <span className={`fund-status fund-status--${tone} inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] ${STATUS_TONE[tone] || STATUS_TONE.amber}`}>
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {children}
     </span>

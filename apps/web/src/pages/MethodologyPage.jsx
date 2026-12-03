@@ -1,11 +1,13 @@
 import React from 'react';
 import {
-  ArrowRight, Clock3, FileCheck2, Layers, ShieldCheck, X,
+  ArrowRight, Clock3, Database, Layers, ShieldCheck, X,
 } from 'lucide-react';
 import { Card, GhostButton, GoldButton } from '@/components/ui-kit';
 import PublicSiteShell, {
   PublicCTA, PublicPageHead, PublicSection,
 } from '@/components/PublicSiteShell';
+import { CORRECTIONS } from '@/lib/corrections';
+import { DATA_SOURCES } from '@/lib/dataSources';
 
 const LABELS = [
   {
@@ -78,6 +80,12 @@ const NON_CLAIMS = [
   'No sponsorship, affiliate commission or programme acceptance is treated as signed revenue.',
   'No market is described as live or licensed until the required approvals exist.',
 ];
+
+function formatCorrectionDate(value) {
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+}
 
 function ToneDot({ tone = 'amber' }) {
   const color = tone === 'green' ? 'var(--ex-up)' : tone === 'red' ? 'var(--ex-down)' : tone === 'blue' ? 'var(--ex-info)' : 'var(--ex-warning)';
@@ -167,6 +175,32 @@ export default function MethodologyPage() {
       </PublicSection>
 
       <PublicSection
+        eyebrow="Data-source register"
+        title="A source is named, not implied."
+        sub="The public register records coverage, status, delay and access for each feed. A connection is not a partnership, a licence or a promise of execution."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {DATA_SOURCES.map((source) => (
+            <Card key={source.id} className="p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Database className="h-3.5 w-3.5 shrink-0 text-[#d4af37]" aria-hidden />
+                  <h3 className="text-xs font-semibold text-[var(--ex-text)]">{source.name}</h3>
+                </div>
+                <ToneDot tone={source.tone} />
+              </div>
+              <div className="mt-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[var(--ex-muted)]">{source.status}</div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[var(--ex-text-2)]">{source.coverage}</p>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <GoldButton to="/data-sources">Full source register <ArrowRight className="h-4 w-4" /></GoldButton>
+          <GhostButton to="/markets" className="border px-4 py-2.5 text-[var(--ex-text)]">Markets atlas</GhostButton>
+        </div>
+      </PublicSection>
+
+      <PublicSection
         eyebrow="Coverage"
         title="What is actually connected, and what is not."
         sub="This register is deliberately conservative. A capability is not moved to “live” because a screen exists."
@@ -204,33 +238,35 @@ export default function MethodologyPage() {
       <PublicSection
         eyebrow="Corrections"
         title="When the record is wrong, the record changes."
-        sub="We do not silently rewrite a public claim. If a material figure or status is corrected, the page should show the correction date and the reason."
+        sub="We do not silently rewrite a public claim. If a material figure or status is corrected, the page shows the date, the change and the reason."
       >
-        <div className="grid gap-3 sm:grid-cols-3">
-          {[
-            ['Show the timestamp', 'Every time-sensitive value carries an as-of time and the source state. If we cannot show either, the figure is illustrative or removed.'],
-            ['Keep the trail', 'A correction records what changed and when. A new number does not erase the fact that the old number was published.'],
-            ['Escalate the gap', 'If a claim depends on a missing licence, issuer, auditor or partner, the gap is shown rather than filled with a placeholder.'],
-          ].map(([title, body]) => (
-            <Card key={title} className="p-5">
-              <div className="flex items-center gap-2 text-[#d4af37]">
-                <FileCheck2 className="h-4 w-4" aria-hidden />
-                <h3 className="text-sm font-semibold text-[var(--ex-text)]">{title}</h3>
+        <div className="space-y-2">
+          {CORRECTIONS.slice(0, 5).map((item) => (
+            <div key={`${item.date}-${item.title}`} className="rounded-xl border border-[var(--ex-line)] bg-[var(--ex-panel)] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#d4af37]">{formatCorrectionDate(item.date)}</span>
+                <span className="rounded-full border border-[var(--ex-line)] px-2 py-0.5 font-mono text-[7px] font-bold uppercase tracking-[0.08em] text-[var(--ex-muted)]">{item.type}</span>
+                <span className="rounded-full border border-[var(--ex-up)]/30 bg-[var(--ex-up)]/10 px-2 py-0.5 font-mono text-[7px] font-bold uppercase tracking-[0.08em] text-[var(--ex-up)]">{item.status}</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--ex-text-2)]">{body}</p>
-            </Card>
+              <h3 className="mt-1.5 text-sm font-semibold text-[var(--ex-text)]">{item.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ex-text-2)]">{item.change}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[var(--ex-muted)]"><span className="font-semibold text-[var(--ex-text-2)]">Why:</span> {item.reason}</p>
+            </div>
           ))}
+        </div>
+        <div className="mt-3">
+          <GhostButton to="/changelog" className="border px-4 py-2.5 text-[var(--ex-text)]">Full public changelog <ArrowRight className="h-3.5 w-3.5" /></GhostButton>
         </div>
       </PublicSection>
 
       <PublicCTA
         eyebrow="Go deeper"
         title="Inspect the product and the gaps."
-        body="The hedge-fund page compares public capabilities honestly. The portal shows the operating workflow, the fund-build register and the LP preview. The financial page states exactly what is not live."
-        primaryTo="/hedge-funds/portal"
-        primary="Open the fund workspace"
-        secondaryTo="/hedge-funds"
-        secondary="Read the comparison"
+        body="The source register names every feed and fallback. The markets atlas shows the five traded groups without inventing prices. The public changelog records material corrections."
+        primaryTo="/data-sources"
+        primary="Open the source register"
+        secondaryTo="/changelog"
+        secondary="Read the public changelog"
       />
     </PublicSiteShell>
   );

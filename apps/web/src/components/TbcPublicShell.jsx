@@ -123,6 +123,7 @@ export default function TbcPublicShell({ children, active = '', contained = true
       </header>
 
       <main className={contained ? 'mx-auto w-full max-w-none px-3 pb-16 sm:px-6' : 'pb-16'}>
+        <h2 className="sr-only">TBC public information</h2>
         {children}
       </main>
       <Footer />

@@ -392,6 +392,7 @@ export function PricingPage() {
             <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className={`min-h-[40px] rounded-lg px-4 text-xs font-bold transition ${annual ? 'bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] text-[#0a0a0f]' : 'text-[#8e8e93] hover:text-[#f5f5f7]'}`}>Annual · $199 <span className="font-medium opacity-70">save $40.88</span></button>
           </div>
         </div>
+        <h2 className="mb-4 text-center font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Plans at a glance</h2>
         <div id="plans" className="mx-auto grid w-full max-w-4xl scroll-mt-28 items-stretch gap-5 md:grid-cols-2 lg:gap-6">
           {PLANS.map((raw) => {
             const p = translatePlan(t, raw);

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host :: --port 3000",
     "prebuild": "node -e \"require('fs').rmSync('../../dist/apps/web',{recursive:true,force:true})\"",
-    "build": "node tools/generate-llms.js || true && vite build --outDir ../../dist/apps/web",
+    "generate:public": "node tools/generate-llms.js",
+    "build": "node tools/generate-llms.js && vite build --outDir ../../dist/apps/web",
     "test": "vitest run",
     "start": "vite preview --outDir ../../dist/apps/web --host :: --port 3000",
     "lint": "eslint . --quiet; lint_status=$?; eslint \"src/**/*.jsx\" --config eslint.config.mjs --format ./eslint.unicode-escapes-formatter.mjs --no-error-on-unmatched-pattern; exit $lint_status",

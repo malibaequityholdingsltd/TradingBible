@@ -1339,7 +1339,13 @@ html.light .pm-priority { background: rgba(242, 242, 247, 0.42); }
 html.light .pm-program-card__grid dd { color: #2a261e; }
 html.light .pm-program-card__grid dt { color: #7b7466; }
 html.light .pm-person__photo { background: linear-gradient(180deg, rgba(212, 175, 55, 0.14), rgba(242, 242, 247, 0.8)); }
-html.light .pm-person__initials { background: #ffffff; }
+html.light .pm-person__initials {
+  background: #ffffff;
+  color: #7a5a00;
+  border-color: rgba(122, 90, 0, 0.24);
+}
+html.light .pm-person__role { color: #7a5a00; }
+html.light .pm-priority__status { color: #7a5a00; }
 
 @media (prefers-reduced-motion: reduce) {
   /* Keep the reduced-motion rail on one line. Wrapping it changed the height

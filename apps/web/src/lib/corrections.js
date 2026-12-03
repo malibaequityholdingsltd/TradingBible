@@ -1,0 +1,68 @@
+// Material public corrections. A correction records what changed and why; it
+// does not erase the fact that the earlier wording was published.
+export const CORRECTIONS = [
+  {
+    date: '2026-12-03',
+    type: 'Company identity',
+    title: 'Filed name separated from intended commercial name',
+    change: 'Public company copy now uses TradingBible Holdings. Inc. as the filed name and identifies TradingBible Holdings, Inc. as the intended commercial form, with a certificate of correction pending.',
+    reason: 'The comma form had appeared in places where it could be read as the filed legal name. The certificate prints a period after Holdings.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-03',
+    type: 'Market count',
+    title: 'Five traded markets plus digital-asset balances',
+    change: 'Public copy now says five traded market groups — forex, crypto, metals, indices and commodities — plus digital-asset balances. Digital assets are not described as a sixth order book.',
+    reason: 'Earlier copy mixed “five markets” with a six-card layout and could imply that digital-asset balances were a sixth traded market.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-03',
+    type: 'Fund workflow',
+    title: 'Example workflow no longer carries clock times',
+    change: 'The hedge-fund product workflow is labelled “Example workflow” and uses step numbers instead of 07:10, 09:31 and other timestamps.',
+    reason: 'The times could be read as a live operating log. They were an illustrative sequence, not a record of a trading day.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-02',
+    type: 'Fund portal',
+    title: 'Seeded fund, investor and portfolio data removed',
+    change: 'The portal is a real pre-launch construction workspace. Fund, investor, position, trade, capital-call, distribution, document, report, team, provider and audit arrays are empty unless a real record exists.',
+    reason: 'Seeded figures could imply a fund vehicle, AUM, track record, investor base or service-provider appointment that did not exist.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-02',
+    type: 'Hedge-fund page',
+    title: 'Andra comparison and “Bloomberg-grade” claim removed',
+    change: 'The public hedge-fund page is TradingBible-focused. It lists the real fund gaps and no longer imports an external comparison dataset or uses the “Bloomberg-grade” phrase.',
+    reason: 'The comparison implied a parity or claim that the underlying evidence did not support. The page should explain TradingBible, not another company.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-02',
+    type: 'Broker permissions',
+    title: 'Read-only scope stated explicitly',
+    change: 'Broker sync is described as read-only access to balances, positions and fills. The copy states that TradingBible does not place orders, move funds or modify the connected account.',
+    reason: 'A generic “connect your broker” line did not make the permission boundary clear enough for a diligence review.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-02',
+    type: 'Testimonials',
+    title: 'Unverified testimonials removed',
+    change: 'The public site no longer displays testimonial quotes that could not be tied to a verified customer and a documented release.',
+    reason: 'A testimonial is a factual claim about a person and an outcome. Without a verifiable record, it should not be published.',
+    status: 'Corrected',
+  },
+  {
+    date: '2026-12-02',
+    type: 'Legal access',
+    title: 'Privacy, cookies and risk routes added',
+    change: 'The public site now exposes /privacy, /cookies and /risk alongside the existing legal pages, with footer links and sitemap entries.',
+    reason: 'Legal and risk disclosures were not consistently reachable from every public surface.',
+    status: 'Corrected',
+  },
+];

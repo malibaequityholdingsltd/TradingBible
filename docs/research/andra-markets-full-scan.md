@@ -249,6 +249,30 @@ The scan directly informed the following changes in this workstream:
 - Run Lighthouse and accessibility audits on the public routes at desktop and mobile.
 - Add reduced-motion and keyboard-navigation checks to the release gate.
 
+### Implementation status — 3 December 2026 (UTC)
+
+| Backlog item | Status | Evidence |
+|---|---|---|
+| P0 — JSON-LD on public pages | Implemented | `StructuredData.jsx` emits WebPage, BreadcrumbList, FAQPage, Dataset and Article graphs; the 72-route audit requires the relevant types. |
+| P0 — One H1 and H2 outline | Implemented | The audit found and corrected the duplicate mobile H1, the FAQ/pricing gaps, the public-terminal H2 and the TBC/chain subpage outline. All 72 generated routes pass in light and dark. |
+| P0 — Correction log | Implemented | `/changelog` and the `/methodology` correction section carry 8 dated entries with change and reason. |
+| P0 — Automated public audit | Implemented | `npm run audit:public` covers all generated routes at mobile/desktop, light/dark: title, description, canonical, headings, schema, body text, overflow, contrast, reduced motion and keyboard focus. |
+| P0 — Generated sitemap and `llms.txt` | Implemented | Both are generated from `publicRoutes.js`; 72 URLs/entries. `/leaderboard` is intentionally excluded as an authenticated app surface. |
+| P1 — `/markets` atlas | Implemented | Five traded groups plus digital-asset and listed-equity reference coverage; no prices; Dataset schema. |
+| P1 — Programmatic instrument pages | Not built deliberately | No real per-instrument data source and no unique explanation exist yet. Linking every symbol would create thin pages, which this report advised against. |
+| P1 — `/research` and detail pages | Implemented | Four notes with sources, author, review status, breadcrumbs and Article schema. |
+| P1 — `/guides/:slug` and academy landing pages | Partly implemented | The `/guides` hub and ten real feature detail pages are in the generated sitemap with internal links. Separate `/guides/:slug` pages were not created because the six guide steps are short instructions, not distinct documents; repeating them would be thin content. |
+| P1 — Breadcrumb navigation and schema | Implemented | Shared breadcrumbs in `PublicSiteShell`; BreadcrumbList on every non-home public route. |
+| P2 — Data-source register | Implemented | `/data-sources` with 8 sources, 5 rules, delay/fallback/coverage fields. |
+| P2 — “What this is not” blocks | Implemented | Present on financial, fund, markets, research, data-source and methodology surfaces. |
+| P2 — Public changelog | Implemented | `/changelog` plus methodology corrections. |
+| P2 — Author/reviewer attribution | Implemented | Every research note names an author and states `No external reviewer appointed`. |
+| P2 — Dataset schema | Implemented | `/markets` exposes a documented `/markets.json` dataset; no schema is attached where no downloadable dataset exists. |
+| P3 — “On the record” narrative | Implemented for the public trust layer | Record-first language is now on the home, terminal, journal, feature, markets, research, fund and methodology surfaces. |
+| P3 — Page-weight budgets and split datasets | Not yet completed | The main bundle remains about 711 KB (217 KB gzip); `markets.json` is a separate fetch. A formal budget gate is still a follow-up. |
+| P3 — Lighthouse and accessibility audits | Partly implemented | A custom Playwright audit covers headings, canonical, schema, contrast, overflow, reduced motion and keyboard focus. Lighthouse has not been run in this pass. |
+| P3 — Reduced-motion and keyboard checks in the release gate | Implemented in the public audit | The audit runs with `reducedMotion: 'reduce'`, rejects infinite CSS animations and checks that Tab reaches an interactive element. |
+
 ---
 
 ## 9. Method notes and limitations

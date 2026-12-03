@@ -483,7 +483,7 @@ function AppLayoutContent({ children, title }) {
               onError={(event) => { event.currentTarget.style.display = 'none'; }}
             />
           </Link>
-          <h1 className="ex-mobile-bar__title">{title}</h1>
+          <div className="ex-mobile-bar__title" role="heading" aria-level="1">{title}</div>
         </div>
         <div className="ex-mobile-bar__actions">
           <button type="button" onClick={() => setSearchOpen(true)} className="ex-icon-btn" aria-label="Search">

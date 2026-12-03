@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Menu, ShieldCheck, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, Check, ChevronRight, Menu, ShieldCheck, X } from 'lucide-react';
 import Footer from '@/components/Footer';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -10,11 +10,12 @@ import { useI18n } from '@/lib/i18n';
 import { usePlatformSettings } from '@/lib/platformSettings';
 import { homeRouteForUser } from '@/lib/homeRoute';
 import { Card, GhostButton, GoldButton, Kicker } from '@/components/ui-kit';
-import { Marquee } from '@/components/PublicMotion';
+import { getBreadcrumbs, getPublicRoute } from '@/lib/publicRoutes';
 import '@/styles/landing-page.css';
 
 const NAV = [
   ['Platform', '/features'],
+  ['Markets', '/markets'],
   ['Hedge Funds', '/hedge-funds'],
   ['Public Terminal', '/app/terminal'],
   ['Programs', '/programs'],
@@ -114,6 +115,30 @@ export default function PublicSiteShell({ children, className = '' }) {
   );
 }
 
+export function PublicBreadcrumbs() {
+  const { pathname } = useLocation();
+  const route = getPublicRoute(pathname);
+  const crumbs = getBreadcrumbs(route);
+  if (crumbs.length < 2) return null;
+  return (
+    <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">
+      {crumbs.map((crumb, index) => {
+        const isLast = index === crumbs.length - 1;
+        return (
+          <React.Fragment key={crumb.path}>
+            {index > 0 && <ChevronRight className="h-2.5 w-2.5 text-[#636366]" aria-hidden />}
+            {isLast ? (
+              <span aria-current="page" className="text-[#d4af37]">{crumb.label}</span>
+            ) : (
+              <Link to={crumb.path} className="transition hover:text-[#f5f5f7]">{crumb.label}</Link>
+            )}
+          </React.Fragment>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function PublicPageHead({ eyebrow, title, description, meta = [], actions, children }) {
   // Pass meta={null} for a page that carries its own status strip and does not
   // need the shared scrolling rail. Other pages keep the default rail.
@@ -123,12 +148,17 @@ export function PublicPageHead({ eyebrow, title, description, meta = [], actions
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.025] to-transparent" />
       <div className="relative mx-auto w-full max-w-[110rem] px-5 pb-8 pt-[calc(7.5rem+var(--safe-top))] sm:px-8 sm:pb-10 sm:pt-[calc(8.5rem+var(--safe-top))]">
         <div className="public-page-head__copy max-w-4xl">
+          <PublicBreadcrumbs />
           {eyebrow && <Kicker>{eyebrow}</Kicker>}
           <h1 className="mt-3 text-balance text-[2.15rem] font-extrabold leading-[0.99] tracking-[-0.045em] sm:text-[3.4rem]">{title}</h1>
           {description && <p className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-[#aeaeb2] sm:text-base">{description}</p>}
           {railItems.length > 0 && (
-            <div className="public-page-head__rail mt-5">
-              <Marquee items={railItems} speed={42} separator="·" minWidth={1100} label="Company and fundraising status" />
+            <div className="public-page-head__rail mt-5 flex flex-wrap gap-1.5" role="list" aria-label="Company and fundraising status">
+              {railItems.map((item) => (
+                <span key={item} role="listitem" className="rounded-full border border-[#d4af37]/20 bg-[#d4af37]/[0.06] px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[var(--ex-text-2)]">
+                  {item}
+                </span>
+              ))}
             </div>
           )}
           {actions && <div className="at-scope mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">{actions}</div>}

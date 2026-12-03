@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router, Navigate, useLocation, useParams } from 'react-router-dom';
 import RouteMeta from '@/components/RouteMeta';
+import StructuredData from '@/components/StructuredData';
 import { Lock } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
@@ -68,6 +69,11 @@ const FundPage = lazy(() => import('./pages/FundPage'));
 const FinancialServicesPage = lazy(() => import('./pages/FinancialServicesPage'));
 const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
+const MarketsPage = lazy(() => import('./pages/MarketsPage'));
+const ResearchHubPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchHubPage })));
+const ResearchDetailPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchDetailPage })));
+const DataSourcesPage = lazy(() => import('./pages/DataSourcesPage'));
+const ChangelogPage = lazy(() => import('./pages/ChangelogPage'));
 const HedgeFundPortalPage = lazy(() => import('./pages/HedgeFundPortalPage'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
 const PublicFeaturesPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.FeatureHubPage })));
@@ -442,6 +448,11 @@ function RoutesWithBoundary() {
                     <Route path="/launch" element={<LaunchPublicPage />} />
                     <Route path="/hedge-funds" element={<HedgeFundsPage />} />
                     <Route path="/methodology" element={<MethodologyPage />} />
+                    <Route path="/markets" element={<MarketsPage />} />
+                    <Route path="/research" element={<ResearchHubPage />} />
+                    <Route path="/research/:slug" element={<ResearchDetailPage />} />
+                    <Route path="/data-sources" element={<DataSourcesPage />} />
+                    <Route path="/changelog" element={<ChangelogPage />} />
                     <Route path="/hedge-funds/portal/*" element={<HedgeFundPortalPage />} />
                     <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
@@ -617,6 +628,7 @@ function App() {
             <Router>
                 <AppBackdrop />
                 <RouteMeta />
+                <StructuredData />
                 <MaintenanceGate>
                     <RootRedirect />
                     <AppChrome />

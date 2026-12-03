@@ -11,7 +11,11 @@
     "verify:academy": "node scripts/verify-academy-parity.mjs",
     "verify:release": "node scripts/verify-release-guards.mjs",
     "security:audit": "node scripts/security-audit.mjs",
-    "verify": "npm run verify:academy && npm run verify:release && npm run security:audit"
+    "verify": "npm run verify:academy && npm run verify:public && npm run verify:release && npm run security:audit",
+    "verify:public": "node scripts/verify-public-routes.mjs",
+    "generate:public": "npm run generate:public --prefix apps/web",
+    "audit:public": "node scripts/audit-public.mjs",
+    "audit:public:prod": "BASE_URL=https://tradingbible.app node scripts/audit-public.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.0.3"

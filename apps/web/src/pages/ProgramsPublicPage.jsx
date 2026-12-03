@@ -222,9 +222,9 @@ function ModeSummary({ products }) {
               {mode === 'futures' ? 'Dollar targets. Contract limits.' : mode === 'one-step' ? 'Shorter path. Tighter rails.' : 'Two stages. One standard.'}
             </h3>
             <dl className="mt-3 space-y-1.5 text-[11px]">
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Sizes</dt><dd className="font-semibold text-[#e2ddcf]">{sizes.length ? `${money(Math.min(...sizes))} – ${money(Math.max(...sizes))}` : 'Shown in app'}</dd></div>
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Max split</dt><dd className="font-semibold text-[#e2ddcf]">{splits.length ? `Up to ${Math.max(...splits)}%` : 'Up to 90%'}</dd></div>
-              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Live seats</dt><dd className="font-semibold text-[#e2ddcf]">One per balance</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Sizes</dt><dd className="font-semibold text-[var(--ex-text)]">{sizes.length ? `${money(Math.min(...sizes))} – ${money(Math.max(...sizes))}` : 'Shown in app'}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Max split</dt><dd className="font-semibold text-[var(--ex-text)]">{splits.length ? `Up to ${Math.max(...splits)}%` : 'Up to 90%'}</dd></div>
+              <div className="flex justify-between gap-3 border-t border-white/[0.06] pt-1.5"><dt className="text-[#8e8e93]">Live seats</dt><dd className="font-semibold text-[var(--ex-text)]">One per balance</dd></div>
             </dl>
             <Link to="/app/challenges" className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] hover:underline">Read live terms <ArrowRight className="h-3 w-3" /></Link>
           </Card>

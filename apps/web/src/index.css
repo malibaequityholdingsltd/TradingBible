@@ -2995,7 +2995,7 @@ html.light .tbc-public [class*="border-white/"] {
   border-color: rgba(15, 23, 42, 0.11) !important;
 }
 html.light .tbc-public [class*="bg-[#d4af37]"]:not([class*="bg-[#d4af37]/"]) {
-  color: #ffffff !important;
+  color: #0a0a0f !important;
 }
 
 /* The standalone password-reset panel still uses two dark-theme muted ink
@@ -3006,3 +3006,27 @@ html.light .auth-shell [class*="text-[#d4cebd]"] {
 html.light .auth-shell [class*="text-[#a9a494]"] {
   color: #5f5a4e !important;
 }
+
+/* Public fund status pills: keep the semantic tone in light mode without
+   dropping the pastel dark-theme text onto a white surface. */
+html.light .fund-status--green {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.28);
+  background: rgba(4, 120, 87, 0.08);
+}
+html.light .fund-status--blue {
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.28);
+  background: rgba(3, 105, 161, 0.08);
+}
+html.light .fund-status--amber {
+  color: #7a5a00;
+  border-color: rgba(122, 90, 0, 0.28);
+  background: rgba(122, 90, 0, 0.08);
+}
+html.light .fund-status--red {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.28);
+  background: rgba(185, 28, 28, 0.08);
+}
+

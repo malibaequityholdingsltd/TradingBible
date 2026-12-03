@@ -1,75 +1,77 @@
+# TradingBible public pages
+
+> TradingBible is a trading journal, charting terminal, risk book and Academy. Platform access is live; fund, card and financial-product surfaces are labelled proposed or unavailable until approvals exist.
+
 ## Pages
-- [About](/about): TradingBible application page.
-- [Academy](/app/academy): TradingBible application page.
-- [Academy Info](/academy): TradingBible application page.
-- [Affiliate](/app/affiliate): TradingBible application page.
-- [Affiliates Public](/affiliates): TradingBible application page.
-- [Alerts](/app/alerts): TradingBible application page.
-- [Analytics](/app/analytics): TradingBible application page.
-- [Api Docs](/app/api-docs): TradingBible application page.
-- [App Investor Access](/app/investors): TradingBible application page.
-- [Backtest](/app/backtest): TradingBible application page.
-- [Billing](/app/billing): TradingBible application page.
-- [Blog](/blog): TradingBible application page.
-- [Branding](/app/branding): TradingBible application page.
-- [Brokers](/app/brokers): TradingBible application page.
-- [Careers](/careers): TradingBible application page.
-- [Challenges](/app/challenges): TradingBible application page.
-- [Coach](/app/coach): TradingBible application page.
-- [Community](/app/community): TradingBible application page.
-- [Community Public](/community): TradingBible application page.
-- [Contact](/contact): TradingBible application page.
-- [Cookies](/cookies): TradingBible application page.
-- [Dashboard](/app): TradingBible application page.
-- [Economic Calendar](/app/economic-calendar): TradingBible application page.
-- [Faq](/faq): TradingBible application page.
-- [Financial Services](/financial): TradingBible application page.
-- [Free Welcome](/app/welcome): TradingBible application page.
-- [Fund](/fund): TradingBible application page.
-- [Fundraising Status](/fundraising): TradingBible application page.
-- [Guides](/guides): TradingBible application page.
-- [Heatmaps](/app/heatmaps): TradingBible application page.
-- [Hedge Fund Portal](/hedge-funds/portal): TradingBible application page.
-- [Hedge Funds](/hedge-funds): TradingBible application page.
-- [Indicators](/app/indicators): TradingBible application page.
-- [Investor Relations](/investors/contact): TradingBible application page.
-- [Journal](/app/journal): TradingBible application page.
-- [Landing](/): TradingBible application page.
-- [Launch Public](/launch): TradingBible application page.
-- [Leaderboard](/leaderboard): TradingBible application page.
-- [Login](/login): TradingBible application page.
-- [Methodology](/methodology): TradingBible application page.
-- [Onboarding](/onboarding): TradingBible application page.
-- [Order Flow](/app/orderflow): TradingBible application page.
-- [Paper](/app/paper): TradingBible application page.
-- [Policy](/privacy): TradingBible application page.
-- [Pricing](/pricing): TradingBible application page.
-- [Pro Guide](/app/guide): TradingBible application page.
-- [Profile](/app/profile): TradingBible application page.
-- [Programs Public](/programs): TradingBible application page.
-- [Public Feature Detail](/features/:slug): TradingBible application page.
-- [Public Features](/features): TradingBible application page.
-- [Refund](/refund): TradingBible application page.
-- [Reports](/app/reports): TradingBible application page.
-- [Reset](/reset): TradingBible application page.
-- [Risk](/risk): TradingBible application page.
-- [Risk Tools](/app/tools): TradingBible application page.
-- [Security](/app/security): TradingBible application page.
-- [Security Info](/security): TradingBible application page.
-- [Shareholder Portal](/investors/shareholders): TradingBible application page.
-- [Signals](/app/signals): TradingBible application page.
-- [Signup](/signup): TradingBible application page.
-- [Stock Tb](/stock/TB): TradingBible application page.
-- [Student Dashboard](/student): TradingBible application page.
-- [Tb Stock Documents](/stock/TB/documents): TradingBible application page.
-- [Tbc Chain](/developers/tbc): TradingBible application page.
-- [Tbc Public](/tbc/faqs): TradingBible application page.
-- [Team](/team): TradingBible application page.
-- [Terminal Entry](/app/terminal): TradingBible application page.
-- [Terminal Redirect](/app/charts): TradingBible application page.
-- [Terms](/terms): TradingBible application page.
-- [Tv](/tv): TradingBible application page.
-- [User Api Keys](/app/api-keys): TradingBible application page.
-- [Wallet](/app/wallet): TradingBible application page.
-- [Watchlists](/app/watchlists): TradingBible application page.
-- [Webinars](/webinars): TradingBible application page.
+- [TradingBible · Trading journal, charting terminal and Academy](https://tradingbible.app/): TradingBible is a trading journal, charting terminal, risk book and Academy. Platform access is live; fund, card and financial-product surfaces are labelled proposed or unavailable until approvals exist.
+- [Pricing · TradingBible](https://tradingbible.app/pricing): Compare TradingBible plans for individual traders, teams, schools and funds. Prices and inclusions are shown before checkout.
+- [Public terminal · TradingBible](https://tradingbible.app/app/terminal): A read-only public terminal with charts, order flow, heatmaps and market context. No account is required; no trading or fund access is provided.
+- [Platform features · TradingBible](https://tradingbible.app/features): The terminal, journal, risk book, analytics, broker sync, Academy and fund operating record. Each page explains one part of the loop without inventing data.
+- [Trading journal · Broker-synced record · TradingBible](https://tradingbible.app/features/trading-journal): A journal that imports live fills from a read-only broker connection, keeps the thesis and decision attached, and turns the record into analytics and review.
+- [SI Coach · Review grounded in your record · TradingBible](https://tradingbible.app/features/si-coach): SI reviews synced trades, finds repeated mistakes and turns the record into one next action. It is context, not a signal.
+- [Broker integrations · Read-only sync · TradingBible](https://tradingbible.app/features/broker-integrations): Connect a supported live broker with read-only credentials. Balances, positions and fills are imported; orders, withdrawals and account changes are not.
+- [Market data · Five traded markets · TradingBible](https://tradingbible.app/features/market-data): Charts, order flow, heatmaps and market context across five traded market groups and 240+ symbols, with the feed state shown beside the data.
+- [Performance analytics · TradingBible](https://tradingbible.app/features/performance-analytics): Equity, drawdown, profit factor, expectancy and discipline trends computed from synced trades, with the source record kept attached.
+- [Trading overview · TradingBible](https://tradingbible.app/features/trading-overview): Terminal Pro, watchlists, order flow, heatmaps and TV in one connected desk. Market context sits beside the journal, not in place of it.
+- [Broker connections · Read-only permissions · TradingBible](https://tradingbible.app/features/broker-connections): Every broker connection is scoped, documented and revocable. TradingBible reads balances, positions and fills; it does not place orders or move funds.
+- [Strategy analysis · TradingBible](https://tradingbible.app/features/strategy-analysis): Tag setups, group trades into playbooks and compare expectancy across sessions. A hunch becomes a rule you can test.
+- [Risk management · TradingBible](https://tradingbible.app/features/risk-management): Size the position, define the stop, check exposure and get alerted before the plan breaks. Risk tools built into the journal.
+- [Trade history · TradingBible](https://tradingbible.app/features/trade-history): Every synced fill, note and review in one searchable history, with filters, exports and the source record attached.
+- [Community · TradingBible](https://tradingbible.app/community): The TradingBible community and its moderation standards. Process, reviews and lessons; no signal room or fake P&L.
+- [About TradingBible · Company, record and disclosures](https://tradingbible.app/about): TradingBible Holdings. Inc. is a Delaware company. Read the company record, product scope, team and the disclosures that limit what is live.
+- [Team · TradingBible](https://tradingbible.app/team): The people and functions behind TradingBible. Only documented roles are named; open seats are hiring priorities, not appointments.
+- [Programs · TradingBible](https://tradingbible.app/programs): TradingBible programs for traders, schools, teams and funds. Two structured stages with written rails.
+- [Affiliates · TradingBible](https://tradingbible.app/affiliates): The TradingBible affiliate programme and its disclosure rules. No referral link promises a trading return.
+- [Launch · TradingBible](https://tradingbible.app/launch): TradingBible launch status and what is live today. A launch date is not a claim that every product is available.
+- [TradingBible for hedge funds · Platform live, fund proposed](https://tradingbible.app/hedge-funds): A terminal, journal, risk book and research desk for funds. The platform is live. TradingBible Capital is proposed, with no fund vehicle, AUM, track record or investor offering.
+- [Methodology · Data labels, sources and corrections](https://tradingbible.app/methodology): How TradingBible labels verified, sourced, estimated and unavailable data; the source hierarchy; coverage limits; non-claims; and the correction process.
+- [Markets atlas · Five traded markets · TradingBible](https://tradingbible.app/markets): A reference atlas of the five traded market groups, their sessions, example instruments and the feed status behind each surface. No live prices are displayed.
+- [Research · TradingBible](https://tradingbible.app/research): Public research notes on market structure, risk, data standards and the limits of performance claims. Sources and review status are shown.
+- [A backtest is not a track record · TradingBible Research](https://tradingbible.app/research/a-backtest-is-not-a-track-record): A simulated series can test a rule. It cannot prove that an investor earned the return, that the execution was available or that the result survived a different market regime.
+- [Five traded markets, one risk book · TradingBible Research](https://tradingbible.app/research/five-traded-markets-one-risk-book): The market count is not a marketing score. It is a boundary around what the desk actually covers — and why digital-asset balances are not a sixth order book.
+- [Delaware is not a licence · TradingBible Research](https://tradingbible.app/research/delaware-is-not-a-licence): A certificate of incorporation creates a company. It does not authorise banking, payments, e-money, card issuance, brokerage or investment advice.
+- [Read-only is a feature, not a limitation · TradingBible Research](https://tradingbible.app/research/read-only-is-a-feature): A journal needs permission to read balances, positions and fills. It does not need permission to place orders, move funds or change the account.
+- [Data sources · TradingBible](https://tradingbible.app/data-sources): The public register of market-data, broker-sync, calendar and fund-data sources, including delay, status and the fallback labels used when a feed fails.
+- [Public changelog · TradingBible](https://tradingbible.app/changelog): Material corrections to public claims, with the date, the change and the reason. A correction is recorded, not silently rewritten.
+- [TradingBible Capital · Proposed fund](https://tradingbible.app/fund): TradingBible Capital is proposed. No fund vehicle, outside capital, AUM, track record or investor offering exists.
+- [Financial services · Status and licensing](https://tradingbible.app/financial): The honest status of TradingBible financial services: all-markets direction, licensing readiness, card programme, fund and the gates that remain closed.
+- [Fundraising status · TradingBible](https://tradingbible.app/fundraising): TradingBible fundraising status. No public securities offering is open. TB is a proposed future ticker and is not publicly traded.
+- [Guides · TradingBible](https://tradingbible.app/guides): Practical TradingBible guides for the terminal, journal and risk process. A repeatable start-to-review loop, not a shortcut around risk.
+- [Webinars · TradingBible](https://tradingbible.app/webinars): TradingBible webinars and recorded sessions. Working sessions on process, risk and the record; no trade calls.
+- [Academy · TradingBible](https://tradingbible.app/academy): Structured trading education across 17 paths, 76 courses and 347 lessons. Education, not signals or profit claims.
+- [Blog · TradingBible](https://tradingbible.app/blog): Research, product notes and market education from TradingBible. Short essays on journaling, risk, broker permissions and AI review.
+- [Careers · TradingBible](https://tradingbible.app/careers): Open roles and how TradingBible hires. Open seats are hiring priorities, not current appointments.
+- [Contact · TradingBible](https://tradingbible.app/contact): Contact TradingBible for product, billing, security, legal and investor enquiries.
+- [Terms of Service · TradingBible](https://tradingbible.app/terms): The binding terms for using TradingBible, including eligibility, risk, broker connections, third-party notices and contact details.
+- [Privacy Policy · TradingBible](https://tradingbible.app/privacy): How TradingBible collects, uses, stores and protects personal data, and the rights available to you.
+- [Cookie Policy · TradingBible](https://tradingbible.app/cookies): How TradingBible uses essential cookies, preference storage, analytics and third-party services.
+- [Risk Disclosure · TradingBible](https://tradingbible.app/risk): Principal trading, leverage, crypto, broker-data, technology and fund risks. TradingBible does not provide investment advice.
+- [Refund Policy · TradingBible](https://tradingbible.app/refund): TradingBible subscription, cancellation and refund terms.
+- [FAQ · TradingBible](https://tradingbible.app/faq): Answers about TradingBible accounts, broker connections, plans, the terminal, Academy and fund status.
+- [Security · TradingBible](https://tradingbible.app/security): TradingBible security model, data handling, access controls and responsible disclosure.
+- [TBC · Proposed token](https://tradingbible.app/tbc): TBC is proposed. No token sale, listing, approval or live token exists.
+- [TBC whitepaper · Proposed](https://tradingbible.app/tbc/whitepaper): The proposed TBC whitepaper and the status of the network, token and disclosures. Nothing is live.
+- [TBC roadmap · Proposed](https://tradingbible.app/tbc/roadmap): The proposed TBC roadmap and the gates that remain open. A roadmap is not a live network.
+- [TBC tokenomics · Proposed](https://tradingbible.app/tbc/tokenomics): Proposed supply, allocation and utility. No token is issued, sold or listed.
+- [TBC utility · Proposed](https://tradingbible.app/tbc/utility): The proposed utility of TBC and the boundary between the token, equity and platform access.
+- [TBC risks · Proposed](https://tradingbible.app/tbc/risks): The principal risks of a proposed token, including regulatory, market, custody and execution risk.
+- [TBC documents · Proposed](https://tradingbible.app/tbc/documents): Public TBC documents and their status. No offering document is qualified or open.
+- [TBC purchases · Not live](https://tradingbible.app/tbc/purchases): TBC purchases are not live. No sale, payment, allocation or claim is open.
+- [TBC eligibility · Not live](https://tradingbible.app/tbc/eligibility): Eligibility rules for a proposed token. No jurisdiction or investor is approved today.
+- [TBC compliance · Proposed](https://tradingbible.app/tbc/compliance): The proposed compliance approach and the approvals that do not yet exist.
+- [TBC separation · Proposed](https://tradingbible.app/tbc/separation): TBC and TB equity are separate instruments with separate supply, ownership and risk.
+- [TBC FAQs · Proposed](https://tradingbible.app/tbc/faqs): Answers about the proposed TBC token, its status and the limits of the current record.
+- [TBC chain · Proposed infrastructure](https://tradingbible.app/chain): The proposed TBC chain and its published status. No live network is claimed.
+- [TBC explorer · Proposed](https://tradingbible.app/chain/explorer): The proposed chain explorer. No live network, block or transaction is claimed.
+- [TBC validators · Proposed](https://tradingbible.app/chain/validators): The proposed validator model and the operators that do not yet exist.
+- [TBC governance · Proposed](https://tradingbible.app/chain/governance): The proposed governance model, its open questions and the approvals that remain.
+- [TBC developers · Proposed infrastructure](https://tradingbible.app/developers/tbc): The proposed TBC developer surface and the status of the network. No live network or production API is claimed.
+- [TB stock record · Proposed ticker](https://tradingbible.app/stock/TB): TB is a proposed future ticker. It is not reserved, listed, priced or approved. The page records the company status and the limits of the public record.
+- [TB stock documents · TradingBible Holdings. Inc.](https://tradingbible.app/stock/TB/documents): The public TB stock document index and the records that remain private or unavailable.
+- [Investor relations · TradingBible Holdings. Inc.](https://tradingbible.app/investors): The public company record for TradingBible Holdings. Inc.: formation, governance, financial status and the limits of what is published.
+- [Financials · TradingBible Holdings. Inc.](https://tradingbible.app/investors/financials): Published company financial status and the items that remain unavailable. No audited financial statements are claimed.
+- [Governance · TradingBible Holdings. Inc.](https://tradingbible.app/investors/governance): The company record, board roles, policies and the open seats that are hiring priorities, not appointments.
+- [IPO readiness · TradingBible Holdings. Inc.](https://tradingbible.app/investors/ipo): The company is private and pre-IPO. TB is a proposed future ticker, not a listed security.
+- [Investor news · TradingBible Holdings. Inc.](https://tradingbible.app/investors/news): Company updates and material notices. No public offering or share price is claimed.
+- [Investor documents · TradingBible Holdings. Inc.](https://tradingbible.app/investors/documents): The public company document index and the records that remain private or unavailable.
+- [Investor contact · TradingBible Holdings. Inc.](https://tradingbible.app/investors/contact): Contact the company for investor relations, governance and public-record questions.

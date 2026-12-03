@@ -41,6 +41,7 @@ export default function LeaderboardPage() {
   return (
     <AppLayout title="Leaderboard">
       <div className="tb-page">
+        <h2 className="sr-only">Public trader leaderboard</h2>
         <PageBar
           actions={<GoldButton onClick={() => setJoinOpen(true)} className="!px-4 !py-2 !text-xs">Join the board</GoldButton>}
         />

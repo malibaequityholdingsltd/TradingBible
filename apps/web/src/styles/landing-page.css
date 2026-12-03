@@ -119,8 +119,6 @@ html.light .landing-header .landing-login:hover {
 
 .public-page-head__rail {
   max-width: 44rem;
-  overflow: hidden;
-  border-radius: 999px;
 }
 
 .public-page-head__rail .pm-marquee {
