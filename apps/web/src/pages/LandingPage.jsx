@@ -50,7 +50,7 @@ const REASONS = [
 const MODULES = [
   {
     icon: BarChart3, tag: 'TERMINAL', title: 'A workstation, not a watchlist',
-    body: 'Pro-grade charts, order flow and five markets in one desk — with TradingBible TV and 240+ symbols for context.',
+    body: 'Pro-grade charts, order flow and five traded markets in one desk — with digital-asset balances, TradingBible TV and 240+ symbols for context.',
     to: '/app/terminal', link: 'Open the public terminal',
   },
   {
@@ -129,7 +129,7 @@ const COMPANY_LINKS = [
 
 const FAQS = [
   ['Is there a free account?', 'Yes. You can create a free TradingBible account to explore the Academy catalogue, community, paper trading and profile. TradingBible Premium is $19.99/month (or $199/year) and unlocks the terminal, journal, analytics, SI coach, reports, signals, alerts, heatmaps, broker sync and risk tools. Every first Premium payment carries a 14-day money-back guarantee.'],
-  ['Which brokers and platforms are supported?', 'Live read-only API sync is currently available for Binance, Bybit and OKX. Additional broker, OAuth and MT5 bridge integrations appear in the product only when their adapter is live and tested. TradingBible Funded evaluations and self-custody wallet tracking for BTC, ETH, USDC and Solana are separate features. Live accounts only; we do not ask for broker passwords.'],
+  ['Which brokers and platforms are supported?', 'Live read-only API sync is currently available for Binance, Bybit and OKX. The permission reads balances, positions and fills; TradingBible cannot place orders, move funds or change the account. Additional broker, OAuth and MT5 bridge integrations appear in the product only when their adapter is live and tested. TradingBible Funded evaluations and self-custody wallet tracking for BTC, ETH, USDC and Solana are separate features. Live accounts only; we do not ask for broker passwords.'],
   ['What does the SI Coach actually do?', 'SI reviews every synced trade for quality, risk and discipline, detects recurring mistakes such as widened stops, revenge trading and overtrading, and answers questions grounded in your real history. Ask “What is my biggest mistake?” and it shows the evidence.'],
   ['How does the Academy work?', 'Academy is separate from TradingBible Premium. One $150 lifetime payment unlocks Academy 2.0. Pro ($199) adds the Pro badge and a commercial internal-training licence, a $299 family pass covers up to four learners, and a $499 team pass covers up to ten. Four schools and seventeen programmes — Forex Mastery A–Z, Crypto Mastery A–Z, Order Flow Mastery, Multi-Asset, Derivatives & Futures, Global Macro, Quant & Systematic Trading, Platform Mastery, Funded/Prop Desk, TBC & Digital Assets, Investor & Ownership, Fund & Hedge Fund Management, AI & Trading Technology and the Company/Creator Business — with 347 SI-written lessons. Every lesson can be read aloud by a male or female voice in eight languages, a tutor sits inside each programme, weekly SI-hosted webinar rooms run on a member schedule, and one final certificate exam per programme is the only test.'],
   ['Is enterprise API access included?', 'No. TradingBible Premium includes all core platform features for one trader. REST API licensing, webhooks, white-label technology and desk-level deployment are quoted separately for funds, brokers and enterprises through sales. Every API quote is subject to usage, market-data and licensing review.'],
@@ -620,7 +620,7 @@ export default function LandingPage() {
             <div>
               <div className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#d4af37]">Your next session</div>
               <h2 className="mt-2 max-w-2xl text-balance text-[1.9rem] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-4xl">The next trade is already teaching you something. <span className="tb-gold-text">Put it on the record.</span></h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">Start with a plan, connect a live account and let the first review show you what to work on next.</p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">Start with a plan, connect a read-only live account and let the first review show you what to work on next. The connection reads balances, positions and fills; it cannot place orders or move funds.</p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
               <GoldButton to="/pricing" className="justify-center px-6 py-3.5">Choose your plan <ArrowRight className="h-4 w-4" /></GoldButton>

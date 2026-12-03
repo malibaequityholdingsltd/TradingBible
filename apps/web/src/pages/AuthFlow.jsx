@@ -960,7 +960,7 @@ export function SignupPage() {
                   required
                 />
                 <span>
-                  I agree to the <Link to="/terms" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Terms of Service</Link> and <Link to="/policy" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Privacy Policy</Link>, and confirm the identity details above are mine.
+                  I agree to the <Link to="/terms" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Terms of Service</Link> and <Link to="/privacy" target="_blank" rel="noreferrer" className="font-medium text-[#d4af37] hover:underline">Privacy Policy</Link>, and confirm the identity details above are mine.
                 </span>
               </label>
               <p className="text-center text-xs text-[#8e8e93]">{t('auth.codeHint')}</p>
@@ -983,7 +983,7 @@ export function SignupPage() {
               <ProviderButtons busy={oauthBusy} t={t} onGoogle={() => startOAuth('google')} onDiscord={() => startOAuth('discord')} />
             </Card>
             <p className="mt-2 text-center text-[10px] leading-relaxed text-[#6f6b60]">
-              Continuing with a provider means you agree to the <a href="/terms" target="_blank" rel="noreferrer" className="text-[#9c8b55] hover:underline">Terms</a> and <a href="/policy" target="_blank" rel="noreferrer" className="text-[#9c8b55] hover:underline">Privacy Policy</a>.
+              Continuing with a provider means you agree to the <a href="/terms" target="_blank" rel="noreferrer" className="text-[#9c8b55] hover:underline">Terms</a> and <a href="/privacy" target="_blank" rel="noreferrer" className="text-[#9c8b55] hover:underline">Privacy Policy</a>.
             </p>
           </>
         )}

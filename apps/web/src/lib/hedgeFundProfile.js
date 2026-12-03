@@ -1,255 +1,27 @@
-// Public comparison data for the hedge-fund audience page.
-// Andra Markets is an independent markets-research publisher, not a fund.
-// Every Andra item below is limited to what its public site shows. Nothing
-// here is an AUM, return, track-record or fund-vehicle claim.
-
-export const ANDRA_SOURCE = {
-  name: 'Andra Markets',
-  url: 'https://andramarkets.com',
-  reviewed: '2 December 2026',
-  note: 'Independent research publisher. The comparison is based on its public site and is not an endorsement or a claim about any private product.',
-};
+// Public product and fund-status data for the hedge-fund audience page.
+// The fund is proposed. Nothing here is an AUM, return, track-record or
+// fund-vehicle claim.
 
 export const HERO_STATS = [
   { label: 'Platform', value: 'Live' },
-  { label: 'Fund vehicle', value: 'Proposed' },
-  { label: 'Alt-data gaps mapped', value: '8' },
-  { label: 'AUM claims', value: '0' },
+  { label: 'Fund vehicle', value: 'Not formed' },
+  { label: 'Live gates cleared', value: '0 / 9' },
+  { label: 'AUM', value: 'Not applicable' },
 ];
 
 export const FUND_RECORD_STEPS = [
   { time: '07:10', title: 'Pre-trade', body: 'Mandate, exposure and event checks before the order exists.', icon: 'ShieldCheck' },
-  { time: '09:31', title: 'Execution', body: 'Broker fill lands against the live account, not a demo.', icon: 'Terminal' },
+  { time: '09:31', title: 'Execution', body: 'The broker fill is recorded against the connected account.', icon: 'Terminal' },
   { time: '13:05', title: 'Journal', body: 'Thesis, risk, screenshot and decision attach to the same record.', icon: 'BookOpen' },
   { time: '16:10', title: 'Risk review', body: 'Exposure, concentration and drawdown read from the same book.', icon: 'Gauge' },
   { time: '18:00', title: 'Review', body: 'What worked, what did not, and the one change for tomorrow.', icon: 'Sparkles' },
 ];
 
 export const DESK_SNAPSHOT = [
-  { label: 'Pre-trade checks', value: '5 / 5', tone: 'green' },
-  { label: 'Open risk', value: '1 budget', tone: 'gold' },
-  { label: 'Record status', value: 'Linked', tone: 'blue' },
-  { label: 'Fund AUM', value: 'Not shown', tone: 'muted' },
-];
-
-export const ANDRA_SECTIONS = [
-  {
-    id: 'markets',
-    label: 'Markets',
-    icon: 'LineChart',
-    status: 'Covered',
-    tone: 'green',
-    andraTitle: 'Live markets, on one map',
-    andra: [
-      'TradingView-hosted charts, quotes and market overview',
-      'Movers, news, heatmap and world-economy views',
-      'Currency matrix and listed-share screener',
-    ],
-    tbTitle: 'A working terminal, not a public widget wall',
-    tb: [
-      'Live terminal with charts, order flow, heatmaps, watchlists and calendar',
-      'Broker-connected live accounts only; demo accounts are blocked',
-      'Multi-asset coverage inside the same desk as the journal',
-    ],
-    gap: [
-      'No public TradingView widget layer',
-      'No every-listed-share public screener',
-      'No public world-economy map',
-    ],
-    verdict: 'Core market coverage exists. Andra still has the wider no-login data layer.',
-  },
-  {
-    id: 'research',
-    label: 'Research',
-    icon: 'BookOpen',
-    status: 'Partial',
-    tone: 'amber',
-    andraTitle: 'What happened and why, after every close',
-    andra: [
-      'Daily after-close market research',
-      'A research map that organises the archive',
-      'Public methodology and data-source pages',
-    ],
-    tbTitle: 'Research tied to the decision you actually made',
-    tb: [
-      'Journal analytics, weekly review and decision history',
-      'SI coach that reads the record and asks the next question',
-      'Academy programmes from market structure to fund management',
-    ],
-    gap: [
-      'No daily public research archive',
-      'No public research map',
-      'No published market-call scorecard',
-    ],
-    verdict: 'We research the member record. Andra researches the whole market, publicly.',
-  },
-  {
-    id: 'data',
-    label: 'Hedge Fund Data',
-    icon: 'Satellite',
-    status: 'Gap',
-    tone: 'red',
-    andraTitle: 'Eight alternative-data screens',
-    andra: [
-      'Ships, orbit, jets, attention, predictions',
-      'Positioning, insiders and power demand',
-      'Each screen mapped to a world view',
-    ],
-    tbTitle: 'No alternative-data feed is live today',
-    tb: [
-      'Broker, market, journal and risk data are the current record',
-      'No satellite, AIS, card, reader or prediction feed is integrated',
-      'Any future feed needs a licence, methodology and provenance record',
-    ],
-    gap: [
-      'No vessel-transit model',
-      'No heat-detection or business-jet feed',
-      'No reader-attention, prediction-market, positioning, insider or grid-demand feed',
-    ],
-    verdict: 'This is the clearest gap. We mark it as a gap instead of imitating the screens.',
-  },
-  {
-    id: 'tools',
-    label: 'Tools',
-    icon: 'Code2',
-    status: 'Partial',
-    tone: 'amber',
-    andraTitle: 'Twenty tools that run in the browser',
-    andra: [
-      'A public tools map',
-      'Browser-native calculators and visualisers',
-      'No install required',
-    ],
-    tbTitle: 'A connected desk rather than a tool drawer',
-    tb: [
-      'Terminal, order flow, risk tools, analytics and reports',
-      'Calculators and exports inside the member workspace',
-      'API documentation and user API keys',
-    ],
-    gap: [
-      'No public 20-tool browser suite',
-      'No standalone tools map',
-      'No anonymous calculator layer',
-    ],
-    verdict: 'Different shape: Andra distributes tools; we connect tools to the trade record.',
-  },
-  {
-    id: 'crypto',
-    label: 'Crypto',
-    icon: 'Network',
-    status: 'Partial',
-    tone: 'amber',
-    andraTitle: 'Where coins trade and how networks run',
-    andra: [
-      'Exchange, price and bitcoin pages',
-      'Derivatives, network and stablecoin/DeFi views',
-      'Public crypto coverage',
-    ],
-    tbTitle: 'Crypto inside the multi-asset desk',
-    tb: [
-      'Crypto market data and charts in the terminal',
-      'TBC chain explorer and proposed-token disclosures',
-      'No exchange, custody or fund vehicle',
-    ],
-    gap: [
-      'No public exchange directory',
-      'No standalone derivatives or stablecoin pages',
-      'No public network-health dashboard beyond TBC',
-    ],
-    verdict: 'Crypto trading context exists. Andra has the broader public crypto atlas.',
-  },
-  {
-    id: 'careers',
-    label: 'Careers',
-    icon: 'GraduationCap',
-    status: 'Partial',
-    tone: 'amber',
-    andraTitle: 'A map for students breaking into markets',
-    andra: [
-      'Interview prep and a mock interview simulator',
-      'Break-into-Wall-Street guide and recruiting calendar',
-      'Firm directory and application tracker',
-    ],
-    tbTitle: 'Academy plus a live practice desk',
-    tb: [
-      'Academy 2.0: 17 programmes including Fund & Hedge Fund Management',
-      'SI tutor, webinars, certificates and a practice terminal',
-      'Careers page for roles inside TradingBible',
-    ],
-    gap: [
-      'No public interview simulator',
-      'No recruiting calendar or firm directory',
-      'No application tracker',
-    ],
-    verdict: 'We teach the work and give a desk. Andra maps the hiring maze.',
-  },
-];
-
-export const ALT_DATA_GAPS = [
-  {
-    id: 'ships',
-    title: 'Ships',
-    icon: 'Ship',
-    andra: 'Vessel transits through 28 chokepoints, 60 days',
-    tb: 'Not integrated',
-    note: 'Needs an AIS licence, chokepoint model and a provenance record.',
-  },
-  {
-    id: 'orbit',
-    title: 'Orbit',
-    icon: 'Satellite',
-    andra: 'Heat detections by region, 24 hours',
-    tb: 'Not integrated',
-    note: 'Needs a satellite feed, detection model and regional aggregation.',
-  },
-  {
-    id: 'jets',
-    title: 'Jets',
-    icon: 'Plane',
-    andra: 'Business jets by region, now',
-    tb: 'Not integrated',
-    note: 'Needs ADS-B coverage, aircraft classification and privacy review.',
-  },
-  {
-    id: 'attention',
-    title: 'Attention',
-    icon: 'Eye',
-    andra: 'Reader attention against normal, 60 days',
-    tb: 'Not integrated',
-    note: 'Needs a licensed attention panel and a clean baseline methodology.',
-  },
-  {
-    id: 'predictions',
-    title: 'Predictions',
-    icon: 'Target',
-    andra: 'Prediction-market probabilities',
-    tb: 'Not integrated',
-    note: 'Needs venue permissions, event mapping and resolution handling.',
-  },
-  {
-    id: 'positioning',
-    title: 'Positioning',
-    icon: 'Gauge',
-    andra: 'Speculators’ net position, 52 weeks',
-    tb: 'Not integrated',
-    note: 'Public positioning data can be mapped, but needs a lag and revision policy.',
-  },
-  {
-    id: 'insiders',
-    title: 'Insiders',
-    icon: 'Users',
-    andra: 'Insider net flow, 30–45 days',
-    tb: 'Not integrated',
-    note: 'Needs filing ingestion, issuer mapping and transaction classification.',
-  },
-  {
-    id: 'power',
-    title: 'Power',
-    icon: 'Zap',
-    andra: 'Lower-48 electricity demand, now',
-    tb: 'Not integrated',
-    note: 'Needs grid-operator data, regional mapping and demand normalisation.',
-  },
+  { label: 'Platform', value: 'Live', tone: 'green' },
+  { label: 'Fund vehicle', value: 'Not formed', tone: 'amber' },
+  { label: 'AUM', value: 'Not applicable', tone: 'muted' },
+  { label: 'Track record', value: 'None', tone: 'muted' },
 ];
 
 export const TRADINGBIBLE_EDGE = [
@@ -303,29 +75,11 @@ export const TRADINGBIBLE_EDGE = [
   },
 ];
 
-export const CAPABILITY_MATRIX = [
-  { capability: 'Public live market charts', andra: 'Yes', tb: 'Partial', note: 'TradingBible’s public terminal is narrower than Andra’s TradingView layer.' },
-  { capability: 'Daily public market research', andra: 'Yes', tb: 'Not shown', note: 'TradingBible publishes product and company material, not a daily market call.' },
-  { capability: 'Alternative-data screens', andra: 'Yes', tb: 'No', note: 'Eight Andra screens have no TradingBible equivalent today.' },
-  { capability: 'Public browser tools', andra: 'Yes', tb: 'Partial', note: 'TradingBible tools live inside the member desk.' },
-  { capability: 'Crypto market atlas', andra: 'Yes', tb: 'Partial', note: 'Crypto trades in the terminal; the public atlas is not built.' },
-  { capability: 'Careers map and interview simulator', andra: 'Yes', tb: 'Partial', note: 'Academy covers the learning; the hiring map is a gap.' },
-  { capability: 'Broker-connected execution', andra: 'Not shown publicly', tb: 'Yes', note: 'Live accounts only. No demo P&L.' },
-  { capability: 'Trade journal and decision record', andra: 'Not shown publicly', tb: 'Yes', note: 'The core TradingBible record.' },
-  { capability: 'Portfolio risk and exposure', andra: 'Not shown publicly', tb: 'Yes', note: 'Risk tools are part of the member desk.' },
-  { capability: 'Performance analytics', andra: 'Not shown publicly', tb: 'Yes', note: 'Built from the member’s own fills.' },
-  { capability: 'AI review coach', andra: 'Not shown publicly', tb: 'Yes', note: 'SI reads the record; it does not place trades.' },
-  { capability: 'Fund & hedge fund academy', andra: 'Careers content', tb: 'Yes', note: 'One of 17 Academy programmes.' },
-  { capability: 'Institutional API / white-label', andra: 'Not shown publicly', tb: 'Pilot', note: 'Scoped, not an open public product.' },
-  { capability: 'Fund vehicle', andra: 'Not a fund', tb: 'Not formed', note: 'Neither site can show one.' },
-  { capability: 'AUM or audited track record', andra: 'Not shown publicly', tb: 'Not available', note: 'No figure is published because no verified record exists.' },
-];
-
 export const SHARED_GAPS = [
   {
     title: 'Fund vehicle',
     icon: 'Building2',
-    body: 'No LP/GP, feeder, master fund, series or collective investment vehicle has been formed for TradingBible Capital. Andra is a research publisher, not a fund.',
+    body: 'No LP/GP, feeder, master fund, series or collective investment vehicle has been formed for TradingBible Capital.',
   },
   {
     title: 'AUM',
@@ -367,7 +121,7 @@ export const SHARED_GAPS = [
 export const FUND_STACK = {
   live: [
     { title: 'Market data & charts', body: 'Multi-asset charts, watchlists, heatmaps and calendar.' },
-    { title: 'Broker connectivity', body: 'Live-account sync only; demo accounts are blocked.' },
+    { title: 'Broker connectivity', body: 'Read-only live-account sync; demo accounts are blocked.' },
     { title: 'Terminal & order flow', body: 'Execution context and order-flow views in one desk.' },
     { title: 'Journal & decision record', body: 'Thesis, fills, screenshots, notes and outcome.' },
     { title: 'Risk & exposure', body: 'Position limits, concentration and drawdown context.' },
@@ -502,15 +256,15 @@ export const HEDGE_FAQ = [
   },
   {
     q: 'Is this page an offering or a solicitation?',
-    a: 'No. This page is product and comparison information for professional research. It is not an offer to sell, a solicitation to buy, or a recommendation to invest in any vehicle.',
+    a: 'No. This page is product information for professional research. It is not an offer to sell, a solicitation to buy, or a recommendation to invest in any vehicle.',
   },
   {
-    q: 'Does TradingBible have Andra’s alternative-data screens?',
-    a: 'No. Ships, orbit, jets, attention, predictions, positioning, insiders and power are mapped as gaps. Each would need a licensed feed, a methodology and a provenance record before it could appear as a TradingBible product.',
+    q: 'Does TradingBible provide alternative-data screens?',
+    a: 'Not today. Ships, orbit, jets, attention, predictions, positioning, insiders and power are not integrated. Each would need a licensed feed, a methodology and a provenance record before it could appear as a TradingBible product.',
   },
   {
-    q: 'What does TradingBible have that Andra’s public site does not show?',
-    a: 'Broker-connected execution context, a decision journal, portfolio risk, performance analytics, an SI review coach, a funded desk and a fund-management Academy path. Those are TradingBible products, not claims about Andra’s private business.',
+    q: 'What does the platform actually do today?',
+    a: 'It provides a market terminal, a decision journal, portfolio risk and exposure, performance analytics, an SI review coach, a funded desk and a fund-management Academy path. Those are software products, not a fund vehicle or an investment offering.',
   },
   {
     q: 'Can a fund use TradingBible today?',
@@ -521,19 +275,7 @@ export const HEDGE_FAQ = [
     a: 'No. TradingBible does not provide personalised investment advice, trade signals or discretionary management. The SI coach reviews the member’s own record.',
   },
   {
-    q: 'Why compare with Andra Markets?',
-    a: 'Andra publishes a clear public map of markets, research, alternative data, tools, crypto and careers. It is a useful benchmark for what a market-research site can cover. The comparison is based only on its public pages and is reviewed on the date shown.',
-  },
-  {
     q: 'What would make the fund real?',
     a: 'A separate fund entity, securities counsel, adviser registration or exemption, approved fund documents, independent administration and NAV, audit, custody, prime brokerage, AML/KYC, insurance, seed capital and regulatory review. Those gates are listed on the fund status page.',
   },
-];
-
-export const COMPARISON_LEGEND = [
-  { key: 'yes', label: 'Available', tone: 'green' },
-  { key: 'partial', label: 'Partial', tone: 'amber' },
-  { key: 'no', label: 'Not available', tone: 'red' },
-  { key: 'not-shown', label: 'Not shown publicly', tone: 'muted' },
-  { key: 'planned', label: 'Pilot / planned', tone: 'blue' },
 ];

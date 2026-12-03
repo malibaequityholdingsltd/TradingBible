@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router, Navigate, useLocation, useParams } from 'react-router-dom';
+import RouteMeta from '@/components/RouteMeta';
 import { Lock } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
@@ -66,6 +67,7 @@ const LaunchPublicPage = lazy(() => import('./pages/LaunchPublicPage'));
 const FundPage = lazy(() => import('./pages/FundPage'));
 const FinancialServicesPage = lazy(() => import('./pages/FinancialServicesPage'));
 const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
+const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
 const HedgeFundPortalPage = lazy(() => import('./pages/HedgeFundPortalPage'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
 const PublicFeaturesPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.FeatureHubPage })));
@@ -111,6 +113,8 @@ const ContactPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ 
 const StudentDashboardPage = lazy(() => import('./pages/StudentDashboardPage').then((m) => ({ default: () => <m.StudentGuard><m.default /></m.StudentGuard> })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
 const PolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PolicyPage })));
+const CookiesPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.CookiesPage })));
+const RiskPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.RiskPage })));
 const RefundPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.RefundPage })));
 const FaqPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.FaqPage })));
 const AdsDemoPage = lazy(() => import('./pages/AdsDemoPage'));
@@ -437,6 +441,7 @@ function RoutesWithBoundary() {
                     <Route path="/affiliates" element={<AffiliatesPublicPage />} />
                     <Route path="/launch" element={<LaunchPublicPage />} />
                     <Route path="/hedge-funds" element={<HedgeFundsPage />} />
+                    <Route path="/methodology" element={<MethodologyPage />} />
                     <Route path="/hedge-funds/portal/*" element={<HedgeFundPortalPage />} />
                     <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
@@ -450,6 +455,9 @@ function RoutesWithBoundary() {
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/terms" element={<TermsPage />} />
                     <Route path="/policy" element={<PolicyPage />} />
+                    <Route path="/privacy" element={<PolicyPage />} />
+                    <Route path="/cookies" element={<CookiesPage />} />
+                    <Route path="/risk" element={<RiskPage />} />
                     <Route path="/refund" element={<RefundPage />} />
                     <Route path="/faq" element={<FaqPage />} />
                     <Route path="/security" element={<SecurityInfoPage />} />
@@ -608,6 +616,7 @@ function App() {
           <AdProvider options={{ apiUrl: '/hcgi/api/ads', abTestingOptions: { getToken: () => pb.authStore.token } }}>
             <Router>
                 <AppBackdrop />
+                <RouteMeta />
                 <MaintenanceGate>
                     <RootRedirect />
                     <AppChrome />

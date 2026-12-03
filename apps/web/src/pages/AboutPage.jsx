@@ -15,7 +15,7 @@ import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 const PROVIDES = [
   { icon: BarChart3, title: 'Trading journal', body: 'A live record of every fill, note and decision, synced from the broker instead of rebuilt by hand.', to: '/features/trading-journal' },
   { icon: Bot, title: 'SI Coach', body: 'A review grounded in your own history: the repeated mistake, the risk leak and one adjustment for the next session.', to: '/features/si-coach' },
-  { icon: LineChart, title: 'Terminal & market data', body: 'Charts, order flow, heatmaps and TradingBible TV across five markets and 240+ symbols.', to: '/features/market-data' },
+  { icon: LineChart, title: 'Terminal & market data', body: 'Charts, order flow, heatmaps and TradingBible TV across five traded markets, digital-asset balances and 240+ symbols.', to: '/features/market-data' },
   { icon: ShieldCheck, title: 'Risk tools', body: 'Position sizing, R-multiples, exposure context and alerts built into the workflow before the order.', to: '/features/risk-management' },
   { icon: GraduationCap, title: 'Academy', body: 'Structured lessons on charts, risk, journaling and process — education, never signals or profit claims.', to: '/academy' },
   { icon: Activity, title: 'Analytics & reports', body: 'Equity, drawdown, profit factor, expectancy and Trader Score, with exportable reports for a prop firm or your own review.', to: '/features/performance-analytics' },
@@ -92,7 +92,7 @@ export default function AboutPage() {
           </Card>
           <div className="space-y-3">
             <PublicNotice><span className="font-semibold text-[#f5f5f7]">TB equity and TBC are separate.</span> They have separate supply, ownership, valuation and history. Holding one does not imply the other.</PublicNotice>
-            <PublicCheckList items={['Not a broker-dealer or investment adviser', 'Broker connections are read-only by default', 'Public financial content is published only after approval', 'Shareholder access is identity-verified and read-only']} columns={1} />
+            <PublicCheckList items={['Not a broker-dealer or investment adviser', 'Broker connections are read-only: balances, positions and fills; no order placement or account changes', 'Public financial content is published only after approval', 'Shareholder access is identity-verified and read-only']} columns={1} />
           </div>
         </div>
       </PublicSection>
@@ -115,7 +115,7 @@ export default function AboutPage() {
         </div>
       </PublicSection>
 
-      <PublicSection eyebrow="Markets" title="Six market groups. One journal.">
+      <PublicSection eyebrow="Markets" title="Five traded markets. Digital assets. One journal." sub="Metals, crypto, forex, commodities and indices are the five traded market groups. Digital assets covers spot and on-chain balances, not a sixth order book.">
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {MARKETS.map((m) => {
             const Icon = m.icon;

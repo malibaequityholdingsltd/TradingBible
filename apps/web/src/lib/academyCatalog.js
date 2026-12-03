@@ -702,7 +702,7 @@ export const STATIC_CURRICULA = {
 				description: 'Correlation, one-book sizing and hedging without doubling the risk.',
 				lessons: [
 					{ lessonKey: 'correlation-regime', title: 'Correlation regimes: when diversification stops working', minutes: 20, tags: ['multi'] },
-					{ lessonKey: 'one-book', title: 'One book: sizing across six markets', minutes: 21, tags: ['multi'] },
+					{ lessonKey: 'one-book', title: 'One book: sizing across five traded markets', minutes: 21, tags: ['multi'] },
 					{ lessonKey: 'hedging-basics', title: 'Hedging without doubling your risk', minutes: 19, tags: ['multi'] },
 					{ lessonKey: 'multi-capstone', title: 'Capstone: a full multi-asset week', minutes: 20, tags: ['multi'] },
 				],

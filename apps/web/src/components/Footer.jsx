@@ -86,6 +86,7 @@ const COLUMNS = [
       { label: 'Fund portal', to: '/hedge-funds/portal' },
       { label: 'TradingBible Capital', to: '/fund' },
       { label: 'TradingBible Financial', to: '/financial', badge: 'Proposed' },
+      { label: 'Methodology & sources', to: '/methodology' },
       { labelKey: 'fot.l_our_mission', to: '/about#mission' },
       { labelKey: 'fot.l_blog', to: '/blog' },
       { labelKey: 'fot.l_help_center', to: '/faq' },
@@ -242,7 +243,7 @@ export default function Footer({ compact = false }) {
               {t('foot.createAcct')}
             </Link>
             <div className="mt-4 grid gap-1.5 border-t border-[var(--at-line-soft)] pt-3 text-[10px] text-[var(--at-mut-2)]">
-              <span className="flex items-center gap-1.5"><IosIcon icon={ShieldCheck} size="2xs" tone="green" /> Broker data is read-only by default.</span>
+              <span className="flex items-center gap-1.5"><IosIcon icon={ShieldCheck} size="2xs" tone="green" /> Broker data is read-only: balances, positions and fills. No order placement.</span>
               <span className="flex items-center gap-1.5"><IosIcon icon={Lock} size="2xs" tone="yellow" /> TBC token operations remain disabled.</span>
             </div>
           </aside>
@@ -316,7 +317,9 @@ export default function Footer({ compact = false }) {
           </div>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <Link to="/terms" className="transition hover:text-[var(--at-ink)]">{t('fot.terms')}</Link>
-            <Link to="/policy" className="transition hover:text-[var(--at-ink)]">{t('fot.privacy')}</Link>
+            <Link to="/privacy" className="transition hover:text-[var(--at-ink)]">{t('fot.privacy')}</Link>
+            <Link to="/cookies" className="transition hover:text-[var(--at-ink)]">Cookies</Link>
+            <Link to="/risk" className="transition hover:text-[var(--at-ink)]">Risk disclosure</Link>
             <Link to="/refund" className="transition hover:text-[var(--at-ink)]">{t('fot.refunds')}</Link>
             <Link to="/faq" className="transition hover:text-[var(--at-ink)]">{t('fot.faq')}</Link>
             <Link to="/pricing" className="transition hover:text-[var(--at-ink)]">{t('fot.pricing')}</Link>

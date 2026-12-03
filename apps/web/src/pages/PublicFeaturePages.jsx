@@ -16,7 +16,7 @@ const FEATURES = {
   'trading-journal': {
     label: 'Trading Journal', eyebrow: 'Product · Journal', title: 'A journal that syncs itself.',
     summary: 'Connect a supported live account once. Every fill, balance, note and decision lands in one record — with analytics, reports and a calendar built around it.',
-    stats: [['3', 'read-only broker adapters'], ['5', 'markets in one record'], ['0', 'trades typed by hand']],
+    stats: [['3', 'read-only broker adapters'], ['5', 'traded markets + digital assets'], ['0', 'trades typed by hand']],
     sections: [
       ['The record writes itself', 'TradingBible imports live trades automatically through read-oriented API keys or OAuth. You do not rebuild your history in a spreadsheet, and demo accounts are never mixed into the record.'],
       ['Notes stay attached to the decision', 'Tag the setup, write the thesis, mark the mistake and keep the screenshot with the trade. The journal is the source SI reads when it reviews your execution.'],
@@ -49,7 +49,7 @@ const FEATURES = {
   'broker-integrations': {
     label: 'Broker Integrations', eyebrow: 'Product · Connections', title: 'Connect once. Keep control.',
     summary: 'Bring a supported live brokerage or self-custody wallet into the record. Permissions stay read-only, credentials stay encrypted and access can be revoked.',
-    stats: [['3', 'live read-only adapters'], ['Read-only', 'by default'], ['Anytime', 'revoke access']],
+    stats: [['3', 'live read-only adapters'], ['Read-only', 'permission only'], ['Anytime', 'revoke access']],
     sections: [
       ['Named adapters, not a black box', 'Live read-only API sync is currently available for Binance, Bybit and OKX. Additional broker, OAuth and MT5 bridge integrations appear only when their adapter is live and tested. Self-custody wallets track BTC, ETH, USDC and Solana balances.'],
       ['A permission boundary', 'TradingBible does not place orders, move funds or withdraw from a connected account. A connection is a read path into your record, not a key to your capital.'],
@@ -59,8 +59,8 @@ const FEATURES = {
   },
   'market-data': {
     label: 'Market Data', eyebrow: 'Product · Markets', title: 'Context for the decision.',
-    summary: 'Charts, order flow, heatmaps and TradingBible TV across 240+ symbols and five markets. Live market context sits beside the journal — not in place of it.',
-    stats: [['240+', 'symbols'], ['5', 'market groups'], ['TV', 'live market coverage']],
+    summary: 'Charts, order flow, heatmaps and TradingBible TV across 240+ symbols, five traded markets and digital-asset balances. Live market context sits beside the journal — not in place of it.',
+    stats: [['240+', 'symbols'], ['5', 'traded markets'], ['TV', 'live market coverage']],
     sections: [
       ['One market surface', 'Move from a watchlist to a chart, an order-flow view or a heatmap without losing the symbol. The terminal is built for the session, not for a marketing screenshot.'],
       ['Context is not a promise', 'No page fabricates a quote, a candle, a volume figure or a performance chart. Market data appears when a real connection or licensed feed supplies it.'],
@@ -120,13 +120,13 @@ const FEATURES = {
       ['From watchlist to decision', 'Search a symbol, move through the chart and order-flow views, set an alert and keep the session context beside your journal. No tab graveyard.'],
       ['A desk with a record', 'The terminal is not a standalone toy. The trades you take are reviewed against the journal, so market context and execution stay connected.'],
     ],
-    points: ['Terminal Pro charts and order flow', 'Watchlists and symbol search', 'Heatmaps across five markets', 'TradingBible TV and alerts'],
+    points: ['Terminal Pro charts and order flow', 'Watchlists and symbol search', 'Heatmaps across five traded markets', 'TradingBible TV and alerts'],
     cta: ['Open the public terminal', '/app/terminal'],
   },
   'broker-connections': {
     label: 'Broker Connections', eyebrow: 'Trading · Connections', title: 'A connection is a permission, not a handshake.',
     summary: 'Every broker or prop-firm connection is scoped, documented and revocable. You decide what TradingBible can read; you never hand over the ability to trade.',
-    stats: [['Read-only', 'default scope'], ['Encrypted', 'credentials at rest'], ['Revocable', 'without deleting history']],
+    stats: [['Read-only', 'permission only'], ['Encrypted', 'credentials at rest'], ['Revocable', 'without deleting history']],
     sections: [
       ['Know what is shared', 'The connection screen names the platform, the permission and the last sync. If a credential is wrong or a provider is not supported, the app says so instead of pretending.'],
       ['A clean exit', 'Disconnect a broker and stop future syncs without rewriting the historical record you already reviewed. Access is a switch, not a permanent grant.'],
@@ -264,7 +264,7 @@ export function PublicFeaturePage() {
       <PublicSection eyebrow="The loop" title="Where it fits">
         <div className="grid gap-2.5 sm:grid-cols-3">
           {[
-            ['Connect', 'A live account is linked with a read-only permission.', '/features/broker-integrations'],
+            ['Connect', 'A live account is linked with a read-only permission for balances, positions and fills.', '/features/broker-integrations'],
             ['Record', 'The trade and the decision land in the journal.', '/features/trading-journal'],
             ['Review', 'SI turns the history into one next action.', '/features/si-coach'],
           ].map(([title, body, to]) => (
@@ -276,7 +276,7 @@ export function PublicFeaturePage() {
           ))}
         </div>
       </PublicSection>
-      <PublicCTA title={<>Put this module to work <span className="tb-gold-text">on your own record.</span></>} body="Start with a plan, connect a live account and review the first session with SI." primary={ctaLabel} primaryTo={ctaTo} />
+      <PublicCTA title={<>Put this module to work <span className="tb-gold-text">on your own record.</span></>} body="Start with a plan, connect a read-only live account and review the first session with SI." primary={ctaLabel} primaryTo={ctaTo} />
     </PublicSiteShell>
   );
 }

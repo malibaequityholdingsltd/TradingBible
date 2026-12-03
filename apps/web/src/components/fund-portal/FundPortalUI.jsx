@@ -1,57 +1,60 @@
 import React, { useEffect, useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  BarChart3, BookOpen, Briefcase, CircleDollarSign, FileText, Gauge,
-  Landmark, LayoutDashboard, Search, Settings, ShieldCheck, Users, X,
+  BarChart3, BookOpen, Briefcase, CircleDollarSign, FileText, Gauge, History,
+  Landmark, LayoutDashboard, Layers, Search, Settings, ShieldCheck, UserRoundCheck, Users, X,
 } from 'lucide-react';
 import { AtBadge, AtButton } from '@/components/AtelierUI';
 
 export const SECTIONS = [
-  { id: 'overview', label: 'Overview', icon: LayoutDashboard, group: 'Command', desc: 'Fund pulse, NAV, limits and today’s desk.' },
-  { id: 'portfolio', label: 'Portfolio', icon: Briefcase, group: 'Command', desc: 'Positions, exposures, blotter and liquidity.' },
-  { id: 'risk', label: 'Risk', icon: Gauge, group: 'Command', desc: 'VaR, stress tests, limits and concentration.' },
-  { id: 'investors', label: 'Investors', icon: Users, group: 'Capital', desc: 'LP register, KYC, commitments and contacts.' },
-  { id: 'capital', label: 'Capital', icon: CircleDollarSign, group: 'Capital', desc: 'Pipeline, capital calls, distributions and fees.' },
-  { id: 'research', label: 'Research', icon: BookOpen, group: 'Capital', desc: 'Notes, trade ideas and the macro dashboard.' },
-  { id: 'compliance', label: 'Compliance', icon: ShieldCheck, group: 'Governance', desc: 'Calendar, restricted list, pre-clearance and audit trail.' },
-  { id: 'documents', label: 'Documents', icon: FileText, group: 'Governance', desc: 'PPM, LPA, DDQ, policies and investor packs.' },
-  { id: 'reports', label: 'Reports', icon: BarChart3, group: 'Governance', desc: 'Investor letters, NAV packs, risk and regulatory reports.' },
-  { id: 'operations', label: 'Operations', icon: Landmark, group: 'Operations', desc: 'Service providers, reconciliations, fees and settlement.' },
-  { id: 'team', label: 'Team', icon: Users, group: 'Operations', desc: 'Seats, roles, access reviews and permissions.' },
-  { id: 'settings', label: 'Settings', icon: Settings, group: 'Operations', desc: 'Fund profile, fee terms, notifications and integrations.' },
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard, group: 'Command', desc: 'Fund status, open decisions and build progress.' },
+  { id: 'portfolio', label: 'Portfolio', icon: Briefcase, group: 'Command', desc: 'Positions and exposure once a fund and broker exist.' },
+  { id: 'risk', label: 'Risk', icon: Gauge, group: 'Command', desc: 'VaR, stress tests and limits once a book exists.' },
+  { id: 'readiness', label: 'Fund build', icon: Layers, group: 'Build', desc: 'Vehicle, offering, providers and the nine live gates.' },
+  { id: 'investors', label: 'Investors', icon: Users, group: 'Capital', desc: 'LP register, KYC and commitments once an offering exists.' },
+  { id: 'lp', label: 'LP portal', icon: UserRoundCheck, group: 'Capital', desc: 'Investor view once capital accounts exist.' },
+  { id: 'capital', label: 'Capital', icon: CircleDollarSign, group: 'Capital', desc: 'Calls, distributions and fees once a fund exists.' },
+  { id: 'research', label: 'Research', icon: BookOpen, group: 'Capital', desc: 'Fund research and trade ideas once a mandate exists.' },
+  { id: 'compliance', label: 'Compliance', icon: ShieldCheck, group: 'Governance', desc: 'Programme, calendar and pre-clearance once adopted.' },
+  { id: 'documents', label: 'Documents', icon: FileText, group: 'Governance', desc: 'PPM, LPA, DDQ and policies once drafted.' },
+  { id: 'reports', label: 'Reports', icon: BarChart3, group: 'Governance', desc: 'NAV packs and investor reports once a fund exists.' },
+  { id: 'audit', label: 'Audit trail', icon: History, group: 'Governance', desc: 'Every workspace action, actor, object and timestamp.' },
+  { id: 'operations', label: 'Operations', icon: Landmark, group: 'Operations', desc: 'Provider appointments, reconciliations and settlement.' },
+  { id: 'team', label: 'Team', icon: Users, group: 'Operations', desc: 'Fund seats, roles and access once appointed.' },
+  { id: 'settings', label: 'Settings', icon: Settings, group: 'Operations', desc: 'Fund profile, proposed terms, notifications and integrations.' },
 ];
 
 export const SECTION_BY_ID = Object.fromEntries(SECTIONS.map((section) => [section.id, section]));
 
-export const NAV_GROUPS = ['Command', 'Capital', 'Governance', 'Operations'].map((label) => ({
+export const NAV_GROUPS = ['Command', 'Build', 'Capital', 'Governance', 'Operations'].map((label) => ({
   label,
   items: SECTIONS.filter((section) => section.group === label),
 }));
 
 export const DEFAULT_SETTINGS = {
   fundName: 'TradingBible Capital',
-  strategy: 'Global macro & systematic futures',
-  domicile: 'Cayman Islands (proposed)',
-  baseCurrency: 'USD',
-  fiscalYearEnd: '31 December',
-  reportingCadence: 'Monthly',
+  strategy: 'Global macro & systematic futures (proposed)',
+  domicile: 'Not decided — Cayman Islands under consideration',
+  baseCurrency: 'USD (proposed)',
+  fiscalYearEnd: 'Not set',
+  reportingCadence: 'Not set',
   timezone: 'America/New_York',
-  managementFee: 1.5,
-  incentiveFee: 20,
-  hurdle: 8,
-  highWaterMark: true,
-  crystallization: 'Annual',
-  lockup: 'None (proposed)',
-  noticePeriod: '30 days (proposed)',
+  managementFee: '',
+  incentiveFee: '',
+  hurdle: '',
+  highWaterMark: false,
+  crystallization: 'Not set',
+  lockup: 'Not set',
+  noticePeriod: 'Not set',
 };
 
 export const NOTIFICATION_DEFAULTS = {
-  navStrike: true,
-  riskBreach: true,
-  investorDocs: true,
-  complianceDue: true,
+  navStrike: false,
+  riskBreach: false,
+  investorDocs: false,
+  complianceDue: false,
   capitalCalls: false,
-  weeklyDigest: true,
+  weeklyDigest: false,
 };
 
 export function fmtM(value, digits = 1) {
@@ -98,9 +101,9 @@ export function initials(name = '') {
 
 export function statusTone(value = '') {
   const key = String(value).toLowerCase();
-  if (/(funded|approved|active|final|ready|published|paid|closed|reconciled|complete)/.test(key)) return 'green';
-  if (/(open|review|pending|draft|progress|onboarding|watch|scheduled|demo|proposed)/.test(key)) return 'amber';
-  if (/(denied|expired|not appointed|not started|not applicable|not connected|breach)/.test(key)) return 'red';
+  if (/(funded|approved|active|final|ready|published|paid|closed|reconciled|complete|available)/.test(key)) return 'green';
+  if (/(open|review|pending|draft|progress|onboarding|watch|scheduled|proposed|decision needed|logged|pre-launch|planning)/.test(key)) return 'amber';
+  if (/(denied|expired|not appointed|not started|not applicable|not connected|breach|blocked|critical|high|none)/.test(key)) return 'red';
   if (/(restricted|legal|regulatory|audit|conduct|aml|investor)/.test(key)) return 'blue';
   return 'muted';
 }
@@ -204,12 +207,22 @@ export function EmptyRow({ colSpan, children = 'No records match the current fil
 export function NavChart({ series, range, onRangeChange }) {
   const gradientId = useId().replaceAll(':', '');
   const data = useMemo(() => {
+    if (!series?.length) return [];
     if (range === '3M') return series.slice(-3);
     if (range === '6M') return series.slice(-6);
     if (range === 'YTD') return series.slice(12);
     if (range === '1Y') return series.slice(-12);
     return series;
   }, [range, series]);
+
+  if (!data.length) {
+    return (
+      <div className="fp-chart-empty">
+        <p>No NAV series exists.</p>
+        <span>No fund vehicle or administrator has been appointed, so there is no NAV to chart.</span>
+      </div>
+    );
+  }
 
   const width = 800;
   const height = 240;
@@ -229,7 +242,7 @@ export function NavChart({ series, range, onRangeChange }) {
   return (
     <div>
       <div className="fp-chart">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Demo NAV series, ${range}`}>
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`NAV series, ${range}`}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--at-mut-2)" stopOpacity="0.14" />
@@ -256,7 +269,7 @@ export function NavChart({ series, range, onRangeChange }) {
         </svg>
       </div>
       <div className="fp-chart-meta">
-        <span>Demo NAV <strong>{fmtNum(last?.value, 1)}</strong> · as of 30 Nov 2026</span>
+        <span>NAV <strong>{fmtNum(last?.value, 1)}</strong> · {last?.date || 'No date'}</span>
         <div className="fp-range" role="tablist" aria-label="NAV range">
           {['3M', '6M', 'YTD', '1Y', 'All'].map((item) => (
             <button
@@ -285,6 +298,15 @@ export function AllocationDonut({ items, centerValue, centerLabel }) {
       return `${item.color} ${start}% ${running}%`;
     }).join(', ');
   }, [items]);
+
+  if (!items?.length) {
+    return (
+      <div className="fp-chart-empty">
+        <p>No allocation exists.</p>
+        <span>There is no portfolio, NAV or position to allocate.</span>
+      </div>
+    );
+  }
 
   return (
     <div className="fp-donut-wrap">
@@ -480,7 +502,7 @@ export function FormModal({ title, sub, fields, initial, submitLabel = 'Save', o
   );
 }
 
-export function InvestorDetailModal({ investor, onClose, onNavigate }) {
+export function InvestorDetailModal({ investor, onClose, onNavigate, onOpenLp }) {
   if (!investor) return null;
   const rows = [
     ['Investor type', investor.type],
@@ -496,11 +518,12 @@ export function InvestorDetailModal({ investor, onClose, onNavigate }) {
   return (
     <ModalShell
       title={investor.name}
-      sub="Demo investor record · no live capital or personal data"
+      sub="Investor record · no live capital or personal data"
       onClose={onClose}
       footer={(
         <>
           <AtButton variant="quiet" onClick={onClose}>Close</AtButton>
+          {onOpenLp && <AtButton variant="outline" onClick={() => onOpenLp(investor)}>Open LP view</AtButton>}
           <AtButton variant="outline" onClick={() => onNavigate('documents')}>Open documents</AtButton>
           <AtButton variant="gold" href={`mailto:${investor.email}`}>Email investor</AtButton>
         </>

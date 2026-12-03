@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /staff/
+Disallow: /student/
+Disallow: /hedge-funds/portal/
+Disallow: /investors/shareholders/
 Sitemap: https://tradingbible.app/sitemap.xml

@@ -60,7 +60,9 @@ These are the answers to the four questions at the end of the supplied Mastercar
 
 ### 3.4 Which markets should TradingBible serve?
 
-**Proposed for assessment: the United States and Nigeria, with separate issuing arrangements.** This is a planning assumption, not a board-approved market plan. Do not assume one issuer or BIN sponsor can support both markets. Each market requires its own licensing, consumer-protection, KYC/AML, funding and settlement analysis.
+**Board direction (2 December 2026): all markets, sequenced by licensing readiness.** The ambition is global; the permission is not. No market may be described as live, available or licensed until an approved issuer/BIN sponsor, processor, local counsel opinion and the required regulatory permissions exist for that market.
+
+The United States and Nigeria remain active workstreams, not an exclusive list. Each market needs its own issuing arrangement, consumer-protection analysis, KYC/AML controls, funding and settlement model. Do not assume one issuer or BIN sponsor can support every market, and do not use “global” in customer-facing copy as a substitute for market-by-market approvals.
 
 ---
 
@@ -103,25 +105,34 @@ TradingBible Holdings, Inc. is incorporated in Delaware. That establishes corpor
 | What it establishes | Corporate existence, governing law and limited liability | Permission to provide specific financial services to customers in that market |
 | What it does not establish | A bank, issuer, e-money or payment licence | Network access, programme approval or card issuance |
 | Who approves | Delaware Division of Corporations (corporate filings) | Local regulator plus a licensed issuer/BIN sponsor and processor |
-| Current TradingBible status | Formed 28 October 2026; file no. 10821679; good standing 3 November 2026 | US and Nigeria under assessment; no financial-services licence or card programme approved in either market |
+| Current TradingBible status | Formed 28 October 2026; file no. 10821679; good standing 3 November 2026 | All markets is the board direction; no market has a financial-services licence or an approved card programme. US and Nigeria are active workstreams, not an exclusive list. |
 | Card issuance | Not authorised by incorporation | Requires an approved issuer, programme and local permissions |
 
-### United States
+### Market sequencing
+
+“All markets” is a direction, not a launch plan. The sequence should be evidence-led:
+
+1. **Readiness screen.** For each candidate market, record local licensing perimeter, issuer/BIN-sponsor appetite, processor coverage, currency and settlement support, KYC/AML feasibility and consumer-protection requirements.
+2. **First-wave selection.** Approve the first market only when an issuer/BIN sponsor, processor and local counsel can support it in writing.
+3. **Market-by-market launch.** Repeat the same evidence pack for each subsequent market. Do not reuse a US approval as evidence of permission elsewhere.
+4. **Public language.** Say “all markets is the direction; availability is market-by-market and not yet live.” Never imply global availability before it exists.
+
+### United States (active workstream)
 
 - A US programme requires an approved issuer/BIN sponsor and compliance with applicable federal and state consumer-financial, AML, sanctions, privacy and disclosure rules.
 - The issuer, not TradingBible, would hold the regulated issuing relationship unless TradingBible obtains its own licences.
 - State money-transmission, stored-value and lending analysis depends on the actual wallet and funding model.
 
-### Nigeria
+### Nigeria (active workstream)
 
 - The Central Bank of Nigeria regulates payment service providers, mobile money operators and e-money issuance separately.
 - A Delaware company, a US EIN or a Mastercard partnership does not replace local authorisation.
 - A Nigeria programme may require a local licensed partner, local consumer terms, local settlement and separate KYC/AML controls.
 - Do not market Nigerian card services until the local structure and approvals are confirmed in writing.
 
-### Other markets
+### All other markets
 
-Treat every additional country as a separate workstream. Do not use “global” in customer-facing copy unless the issuer, programme and local permissions actually support global availability.
+Treat every additional country as a separate workstream, even under an all-markets direction. The board ambition does not create a licence, a partner or a live product. Do not use “global” in customer-facing copy unless the issuer, programme and local permissions actually support global availability.
 
 ---
 
@@ -129,7 +140,7 @@ Treat every additional country as a separate workstream. Do not use “global”
 
 | Phase | Deliverable | Gate / evidence | Status |
 |---|---|---|---|
-| 0 | Board-approved market and entity perimeter | Board resolution naming target markets, operating entity, risk appetite and spend authority | Open |
+| 0 | Board-approved market and entity perimeter | Board resolution recording the all-markets direction, the first-wave sequencing criteria, operating entity, risk appetite and spend authority | Open |
 | 1 | Issuer/BIN sponsor and processor shortlist | Scored shortlist, term sheets, licence evidence and reference calls | Not started |
 | 2 | Regulatory and compliance assessment | Counsel memo per market; AML/CFT, sanctions, privacy, consumer-protection and e-money analysis | Not started |
 | 3 | Programme application | Corporate records, EIN, beneficial ownership, business plan, volumes, KYC/AML, fraud, data security and funding evidence | Not started |

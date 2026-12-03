@@ -18,6 +18,29 @@
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/icons/apple-touch-icon.png" />
 		<title>TradingBible · Trading journal, charting terminal and Academy</title>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://tradingbible.app/#organization",
+						"name": "TradingBible Holdings. Inc.",
+						"alternateName": ["TradingBible", "TradingBible Holdings, Inc."],
+						"url": "https://tradingbible.app/",
+						"logo": "https://tradingbible.app/logos/tradingbible-logo-256.png",
+						"description": "TradingBible builds a trading journal, charting terminal, Academy and operating tools for traders, schools and teams. Fund, card and financial-product surfaces are labelled proposed or unavailable until approvals exist."
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://tradingbible.app/#website",
+						"url": "https://tradingbible.app/",
+						"name": "TradingBible",
+						"publisher": { "@id": "https://tradingbible.app/#organization" }
+					}
+				]
+			}
+		</script>
 
 		<!-- Additional favicon sizes -->
 		<link rel="icon" type="image/svg+xml" sizes="16x16" href="/icons/favicon-16x16.svg" />

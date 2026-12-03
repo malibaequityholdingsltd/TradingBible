@@ -102,7 +102,7 @@ export default function FinancialServicesPage() {
       <div className="mx-auto w-full max-w-[110rem] px-5 pt-4 sm:px-8">
         <PublicNotice>
           <span className="font-semibold text-[#f5f5f7]">Delaware incorporation is not a financial-services licence.</span>{' '}
-          {FINANCIAL_ENTITY.legalName} (filed name: {FINANCIAL_ENTITY.filedName}; a certificate of correction is pending) is a Delaware stock corporation (file no. {FINANCIAL_ENTITY.fileNumber}). That corporate status does not authorise wallet, stored-value, e-money or card issuance in the United States, Nigeria or any other market. Financial services may be offered only where the operating entity and its licensed partners hold the required approvals. No card programme is live.
+          {FINANCIAL_ENTITY.legalName} (filed name: {FINANCIAL_ENTITY.filedName}; a certificate of correction is pending) is a Delaware stock corporation (file no. {FINANCIAL_ENTITY.fileNumber}). That corporate status does not authorise wallet, stored-value, e-money or card issuance in the United States, Nigeria or any other market. Financial services may be offered only where the operating entity and its licensed partners hold the required approvals. The board direction is all markets, sequenced by licensing readiness. No card programme is live.
         </PublicNotice>
       </div>
 
@@ -172,14 +172,20 @@ export default function FinancialServicesPage() {
             </div>
           ))}
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.045] p-4">
+          <div className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#d4af37]">Board direction · 2 December 2026</div>
+          <p className="mt-1.5 max-w-4xl text-xs leading-relaxed text-[#aeaeb2]">
+            All markets, sequenced by licensing readiness. The ambition is global; the permission is not. No market is live, available or licensed until an approved issuer/BIN sponsor, processor, local counsel opinion and the required regulatory permissions exist for that market.
+          </p>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="p-5">
             <div className="flex items-center gap-2.5">
               <Landmark className="h-4 w-4 text-[#d4af37]" />
               <h3 className="text-sm font-semibold text-[#f5f5f7]">United States</h3>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#8e8e93]">
-              A US programme would require an approved issuer/BIN sponsor and compliance with applicable federal and state consumer-financial, AML, sanctions, privacy and disclosure rules. State money-transmission and stored-value analysis depends on the final wallet and funding model.
+              An active workstream, not an exclusive list. A US programme would require an approved issuer/BIN sponsor and compliance with applicable federal and state consumer-financial, AML, sanctions, privacy and disclosure rules. State money-transmission and stored-value analysis depends on the final wallet and funding model.
             </p>
           </Card>
           <Card className="p-5">
@@ -188,7 +194,16 @@ export default function FinancialServicesPage() {
               <h3 className="text-sm font-semibold text-[#f5f5f7]">Nigeria</h3>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#8e8e93]">
-              The Central Bank of Nigeria regulates payment service providers, mobile money operators and e-money issuance separately. A Delaware company, a US EIN or a network partnership does not replace local authorisation. A Nigerian programme may require a locally licensed partner, local terms, local settlement and separate KYC/AML controls.
+              An active workstream, not an exclusive list. The Central Bank of Nigeria regulates payment service providers, mobile money operators and e-money issuance separately. A Delaware company, a US EIN or a network partnership does not replace local authorisation. A Nigerian programme may require a locally licensed partner, local terms, local settlement and separate KYC/AML controls.
+            </p>
+          </Card>
+          <Card className="p-5">
+            <div className="flex items-center gap-2.5">
+              <Globe2 className="h-4 w-4 text-[#d4af37]" />
+              <h3 className="text-sm font-semibold text-[#f5f5f7]">All other markets</h3>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#8e8e93]">
+              Each additional market is its own workstream. A market enters the first wave only when an issuer/BIN sponsor, processor and local counsel can support it in writing. Do not treat the all-markets direction as global availability.
             </p>
           </Card>
         </div>

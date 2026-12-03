@@ -4,14 +4,16 @@ import { ChevronDown, FileText, ShieldCheck } from 'lucide-react';
 import { Card } from '@/components/ui-kit';
 import PublicSiteShell, { PublicNotice, PublicPageHead } from '@/components/PublicSiteShell';
 
-const UPDATED = 'November 2026';
+const UPDATED = 'December 2026';
 const FILED_ENTITY = 'TradingBible Holdings. Inc.';
 const INTENDED_ENTITY = 'TradingBible Holdings, Inc.';
 const ENTITY_NOTE = 'The Delaware certificate prints the name with a period after Holdings. The comma form is the intended commercial name; a certificate of correction is pending.';
 
 const LEGAL_LINKS = [
   ['Terms of Service', '/terms'],
-  ['Privacy Policy', '/policy'],
+  ['Privacy Policy', '/privacy'],
+  ['Cookie Policy', '/cookies'],
+  ['Risk Disclosure', '/risk'],
   ['Refund Policy', '/refund'],
   ['FAQ', '/faq'],
   ['Security', '/security'],
@@ -181,6 +183,68 @@ export function RefundPage() {
       </Section>
       <Section heading="7. Statutory rights">
         <p>Nothing in this Refund Policy limits any non-waivable statutory refund or cancellation rights you may have as a consumer in your country of residence.</p>
+      </Section>
+    </LegalShell>
+  );
+}
+
+export function RiskPage() {
+  return (
+    <LegalShell title="Risk Disclosure" subtitle={`This disclosure is published by ${FILED_ENTITY} (intended form: ${INTENDED_ENTITY}), the operator of TradingBible. It summarises the principal risks of using the platform. It is not a substitute for the Terms of Service, broker documentation or independent professional advice.`}>
+      <Section heading="1. Trading risk">
+        <p>Trading foreign exchange, CFDs, futures, equities, options, commodities and crypto assets involves substantial risk of loss and is not suitable for every person. You may lose more than your initial deposit where leverage or negative-balance arrangements apply. Prices can gap, liquidity can disappear and orders may fill at a materially worse price than expected.</p>
+      </Section>
+      <Section heading="2. Leverage and margin">
+        <p>Leverage magnifies both gains and losses. A small adverse move can erase a large proportion of your account. Margin requirements can change without notice, and a broker may close positions without consulting you. You are responsible for monitoring your own margin and positions.</p>
+      </Section>
+      <Section heading="3. Crypto and digital assets">
+        <p>Crypto assets are volatile, may be illiquid and are subject to varying and rapidly changing laws. Self-custody introduces key-loss, smart-contract and network risks. A displayed balance is not a promise of liquidity, redemption or recoverability. TradingBible does not custody crypto assets or guarantee any token, wallet or chain.</p>
+      </Section>
+      <Section heading="4. No advice or recommendation">
+        <p>TradingBible provides journaling, analytics, education and account-aggregation tools. SI reviews, scores, alerts, heatmaps, signals and educational content are not financial, investment, tax, accounting or legal advice, and are not a recommendation to buy, sell or hold any instrument. You make every trading decision independently.</p>
+      </Section>
+      <Section heading="5. Past performance and hypothetical results">
+        <p>Past performance, back-tests, paper-trading results, hypothetical outcomes and any displayed statistics are not reliable indicators of future results. A back-test can be overfitted, a paper account can ignore slippage and a short record can be lucky. No member, fund or strategy is guaranteed to make money.</p>
+      </Section>
+      <Section heading="6. Broker and third-party data">
+        <p>Balances, positions and fills are read from connected providers and may be delayed, incomplete or different from the provider’s official records. The provider’s records prevail. TradingBible does not place orders, move funds or modify a connected account. Market data may be delayed or licensed from third parties and may not be suitable for every purpose.</p>
+      </Section>
+      <Section heading="7. Fund and capital-raising status">
+        <p>TradingBible Capital is proposed. No fund vehicle, outside capital, AUM, audited track record or investor offering exists. Nothing on this site is an offer to sell, a solicitation to buy or a recommendation to invest in any fund or security. Any future fund would be a separate entity with its own governing documents and risk disclosures.</p>
+      </Section>
+      <Section heading="8. Technology and availability">
+        <p>The platform may be unavailable, delayed or contain errors. You should not rely on it as your only record, risk system or execution path. Keep independent records and use the provider’s own platform for order entry, risk checks and account control.</p>
+      </Section>
+      <Section heading="9. Contact">
+        <p>Questions about this disclosure can be sent to support@tradingbible.app or legal@tradingbible.app. For a personal decision, consult a licensed adviser in your jurisdiction.</p>
+      </Section>
+    </LegalShell>
+  );
+}
+
+export function CookiesPage() {
+  return (
+    <LegalShell title="Cookie Policy" subtitle={`This policy explains how ${FILED_ENTITY} (intended form: ${INTENDED_ENTITY}) uses cookies and similar technologies on TradingBible. It should be read with the Privacy Policy.`}>
+      <Section heading="1. What cookies are">
+        <p>Cookies are small text files stored by your browser. We also use local storage and similar technologies to keep a session, remember preferences and protect the Service. Some are essential; others are optional.</p>
+      </Section>
+      <Section heading="2. Essential cookies">
+        <p>Essential cookies and local storage keep you signed in, protect forms against cross-site request forgery, remember security settings and route requests correctly. The Service cannot work without them. They do not track you across unrelated websites.</p>
+      </Section>
+      <Section heading="3. Preference storage">
+        <p>We store choices such as theme, language, layout, watchlists and workspace settings in your browser. These are used to make the interface behave consistently. Clearing them resets the interface but does not delete your account or trading record.</p>
+      </Section>
+      <Section heading="4. Analytics and diagnostics">
+        <p>Where enabled, limited analytics help us understand page performance, errors and aggregate usage. We do not use analytics to sell personal data. You can block non-essential cookies in your browser; some diagnostics may then be unavailable.</p>
+      </Section>
+      <Section heading="5. Third-party services">
+        <p>Payment processing, authentication, market data and embedded media may set their own cookies or storage when you use those features. Those providers are responsible for their own notices. We do not control third-party cookies.</p>
+      </Section>
+      <Section heading="6. Managing cookies">
+        <p>You can delete or block cookies in your browser settings. Blocking essential cookies may prevent sign-in, payments or security features from working. You can also clear browser-local workspace data from the relevant settings page.</p>
+      </Section>
+      <Section heading="7. Contact">
+        <p>Questions about cookies or privacy can be sent to privacy@tradingbible.app or to the data controller, {FILED_ENTITY} (intended form: {INTENDED_ENTITY}).</p>
       </Section>
     </LegalShell>
   );

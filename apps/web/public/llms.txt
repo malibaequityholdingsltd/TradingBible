@@ -19,6 +19,7 @@
 - [Community](/app/community): TradingBible application page.
 - [Community Public](/community): TradingBible application page.
 - [Contact](/contact): TradingBible application page.
+- [Cookies](/cookies): TradingBible application page.
 - [Dashboard](/app): TradingBible application page.
 - [Economic Calendar](/app/economic-calendar): TradingBible application page.
 - [Faq](/faq): TradingBible application page.
@@ -37,10 +38,11 @@
 - [Launch Public](/launch): TradingBible application page.
 - [Leaderboard](/leaderboard): TradingBible application page.
 - [Login](/login): TradingBible application page.
+- [Methodology](/methodology): TradingBible application page.
 - [Onboarding](/onboarding): TradingBible application page.
 - [Order Flow](/app/orderflow): TradingBible application page.
 - [Paper](/app/paper): TradingBible application page.
-- [Policy](/policy): TradingBible application page.
+- [Policy](/privacy): TradingBible application page.
 - [Pricing](/pricing): TradingBible application page.
 - [Pro Guide](/app/guide): TradingBible application page.
 - [Profile](/app/profile): TradingBible application page.
@@ -50,6 +52,7 @@
 - [Refund](/refund): TradingBible application page.
 - [Reports](/app/reports): TradingBible application page.
 - [Reset](/reset): TradingBible application page.
+- [Risk](/risk): TradingBible application page.
 - [Risk Tools](/app/tools): TradingBible application page.
 - [Security](/app/security): TradingBible application page.
 - [Security Info](/security): TradingBible application page.

@@ -41,9 +41,9 @@ export const FINANCIAL_STATUS = [
   },
   {
     label: 'Target markets',
-    value: 'Under assessment',
+    value: 'All markets · sequenced',
     tone: 'amber',
-    note: 'The United States and Nigeria are being assessed separately. No market is live for card issuance.',
+    note: 'Board direction is all markets, sequenced by licensing readiness. No market is live for card issuance; the US and Nigeria are active workstreams, not an exclusive list.',
   },
 ];
 
@@ -117,7 +117,7 @@ export const JURISDICTION_ROWS = [
   {
     question: 'TradingBible today',
     corporate: `Formed ${FINANCIAL_ENTITY.formed}; file no. ${FINANCIAL_ENTITY.fileNumber}; good standing ${FINANCIAL_ENTITY.goodStanding}.`,
-    market: 'United States and Nigeria under assessment. No financial-services licence or card programme is approved in either market.',
+    market: 'All markets is the board direction; no market has a financial-services licence or an approved card programme. The US and Nigeria are active workstreams, not an exclusive list.',
   },
   {
     question: 'Card issuance',
@@ -132,14 +132,14 @@ export const CARD_JOURNEY = [
     title: 'Board sets the perimeter',
     status: 'Open',
     tone: 'amber',
-    body: 'Approve the target markets, operating entity, risk appetite and spend authority before any partner is approached.',
+    body: 'Approve the all-markets direction, the first-wave sequencing criteria, operating entity, risk appetite and spend authority before any partner is approached.',
   },
   {
     step: '02',
     title: 'Issuer and processor selected',
     status: 'Not started',
     tone: 'red',
-    body: 'Score licensed issuers/BIN sponsors and processors on market coverage, compliance, reconciliation, references and total cost.',
+    body: 'Score licensed issuers/BIN sponsors and processors on market coverage, compliance, reconciliation, references and total cost. Start with one market that can be supported in writing.',
   },
   {
     step: '03',
@@ -200,7 +200,7 @@ export const CARD_CONTROLS = [
   {
     icon: 'Globe2',
     title: 'Market by market',
-    body: 'A US programme does not authorise a Nigerian programme. Each market needs its own entity, partner, disclosures and approvals.',
+    body: 'All markets is the direction, not a licence. A US programme does not authorise a Nigerian or any other programme; each market needs its own entity, partner, disclosures and approvals.',
   },
 ];
 
@@ -211,6 +211,7 @@ export const NOT_CLAIMED = [
   'Apple Pay, Google Pay and wallet provisioning are not live.',
   'Wallet balances are not represented as insured bank deposits.',
   'No launch date, approval, market availability or card limit is promised.',
+  'An all-markets direction is not global availability or a licence in any market.',
   'No card revenue, sponsorship or investor commitment is assumed.',
   'Registering interest is not a card application or an approval.',
 ];
@@ -227,6 +228,10 @@ export const FINANCIAL_FAQ = [
   {
     q: 'Does Delaware incorporation allow card issuance in Nigeria?',
     a: 'No. Delaware incorporation establishes the company; it does not authorise financial services in Nigeria or anywhere else. Each market requires its own regulatory analysis and licensed partners.',
+  },
+  {
+    q: 'Does “all markets” mean the card is available everywhere?',
+    a: 'No. All markets is the board direction, not a live availability claim. Each market is sequenced by licensing readiness, issuer/BIN-sponsor coverage, processor support and local counsel. No market is live today.',
   },
   {
     q: 'Is my wallet balance insured?',

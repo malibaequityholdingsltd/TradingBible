@@ -1,24 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Activity, AlertTriangle, ArrowUpRight, BarChart3, BookOpen, Building2,
-  CalendarClock, Check, CheckCircle2, CircleDollarSign, ClipboardCheck, Clock3,
-  Download, ExternalLink, FileCheck2, FileText, Gauge, Layers, ListChecks,
-  LockKeyhole, Mail, Pencil, Plus, RefreshCw, Scale, ShieldCheck, Sparkles,
-  Target, TrendingDown, TrendingUp, Upload, UserPlus, Users, Wallet, X,
+  AlertTriangle, ArrowUpRight, BarChart3, Building2, Check, CheckCircle2,
+  CircleDollarSign, Clock3, Download, ExternalLink, FileText, History, Landmark,
+  Layers, ListChecks, LockKeyhole, Pencil, Plus, RefreshCw, ShieldCheck, Target,
+  Users, Wallet, X,
 } from 'lucide-react';
+import { AtAlert, AtButton, AtMetric, AtTabs } from '@/components/AtelierUI';
 import {
-  AtAlert, AtBadge, AtButton, AtMetric, AtSparkline, AtTabs,
-} from '@/components/AtelierUI';
-import {
-  ACTIVITY, ALLOCATION, DEMO, DISTRIBUTIONS, FEE_LINES, FUND_PROFILE, INCIDENTS,
-  INTEGRATIONS, MACRO_INDICATORS, NAV_SERIES, OPERATING_RHYTHM, PIPELINE,
-  POSITIONS, RECONCILIATIONS, RESTRICTED_LIST, RISK_LIMITS, ROLE_MATRIX,
-  SERVICE_PROVIDERS, STRESS_TESTS, TRADE_IDEAS, TRADES, UPCOMING, VAR_SERIES,
+  FUND_BUILD_GATES, FUND_PROFILE, FUND_WORKSTREAMS, INTEGRATIONS, LIVE_GATES,
+  OPERATING_RHYTHM, SERVICE_PROVIDERS,
 } from '@/lib/fundPortalData';
 import {
-  AllocationDonut, DEFAULT_SETTINGS, EmptyRow, LimitList, Meter, NavChart,
-  PageHead, Panel, SECTIONS, SearchInput, StatusChip, downloadCsv, downloadJson,
-  fmtK, fmtM, fmtNum, fmtPct, fmtQty, initials, toneClass,
+  DEFAULT_SETTINGS, EmptyRow, Meter, PageHead, Panel, SECTIONS, SearchInput,
+  StatusChip, downloadCsv, downloadJson,
 } from './FundPortalUI';
 
 function Kpi({ icon, label, value, note, tone }) {
@@ -33,107 +27,229 @@ function exportRows(filename, headers, rows) {
   downloadCsv(filename, headers, rows);
 }
 
+const NO_FUND_FACTS = [
+  ['Fund vehicle', 'None formed'],
+  ['AUM', 'Not applicable'],
+  ['Outside capital', 'None'],
+  ['Investors', 'None'],
+  ['Track record', 'None'],
+  ['Service providers', 'None appointed'],
+];
+
+/* ── Pre-launch empty states ───────────────────────────────────────── */
+
+export function PreLaunchSection({
+  eyebrow, title, sub, requirements = [], facts = NO_FUND_FACTS, onNavigate,
+}) {
+  return (
+    <>
+      <SectionIntro
+        eyebrow={eyebrow}
+        title={title}
+        sub={sub}
+        actions={(
+          <AtButton variant="gold" iconRight={ArrowUpRight} onClick={() => onNavigate('readiness')}>
+            Open fund build
+          </AtButton>
+        )}
+      />
+
+      <AtAlert icon={AlertTriangle} tone="amber" className="mb-3">
+        <strong>No live data.</strong> TradingBible Capital has no fund vehicle, outside capital, AUM, investors, portfolio, service providers or track record. This section will remain empty until those exist. The requirements below are real; the figures are not.
+      </AtAlert>
+
+      <div className="fp-kpis">
+        <Kpi icon={Building2} label="Fund vehicle" value="None" note="Not formed" tone="text-[var(--at-red)]" />
+        <Kpi icon={Wallet} label="AUM" value="Not applicable" note="No fund vehicle" />
+        <Kpi icon={Users} label="Investors" value="0" note="No offering" />
+        <Kpi icon={ShieldCheck} label="Live gates cleared" value={`0 / ${LIVE_GATES.length}`} note="Evidence required" tone="text-[var(--at-red)]" />
+        <Kpi icon={FileText} label="Fund documents" value="0" note="None drafted" />
+        <Kpi icon={Landmark} label="Providers appointed" value={`0 / ${SERVICE_PROVIDERS.length}`} note="All roles open" tone="text-[var(--at-red)]" />
+      </div>
+
+      <div className="fp-grid-2">
+        <Panel title="What must exist first" sub="These are real legal, regulatory and operating requirements.">
+          <div className="fp-list">
+            {requirements.map((item) => (
+              <div key={item.title} className="fp-list-row">
+                <span className="fp-list-icon"><LockKeyhole className="h-3.5 w-3.5" /></span>
+                <div className="fp-list-copy">
+                  <div className="fp-list-title">{item.title}</div>
+                  <div className="fp-list-sub">{item.body}</div>
+                </div>
+                <div className="fp-list-meta"><StatusChip tone="red">Not started</StatusChip></div>
+              </div>
+            ))}
+          </div>
+        </Panel>
+        <Panel title="What is true today" sub="Verified facts only. No projections.">
+          <div className="fp-list">
+            {facts.map(([label, value]) => (
+              <div key={label} className="fp-list-row">
+                <span className="fp-list-icon"><CheckCircle2 className="h-3.5 w-3.5" /></span>
+                <div className="fp-list-copy">
+                  <div className="fp-list-title">{label}</div>
+                  <div className="fp-list-sub">{value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </div>
+
+      <Panel className="mt-3" title="Where this is tracked" sub="Every requirement is a row in the fund-build register, with an owner, evidence status and next action.">
+        <div className="fp-workspace-row">
+          <div>
+            <strong>Nothing here is a fund, an offering or a solicitation.</strong>
+            <span>The register records what has not been done. A status change in this browser does not create a legal, regulatory or investor record.</span>
+          </div>
+          <AtButton variant="outline" iconRight={ArrowUpRight} onClick={() => onNavigate('readiness')}>Open the register</AtButton>
+        </div>
+      </Panel>
+    </>
+  );
+}
+
 /* ── Overview ─────────────────────────────────────────────────────── */
 
-export function OverviewSection({ onNavigate, onOpenModal, onRunStress, stressRun, notify }) {
-  const [range, setRange] = useState('YTD');
+export function OverviewSection({ onNavigate, notify, gates = FUND_BUILD_GATES }) {
   const [rhythm, setRhythm] = useState('Daily');
+  const openDecisions = gates.filter((gate) => gate.status === 'Decision needed').length;
+  const criticalOpen = gates.filter((gate) => gate.critical && !/complete|live|cleared/i.test(gate.status)).length;
+  const notStarted = gates.filter((gate) => gate.status === 'Not started').length;
+  const appointed = SERVICE_PROVIDERS.filter((provider) => provider.status !== 'Not appointed').length;
 
   const exportSnapshot = () => {
-    downloadJson('tbc-fund-portal-snapshot-demo.json', {
+    downloadJson('tbc-fund-status.json', {
       generatedAt: new Date().toISOString(),
-      note: 'Illustrative demo workspace. TradingBible Capital is proposed and has no fund vehicle, outside capital, AUM, audited track record or investor offering.',
+      note: 'Pre-launch fund-construction record. No fund vehicle, AUM, investor, fund document or service-provider appointment exists.',
       fund: FUND_PROFILE,
-      demoMetrics: DEMO,
-      allocation: ALLOCATION,
-      positions: POSITIONS,
+      build: {
+        liveGatesCleared: 0,
+        liveGatesTotal: LIVE_GATES.length,
+        openDecisions,
+        criticalOpen,
+        notStarted,
+      },
+      serviceProviders: SERVICE_PROVIDERS,
+      gates,
     });
-    notify('Demo snapshot exported as JSON.');
+    notify('Pre-launch fund status exported. No live fund record exists.');
   };
+
+  const decisions = gates.filter((gate) => gate.status === 'Decision needed').slice(0, 6);
 
   return (
     <>
       <SectionIntro
-        eyebrow="Fund command"
-        title="The fund, at a glance."
-        sub="One operating view of NAV, exposure, risk, investors and the work that keeps the fund clean. Every number in this workspace is illustrative."
+        eyebrow="Pre-launch command"
+        title="The fund is not live. The work is real."
+        sub="This workspace records what exists and what does not. There is no fund vehicle, AUM, investor, portfolio, track record or service-provider appointment. The build register is the source of truth."
         actions={(
           <>
-            <AtButton variant="outline" icon={Download} onClick={exportSnapshot}>Export snapshot</AtButton>
-            <AtButton variant="gold" icon={Plus} onClick={() => onOpenModal('investor')}>Add investor</AtButton>
+            <AtButton variant="outline" icon={Download} onClick={exportSnapshot}>Export status</AtButton>
+            <AtButton variant="gold" iconRight={ArrowUpRight} onClick={() => onNavigate('readiness')}>Open fund build</AtButton>
           </>
         )}
       />
 
       <div className="fp-kpis">
-        <Kpi icon={Wallet} label="Illustrative AUM" value={fmtM(DEMO.aum)} note="Demo data · not live" />
-        <Kpi icon={TrendingUp} label="MTD" value={fmtPct(DEMO.mtd)} note="Nov 2026 · demo" tone="text-[var(--at-green)]" />
-        <Kpi icon={BarChart3} label="YTD" value={fmtPct(DEMO.ytd)} note="Demo track record" tone="text-[var(--at-green)]" />
-        <Kpi icon={Gauge} label="Volatility" value={`${DEMO.vol.toFixed(1)}%`} note="Annualised · demo" />
-        <Kpi icon={Target} label="Sharpe" value={DEMO.sharpe.toFixed(2)} note="Demo calculation" />
-        <Kpi icon={TrendingDown} label="Max drawdown" value={fmtPct(DEMO.maxDrawdown)} note="Demo calculation" tone="text-[var(--at-red)]" />
+        <Kpi icon={Building2} label="Fund vehicle" value="None" note="Not formed" tone="text-[var(--at-red)]" />
+        <Kpi icon={Wallet} label="AUM" value="Not applicable" note="No fund vehicle" />
+        <Kpi icon={Users} label="Investors" value="0" note="No offering" />
+        <Kpi icon={Landmark} label="Providers appointed" value={`${appointed} / ${SERVICE_PROVIDERS.length}`} note="All roles open" tone="text-[var(--at-red)]" />
+        <Kpi icon={ShieldCheck} label="Live gates cleared" value={`0 / ${LIVE_GATES.length}`} note="Evidence required" tone="text-[var(--at-red)]" />
+        <Kpi icon={ListChecks} label="Open board decisions" value={openDecisions} note="No decision recorded" tone="text-[var(--at-amber)]" />
       </div>
 
-      <div className="fp-grid-2">
-        <Panel
-          title="Demo NAV"
-          sub="A proposed fund has no audited NAV. This series exists to exercise the reporting workflow."
-          action={<StatusChip>Illustrative</StatusChip>}
-        >
-          <NavChart series={NAV_SERIES} range={range} onRangeChange={setRange} />
-        </Panel>
-        <Panel title="Allocation" sub="Look-through NAV mix at the demo snapshot.">
-          <AllocationDonut items={ALLOCATION} centerValue="100%" centerLabel="NAV mix" />
-        </Panel>
-      </div>
+      <AtAlert icon={AlertTriangle} tone="amber" className="mb-3">
+        <strong>No fund, no AUM, no investors, no track record.</strong> TradingBible Capital is proposed. This workspace records the real legal, regulatory and operating work that has not been done. It is not an offering or a solicitation.
+      </AtAlert>
 
       <div className="fp-grid-2">
-        <Panel
-          title="Risk limits"
-          sub="Live-style limit monitoring on the demo book. Amber is a watch, red is a breach."
-          action={<AtButton size="sm" variant="quiet" icon={ArrowUpRight} onClick={() => onNavigate('risk')}>Open risk</AtButton>}
-        >
-          <LimitList items={RISK_LIMITS} max={5} />
-        </Panel>
-        <Panel title="Upcoming obligations" sub="The next items on the fund calendar.">
+        <Panel title="What exists today" sub="Verified facts, not projections.">
           <div className="fp-list">
-            {UPCOMING.map((item) => (
-              <div key={item.id} className="fp-list-row">
-                <span className="fp-list-icon"><CalendarClock className="h-3.5 w-3.5" /></span>
+            {[
+              ['Manager entity', FUND_PROFILE.managerEntity],
+              ['Delaware file number', FUND_PROFILE.managerFileNumber],
+              ['Formed', FUND_PROFILE.managerFormed],
+              ['Good standing', FUND_PROFILE.managerGoodStanding],
+              ['Public platform', 'Live'],
+              ['Fund vehicle', FUND_PROFILE.fundEntity],
+            ].map(([label, value]) => (
+              <div key={label} className="fp-list-row">
+                <span className="fp-list-icon"><CheckCircle2 className="h-3.5 w-3.5" /></span>
                 <div className="fp-list-copy">
-                  <div className="fp-list-title">{item.title}</div>
-                  <div className="fp-list-sub">{item.owner}</div>
+                  <div className="fp-list-title">{label}</div>
+                  <div className="fp-list-sub">{value}</div>
                 </div>
-                <div className="fp-list-meta">
-                  {item.date}
-                  <div className="mt-1"><StatusChip tone={item.tone}>{item.tone === 'amber' ? 'Due soon' : item.tone === 'green' ? 'Scheduled' : 'Watch'}</StatusChip></div>
+              </div>
+            ))}
+          </div>
+        </Panel>
+        <Panel title="What does not exist" sub="The fund stack is the bottleneck, not the interface.">
+          <div className="fp-list">
+            {[
+              ['Fund vehicle and GP', 'No entity, tax analysis or governance pack'],
+              ['Offering', 'No PPM, LPA, subscription pack or marketing perimeter'],
+              ['Capital', 'No seed capital, bank account, commitments or AUM'],
+              ['Providers', 'No administrator, auditor, prime broker, counsel or CCO'],
+              ['Controls', 'No NAV, reconciliation, AML/KYC or compliance programme'],
+              ['Evidence', 'No executed agreement, opinion, resolution or launch sign-off'],
+            ].map(([label, value]) => (
+              <div key={label} className="fp-list-row">
+                <span className="fp-list-icon"><AlertTriangle className="h-3.5 w-3.5" /></span>
+                <div className="fp-list-copy">
+                  <div className="fp-list-title">{label}</div>
+                  <div className="fp-list-sub">{value}</div>
                 </div>
+                <div className="fp-list-meta"><StatusChip tone="red">Missing</StatusChip></div>
               </div>
             ))}
           </div>
         </Panel>
       </div>
 
-      <div className="fp-grid-2">
-        <Panel title="Today’s activity" sub="A demo audit trail from the operating desk." action={<StatusChip>Live-style</StatusChip>}>
-          <div className="fp-timeline">
-            {ACTIVITY.map((item) => (
-              <div key={item.id} className="fp-timeline-row">
-                <span className="fp-timeline-time">{item.time}</span>
-                <div className="fp-timeline-copy">
-                  <strong>{item.actor} · {item.action}</strong>
-                  <span>{item.detail}</span>
+      <Panel
+        className="mt-3.5"
+        title="The next real decisions"
+        sub="These are board decisions, not product tasks. No decision is recorded until the board records one."
+        action={<StatusChip tone="amber">{openDecisions} open</StatusChip>}
+      >
+        <div className="fp-list">
+          {decisions.map((gate) => (
+            <div key={gate.id} className="fp-list-row">
+              <span className="fp-list-icon"><ListChecks className="h-3.5 w-3.5" /></span>
+              <div className="fp-list-copy">
+                <div className="fp-list-title">{gate.item}</div>
+                <div className="fp-list-sub">{gate.next}</div>
+              </div>
+              <div className="fp-list-meta">
+                {gate.owner}
+                <div className="mt-1"><StatusChip tone="amber">Decision needed</StatusChip></div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <AtButton variant="outline" iconRight={ArrowUpRight} className="mt-3" onClick={() => onNavigate('readiness')}>See all build items</AtButton>
+      </Panel>
+
+      <div className="fp-grid-2 mt-3.5">
+        <Panel title="Provider appointments" sub="Every role is open. No relationship exists.">
+          <div className="fp-list">
+            {SERVICE_PROVIDERS.map((provider) => (
+              <div key={provider.id} className="fp-list-row">
+                <span className="fp-list-icon"><Landmark className="h-3.5 w-3.5" /></span>
+                <div className="fp-list-copy">
+                  <div className="fp-list-title">{provider.role}</div>
+                  <div className="fp-list-sub">{provider.note}</div>
                 </div>
-                <span className="fp-timeline-actor">{item.tone}</span>
+                <div className="fp-list-meta"><StatusChip tone="red">{provider.status}</StatusChip></div>
               </div>
             ))}
           </div>
         </Panel>
-        <Panel
-          title="Operating rhythm"
-          sub="What a fund actually does, not just what it displays."
-          action={<AtButton size="sm" variant="quiet" icon={RefreshCw} onClick={() => onRunStress()}>Run check</AtButton>}
-        >
+        <Panel title="Operating rhythm" sub="A proposed operating model. Nothing here is running yet.">
           <AtTabs
             tabs={Object.keys(OPERATING_RHYTHM).map((id) => ({ id, label: id }))}
             active={rhythm}
@@ -148,14 +264,14 @@ export function OverviewSection({ onNavigate, onOpenModal, onRunStress, stressRu
             ))}
           </div>
           <p className="mt-3 border-t border-[var(--at-line-soft)] pt-2 text-[8.5px] leading-relaxed text-[var(--at-mut)]">
-            Last demo check: {stressRun}. These are operating prompts, not regulatory advice.
+            These are operating prompts, not evidence that a control exists.
           </p>
         </Panel>
       </div>
 
       <Panel
-        title="Portal coverage"
-        sub="Every module a hedge-fund operator expects, in one workspace. Open any surface to inspect the workflow."
+        title="Workspace coverage"
+        sub="Every module a fund operator expects. Modules without a live fund show the real prerequisites instead of sample data."
         className="mt-3"
       >
         <div className="fp-coverage-grid">
@@ -179,1188 +295,43 @@ export function OverviewSection({ onNavigate, onOpenModal, onRunStress, stressRu
     </>
   );
 }
-
-/* ── Portfolio ────────────────────────────────────────────────────── */
-
-export function PortfolioSection({ positions, onOpenModal, notify }) {
-  const [query, setQuery] = useState('');
-  const [asset, setAsset] = useState('All');
-  const [side, setSide] = useState('All');
-
-  const assetClasses = ['All', ...Array.from(new Set(positions.map((position) => position.assetClass)))];
-  const filtered = positions.filter((position) => {
-    const haystack = `${position.symbol} ${position.name} ${position.assetClass} ${position.region}`.toLowerCase();
-    return (!query || haystack.includes(query.toLowerCase()))
-      && (asset === 'All' || position.assetClass === asset)
-      && (side === 'All' || position.side === side);
-  });
-
-  const grouped = Array.from(positions.reduce((map, position) => {
-    const current = map.get(position.assetClass) || 0;
-    map.set(position.assetClass, current + position.weight);
-    return map;
-  }, new Map())).map(([label, value]) => ({ label, value }));
-
-  const exportPositions = () => {
-    exportRows(
-      'tbc-demo-positions.csv',
-      ['Symbol', 'Name', 'Asset class', 'Side', 'Quantity', 'Entry', 'Last', 'P&L', 'Weight %', 'Liquidity days', 'Region'],
-      positions.map((position) => [position.symbol, position.name, position.assetClass, position.side, position.quantity, position.entry, position.last, position.pnl, position.weight, position.liquidity, position.region]),
-    );
-    notify('Demo positions exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Portfolio"
-        title="The book, position by position."
-        sub="Positions, exposure, liquidity and the trade blotter. The data is illustrative; the controls mirror the workflows a fund needs."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportPositions}>Export positions</AtButton>
-            <AtButton variant="gold" icon={Plus} onClick={() => onOpenModal('position')}>Add position</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={Layers} label="Gross exposure" value={`${DEMO.grossExposure}%`} note="Demo limit 180%" />
-        <Kpi icon={Scale} label="Net exposure" value={`${DEMO.netExposure}%`} note="Demo limit 60%" />
-        <Kpi icon={Layers} label="Positions" value={positions.length} note="Across 6 asset classes" />
-        <Kpi icon={Wallet} label="Cash & T-bills" value={`${DEMO.cash}%`} note="Demo cash buffer" />
-        <Kpi icon={Clock3} label="Liquidity" value={`${DEMO.liquidityDays} days`} note="90% of the book" />
-        <Kpi icon={Target} label="Top position" value="18.4%" note="ES · inside 20% limit" tone="text-[var(--at-amber)]" />
-      </div>
-
-      <Panel
-        title="Positions"
-        sub="Filter the demo book by asset class and direction."
-        flush
-        action={<StatusChip>Illustrative book</StatusChip>}
-      >
-        <div className="fp-card-pad" style={{ paddingBottom: 0 }}>
-          <div className="fp-filterbar">
-            <SearchInput value={query} onChange={setQuery} placeholder="Search symbol or name" />
-            <select className="at-select" value={asset} onChange={(event) => setAsset(event.target.value)} aria-label="Filter by asset class">
-              {assetClasses.map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <select className="at-select" value={side} onChange={(event) => setSide(event.target.value)} aria-label="Filter by direction">
-              {['All', 'Long', 'Short'].map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{filtered.length} rows</span>
-          </div>
-        </div>
-        <div className="fp-table-wrap" style={{ borderInline: 0, borderBottom: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead>
-              <tr>
-                <th>Instrument</th>
-                <th>Asset class</th>
-                <th>Side</th>
-                <th>Qty</th>
-                <th>Entry</th>
-                <th>Last</th>
-                <th>P&amp;L</th>
-                <th>Weight</th>
-                <th>Liquidity</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.length === 0 && <EmptyRow colSpan={9} />}
-              {filtered.map((position) => (
-                <tr key={position.id}>
-                  <td>
-                    <span className="is-strong">{position.symbol}</span>
-                    <span className="ml-1.5 text-[var(--at-mut)]">{position.name}</span>
-                  </td>
-                  <td>{position.assetClass}</td>
-                  <td className={position.side === 'Long' ? 'is-up' : 'is-down'}>{position.side}</td>
-                  <td className="is-num">{fmtQty(position.quantity)}</td>
-                  <td className="is-num">{fmtNum(position.entry, position.entry < 10 ? 4 : 2)}</td>
-                  <td className="is-num">{fmtNum(position.last, position.last < 10 ? 4 : 2)}</td>
-                  <td className={`is-num ${toneClass(position.pnl)}`}>{fmtK(position.pnl)}</td>
-                  <td className="is-num">{position.weight.toFixed(1)}%</td>
-                  <td className="is-num">{position.liquidity}d</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      <div className="fp-grid-2">
-        <Panel title="Exposure by asset class" sub="NAV weight, not gross exposure.">
-          <div className="grid gap-3">
-            {grouped.map((item) => (
-              <div key={item.label} className="grid gap-1">
-                <div className="flex items-center justify-between gap-2 text-[10px]">
-                  <span className="text-[var(--at-ink-2)]">{item.label}</span>
-                  <span className="font-mono font-bold text-[var(--at-ink)]">{item.value.toFixed(1)}%</span>
-                </div>
-                <Meter value={(item.value / 35) * 100} tone={item.value > 30 ? 'amber' : 'gold'} />
-              </div>
-            ))}
-          </div>
-        </Panel>
-        <Panel title="Liquidity ladder" sub="Days to liquidate 90% of the demo book.">
-          <div className="grid gap-3">
-            {[
-              ['1 day', 58.4],
-              ['2–3 days', 29.2],
-              ['4–7 days', 9.8],
-              ['More than 7 days', 2.6],
-            ].map(([label, value]) => (
-              <div key={label} className="grid gap-1">
-                <div className="flex items-center justify-between gap-2 text-[10px]">
-                  <span className="text-[var(--at-ink-2)]">{label}</span>
-                  <span className="font-mono font-bold text-[var(--at-ink)]">{value}%</span>
-                </div>
-                <Meter value={value * 1.7} tone={value > 25 ? 'amber' : 'gold'} />
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 text-[8.5px] leading-relaxed text-[var(--at-mut)]">Weighted average {DEMO.liquidityDays} days. Demo calculation.</p>
-        </Panel>
-      </div>
-
-      <Panel title="Trade blotter" sub="Fills and working orders from the demo session." action={<StatusChip>Demo session</StatusChip>} flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead>
-              <tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Status</th><th>Strategy</th><th>Note</th></tr>
-            </thead>
-            <tbody>
-              {TRADES.map((trade) => (
-                <tr key={trade.id}>
-                  <td className="is-num">{trade.time}</td>
-                  <td className="is-strong">{trade.symbol}</td>
-                  <td className={trade.side === 'Buy' ? 'is-up' : 'is-down'}>{trade.side}</td>
-                  <td className="is-num">{fmtQty(trade.quantity)}</td>
-                  <td className="is-num">{fmtNum(trade.price, 2)}</td>
-                  <td><StatusChip>{trade.status}</StatusChip></td>
-                  <td>{trade.strategy}</td>
-                  <td className="is-muted">{trade.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-    </>
-  );
-}
-
-/* ── Risk ─────────────────────────────────────────────────────────── */
-
-export function RiskSection({ onRunStress, stressRun, notify }) {
-  const exportRisk = () => {
-    exportRows(
-      'tbc-demo-risk-pack.csv',
-      ['Scenario', 'Impact', 'Note'],
-      STRESS_TESTS.map((test) => [test.scenario, test.impact, test.note]),
-    );
-    notify('Demo risk pack exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Risk"
-        title="Know the shape of the loss."
-        sub="VaR, stress, concentration and liquidity on the demo book. The controls are real; the numbers are illustrative."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportRisk}>Export risk pack</AtButton>
-            <AtButton variant="gold" icon={RefreshCw} onClick={onRunStress}>Run stress test</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={Gauge} label="VaR 95" value={`${DEMO.var95}%`} note="1-day · demo" />
-        <Kpi icon={Gauge} label="VaR 99" value={`${DEMO.var99}%`} note="1-day · demo" />
-        <Kpi icon={Activity} label="Volatility" value={`${DEMO.vol}%`} note="Annualised · demo" />
-        <Kpi icon={TrendingDown} label="Max drawdown" value={fmtPct(DEMO.maxDrawdown)} note="Demo calculation" tone="text-[var(--at-red)]" />
-        <Kpi icon={Scale} label="Beta" value={DEMO.beta.toFixed(2)} note="To global equities" />
-        <Kpi icon={Clock3} label="Liquidity" value={`${DEMO.liquidityDays}d`} note="90% of book" />
-      </div>
-
-      <AtAlert icon={AlertTriangle} tone="amber" className="mb-3">
-        <span className="font-semibold text-[var(--at-amber)]">No hard breach in the demo book.</span>{' '}
-        Single-position concentration is at 92% of its limit and should be watched. Last check: {stressRun}.
-      </AtAlert>
-
-      <div className="fp-grid-2">
-        <Panel title="VaR trend" sub="1-day 95% VaR, demo history." action={<StatusChip>Demo history</StatusChip>}>
-          <AtSparkline data={VAR_SERIES} width={620} height={112} fillColor="var(--at-mut-2)" className="w-full" />
-          <div className="fp-chart-meta">
-            <span>Current <strong>{DEMO.var95}%</strong> · limit <strong>3.5%</strong></span>
-            <span>12 demo observations</span>
-          </div>
-        </Panel>
-        <Panel title="Risk limits" sub="All seven limits, including the cash buffer.">
-          <LimitList items={RISK_LIMITS} max={7} />
-        </Panel>
-      </div>
-
-      <Panel title="Stress tests" sub="Scenario impacts on the demo book. A negative number is a loss." className="mt-3">
-        <div className="fp-grid-3">
-          {STRESS_TESTS.map((test) => (
-            <div key={test.id} className="at-card fp-card-pad">
-              <div className="flex items-start justify-between gap-2">
-                <span className="text-[10.5px] font-semibold text-[var(--at-ink)]">{test.scenario}</span>
-                <span className={`font-mono text-[12px] font-bold ${toneClass(test.impact)}`}>{fmtPct(test.impact)}</span>
-              </div>
-              <div className="mt-2"><Meter value={Math.min(100, Math.abs(test.impact) * 6)} tone={Math.abs(test.impact) > 10 ? 'red' : Math.abs(test.impact) > 5 ? 'amber' : 'gold'} /></div>
-              <p className="mt-2 text-[8.5px] leading-relaxed text-[var(--at-mut)]">{test.note}</p>
-            </div>
-          ))}
-        </div>
-      </Panel>
-
-      <div className="fp-grid-2">
-        <Panel title="Concentration" sub="Largest look-through exposures in the demo book.">
-          <div className="grid gap-3">
-            {[
-              ['US equity beta', 46.2, 50],
-              ['Duration', 18.4, 30],
-              ['USD short', 11.6, 25],
-              ['Gold', 6.8, 10],
-              ['Energy', 4.9, 10],
-            ].map(([label, value, limit]) => (
-              <div key={label} className="grid gap-1">
-                <div className="flex items-center justify-between gap-2 text-[10px]">
-                  <span className="text-[var(--at-ink-2)]">{label}</span>
-                  <span className="font-mono font-bold text-[var(--at-ink)]">{value}% / {limit}%</span>
-                </div>
-                <Meter value={(value / limit) * 100} tone={value / limit > 0.9 ? 'red' : value / limit > 0.75 ? 'amber' : 'gold'} />
-              </div>
-            ))}
-          </div>
-        </Panel>
-        <Panel title="Risk register" sub="Controls, owners and the current demo state." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table fp-table--fluid">
-              <thead><tr><th>Control</th><th>Owner</th><th>State</th></tr></thead>
-              <tbody>
-                {[
-                  ['Daily VaR and limit review', 'Priya Nair', 'Complete'],
-                  ['Stress test refresh', 'Priya Nair', 'Complete'],
-                  ['Liquidity ladder', 'Maya Chen', 'In review'],
-                  ['Concentration watch', 'Daniel Ruiz', 'Watch'],
-                  ['Counterparty exposure', 'Maya Chen', 'Scheduled'],
-                ].map(([control, owner, status]) => (
-                  <tr key={control}><td className="is-strong">{control}</td><td>{owner}</td><td><StatusChip>{status}</StatusChip></td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      </div>
-    </>
-  );
-}
-
-/* ── Investors ────────────────────────────────────────────────────── */
-
-export function InvestorsSection({ investors, onOpenModal, onSelectInvestor, notify }) {
-  const [query, setQuery] = useState('');
-  const [type, setType] = useState('All');
-  const [kyc, setKyc] = useState('All');
-
-  const types = ['All', ...Array.from(new Set(investors.map((investor) => investor.type)))];
-  const filtered = investors.filter((investor) => {
-    const haystack = `${investor.name} ${investor.type} ${investor.jurisdiction} ${investor.owner}`.toLowerCase();
-    return (!query || haystack.includes(query.toLowerCase()))
-      && (type === 'All' || investor.type === type)
-      && (kyc === 'All' || investor.kyc === kyc);
-  });
-  const kycQueue = investors.filter((investor) => investor.kyc !== 'Approved');
-  const totalCommitment = investors.reduce((sum, investor) => sum + Number(investor.commitment || 0), 0);
-  const totalFunded = investors.reduce((sum, investor) => sum + Number(investor.funded || 0), 0);
-  const totalUnfunded = investors.reduce((sum, investor) => sum + Number(investor.unfunded || 0), 0);
-
-  const exportRegister = () => {
-    exportRows(
-      'tbc-demo-investor-register.csv',
-      ['Investor', 'Type', 'Jurisdiction', 'Commitment $M', 'Funded $M', 'Unfunded $M', 'KYC', 'Status', 'Owner'],
-      investors.map((investor) => [investor.name, investor.type, investor.jurisdiction, investor.commitment, investor.funded, investor.unfunded, investor.kyc, investor.status, investor.owner]),
-    );
-    notify('Demo investor register exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Investor relations"
-        title="The LP register, with the work attached."
-        sub="Commitments, capital accounts, KYC and the next action for every investor. Demo records only; no live personal data."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportRegister}>Export register</AtButton>
-            <AtButton variant="gold" icon={UserPlus} onClick={() => onOpenModal('investor')}>Add investor</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={Users} label="Investors" value={investors.length} note="Demo LP register" />
-        <Kpi icon={CircleDollarSign} label="Commitments" value={fmtM(totalCommitment, 0)} note="Illustrative" />
-        <Kpi icon={Wallet} label="Funded capital" value={fmtM(totalFunded, 1)} note="Illustrative" />
-        <Kpi icon={Clock3} label="Unfunded" value={fmtM(totalUnfunded, 1)} note="Illustrative" />
-        <Kpi icon={ShieldCheck} label="KYC approved" value={investors.filter((investor) => investor.kyc === 'Approved').length} note={`${kycQueue.length} in queue`} />
-        <Kpi icon={Target} label="Average ticket" value={fmtM(totalCommitment / Math.max(1, investors.length), 1)} note="Demo average" />
-      </div>
-
-      <Panel title="Investor register" sub="Click an investor to open the demo record." flush action={<StatusChip>Demo data</StatusChip>}>
-        <div className="fp-card-pad" style={{ paddingBottom: 0 }}>
-          <div className="fp-filterbar">
-            <SearchInput value={query} onChange={setQuery} placeholder="Search investor or owner" />
-            <select className="at-select" value={type} onChange={(event) => setType(event.target.value)} aria-label="Filter by investor type">
-              {types.map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <select className="at-select" value={kyc} onChange={(event) => setKyc(event.target.value)} aria-label="Filter by KYC status">
-              {['All', 'Approved', 'In review', 'Expired'].map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{filtered.length} rows</span>
-          </div>
-        </div>
-        <div className="fp-table-wrap" style={{ borderInline: 0, borderBottom: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead>
-              <tr><th>Investor</th><th>Type</th><th>Jurisdiction</th><th>Commitment</th><th>Funded</th><th>Unfunded</th><th>KYC</th><th>Status</th><th>Owner</th></tr>
-            </thead>
-            <tbody>
-              {filtered.length === 0 && <EmptyRow colSpan={9} />}
-              {filtered.map((investor) => (
-                <tr key={investor.id}>
-                  <td>
-                    <button type="button" className="fp-row-button is-strong" onClick={() => onSelectInvestor(investor)}>
-                      {investor.name}
-                    </button>
-                    <div className="text-[8px] text-[var(--at-mut)]">{investor.email}</div>
-                  </td>
-                  <td>{investor.type}</td>
-                  <td>{investor.jurisdiction}</td>
-                  <td className="is-num">{fmtM(investor.commitment)}</td>
-                  <td className="is-num">{fmtM(investor.funded)}</td>
-                  <td className="is-num">{fmtM(investor.unfunded)}</td>
-                  <td><StatusChip>{investor.kyc}</StatusChip></td>
-                  <td><StatusChip>{investor.status}</StatusChip></td>
-                  <td>{investor.owner}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      <div className="fp-grid-2">
-        <Panel title="KYC queue" sub="Investors that need a document or review.">
-          {kycQueue.length === 0 ? (
-            <p className="text-[10px] text-[var(--at-mut)]">No KYC items in the queue.</p>
-          ) : (
-            <div className="fp-list">
-              {kycQueue.map((investor) => (
-                <div key={investor.id} className="fp-list-row">
-                  <span className="fp-list-icon"><ShieldCheck className="h-3.5 w-3.5" /></span>
-                  <div className="fp-list-copy">
-                    <div className="fp-list-title">{investor.name}</div>
-                    <div className="fp-list-sub">{investor.jurisdiction} · {investor.owner}</div>
-                  </div>
-                  <div className="fp-list-meta"><StatusChip>{investor.kyc}</StatusChip></div>
-                </div>
-              ))}
-            </div>
-          )}
-        </Panel>
-        <Panel title="Concentration by investor type" sub="Share of demo commitments.">
-          <div className="grid gap-3">
-            {Array.from(investors.reduce((map, investor) => {
-              map.set(investor.type, (map.get(investor.type) || 0) + investor.commitment);
-              return map;
-            }, new Map())).map(([label, value]) => (
-              <div key={label} className="grid gap-1">
-                <div className="flex items-center justify-between gap-2 text-[10px]">
-                  <span className="text-[var(--at-ink-2)]">{label}</span>
-                  <span className="font-mono font-bold text-[var(--at-ink)]">{((value / totalCommitment) * 100).toFixed(1)}%</span>
-                </div>
-                <Meter value={(value / totalCommitment) * 100} tone={value / totalCommitment > 0.4 ? 'amber' : 'gold'} />
-              </div>
-            ))}
-          </div>
-        </Panel>
-      </div>
-
-      <Panel title="Fundraising pipeline" sub="Prospects, next steps and probability-weighted commitments." className="mt-3" flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Prospect</th><th>Type</th><th>Stage</th><th>Commitment</th><th>Probability</th><th>Owner</th><th>Next step</th><th>Date</th></tr></thead>
-            <tbody>
-              {PIPELINE.map((item) => (
-                <tr key={item.id}>
-                  <td className="is-strong">{item.name}</td>
-                  <td>{item.type}</td>
-                  <td><StatusChip>{item.stage}</StatusChip></td>
-                  <td className="is-num">{fmtM(item.commitment)}</td>
-                  <td className="is-num">{item.probability}%</td>
-                  <td>{item.owner}</td>
-                  <td>{item.next}</td>
-                  <td className="is-num">{item.date}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-    </>
-  );
-}
-
-/* ── Capital ──────────────────────────────────────────────────────── */
-
-export function CapitalSection({ capitalCalls, onOpenModal, notify }) {
-  const [calc, setCalc] = useState({ commitment: 25, grossReturn: 12, years: 3, mgmtFee: 1.5, incentive: 20, hurdle: 8 });
-  const updateCalc = (name, value) => setCalc((current) => ({ ...current, [name]: value }));
-  const managementFees = (Number(calc.commitment) * (Number(calc.mgmtFee) / 100) * Number(calc.years));
-  const grossProfit = Number(calc.commitment) * (Number(calc.grossReturn) / 100) * Number(calc.years);
-  const hurdleAmount = Number(calc.commitment) * (Number(calc.hurdle) / 100) * Number(calc.years);
-  const incentive = Math.max(0, grossProfit - hurdleAmount) * (Number(calc.incentive) / 100);
-  const netProfit = grossProfit - managementFees - incentive;
-  const netReturn = (netProfit / Math.max(1, Number(calc.commitment))) * 100;
-
-  const totalCallAmount = capitalCalls.reduce((sum, call) => sum + Number(call.amount || 0), 0);
-  const fundedCallAmount = capitalCalls.reduce((sum, call) => sum + (Number(call.amount || 0) * Number(call.funded || 0)) / 100, 0);
-  const callFunding = (fundedCallAmount / Math.max(1, totalCallAmount)) * 100;
-  const openCalls = capitalCalls.filter((call) => call.status === 'Open').length;
-
-  const exportLedger = () => {
-    exportRows(
-      'tbc-demo-capital-ledger.csv',
-      ['Reference', 'Date', 'Purpose', 'Amount $M', 'Due', 'Funded %', 'Status'],
-      capitalCalls.map((call) => [call.ref, call.date, call.purpose, call.amount, call.due, call.funded, call.status]),
-    );
-    notify('Demo capital ledger exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Capital"
-        title="Capital calls, pipeline and terms."
-        sub="A fund lives on commitments, calls, distributions and a fee waterfall. This workspace exercises all four without pretending the terms are live."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportLedger}>Export ledger</AtButton>
-            <AtButton variant="gold" icon={Plus} onClick={() => onOpenModal('capitalCall')}>Create capital call</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={CircleDollarSign} label="Commitments" value={fmtM(DEMO.commitments, 0)} note="Demo total" />
-        <Kpi icon={Wallet} label="Funded" value={fmtM(DEMO.funded)} note="Demo total" />
-        <Kpi icon={Clock3} label="Unfunded" value={fmtM(DEMO.unfunded)} note="Demo total" />
-        <Kpi icon={Activity} label="Open calls" value={openCalls} note="Needs follow-up" tone={openCalls ? 'text-[var(--at-amber)]' : undefined} />
-        <Kpi icon={ArrowUpRight} label="Distributions" value={fmtM(DISTRIBUTIONS.reduce((sum, item) => sum + item.amount, 0), 1)} note="Demo history" />
-        <Kpi icon={Target} label="Call funding" value={`${Math.round(callFunding)}%`} note="Weighted demo" />
-      </div>
-
-      <div className="fp-grid-2 fp-grid-2--split">
-        <Panel title="Capital calls" sub="Calls issued against demo commitments." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Reference</th><th>Date</th><th>Purpose</th><th>Amount</th><th>Due</th><th>Funded</th><th>Status</th></tr></thead>
-              <tbody>
-                {capitalCalls.map((call) => (
-                  <tr key={call.id}>
-                    <td className="is-strong">{call.ref}</td>
-                    <td className="is-num">{call.date}</td>
-                    <td>{call.purpose}</td>
-                    <td className="is-num">{fmtM(call.amount)}</td>
-                    <td className="is-num">{call.due}</td>
-                    <td className="is-num">{call.funded}%</td>
-                    <td><StatusChip>{call.status}</StatusChip></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Distributions" sub="Demo distribution history." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table fp-table--fluid">
-              <thead><tr><th>Reference</th><th>Date</th><th>Amount</th><th>Per unit</th><th>Status</th></tr></thead>
-              <tbody>
-                {DISTRIBUTIONS.map((item) => (
-                  <tr key={item.id}>
-                    <td className="is-strong">{item.ref}</td>
-                    <td className="is-num">{item.date}</td>
-                    <td className="is-num">{fmtM(item.amount)}</td>
-                    <td className="is-num">{fmtNum(item.perUnit, 1)}</td>
-                    <td><StatusChip>{item.status}</StatusChip></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      </div>
-
-      <Panel title="Fundraising pipeline" sub="Probability-weighted view of the next commitments." className="mt-3" flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Prospect</th><th>Stage</th><th>Commitment</th><th>Probability</th><th>Weighted</th><th>Owner</th><th>Next step</th></tr></thead>
-            <tbody>
-              {PIPELINE.map((item) => (
-                <tr key={item.id}>
-                  <td className="is-strong">{item.name}</td>
-                  <td><StatusChip>{item.stage}</StatusChip></td>
-                  <td className="is-num">{fmtM(item.commitment)}</td>
-                  <td className="is-num">{item.probability}%</td>
-                  <td className="is-num">{fmtM(item.commitment * (item.probability / 100))}</td>
-                  <td>{item.owner}</td>
-                  <td>{item.next}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      <Panel
-        title="Fee & waterfall calculator"
-        sub="Illustrative only. No fund terms have been set and no investor offering exists."
-        className="mt-3"
-        action={<StatusChip>Illustrative</StatusChip>}
-      >
-        <div className="fp-settings-grid">
-          {[
-            ['commitment', 'Commitment ($M)', 1],
-            ['grossReturn', 'Gross return (% p.a.)', 1],
-            ['years', 'Years', 0],
-            ['mgmtFee', 'Management fee (%)', 2],
-            ['incentive', 'Incentive fee (%)', 0],
-            ['hurdle', 'Hurdle (%)', 1],
-          ].map(([name, label, step]) => (
-            <div key={name} className="fp-field">
-              <label htmlFor={`calc-${name}`}>{label}</label>
-              <input
-                id={`calc-${name}`}
-                className="at-input"
-                type="number"
-                step={step}
-                min="0"
-                value={calc[name]}
-                onChange={(event) => updateCalc(name, event.target.value)}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 grid gap-2 sm:grid-cols-4">
-          {[
-            ['Management fees', fmtM(managementFees, 2)],
-            ['Incentive fees', fmtM(incentive, 2)],
-            ['Net profit', fmtM(netProfit, 2)],
-            ['Net return', fmtPct(netReturn)],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-lg border border-[var(--at-line-soft)] bg-[var(--at-soft)] p-2.5">
-              <div className="font-mono text-[7px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{label}</div>
-              <div className="mt-1 font-mono text-[13px] font-bold text-[var(--at-ink)]">{value}</div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-[8.5px] leading-relaxed text-[var(--at-mut)]">
-          The calculator uses a simple annual management fee and a hurdle before incentive. It does not model high-water marks, crystallization, expenses, taxes or carry. It is a demo tool, not an offering document.
-        </p>
-      </Panel>
-    </>
-  );
-}
-
-/* ── Research ─────────────────────────────────────────────────────── */
-
-export function ResearchSection({ notes, onOpenModal, notify }) {
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState('All');
-  const filtered = notes.filter((note) => {
-    const haystack = `${note.title} ${note.author} ${note.tags.join(' ')} ${note.linked}`.toLowerCase();
-    return (!query || haystack.includes(query.toLowerCase())) && (status === 'All' || note.status === status);
-  });
-
-  const exportNotes = () => {
-    exportRows(
-      'tbc-demo-research-notes.csv',
-      ['Title', 'Author', 'Date', 'Tags', 'Conviction', 'Status', 'Linked position', 'Summary'],
-      notes.map((note) => [note.title, note.author, note.date, note.tags.join(' / '), note.conviction, note.status, note.linked, note.summary]),
-    );
-    notify('Demo research notes exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Research"
-        title="The thesis before the trade."
-        sub="Notes, trade ideas and the macro dashboard a fund uses to defend a position. Demo content only."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportNotes}>Export notes</AtButton>
-            <AtButton variant="gold" icon={Plus} onClick={() => onOpenModal('research')}>Add note</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={BookOpen} label="Research notes" value={notes.length} note="Demo library" />
-        <Kpi icon={CheckCircle2} label="Published" value={notes.filter((note) => note.status === 'Published').length} note="Demo library" />
-        <Kpi icon={Sparkles} label="High conviction" value={notes.filter((note) => note.conviction === 'High').length} note="Demo library" />
-        <Kpi icon={Target} label="Ideas in book" value={TRADE_IDEAS.filter((idea) => idea.status === 'In book').length} note="Demo pipeline" />
-        <Kpi icon={Clock3} label="Watching" value={TRADE_IDEAS.filter((idea) => idea.status === 'Watching').length} note="Demo pipeline" />
-        <Kpi icon={Pencil} label="Drafts" value={notes.filter((note) => note.status === 'Draft').length} note="Needs review" tone="text-[var(--at-amber)]" />
-      </div>
-
-      <Panel title="Research library" sub="Filter by status or search the thesis." action={<StatusChip>Demo content</StatusChip>}>
-        <div className="fp-filterbar">
-          <SearchInput value={query} onChange={setQuery} placeholder="Search note, author or tag" />
-          <select className="at-select" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filter by note status">
-            {['All', 'Published', 'In review', 'Draft'].map((item) => <option key={item}>{item}</option>)}
-          </select>
-          <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{filtered.length} notes</span>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          {filtered.length === 0 && <p className="text-[10px] text-[var(--at-mut)]">No notes match the current filters.</p>}
-          {filtered.map((note) => (
-            <article key={note.id} className="rounded-xl border border-[var(--at-line-soft)] bg-[var(--at-soft)] p-3">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-[11px] font-semibold leading-snug text-[var(--at-ink)]">{note.title}</h3>
-                <StatusChip>{note.status}</StatusChip>
-              </div>
-              <p className="mt-2 text-[9px] leading-relaxed text-[var(--at-mut)]">{note.summary}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                {note.tags.map((tag) => <AtBadge key={tag} tone="blue">{tag}</AtBadge>)}
-                <AtBadge tone={note.conviction === 'High' ? 'green' : note.conviction === 'Medium' ? 'amber' : 'muted'}>{note.conviction}</AtBadge>
-                <span className="ml-auto font-mono text-[7.5px] uppercase tracking-[0.08em] text-[var(--at-mut)]">{note.author} · {note.date}</span>
-              </div>
-              <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--at-line-soft)] pt-2">
-                <span className="font-mono text-[8px] text-[var(--at-mut)]">Linked: <strong className="text-[var(--at-ink-2)]">{note.linked}</strong></span>
-                <button type="button" className="text-[8px] font-semibold text-[var(--at-gold)]" onClick={() => notify('Demo note opened. No external research file is attached.')}>Open note</button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Panel>
-
-      <div className="fp-grid-2">
-        <Panel title="Macro dashboard" sub="Demo indicators that frame the book.">
-          <div className="grid gap-2 sm:grid-cols-2">
-            {MACRO_INDICATORS.map((item) => (
-              <div key={item.label} className="rounded-lg border border-[var(--at-line-soft)] bg-[var(--at-soft)] p-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[7px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{item.label}</span>
-                  {item.trend === 'up' ? <TrendingUp className="h-3 w-3 text-[var(--at-green)]" /> : item.trend === 'down' ? <TrendingDown className="h-3 w-3 text-[var(--at-red)]" /> : <Activity className="h-3 w-3 text-[var(--at-mut)]" />}
-                </div>
-                <div className="mt-1 font-mono text-[13px] font-bold text-[var(--at-ink)]">{item.value}</div>
-                <div className="mt-0.5 text-[8px] text-[var(--at-mut)]">{item.note}</div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-        <Panel title="Trade ideas" sub="The idea pipeline, from research to book." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Idea</th><th>Catalyst</th><th>Status</th><th>Owner</th></tr></thead>
-              <tbody>
-                {TRADE_IDEAS.map((idea) => (
-                  <tr key={idea.id}>
-                    <td>
-                      <div className="is-strong">{idea.idea}</div>
-                      <div className="text-[8px] text-[var(--at-mut)]">{idea.invalidation}</div>
-                    </td>
-                    <td>{idea.catalyst}</td>
-                    <td><StatusChip>{idea.status}</StatusChip></td>
-                    <td>{idea.owner}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      </div>
-    </>
-  );
-}
-
-/* ── Compliance ───────────────────────────────────────────────────── */
-
-export function ComplianceSection({ compliance, preclearance, onUpdateCompliance, onUpdatePreclearance, notify }) {
-  const openItems = compliance.filter((item) => !/complete/i.test(item.status)).length;
-  const pending = preclearance.filter((item) => item.status === 'Pending').length;
-
-  const openReview = () => {
-    const target = document.getElementById('compliance-audit-trail');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      target.classList.add('fp-panel-highlight');
-      window.setTimeout(() => target.classList.remove('fp-panel-highlight'), 1800);
-    }
-    notify('Demo compliance review opened. No filing has been submitted.');
-  };
-
-  const exportAudit = () => {
-    exportRows(
-      'tbc-demo-compliance-calendar.csv',
-      ['Item', 'Owner', 'Due', 'Status', 'Category'],
-      compliance.map((item) => [item.item, item.owner, item.due, item.status, item.category]),
-    );
-    notify('Demo compliance calendar exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Compliance"
-        title="The controls that keep the licence."
-        sub="Calendar, restricted list, pre-clearance, incidents and audit trail. Demo records only; this is not legal or regulatory advice."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportAudit}>Export calendar</AtButton>
-            <AtButton variant="gold" icon={ShieldCheck} onClick={openReview}>Open review</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={ListChecks} label="Open items" value={openItems} note="Demo calendar" tone={openItems ? 'text-[var(--at-amber)]' : undefined} />
-        <Kpi icon={CalendarClock} label="Due this month" value={compliance.filter((item) => /Dec 2026/.test(item.due)).length} note="Demo calendar" />
-        <Kpi icon={ClipboardCheck} label="Attestations" value="6 / 6" note="Code of Ethics" tone="text-[var(--at-green)]" />
-        <Kpi icon={LockKeyhole} label="Restricted names" value={RESTRICTED_LIST.length} note="Demo list" />
-        <Kpi icon={Clock3} label="Pre-clearance" value={pending} note="Pending review" tone={pending ? 'text-[var(--at-amber)]' : undefined} />
-        <Kpi icon={AlertTriangle} label="Incidents" value={INCIDENTS.length} note="Demo log" />
-      </div>
-
-      <AtAlert icon={ShieldCheck} tone="amber" className="mb-3">
-        <span className="font-semibold text-[var(--at-amber)]">This is a demo compliance workspace.</span>{' '}
-        It does not file with a regulator, execute KYC or replace a compliance officer. Open items are illustrative.
-      </AtAlert>
-
-      <div className="fp-grid-2 fp-grid-2--split">
-        <Panel title="Compliance calendar" sub="Owner, due date and state." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Item</th><th>Category</th><th>Owner</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                {compliance.map((item) => (
-                  <tr key={item.id}>
-                    <td className="is-strong">{item.item}</td>
-                    <td>{item.category}</td>
-                    <td>{item.owner}</td>
-                    <td className="is-num">{item.due}</td>
-                    <td><StatusChip>{item.status}</StatusChip></td>
-                    <td>
-                      {/complete/i.test(item.status) ? (
-                        <span className="text-[8px] text-[var(--at-mut)]">Closed</span>
-                      ) : (
-                        <button type="button" className="text-[8px] font-semibold text-[var(--at-gold)]" onClick={() => onUpdateCompliance(item.id)}>Mark complete</button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Pre-clearance" sub="Approve or deny demo requests." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table fp-table--fluid">
-              <thead><tr><th>Requester</th><th>Security</th><th>Side</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                {preclearance.map((item) => (
-                  <tr key={item.id}>
-                    <td className="is-strong">{item.requester}</td>
-                    <td>{item.security}</td>
-                    <td>{item.side}</td>
-                    <td><StatusChip>{item.status}</StatusChip></td>
-                    <td>
-                      {item.status === 'Pending' ? (
-                        <span className="flex gap-1.5">
-                          <button type="button" className="text-[8px] font-semibold text-[var(--at-green)]" onClick={() => onUpdatePreclearance(item.id, 'Approved')}>Approve</button>
-                          <button type="button" className="text-[8px] font-semibold text-[var(--at-red)]" onClick={() => onUpdatePreclearance(item.id, 'Denied')}>Deny</button>
-                        </span>
-                      ) : <span className="text-[8px] text-[var(--at-mut)]">Closed</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      </div>
-
-      <div className="fp-grid-2">
-        <Panel title="Restricted list" sub="Names with a demo restriction or watch." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Name</th><th>Reason</th><th>Added</th><th>Expiry</th><th>Status</th></tr></thead>
-              <tbody>
-                {RESTRICTED_LIST.map((item) => (
-                  <tr key={item.id}><td className="is-strong">{item.name}</td><td>{item.reason}</td><td className="is-num">{item.added}</td><td className="is-num">{item.expiry}</td><td><StatusChip>{item.status}</StatusChip></td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Incidents" sub="Operational and compliance incidents.">
-          <div className="fp-list">
-            {INCIDENTS.map((incident) => (
-              <div key={incident.id} className="fp-list-row">
-                <span className="fp-list-icon"><AlertTriangle className="h-3.5 w-3.5" /></span>
-                <div className="fp-list-copy">
-                  <div className="fp-list-title">{incident.title}</div>
-                  <div className="fp-list-sub">{incident.date} · {incident.owner}</div>
-                </div>
-                <div className="fp-list-meta"><StatusChip>{incident.severity}</StatusChip><div className="mt-1"><StatusChip>{incident.status}</StatusChip></div></div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-      </div>
-
-      <Panel id="compliance-audit-trail" title="Audit trail" sub="The demo record of who changed what." className="mt-3" flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead>
-            <tbody>
-              {[
-                ['09:32', 'Daniel Ruiz', 'Trade note added', 'ES · added after cash open held the prior high.'],
-                ['10:14', 'Priya Nair', 'Risk check run', 'Gold position moved inside the 7% limit.'],
-                ['11:05', 'Maya Chen', 'Investor updated', 'Atlas Private Wealth · KYC moved to in review.'],
-                ['13:18', 'Daniel Ruiz', 'Order staged', 'BRN · 80 lots, 40 filled.'],
-                ['14:02', 'Priya Nair', 'Risk trim', 'NQ · reduced 4 contracts into the close.'],
-                ['17:00', 'System', 'NAV snapshot', 'Demo NAV marked at 1068.4.'],
-              ].map(([time, actor, action, detail]) => (
-                <tr key={`${time}-${actor}`}><td className="is-num">{time}</td><td>{actor}</td><td className="is-strong">{action}</td><td>{detail}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-    </>
-  );
-}
-
-/* ── Documents ────────────────────────────────────────────────────── */
-
-export function DocumentsSection({ documents, onOpenModal, notify }) {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
-  const [status, setStatus] = useState('All');
-  const categories = ['All', ...Array.from(new Set(documents.map((document) => document.category)))];
-  const filtered = documents.filter((document) => {
-    const haystack = `${document.name} ${document.category} ${document.owner} ${document.access}`.toLowerCase();
-    return (!query || haystack.includes(query.toLowerCase()))
-      && (category === 'All' || document.category === category)
-      && (status === 'All' || document.status === status);
-  });
-
-  const exportIndex = () => {
-    exportRows(
-      'tbc-demo-document-index.csv',
-      ['Name', 'Category', 'Status', 'Version', 'Owner', 'Updated', 'Access'],
-      documents.map((document) => [document.name, document.category, document.status, document.version, document.owner, document.updated, document.access]),
-    );
-    notify('Demo document index exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Documents"
-        title="The fund’s paper trail."
-        sub="Offering documents, policies, investor packs and the controls around them. No file is attached in this demo workspace."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportIndex}>Export index</AtButton>
-            <AtButton variant="gold" icon={Upload} onClick={() => onOpenModal('document')}>Add document</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={FileText} label="Documents" value={documents.length} note="Demo index" />
-        <Kpi icon={Pencil} label="Drafts" value={documents.filter((document) => document.status === 'Draft').length} note="Need review" tone="text-[var(--at-amber)]" />
-        <Kpi icon={FileCheck2} label="Final" value={documents.filter((document) => document.status === 'Final').length} note="Approved" tone="text-[var(--at-green)]" />
-        <Kpi icon={Clock3} label="In review" value={documents.filter((document) => document.status === 'In review').length} note="Demo queue" />
-        <Kpi icon={Users} label="Investor-facing" value={documents.filter((document) => document.access === 'Investors').length} note="Demo access tag" />
-        <Kpi icon={LockKeyhole} label="Founder-only" value={documents.filter((document) => document.access === 'Founders').length} note="Demo access tag" />
-      </div>
-
-      <Panel title="Document library" sub="Search, filter and open a demo record." flush action={<StatusChip>No files attached</StatusChip>}>
-        <div className="fp-card-pad" style={{ paddingBottom: 0 }}>
-          <div className="fp-filterbar">
-            <SearchInput value={query} onChange={setQuery} placeholder="Search document or owner" />
-            <select className="at-select" value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter by category">
-              {categories.map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <select className="at-select" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filter by status">
-              {['All', 'Draft', 'In review', 'Final', 'Not applicable'].map((item) => <option key={item}>{item}</option>)}
-            </select>
-            <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{filtered.length} rows</span>
-          </div>
-        </div>
-        <div className="fp-table-wrap" style={{ borderInline: 0, borderBottom: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Document</th><th>Category</th><th>Status</th><th>Version</th><th>Owner</th><th>Updated</th><th>Access</th><th>Action</th></tr></thead>
-            <tbody>
-              {filtered.length === 0 && <EmptyRow colSpan={8} />}
-              {filtered.map((document) => (
-                <tr key={document.id}>
-                  <td className="is-strong">{document.name}</td>
-                  <td>{document.category}</td>
-                  <td><StatusChip>{document.status}</StatusChip></td>
-                  <td className="is-num">{document.version}</td>
-                  <td>{document.owner}</td>
-                  <td className="is-num">{document.updated}</td>
-                  <td><AtBadge tone={document.access === 'Founders' ? 'amber' : 'blue'}>{document.access}</AtBadge></td>
-                  <td>
-                    <button type="button" className="text-[8px] font-semibold text-[var(--at-gold)]" onClick={() => notify('Demo document selected. No file is attached in this workspace.')}>Open</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      <div className="fp-grid-2">
-        <Panel title="Document controls" sub="The controls a fund needs before a document leaves the building.">
-          <div className="fp-list">
-            {[
-              ['Version control', 'Every draft carries an owner, version and status.', 'Active'],
-              ['Access tagging', 'Founder, investor and all-staff views are separated.', 'Active'],
-              ['E-signature', 'Subscription and side-letter execution is a demo integration.', 'Demo'],
-              ['Retention', 'Seven-year retention is proposed, not configured.', 'Proposed'],
-              ['Data room', 'No external data room is connected in this workspace.', 'Not connected'],
-            ].map(([title, sub, status]) => (
-              <div key={title} className="fp-list-row">
-                <span className="fp-list-icon"><LockKeyhole className="h-3.5 w-3.5" /></span>
-                <div className="fp-list-copy"><div className="fp-list-title">{title}</div><div className="fp-list-sub">{sub}</div></div>
-                <div className="fp-list-meta"><StatusChip>{status}</StatusChip></div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-        <Panel title="Required fund documents" sub="A formation checklist, honestly marked.">
-          <div className="fp-list">
-            {[
-              ['Private placement memorandum', 'Draft'],
-              ['Limited partnership agreement', 'Draft'],
-              ['Subscription agreement', 'Draft'],
-              ['Investment management agreement', 'Not started'],
-              ['Compliance manual', 'Final'],
-              ['Code of ethics', 'Final'],
-              ['Business continuity plan', 'Final'],
-              ['Audited financial statements', 'Not applicable'],
-            ].map(([title, status]) => (
-              <div key={title} className="fp-list-row">
-                <span className="fp-list-icon"><FileText className="h-3.5 w-3.5" /></span>
-                <div className="fp-list-copy"><div className="fp-list-title">{title}</div><div className="fp-list-sub">Demo checklist item</div></div>
-                <div className="fp-list-meta"><StatusChip>{status}</StatusChip></div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-      </div>
-    </>
-  );
-}
-
-/* ── Reports ──────────────────────────────────────────────────────── */
-
-export function ReportsSection({ reports, onOpenModal, onCreateReport, notify }) {
-  const [reportType, setReportType] = useState('Monthly investor letter');
-  const [period, setPeriod] = useState('Nov 2026');
-  const [coverNote, setCoverNote] = useState('');
-
-  const createDraft = () => {
-    const type = /risk/i.test(reportType) ? 'Risk'
-      : /nav/i.test(reportType) ? 'Operations'
-        : /compliance/i.test(reportType) ? 'Compliance'
-          : /attribution/i.test(reportType) ? 'Investor'
-            : 'Investor';
-    onCreateReport({ name: reportType, period, type, owner: 'Elena Rossi', note: coverNote });
-    setCoverNote('');
-  };
-
-  const exportIndex = () => {
-    exportRows(
-      'tbc-demo-report-index.csv',
-      ['Report', 'Period', 'Type', 'Status', 'Owner', 'Updated'],
-      reports.map((report) => [report.name, report.period, report.type, report.status, report.owner, report.updated]),
-    );
-    notify('Demo report index exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Reporting"
-        title="The pack that goes to investors."
-        sub="Investor letters, NAV packs, performance attribution, risk and regulatory reports. Generate a demo draft and inspect the workflow."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportIndex}>Export index</AtButton>
-            <AtButton variant="gold" icon={Plus} onClick={() => onOpenModal('report')}>Generate report</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={BarChart3} label="Reports" value={reports.length} note="Demo index" />
-        <Kpi icon={CheckCircle2} label="Ready" value={reports.filter((report) => report.status === 'Ready').length} note="Demo index" tone="text-[var(--at-green)]" />
-        <Kpi icon={Pencil} label="Drafts" value={reports.filter((report) => report.status === 'Draft').length} note="Need review" tone="text-[var(--at-amber)]" />
-        <Kpi icon={Clock3} label="In progress" value={reports.filter((report) => report.status === 'In progress').length} note="Demo queue" />
-        <Kpi icon={CalendarClock} label="Last NAV pack" value="30 Nov" note="Demo date" />
-        <Kpi icon={Mail} label="Next letter" value="15 Dec" note="Demo date" />
-      </div>
-
-      <div className="fp-grid-2">
-        <Panel title="Report builder" sub="Choose a report type and period. The demo will create a draft row.">
-          <div className="fp-settings-grid">
-            <div className="fp-field">
-              <label htmlFor="report-type">Report type</label>
-              <select id="report-type" className="at-select" value={reportType} onChange={(event) => setReportType(event.target.value)}>
-                {['Monthly investor letter', 'NAV pack', 'Performance attribution', 'Risk report', 'Form PF working paper', 'Quarterly compliance report'].map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </div>
-            <div className="fp-field">
-              <label htmlFor="report-period">Period</label>
-              <select id="report-period" className="at-select" value={period} onChange={(event) => setPeriod(event.target.value)}>
-                {['Nov 2026', 'Q4 2026', 'FY 2026'].map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </div>
-            <div className="fp-field fp-field--full">
-              <label htmlFor="report-note">Cover note</label>
-              <textarea id="report-note" className="at-textarea" rows={2} placeholder="Optional demo note for the reviewer." value={coverNote} onChange={(event) => setCoverNote(event.target.value)} />
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <AtButton variant="gold" icon={Sparkles} onClick={createDraft}>Create draft</AtButton>
-            <AtButton variant="quiet" onClick={() => notify('Demo report preview opened. No PDF is generated in this workspace.')}>Preview pack</AtButton>
-          </div>
-          <p className="mt-3 text-[8.5px] leading-relaxed text-[var(--at-mut)]">A generated report is a demo row, not an audited statement or an investor communication.</p>
-        </Panel>
-        <Panel title="Reporting calendar" sub="The next deliverables.">
-          <div className="fp-list">
-            {[
-              ['15 Dec 2026', 'November investor letter', 'Elena Rossi'],
-              ['05 Jan 2027', 'Q4 2026 risk report', 'Priya Nair'],
-              ['15 Jan 2027', 'Form PF working paper', 'Sam Okafor'],
-              ['31 Jan 2027', 'Annual audit planning', 'Maya Chen'],
-              ['15 Feb 2027', 'Q4 2026 compliance report', 'Sam Okafor'],
-            ].map(([date, title, owner]) => (
-              <div key={`${date}-${title}`} className="fp-list-row">
-                <span className="fp-list-icon"><CalendarClock className="h-3.5 w-3.5" /></span>
-                <div className="fp-list-copy"><div className="fp-list-title">{title}</div><div className="fp-list-sub">{owner}</div></div>
-                <div className="fp-list-meta">{date}</div>
-              </div>
-            ))}
-          </div>
-        </Panel>
-      </div>
-
-      <Panel title="Recent reports" sub="Every row is a demo record." className="mt-3" flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Report</th><th>Period</th><th>Type</th><th>Status</th><th>Owner</th><th>Updated</th><th>Action</th></tr></thead>
-            <tbody>
-              {reports.map((report) => (
-                <tr key={report.id}>
-                  <td className="is-strong" title={report.note || undefined}>{report.name}</td>
-                  <td>{report.period}</td>
-                  <td>{report.type}</td>
-                  <td><StatusChip>{report.status}</StatusChip></td>
-                  <td>{report.owner}</td>
-                  <td className="is-num">{report.updated}</td>
-                  <td><button type="button" className="text-[8px] font-semibold text-[var(--at-gold)]" onClick={() => notify('Demo report opened. No PDF is attached.')}>Open</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-    </>
-  );
-}
-
-/* ── Operations ───────────────────────────────────────────────────── */
-
 export function OperationsSection({ notify }) {
-  const [recons, setRecons] = useState(RECONCILIATIONS);
-
-  const runRecon = () => {
-    setRecons((current) => current.map((item) => ({ ...item, status: 'Demo reconciled', difference: 0, updated: 'Just now' })));
-    notify('Demo reconciliation completed. No live administrator or broker was contacted.');
-  };
-
   const exportOps = () => {
     exportRows(
-      'tbc-demo-operations-pack.csv',
-      ['Item', 'Source', 'Status', 'Difference', 'Updated'],
-      recons.map((item) => [item.item, item.source, item.status, item.difference ?? '', item.updated]),
+      'tbc-operations-gaps.csv',
+      ['Role', 'Provider', 'Status', 'Owner', 'Requirement'],
+      SERVICE_PROVIDERS.map((provider) => [provider.role, provider.name, provider.status, provider.owner, provider.note]),
     );
-    notify('Demo operations pack exported.');
+    notify('Operations gap list exported. No provider appointment exists.');
   };
 
   return (
     <>
       <SectionIntro
         eyebrow="Operations"
-        title="The plumbing behind the NAV."
-        sub="Service providers, reconciliations, fees and settlement. The fund is not formed, so every appointment below is honestly marked."
+        title="The plumbing is not connected."
+        sub="No service provider has been appointed. There is no fund account, broker feed, administrator NAV, reconciliation or fee run. The table below records the real gaps."
         actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportOps}>Export ops pack</AtButton>
-            <AtButton variant="gold" icon={RefreshCw} onClick={runRecon}>Run reconciliation</AtButton>
-          </>
+          <AtButton variant="outline" icon={Download} onClick={exportOps}>Export gap list</AtButton>
         )}
       />
 
-      <div className="fp-kpis">
-        <Kpi icon={CheckCircle2} label="Cash recon" value="Demo" note="No live broker" tone="text-[var(--at-amber)]" />
-        <Kpi icon={CheckCircle2} label="Position recon" value="Demo" note="No live broker" tone="text-[var(--at-amber)]" />
-        <Kpi icon={Clock3} label="NAV recon" value="Pending" note="No administrator" tone="text-[var(--at-red)]" />
-        <Kpi icon={AlertTriangle} label="Open incidents" value={INCIDENTS.filter((item) => item.status === 'Open').length} note="Demo log" />
-        <Kpi icon={Building2} label="Service providers" value={`0 / 6`} note="Appointed" />
-        <Kpi icon={Wallet} label="Operating fees" value={fmtM(FEE_LINES.reduce((sum, line) => sum + line.amount, 0), 1)} note="Demo estimate" />
-      </div>
-
       <AtAlert icon={AlertTriangle} tone="amber" className="mb-3">
         <span className="font-semibold text-[var(--at-amber)]">No service provider has been appointed.</span>{' '}
-        Prime broker, administrator, auditor, legal, tax and compliance roles are shortlist items, not live relationships.
+        Prime broker, administrator, auditor, legal, tax and compliance roles are requirements, not live relationships.
       </AtAlert>
 
+      <div className="fp-kpis">
+        <Kpi icon={Building2} label="Providers appointed" value={`0 / ${SERVICE_PROVIDERS.length}`} note="All roles open" tone="text-[var(--at-red)]" />
+        <Kpi icon={Landmark} label="Fund bank account" value="None" note="Not opened" tone="text-[var(--at-red)]" />
+        <Kpi icon={CheckCircle2} label="Cash reconciliation" value="Not started" note="No broker or bank" />
+        <Kpi icon={Clock3} label="NAV reconciliation" value="Not started" note="No administrator" />
+        <Kpi icon={AlertTriangle} label="Open incidents" value="0" note="No operating log" />
+        <Kpi icon={Wallet} label="Fund expenses" value="None" note="No fund vehicle" />
+      </div>
+
       <div className="fp-grid-2 fp-grid-2--split">
-        <Panel title="Reconciliations" sub="Run the demo reconciliation to clear the queue." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Item</th><th>Source</th><th>Status</th><th>Difference</th><th>Updated</th></tr></thead>
-              <tbody>
-                {recons.map((item) => (
-                  <tr key={item.id}>
-                    <td className="is-strong">{item.item}</td>
-                    <td>{item.source}</td>
-                    <td><StatusChip>{item.status}</StatusChip></td>
-                    <td className="is-num">{item.difference == null ? '—' : fmtM(item.difference, 2)}</td>
-                    <td className="is-num">{item.updated}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Service providers" sub="Shortlist status, not appointments." flush>
+        <Panel title="Service providers" sub="Every role is open. No shortlist decision has been recorded." flush>
           <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
             <table className="fp-table fp-table--fluid">
               <thead><tr><th>Role</th><th>Provider</th><th>Status</th><th>Owner</th></tr></thead>
@@ -1369,7 +340,7 @@ export function OperationsSection({ notify }) {
                   <tr key={provider.id}>
                     <td className="is-strong">{provider.role}</td>
                     <td>{provider.name}</td>
-                    <td><StatusChip>{provider.status}</StatusChip></td>
+                    <td><StatusChip tone="red">{provider.status}</StatusChip></td>
                     <td>{provider.owner}</td>
                   </tr>
                 ))}
@@ -1377,134 +348,56 @@ export function OperationsSection({ notify }) {
             </table>
           </div>
         </Panel>
-      </div>
-
-      <div className="fp-grid-2">
-        <Panel title="Fee run" sub="Illustrative annual operating expenses." flush>
-          <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table">
-              <thead><tr><th>Line</th><th>Basis</th><th>Amount</th></tr></thead>
-              <tbody>
-                {FEE_LINES.map((line) => (
-                  <tr key={line.label}><td className="is-strong">{line.label}</td><td>{line.basis}</td><td className="is-num">{fmtM(line.amount, 1)}</td></tr>
-                ))}
-                <tr><td className="is-strong">Total</td><td className="is-muted">Demo estimate</td><td className="is-num is-strong">{fmtM(FEE_LINES.reduce((sum, line) => sum + line.amount, 0), 1)}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Trade lifecycle" sub="The operating path from fill to reconciliation.">
+        <Panel title="What operations needs" sub="The control stack that must exist before a NAV or investor statement can be produced.">
           <div className="fp-list">
             {[
-              ['Execute', 'Order staged and filled in the demo blotter', 'Complete'],
-              ['Confirm', 'Broker confirmation matched', 'Demo'],
-              ['Allocate', 'Position and strategy tags applied', 'Demo'],
-              ['Settle', 'Cash and custody movement', 'Pending'],
-              ['Reconcile', 'Positions, cash and NAV checked', 'Pending'],
-            ].map(([title, sub, status]) => (
+              ['Fund bank and custody accounts', 'No account has been opened.'],
+              ['Administrator NAV and capital accounts', 'No administrator has been appointed.'],
+              ['Prime-broker positions and cash', 'No broker relationship exists.'],
+              ['Reconciliation and break management', 'No feed, SLA or owner has been agreed.'],
+              ['Fee and expense policy', 'No fee terms have been approved.'],
+              ['Settlement and FX controls', 'No counterparties or limits have been set.'],
+            ].map(([title, sub]) => (
               <div key={title} className="fp-list-row">
                 <span className="fp-list-icon"><RefreshCw className="h-3.5 w-3.5" /></span>
                 <div className="fp-list-copy"><div className="fp-list-title">{title}</div><div className="fp-list-sub">{sub}</div></div>
-                <div className="fp-list-meta"><StatusChip>{status}</StatusChip></div>
+                <div className="fp-list-meta"><StatusChip tone="red">Not started</StatusChip></div>
               </div>
             ))}
           </div>
         </Panel>
       </div>
-    </>
-  );
-}
-
-/* ── Team ─────────────────────────────────────────────────────────── */
-
-export function TeamSection({ team, onOpenModal, notify }) {
-  const exportTeam = () => {
-    exportRows(
-      'tbc-demo-team-access.csv',
-      ['Name', 'Role', 'Email', 'Access', 'Status'],
-      team.map((member) => [member.name, member.role, member.email, member.access, member.status]),
-    );
-    notify('Demo access list exported.');
-  };
-
-  return (
-    <>
-      <SectionIntro
-        eyebrow="Team & access"
-        title="Who can see what."
-        sub="Seats, roles, permissions and the access review a fund needs before an investor data room opens."
-        actions={(
-          <>
-            <AtButton variant="outline" icon={Download} onClick={exportTeam}>Export access list</AtButton>
-            <AtButton variant="gold" icon={UserPlus} onClick={() => onOpenModal('team')}>Invite member</AtButton>
-          </>
-        )}
-      />
-
-      <div className="fp-kpis">
-        <Kpi icon={Users} label="Team seats" value={team.length} note="Demo seats" />
-        <Kpi icon={ShieldCheck} label="Admins" value={team.filter((member) => member.access === 'Admin').length} note="Demo access" />
-        <Kpi icon={Users} label="Demo seats" value={team.filter((member) => member.status === 'Demo seat').length} note="No live accounts" />
-        <Kpi icon={Mail} label="Pending invites" value="0" note="Demo workspace" />
-        <Kpi icon={Layers} label="Roles" value={ROLE_MATRIX.length} note="Permission matrix" />
-        <Kpi icon={CalendarClock} label="Access review" value="Q4" note="Quarterly review" />
-      </div>
-
-      <Panel title="Team" sub="Every seat is a demo record, not a live user account." flush>
-        <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-          <table className="fp-table">
-            <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Access</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>
-              {team.map((member) => (
-                <tr key={member.id}>
-                  <td>
-                    <span className="flex items-center gap-2">
-                      <span className="grid h-6 w-6 place-items-center rounded-md bg-[var(--at-gold-soft)] font-mono text-[8px] font-bold text-[var(--at-gold)]">{initials(member.name)}</span>
-                      <span className="is-strong">{member.name}</span>
-                    </span>
-                  </td>
-                  <td>{member.role}</td>
-                  <td className="is-muted">{member.email}</td>
-                  <td><AtBadge tone={member.access === 'Admin' ? 'gold' : 'blue'}>{member.access}</AtBadge></td>
-                  <td><StatusChip>{member.status}</StatusChip></td>
-                  <td><button type="button" className="text-[8px] font-semibold text-[var(--at-gold)]" onClick={() => notify('Demo seat selected. No live user account is changed.')}>Manage</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
 
       <div className="fp-grid-2">
-        <Panel title="Role matrix" sub="A compact view of module access." flush>
+        <Panel title="Integrations" sub="No feed or provider is connected to this workspace." flush>
           <div className="fp-table-wrap" style={{ border: 0, borderRadius: 0 }}>
-            <table className="fp-table fp-table--fluid">
-              <thead><tr><th>Role</th><th>Portfolio</th><th>Investors</th><th>Compliance</th><th>Documents</th><th>Settings</th></tr></thead>
+            <table className="fp-table">
+              <thead><tr><th>Integration</th><th>Detail</th><th>Status</th></tr></thead>
               <tbody>
-                {ROLE_MATRIX.map((role) => (
-                  <tr key={role.role}>
-                    <td className="is-strong">{role.role}</td>
-                    {['portfolio', 'investors', 'compliance', 'documents', 'settings'].map((key) => (
-                      <td key={key}>{role[key] ? <Check className="h-3.5 w-3.5 text-[var(--at-green)]" /> : <X className="h-3.5 w-3.5 text-[var(--at-mut-2)]" />}</td>
-                    ))}
+                {INTEGRATIONS.map((integration) => (
+                  <tr key={integration.id}>
+                    <td className="is-strong">{integration.name}</td>
+                    <td>{integration.detail}</td>
+                    <td><StatusChip tone="red">{integration.status}</StatusChip></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Panel>
-        <Panel title="Access review" sub="The next review items.">
+        <Panel title="Trade lifecycle" sub="The operating path that must be built and tested. None of it is running.">
           <div className="fp-list">
             {[
-              ['Quarterly access review', 'All seats and roles reviewed by the COO.', 'Scheduled'],
-              ['Investor data room', 'No external data room is connected.', 'Not connected'],
-              ['Two-factor authentication', 'Demo workspace does not enforce 2FA.', 'Proposed'],
-              ['Offboarding checklist', 'Access removal and document hand-back.', 'Draft'],
+              ['Execute', 'Order staged and filled only through an approved broker.', 'Not started'],
+              ['Confirm', 'Broker confirmation matched to the order and allocation.', 'Not started'],
+              ['Allocate', 'Position and strategy tags applied under an approved policy.', 'Not started'],
+              ['Settle', 'Cash and custody movement through an appointed provider.', 'Not started'],
+              ['Reconcile', 'Positions, cash and NAV checked by an independent administrator.', 'Not started'],
             ].map(([title, sub, status]) => (
               <div key={title} className="fp-list-row">
-                <span className="fp-list-icon"><LockKeyhole className="h-3.5 w-3.5" /></span>
+                <span className="fp-list-icon"><RefreshCw className="h-3.5 w-3.5" /></span>
                 <div className="fp-list-copy"><div className="fp-list-title">{title}</div><div className="fp-list-sub">{sub}</div></div>
-                <div className="fp-list-meta"><StatusChip>{status}</StatusChip></div>
+                <div className="fp-list-meta"><StatusChip tone="red">{status}</StatusChip></div>
               </div>
             ))}
           </div>
@@ -1513,36 +406,35 @@ export function TeamSection({ team, onOpenModal, notify }) {
     </>
   );
 }
-
-/* ── Settings ─────────────────────────────────────────────────────── */
-
-export function SettingsSection({ settings, notifications, onSaveSettings, onToggleNotification, onResetSettings, notify }) {
+export function SettingsSection({
+  settings, notifications, onSaveSettings, onToggleNotification, onResetSettings, onResetWorkspace, notify,
+}) {
   const [form, setForm] = useState({ ...settings });
   const update = (name, value) => setForm((current) => ({ ...current, [name]: value }));
 
   const save = () => {
     onSaveSettings(form);
-    notify('Demo fund settings saved to this session.');
+    notify('Workspace settings saved to this browser. No fund term, approval or offering was created.');
   };
 
   const exportWorkspace = () => {
-    downloadJson('tbc-fund-portal-settings-demo.json', {
-      note: 'Illustrative demo configuration. No fund vehicle or offering exists.',
+    downloadJson('tbc-fund-settings.json', {
+      note: 'Pre-launch workspace configuration. No fund vehicle, approved fee term or offering exists.',
       settings: form,
       notifications,
     });
-    notify('Demo workspace settings exported.');
+    notify('Workspace settings exported. No live fund record exists.');
   };
 
   return (
     <>
       <SectionIntro
         eyebrow="Settings"
-        title="The fund’s operating configuration."
-        sub="Profile, fee terms, notifications and integrations. Demo configuration only; no live fund terms or investor offering exist."
+        title="The fund’s proposed operating configuration."
+        sub="Profile, proposed terms, notifications and integrations. No fee term is approved, no fund vehicle exists and no investor offering is live."
         actions={(
           <>
-            <AtButton variant="outline" icon={RefreshCw} onClick={() => { onResetSettings(); setForm({ ...DEFAULT_SETTINGS }); notify('Demo settings reset.'); }}>Reset demo</AtButton>
+            <AtButton variant="outline" icon={RefreshCw} onClick={() => { onResetSettings(); setForm({ ...DEFAULT_SETTINGS }); notify('Workspace settings reset.'); }}>Reset settings</AtButton>
             <AtButton variant="gold" icon={Check} onClick={save}>Save changes</AtButton>
           </>
         )}
@@ -1564,7 +456,7 @@ export function SettingsSection({ settings, notifications, onSaveSettings, onTog
                 <label htmlFor={`settings-${name}`}>{label}</label>
                 {type === 'select' ? (
                   <select id={`settings-${name}`} className="at-select" value={form[name]} onChange={(event) => update(name, event.target.value)}>
-                    {['Monthly', 'Quarterly', 'Semi-annual'].map((item) => <option key={item}>{item}</option>)}
+                    {['Not set', 'Monthly', 'Quarterly', 'Semi-annual'].map((item) => <option key={item}>{item}</option>)}
                   </select>
                 ) : (
                   <input id={`settings-${name}`} className="at-input" value={form[name]} onChange={(event) => update(name, event.target.value)} />
@@ -1573,7 +465,7 @@ export function SettingsSection({ settings, notifications, onSaveSettings, onTog
             ))}
           </div>
         </Panel>
-        <Panel title="Fee structure" sub="Illustrative terms, not an offering.">
+        <Panel title="Fee structure" sub="No fee terms are approved. Fields are blank until the board records a decision.">
           <div className="fp-settings-grid">
             {[
               ['managementFee', 'Management fee (%)', 0.1],
@@ -1582,39 +474,40 @@ export function SettingsSection({ settings, notifications, onSaveSettings, onTog
             ].map(([name, label, step]) => (
               <div key={name} className="fp-field">
                 <label htmlFor={`settings-${name}`}>{label}</label>
-                <input id={`settings-${name}`} className="at-input" type="number" step={step} min="0" value={form[name]} onChange={(event) => update(name, event.target.value)} />
+                <input id={`settings-${name}`} className="at-input" type="number" step={step} min="0" placeholder="Not set" value={form[name]} onChange={(event) => update(name, event.target.value)} />
               </div>
             ))}
             <div className="fp-field">
               <label htmlFor="settings-crystallization">Crystallization</label>
               <select id="settings-crystallization" className="at-select" value={form.crystallization} onChange={(event) => update('crystallization', event.target.value)}>
-                {['Annual', 'Quarterly', 'Monthly'].map((item) => <option key={item}>{item}</option>)}
+                {['Not set', 'Annual', 'Quarterly', 'Monthly'].map((item) => <option key={item}>{item}</option>)}
               </select>
             </div>
             <div className="fp-field">
               <label htmlFor="settings-lockup">Lock-up</label>
-              <input id="settings-lockup" className="at-input" value={form.lockup} onChange={(event) => update('lockup', event.target.value)} />
+              <input id="settings-lockup" className="at-input" placeholder="Not set" value={form.lockup} onChange={(event) => update('lockup', event.target.value)} />
             </div>
             <div className="fp-field">
               <label htmlFor="settings-notice">Notice period</label>
-              <input id="settings-notice" className="at-input" value={form.noticePeriod} onChange={(event) => update('noticePeriod', event.target.value)} />
+              <input id="settings-notice" className="at-input" placeholder="Not set" value={form.noticePeriod} onChange={(event) => update('noticePeriod', event.target.value)} />
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-[var(--at-line-soft)] bg-[var(--at-soft)] p-3">
             <div>
               <div className="text-[10px] font-semibold text-[var(--at-ink)]">High-water mark</div>
-              <div className="text-[8.5px] text-[var(--at-mut)]">Demo configuration only</div>
+              <div className="text-[8.5px] text-[var(--at-mut)]">Not approved</div>
             </div>
             <button type="button" className={`fp-switch ${form.highWaterMark ? 'is-on' : ''}`} aria-label="Toggle high-water mark" aria-pressed={form.highWaterMark} onClick={() => update('highWaterMark', !form.highWaterMark)} />
           </div>
+          <p className="mt-2 text-[8.5px] leading-relaxed text-[var(--at-mut)]">Do not enter proposed economics as if they were agreed. No PPM, LPA or side letter exists.</p>
         </Panel>
       </div>
 
       <div className="fp-grid-2">
-        <Panel title="Notifications" sub="Demo preferences for the operating desk.">
+        <Panel title="Notifications" sub="Workspace preferences. No live alert is configured.">
           <div className="grid gap-0">
             {[
-              ['navStrike', 'NAV strike', 'When the monthly NAV is marked.'],
+              ['navStrike', 'NAV strike', 'When a monthly NAV is marked by an administrator.'],
               ['riskBreach', 'Risk breach', 'When a limit reaches its watch threshold.'],
               ['investorDocs', 'Investor documents', 'When a subscription pack changes state.'],
               ['complianceDue', 'Compliance due date', 'When a calendar item is close.'],
@@ -1641,17 +534,41 @@ export function SettingsSection({ settings, notifications, onSaveSettings, onTog
         </Panel>
       </div>
 
+      <Panel title="Browser-local workspace" sub="Build edits, settings and audit events persist in this browser only." className="mt-3">
+        <div className="fp-workspace-row">
+          <div>
+            <strong>Local planning data</strong>
+            <span>Build rows, settings and audit events persist in this browser. No investor, position, document, fund account or live record is stored. Clearing them does not touch any server or real record.</span>
+          </div>
+          <AtButton
+            variant="outline"
+            icon={RefreshCw}
+            onClick={() => {
+              if (window.confirm('Reset every local edit in this browser back to the pre-launch register?')) {
+                onResetWorkspace();
+              }
+            }}
+          >
+            Reset local workspace
+          </AtButton>
+        </div>
+      </Panel>
+
       <Panel title="Legal record" sub="The facts the interface must never blur." className="mt-3">
         <div className="grid gap-0 sm:grid-cols-2">
           {[
             ['Legal name', FUND_PROFILE.legalName],
             ['Status', FUND_PROFILE.status],
-            ['Fund vehicle', FUND_PROFILE.vehicle],
+            ['Manager entity', FUND_PROFILE.managerEntity],
+            ['Delaware file number', FUND_PROFILE.managerFileNumber],
+            ['Fund vehicle', FUND_PROFILE.fundEntity],
             ['Domicile', FUND_PROFILE.domicile],
             ['Inception', FUND_PROFILE.inception],
+            ['AUM', FUND_PROFILE.aum],
             ['Administrator', FUND_PROFILE.administrator],
             ['Auditor', FUND_PROFILE.auditor],
             ['Prime broker', FUND_PROFILE.primeBroker],
+            ['Track record', FUND_PROFILE.trackRecord],
           ].map(([label, value]) => (
             <div key={label} className="flex items-center justify-between gap-3 border-b border-[var(--at-line-soft)] py-2 sm:odd:pr-4 sm:even:pl-4">
               <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--at-mut)]">{label}</span>
@@ -1664,9 +581,415 @@ export function SettingsSection({ settings, notifications, onSaveSettings, onTog
           <AtButton variant="quiet" icon={ArrowUpRight} to="/hedge-funds">Open public page</AtButton>
         </div>
         <p className="mt-3 text-[8.5px] leading-relaxed text-[var(--at-mut)]">
-          TradingBible Capital is proposed. It has no fund vehicle, outside capital, AUM, audited track record or investor offering. This portal is a product demonstration, not a solicitation.
+          TradingBible Capital is proposed. It has no fund vehicle, outside capital, AUM, audited track record or investor offering. This portal is a pre-launch planning workspace, not a solicitation.
         </p>
       </Panel>
+    </>
+  );
+}
+
+/* ── Fund construction ─────────────────────────────────────────────── */
+
+const BUILD_ICONS = {
+  vehicle: Building2,
+  offering: FileText,
+  mandate: Target,
+  providers: Users,
+  regulatory: ShieldCheck,
+  operations: Landmark,
+  capital: CircleDollarSign,
+  reporting: BarChart3,
+  evidence: CheckCircle2,
+};
+
+function buildProgress(rows) {
+  const points = rows.reduce((total, gate) => {
+    if (gate.status === 'In progress') return total + 25;
+    if (gate.status === 'Decision needed') return total + 10;
+    return total;
+  }, 0);
+  return Math.round(points / Math.max(1, rows.length));
+}
+
+export function ReadinessSection({ gates = FUND_BUILD_GATES, onEditGate, onNavigate, notify }) {
+  const [query, setQuery] = useState('');
+  const [stream, setStream] = useState('all');
+  const [status, setStatus] = useState('all');
+  const [criticalOnly, setCriticalOnly] = useState(false);
+
+  const items = gates?.length ? gates : FUND_BUILD_GATES;
+  const liveCleared = items.filter((gate) => /complete|live|cleared/i.test(gate.status)).length;
+  const decisions = items.filter((gate) => gate.status === 'Decision needed').length;
+  const blocked = items.filter((gate) => gate.status === 'Blocked').length;
+  const inProgress = items.filter((gate) => gate.status === 'In progress').length;
+  const notStarted = items.filter((gate) => gate.status === 'Not started').length;
+  const criticalOpen = items.filter((gate) => gate.critical && !/complete|live|cleared/i.test(gate.status)).length;
+  const overall = buildProgress(items);
+
+  const streamStats = useMemo(() => FUND_WORKSTREAMS.map((workstream) => {
+    const rows = items.filter((gate) => gate.workstream === workstream.id);
+    return {
+      ...workstream,
+      total: rows.length,
+      open: rows.filter((gate) => !/complete|live|cleared/i.test(gate.status)).length,
+      notStarted: rows.filter((gate) => gate.status === 'Not started').length,
+      progress: buildProgress(rows),
+    };
+  }), [items]);
+
+  const filtered = useMemo(() => items.filter((gate) => {
+    if (stream !== 'all' && gate.workstream !== stream) return false;
+    if (status !== 'all' && gate.status !== status) return false;
+    if (criticalOnly && !gate.critical) return false;
+    const haystack = `${gate.item} ${gate.owner} ${gate.evidence} ${gate.next} ${gate.target}`.toLowerCase();
+    return !query.trim() || haystack.includes(query.trim().toLowerCase());
+  }), [criticalOnly, items, query, status, stream]);
+
+  const exportRegister = () => {
+    exportRows(
+      'tbc-fund-build-register.csv',
+      ['Workstream', 'Work item', 'Status', 'Critical', 'Owner', 'Evidence', 'Next action', 'Target'],
+      items.map((gate) => [
+        FUND_WORKSTREAMS.find((workstream) => workstream.id === gate.workstream)?.label || gate.workstream,
+        gate.item,
+        gate.status,
+        gate.critical ? 'Yes' : 'No',
+        gate.owner,
+        gate.evidence,
+        gate.next,
+        gate.target,
+      ]),
+    );
+    notify('Fund-build register exported. This is a planning record, not a legal or regulatory filing.');
+  };
+
+  const exportReport = () => {
+    downloadJson('tbc-fund-build-report.json', {
+      generatedAt: new Date().toISOString(),
+      status: 'Pre-launch planning record',
+      liveGatesCleared: liveCleared,
+      liveGatesTotal: LIVE_GATES.length,
+      note: 'No fund vehicle, licence, service-provider appointment or capital commitment is live.',
+      workstreams: streamStats,
+      items,
+      liveGates: LIVE_GATES,
+    });
+    notify('Fund-build report exported. It records open work, not approvals.');
+  };
+
+  return (
+    <>
+      <PageHead
+        eyebrow="Fund construction"
+        title="A fund is a stack of promises, controls and evidence."
+        sub="The portal is built. The fund is not. This register tracks the real legal, regulatory, fiduciary and operating work that must be completed before outside capital can be accepted."
+        actions={(
+          <>
+            <AtButton size="sm" variant="outline" icon={Download} onClick={exportRegister}>CSV</AtButton>
+            <AtButton size="sm" variant="outline" icon={FileText} onClick={exportReport}>Build report</AtButton>
+            <AtButton size="sm" variant="gold" icon={Plus} onClick={() => onEditGate(null)}>Log work item</AtButton>
+          </>
+        )}
+      />
+
+      <AtAlert icon={AlertTriangle} tone="amber" className="mb-3">
+        <strong>Zero of {LIVE_GATES.length} live gates are cleared.</strong> No fund entity, offering document, licence, administrator, auditor, prime broker, bank account or outside capital exists. This workspace is a planning tool, not a fund, an offering or a solicitation.
+      </AtAlert>
+
+      <div className="fp-kpis">
+        <Kpi icon={ShieldCheck} label="Live gates cleared" value={`${liveCleared} / ${LIVE_GATES.length}`} note="Evidence required" tone="text-[var(--at-red)]" />
+        <Kpi icon={ListChecks} label="Open board decisions" value={decisions} note="No decision recorded" tone="text-[var(--at-amber)]" />
+        <Kpi icon={AlertTriangle} label="Critical-path open" value={criticalOpen} note="Must clear before launch" tone="text-[var(--at-red)]" />
+        <Kpi icon={Clock3} label="In progress" value={inProgress} note="Draft work only" />
+        <Kpi icon={CheckCircle2} label="Not started" value={notStarted} note="Open work" />
+        <Kpi icon={Layers} label="Build items" value={items.length} note={`${blocked} blocked`} />
+      </div>
+
+      <Panel
+        title="The fund stack"
+        sub={`Register progress is ${overall}% across the pre-launch plan. That is not launch readiness. Select a workstream to filter the register.`}
+        action={<StatusChip tone="amber">Not a live fund</StatusChip>}
+      >
+        <div className="fp-build-grid">
+          {streamStats.map((workstream) => {
+            const Icon = BUILD_ICONS[workstream.id] || Layers;
+            const active = stream === workstream.id;
+            return (
+              <button
+                key={workstream.id}
+                type="button"
+                className={`fp-build-card ${active ? 'is-active' : ''}`}
+                onClick={() => setStream(active ? 'all' : workstream.id)}
+                aria-pressed={active}
+              >
+                <span className="fp-build-icon"><Icon className="h-4 w-4" aria-hidden /></span>
+                <span className="fp-build-copy">
+                  <strong>{workstream.label}</strong>
+                  <span>{workstream.open} open · {workstream.total} items</span>
+                </span>
+                <Meter value={workstream.progress} tone={workstream.progress > 0 ? 'amber' : 'gold'} />
+                <span className="fp-build-foot">{workstream.progress}% planning · {workstream.notStarted} not started</span>
+              </button>
+            );
+          })}
+        </div>
+      </Panel>
+
+      <div className="fp-grid-2 fp-grid-2--even mt-3.5">
+        <Panel title="Nine live gates" sub="A gate clears only when the evidence exists, not when a row is marked complete.">
+          <div className="fp-gate-list">
+            {LIVE_GATES.map((gate, index) => (
+              <div key={gate.id} className="fp-gate-row">
+                <span className="fp-gate-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="fp-gate-copy">
+                  <strong>{gate.label}</strong>
+                  <span>{gate.detail}</span>
+                </span>
+                <StatusChip tone="red">Not cleared</StatusChip>
+              </div>
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="What the next real decision is" sub="Technology is not the bottleneck. The perimeter is.">
+          <div className="fp-build-order">
+            {[
+              ['01', 'Choose the vehicle and domicile', 'Fund entity, GP, tax treatment and investor perimeter.'],
+              ['02', 'Appoint counsel and compliance', 'PPM, LPA, subscriptions and the registration/exemption analysis.'],
+              ['03', 'Appoint the operating stack', 'Administrator, auditor, prime broker, bank, tax and insurance.'],
+              ['04', 'Prove the controls', 'Seed capital, NAV, reconciliation, reporting and a launch attestation.'],
+            ].map(([step, title, copy]) => (
+              <div key={step} className="fp-order-row">
+                <span className="fp-order-step">{step}</span>
+                <span>
+                  <strong>{title}</strong>
+                  <span>{copy}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <AtButton variant="outline" iconRight={ArrowUpRight} className="mt-3" onClick={() => onNavigate('documents')}>
+            Open the document room
+          </AtButton>
+        </Panel>
+      </div>
+
+      <Panel
+        className="mt-3.5"
+        title="Build register"
+        sub="Every row is open work. Status changes are browser-local planning edits and do not create legal, regulatory or investor evidence."
+        action={<StatusChip>{filtered.length} shown</StatusChip>}
+      >
+        <div className="fp-filterbar">
+          <SearchInput value={query} onChange={setQuery} placeholder="Search the build register" />
+          <select className="at-select" value={stream} onChange={(event) => setStream(event.target.value)} aria-label="Filter by workstream">
+            <option value="all">All workstreams</option>
+            {FUND_WORKSTREAMS.map((workstream) => <option key={workstream.id} value={workstream.id}>{workstream.label}</option>)}
+          </select>
+          <select className="at-select" value={status} onChange={(event) => setStatus(event.target.value)} aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="Decision needed">Decision needed</option>
+            <option value="In progress">In progress</option>
+            <option value="Not started">Not started</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+          <button
+            type="button"
+            className={`fp-filter-toggle ${criticalOnly ? 'is-active' : ''}`}
+            onClick={() => setCriticalOnly((current) => !current)}
+            aria-pressed={criticalOnly}
+          >
+            <AlertTriangle className="h-3 w-3" aria-hidden />
+            Critical only
+          </button>
+        </div>
+
+        <div className="fp-table-wrap">
+          <table className="fp-table fp-table--compact fp-table--build">
+            <thead>
+              <tr>
+                <th>Workstream</th>
+                <th>Work item</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th>Evidence today</th>
+                <th>Next action</th>
+                <th>Target</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 && <EmptyRow colSpan={8}>No build items match the current filters.</EmptyRow>}
+              {filtered.map((gate) => {
+                const workstream = FUND_WORKSTREAMS.find((item) => item.id === gate.workstream);
+                return (
+                  <tr key={gate.id}>
+                    <td className="is-muted">{workstream?.short || gate.workstream}</td>
+                    <td>
+                      <span className="is-strong">{gate.item}</span>
+                      {gate.critical && <span className="fp-critical-flag">Critical</span>}
+                    </td>
+                    <td><StatusChip>{gate.status}</StatusChip></td>
+                    <td>{gate.owner}</td>
+                    <td className="is-muted fp-build-evidence">{gate.evidence}</td>
+                    <td className="fp-build-next">{gate.next}</td>
+                    <td className="is-muted">{gate.target}</td>
+                    <td>
+                      <AtButton size="sm" variant="quiet" icon={Pencil} onClick={() => onEditGate(gate)} aria-label={`Edit ${gate.item}`} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Panel>
+    </>
+  );
+}
+
+/* ── Audit trail ──────────────────────────────────────────────────── */
+
+function auditTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value || '—';
+  return date.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+export function AuditTrailSection({ events = [], onInspect, notify }) {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [severity, setSeverity] = useState('all');
+
+  const categories = useMemo(() => Array.from(new Set(events.map((event) => event.category))).sort(), [events]);
+  const filtered = useMemo(() => events.filter((event) => {
+    if (category !== 'all' && event.category !== category) return false;
+    if (severity !== 'all' && event.severity !== severity) return false;
+    const haystack = `${event.actor} ${event.role} ${event.action} ${event.object} ${event.detail}`.toLowerCase();
+    return !query.trim() || haystack.includes(query.trim().toLowerCase());
+  }), [category, events, query, severity]);
+
+  const actors = new Set(events.map((event) => event.actor)).size;
+  const warnings = events.filter((event) => event.severity !== 'info').length;
+  const latest = events[0]?.time;
+
+  const exportLog = () => {
+    exportRows(
+      'tbc-audit-trail.csv',
+      ['Time', 'Actor', 'Role', 'Category', 'Action', 'Object', 'Detail', 'Severity'],
+      events.map((event) => [event.time, event.actor, event.role, event.category, event.action, event.object, event.detail, event.severity]),
+    );
+    notify('Audit log exported. It is browser-local and not tamper-evident.');
+  };
+
+  const exportJson = () => {
+    downloadJson('tbc-audit-trail.json', {
+      generatedAt: new Date().toISOString(),
+      status: 'Browser-local audit log',
+      note: 'Browser-local events. No server-side retention, cryptographic chain or regulator-ready evidence.',
+      events,
+    });
+    notify('Audit log exported as JSON.');
+  };
+
+  return (
+    <>
+      <PageHead
+        eyebrow="Audit trail"
+        title="Every workspace action should leave a trail."
+        sub="This log records actions taken in the browser workspace. It is deliberately visible so the pre-launch work can be inspected."
+        actions={(
+          <>
+            <AtButton size="sm" variant="outline" icon={Download} onClick={exportLog}>CSV</AtButton>
+            <AtButton size="sm" variant="outline" icon={FileText} onClick={exportJson}>JSON</AtButton>
+          </>
+        )}
+      />
+
+      <AtAlert icon={ShieldCheck} tone="amber" className="mb-3">
+        <strong>Local workspace log.</strong> Events live in this browser only. There is no server-side retention, cryptographic hash chain, NTP-synchronised clock, access control or regulator-ready evidence. A production audit trail is a separate controlled system.
+      </AtAlert>
+
+      <div className="fp-kpis">
+        <Kpi icon={History} label="Recorded events" value={events.length} note="Browser-local" />
+        <Kpi icon={Users} label="Actors" value={actors} note="Workspace identities" />
+        <Kpi icon={Layers} label="Categories" value={categories.length} note="Across the workspace" />
+        <Kpi icon={AlertTriangle} label="Warnings" value={warnings} note="Local severity" tone={warnings > 0 ? 'text-[var(--at-amber)]' : ''} />
+        <Kpi icon={Clock3} label="Latest event" value={latest ? auditTime(latest) : '—'} note="Local timestamp" />
+        <Kpi icon={ShieldCheck} label="Retention" value="Session" note="No server store" />
+      </div>
+
+      <Panel
+        title="Event log"
+        sub="Filter, inspect and export. Every row is a workspace event, not a live fund record."
+        action={<StatusChip>{filtered.length} shown</StatusChip>}
+      >
+        <div className="fp-filterbar">
+          <SearchInput value={query} onChange={setQuery} placeholder="Search actor, action or object" />
+          <select className="at-select" value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter audit category">
+            <option value="all">All categories</option>
+            {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <select className="at-select" value={severity} onChange={(event) => setSeverity(event.target.value)} aria-label="Filter audit severity">
+            <option value="all">All severities</option>
+            <option value="info">Info</option>
+            <option value="warning">Warning</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div className="fp-table-wrap">
+          <table className="fp-table fp-table--compact fp-table--audit">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Actor</th>
+                <th>Category</th>
+                <th>Action</th>
+                <th>Object</th>
+                <th>Severity</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 && <EmptyRow colSpan={7}>No events match the current filters.</EmptyRow>}
+              {filtered.map((event) => (
+                <tr key={event.id}>
+                  <td className="is-muted fp-audit-time">{auditTime(event.time)}</td>
+                  <td>
+                    <span className="is-strong">{event.actor}</span>
+                    <span className="block text-[8px] text-[var(--at-mut)]">{event.role}</span>
+                  </td>
+                  <td className="is-muted">{event.category}</td>
+                  <td className="is-strong">{event.action}</td>
+                  <td className="is-muted">{event.object}</td>
+                  <td><StatusChip>{event.severity}</StatusChip></td>
+                  <td>
+                    <AtButton size="sm" variant="quiet" iconRight={ArrowUpRight} onClick={() => onInspect(event)}>Inspect</AtButton>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Panel>
+
+      <div className="fp-grid-2 fp-grid-2--even mt-3.5">
+        <Panel title="What this log proves" sub="A useful local record, not a regulated record.">
+          <div className="fp-audit-standard">
+            <div><CheckCircle2 className="h-3.5 w-3.5" aria-hidden /><span>Actions are captured with actor, object, category, severity and local time.</span></div>
+            <div><CheckCircle2 className="h-3.5 w-3.5" aria-hidden /><span>The log can be filtered, inspected and exported for review.</span></div>
+            <div><CheckCircle2 className="h-3.5 w-3.5" aria-hidden /><span>Workspace edits persist in this browser so the planning record can be inspected.</span></div>
+          </div>
+        </Panel>
+        <Panel title="What it does not prove" sub="Do not use this as compliance evidence.">
+          <div className="fp-audit-standard fp-audit-standard--limits">
+            <div><X className="h-3.5 w-3.5" aria-hidden /><span>No server-side retention, backup, legal hold or access control.</span></div>
+            <div><X className="h-3.5 w-3.5" aria-hidden /><span>No cryptographic chain, trusted timestamp or tamper evidence.</span></div>
+            <div><X className="h-3.5 w-3.5" aria-hidden /><span>No regulator, administrator, auditor or investor has reviewed it.</span></div>
+          </div>
+        </Panel>
+      </div>
     </>
   );
 }
