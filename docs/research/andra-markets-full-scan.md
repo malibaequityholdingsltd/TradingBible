@@ -210,7 +210,7 @@ The scan directly informed the following changes in this workstream:
 
 1. **`/methodology`** — a public research and data-standards page covering the four data labels (live, delayed, illustrative, proposed), the source hierarchy, coverage status, non-claims and correction rules.
 2. **Portal depth** — the fund workspace now has 15 sections, including a 56-item fund-build register, nine live gates, an LP preview, and a browser-local audit trail.
-3. **Honest public portal copy** — the `/hedge-funds` page now names the fund-build register, LP preview and audit trail, and states that the portal is a demo, not a live fund.
+3. **Honest public portal copy** — the `/hedge-funds` page now names the fund-build register, LP preview and audit trail, and states that the portal is a pre-launch construction workspace, not a live fund.
 4. **All-markets language** — the Mastercard blueprint and `/financial` page now record the board direction as “all markets, sequenced by licensing readiness,” with no market described as live.
 5. **Metadata discipline** — the new page has a single H1, a logical H2 outline, a sitemap entry and an `llms.txt` entry.
 
