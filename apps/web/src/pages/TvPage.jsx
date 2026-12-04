@@ -491,7 +491,7 @@ export default function TvPage() {
               its buttons stay tappable. */}
           {!ytBlocked && !ytError && <div aria-hidden className="absolute inset-0 bg-transparent" />}
           {/* Floating transport — sound centered, channel steppers by the sides */}
-          <div className={`pointer-events-none absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-3 transition-all duration-500 ${uiHidden ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'}`}>
+          <div className={`pointer-events-none absolute inset-x-0 bottom-20 z-10 flex items-center justify-center gap-3 transition-all duration-500 ${uiHidden ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'}`}>
             <button onClick={() => playLiveChannel((playChannel - 1 + liveChannels.length) % liveChannels.length)} className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full bg-black/60 text-[#f5f5f7] backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#d4af37]" aria-label="Previous channel" title="Previous channel">
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -755,7 +755,7 @@ export default function TvPage() {
 
       {/* ── Bottom bar ───────────────────────────────────────────── */}
       <footer
-        className={`relative z-10 bg-transparent px-5 pb-2 pt-4 transition-all duration-500 sm:px-8 ${uiHidden ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`}
+        className={`relative z-10 mt-auto shrink-0 bg-transparent px-5 pb-2 pt-4 transition-all duration-500 sm:px-8 ${uiHidden ? 'translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`}
       >
         {playChannel !== null ? (
             <div className="mx-auto flex max-w-none items-center justify-center gap-3">
