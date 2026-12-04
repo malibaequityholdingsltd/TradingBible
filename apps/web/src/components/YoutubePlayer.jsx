@@ -35,11 +35,13 @@ function loadApi() {
   return apiPromise;
 }
 
-const YoutubePlayer = React.forwardRef(function YoutubePlayer({ src, title, onPlaying, onBlocked, onApiReady, onLoaded }, ref) {
+const YoutubePlayer = React.forwardRef(function YoutubePlayer({ src, title, onPlaying, onPlayingChange, onBlocked, onApiReady, onLoaded }, ref) {
   const frameRef = useRef(null);
   const playerRef = useRef(null);
   const playingRef = useRef(onPlaying);
   playingRef.current = onPlaying;
+  const playingChangeRef = useRef(onPlayingChange);
+  playingChangeRef.current = onPlayingChange;
   const blockedRef = useRef(onBlocked);
   blockedRef.current = onBlocked;
   const apiRef = useRef(onApiReady);
@@ -124,12 +126,15 @@ const YoutubePlayer = React.forwardRef(function YoutubePlayer({ src, title, onPl
                   if (ref) ref.current = e.target;
                   try { apiRef.current?.(true); } catch { /* noop */ }
                   try { e.target.setOption('captions', 'track', {}); } catch { /* noop */ }
+                  try { playingChangeRef.current?.(true); } catch { /* noop */ }
                   markPlaying(true);
                 } else if (e?.data === PS?.ENDED) {
+                  try { playingChangeRef.current?.(false); } catch { /* noop */ }
                   // Stream/VOD ended — hand back to the auto-advance chain
                   // so the next desk starts with no tap.
                   reportDead();
                 } else if (e?.data === PS?.CUED || e?.data === PS?.PAUSED || e?.data === PS?.UNSTARTED) {
+                  try { playingChangeRef.current?.(false); } catch { /* noop */ }
                   // Cued, paused or never started — resume immediately.
                   forcePlay();
                 }

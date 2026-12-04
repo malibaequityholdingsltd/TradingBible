@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ExternalLink, Loader2, Lock, MonitorPlay, Radio, RefreshCw,
+  ExternalLink, Loader2, Lock, MonitorPlay, Pause, Play, Radio, RefreshCw,
   Volume2, VolumeX,
 } from 'lucide-react';
 import YoutubePlayer from '@/components/YoutubePlayer';
@@ -27,6 +27,7 @@ export default function TerminalTvPanel({ fill = false }) {
   const playerRef = useRef(null);
   const [activeId, setActiveId] = useState('');
   const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(true);
   const [blocked, setBlocked] = useState(false);
   const [failed, setFailed] = useState(false);
   const [altHost, setAltHost] = useState(false);
@@ -55,6 +56,7 @@ export default function TerminalTvPanel({ fill = false }) {
     setFailed(false);
     setAltHost(false);
     setMuted(true);
+    setPlaying(true);
   }, [activeId]);
 
   const setMute = (next) => {
@@ -91,6 +93,19 @@ export default function TerminalTvPanel({ fill = false }) {
           </span>
           <button
             type="button"
+            onClick={() => {
+              if (playing) playerRef.current?.pauseVideo?.();
+              else playerRef.current?.playVideo?.();
+              setPlaying(!playing);
+            }}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] transition hover:border-[#d4af37]/40 hover:text-[#f5f5f7]"
+            title={playing ? 'Pause TV' : 'Play TV'}
+            aria-label={playing ? 'Pause TV' : 'Play TV'}
+          >
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
             onClick={() => setMute(!muted)}
             className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] transition hover:border-[#d4af37]/40 hover:text-[#f5f5f7]"
             title={muted ? 'Unmute TV' : 'Mute TV'}
@@ -115,7 +130,8 @@ export default function TerminalTvPanel({ fill = false }) {
             ref={playerRef}
             src={embed}
             title={active.title || 'TradingBible TV live channel'}
-            onPlaying={() => { setBlocked(false); setFailed(false); }}
+            onPlaying={(ok) => { setBlocked(false); setFailed(false); setPlaying(Boolean(ok)); }}
+            onPlayingChange={setPlaying}
             onBlocked={() => setBlocked(true)}
           />
         ) : (
