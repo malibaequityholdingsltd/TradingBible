@@ -106,7 +106,7 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
       P(t('nav.analyze', null, 'Analyze'), Bot, t('nav.coach', null, 'SI Coach'), 'ai coach chat advice review mistakes discipline score', '/app/coach'),
       P(t('nav.analyze', null, 'Analyze'), Calculator, t('nav.tools', null, 'Risk Tools'), 'risk calculator position size lot stop loss take profit', '/app/tools'),
       P(t('nav.markets', null, 'Markets'), CandlestickChart, t('nav.terminalPro', null, 'Terminal Pro'), 'terminal pro charts candlestick drawings indicators timeframe orderflow footprint heatmap dom replay watchlists quotes', '/app/terminal'),
-      P(t('nav.markets', null, 'Markets'), Gauge, t('nav.indicators', null, 'Indicators'), 'indicators rsi macd ema bollinger signals', '/app/indicators'),
+      P(t('nav.markets', null, 'Markets'), Gauge, t('nav.indicators', null, 'Indicators'), 'indicators rsi macd ema bollinger signals', '/app/terminal?view=indicators'),
       P(t('nav.markets', null, 'Markets'), CircleDot, t('nav.heatmaps', null, 'Heatmaps'), 'heatmap bubbles crypto forex stocks movers gainers losers', '/app/heatmaps'),
       P(t('nav.markets', null, 'Markets'), Layers, t('nav.orderflow', null, 'Order Flow'), 'orderflow order flow footprint depth tape volume delta bookmap dom', '/app/orderflow'),
       P(t('nav.markets', null, 'Markets'), Star, t('nav.watchlists', null, 'Watchlists'), 'watchlist symbols favorites tracking groups', '/app/watchlists'),
@@ -208,7 +208,7 @@ export default function GlobalSearch({ autoFocus = false, onNavigate = null }) {
       kind: 'indicator', group: t('nav.indicators', null, 'Indicators'), icon: Gauge,
       title: d.label || key,
       keys: `${d.label || ''} ${key} indicator overlay study`.toLowerCase(),
-      to: '/app/indicators',
+      to: '/app/terminal?view=indicators',
     }));
     const symbols = (ALL_SYMBOLS || []).map((s) => ({
       kind: 'symbol', group: t('nav.markets', null, 'Markets'), icon: CandlestickChart,

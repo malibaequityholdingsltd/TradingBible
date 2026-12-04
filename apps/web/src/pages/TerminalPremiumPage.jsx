@@ -751,6 +751,7 @@ export default function TerminalPremiumPage() {
                             onTimeframeChange={(tf) => { patch({ timeframe: tf }); log(`timeframe → ${tf}`); }}
                             onChartTypeChange={(ct) => { patch({ chartType: ct }); log(`chart type → ${ct}`); }}
                             replaySignal={replaySignal}
+                            openIndicatorsSignal={viewParam === 'indicators' ? location.key : 0}
                             layout={chartLayout}
                             onLayoutChange={handleChartLayoutChange}
                             focusPanes={focusPanes}

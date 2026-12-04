@@ -18,6 +18,7 @@ import { useI18n } from '@/lib/i18n';
 import { signupsAllowed, usePlatformSettings } from '@/lib/platformSettings';
 import { Card, GhostButton, GoldButton, Kicker } from '@/components/ui-kit';
 import { IosIcon } from '@/components/IosIcon';
+import PublicMegaNav, { PublicMobileNav } from '@/components/PublicMegaNav';
 import {
   CountUp, LaunchCountdown, LaunchPill, Marquee, Parallax, Reveal, ScrollProgress,
   SectionRail, SignalField, Stagger, StaggerItem, TiltCard,
@@ -162,8 +163,6 @@ function Nav({ homeTo, isAuthed, platformName }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLink = 'landing-nav-link rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors';
-  const mobileLink = 'landing-menu-link block rounded-xl px-4 py-3 text-sm font-medium transition-colors';
 
   return (
     <header className={`landing-header fixed inset-x-0 top-[var(--header-h)] z-40 ${scrolled ? 'shadow-xl' : ''}`}>
@@ -173,26 +172,17 @@ function Nav({ homeTo, isAuthed, platformName }) {
           <BrandName name={brand} className="landing-word truncate text-lg font-extrabold tracking-tight sm:text-2xl" />
         </Link>
 
-        <nav className="landing-nav-pill hidden items-center gap-0.5 rounded-full p-1 xl:flex" aria-label="Main navigation">
-          <a href="#platform" className={navLink}>{t('land.features')}</a>
-          <Link to="/programs" className={navLink}>Programs</Link>
-          <Link to="/affiliates" className={navLink}>Affiliates</Link>
-          <Link to="/launch" className={navLink}>Launch</Link>
-          <a href="#academy" className={navLink}>Academy</a>
-          <a href="#company" className={navLink}>Company</a>
-          <Link to="/team" className={navLink}>Team</Link>
-          <Link to="/investors" className={navLink}>Investors</Link>
-        </nav>
+        <PublicMegaNav className="hidden xl:flex" />
 
         <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-1.5">
-          <ThemeSwitcher inline className="landing-control" />
-          <LanguageSwitcher className="landing-control" />
+          <ThemeSwitcher inline className="landing-control landing-action--theme" />
+          <LanguageSwitcher className="landing-control landing-action--language" />
           {isAuthed ? (
-            <GoldButton to={homeTo} className="hidden px-4 py-2.5 text-sm sm:inline-flex">{t('land.openDash')}</GoldButton>
+            <GoldButton to={homeTo} className="landing-action--pricing hidden px-4 py-2.5 text-sm sm:inline-flex">{t('land.openDash')}</GoldButton>
           ) : (
             <>
-              <Link to="/login" className="landing-login hidden rounded-full px-3 py-2 text-sm font-medium transition-colors xl:block">{t('land.login')}</Link>
-              <GoldButton to="/pricing" className="hidden px-4 py-2.5 text-sm sm:inline-flex">{t('land.viewPricing')}</GoldButton>
+              <Link to="/login" className="landing-login landing-action--login hidden rounded-full px-3 py-2 text-sm font-medium transition-colors xl:block">{t('land.login')}</Link>
+              <GoldButton to="/pricing" className="landing-action--pricing hidden px-4 py-2.5 text-sm sm:inline-flex">{t('land.viewPricing')}</GoldButton>
             </>
           )}
           <button
@@ -200,7 +190,7 @@ function Nav({ homeTo, isAuthed, platformName }) {
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={t('nav.menu')}
             aria-expanded={menuOpen}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] transition hover:bg-white/5 active:scale-95 xl:hidden"
+            className="landing-action--menu grid h-9 w-9 shrink-0 place-items-center rounded-[10px] transition hover:bg-white/5 active:scale-95 xl:hidden"
           >
             <IosIcon icon={menuOpen ? X : Menu} size="sm" tone="theme" />
           </button>
@@ -209,19 +199,13 @@ function Nav({ homeTo, isAuthed, platformName }) {
 
       {menuOpen && (
         <div className="landing-menu max-h-[calc(100dvh-var(--header-h)-4rem)] overflow-y-auto px-4 pb-5 pt-2 xl:hidden">
-          <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
-            <a href="#platform" onClick={close} className={mobileLink}>{t('land.features')}</a>
-            <Link to="/programs" onClick={close} className={mobileLink}>Funded programs</Link>
-            <Link to="/affiliates" onClick={close} className={mobileLink}>Affiliates</Link>
-            <Link to="/launch" onClick={close} className={`${mobileLink} landing-menu-link--gold`}>Launch · 25 Dec 2026</Link>
-            <a href="#si" onClick={close} className={mobileLink}>SI Coach</a>
-            <a href="#academy" onClick={close} className={mobileLink}>Academy</a>
-            <a href="#funded" onClick={close} className={mobileLink}>Funded evaluations</a>
-            <a href="#company" onClick={close} className={mobileLink}>Company</a>
-            <Link to="/team" onClick={close} className={mobileLink}>Team & priority seats</Link>
-            <Link to="/investors" onClick={close} className={`${mobileLink} landing-menu-link--gold`}>Investor relations <span className="ml-1 font-mono text-[9px] uppercase tracking-wider opacity-60">Pre-IPO</span></Link>
-            <Link to="/tbc" onClick={close} className={`${mobileLink} landing-menu-link--gold`}>TBC record</Link>
-          </nav>
+          <PublicMobileNav
+            onNavigate={close}
+            extraLinks={[
+              { label: 'SI Coach', href: '#si' },
+              { label: 'Funded evaluations', href: '#funded' },
+            ]}
+          />
           <div className="landing-menu__prefs mt-3 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-3 py-1.5">
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8e8e93]">Theme</span>

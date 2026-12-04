@@ -135,7 +135,7 @@ export function useDrawings(symbol, instanceKey = 'main') {
         setSaveError('cloud save failed — kept on this device');
       }
     }, 600);
-  }, [uid, recordId, symbol]);
+  }, [uid, recordId, symbol, scoped]);
 
   const commit = useCallback((next, { record = true } = {}) => {
     const safe = Array.isArray(next) ? next : [];

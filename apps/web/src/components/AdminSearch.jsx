@@ -81,7 +81,7 @@ export default function AdminSearch() {
       P('Trader App', BarChart3, 'Analytics', 'analytics equity drawdown performance discipline score', '/app/analytics'),
       P('Trader App', LineChart, 'Signals', 'signals indicator market ideas long short', '/app/signals'),
       P('Trader App', Bell, 'Price Alerts', 'alerts price notification levels alarm', '/app/alerts'),
-      P('Trader App', TrendingUp, 'Indicators', 'indicators rsi macd bollinger ema screener', '/app/indicators'),
+      P('Trader App', TrendingUp, 'Indicators', 'indicators rsi macd bollinger ema screener', '/app/terminal?view=indicators'),
       P('Trader App', BarChart3, 'Heatmaps', 'heatmaps market bubbles sectors map', '/app/heatmaps'),
       P('Trader App', TrendingUp, 'Order Flow', 'orderflow footprint volume delta dom', '/app/orderflow'),
       P('Trader App', FlaskConical, 'Backtester', 'backtest strategy history hypothetical results', '/app/backtest'),

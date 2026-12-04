@@ -103,6 +103,12 @@ export default function TvWidget() {
     return () => { delete document.body.dataset.tvOpen; };
   }, [open]);
   const [view, setView] = useState('ads'); // ads | channels | player
+  // The terminal side rail opens the floating TV without navigating away.
+  useEffect(() => {
+    const handler = () => { setOpen(true); setView('channels'); };
+    window.addEventListener('tb:open-tv', handler);
+    return () => window.removeEventListener('tb:open-tv', handler);
+  }, []);
   const [expanded, setExpanded] = useState(() => {
     try {
       if (localStorage.getItem('tb:tv-expanded') === '1') return true;

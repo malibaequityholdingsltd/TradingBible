@@ -42,7 +42,6 @@ const CoachPage = lazy(() => import('./pages/CoachPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'));
 const HeatmapsPage = lazy(() => import('./pages/HeatmapsPage'));
-const IndicatorsPage = lazy(() => import('./pages/IndicatorsPage'));
 const ReportsPage = lazy(() => import('./pages/ReportsPage'));
 const RiskToolsPage = lazy(() => import('./pages/RiskToolsPage'));
 const CommunityPage = lazy(() => import('./pages/CommunityPage'));
@@ -531,7 +530,7 @@ function RoutesWithBoundary() {
                     <Route path="/app/economic-calendar" element={<EverPaidProtected><FeatureGate feature="economicCalendar"><EconomicCalendarPage /></FeatureGate></EverPaidProtected>} />
                     <Route path="/app/charts" element={<TerminalRedirect />} />
                     <Route path="/app/heatmaps" element={<PaidProtected><FeatureGate feature="chartBuilder"><HeatmapsPage /></FeatureGate></PaidProtected>} />
-                    <Route path="/app/indicators" element={<PaidProtected><FeatureGate feature="chartBuilder"><IndicatorsPage /></FeatureGate></PaidProtected>} />
+                    <Route path="/app/indicators" element={<Navigate to="/app/terminal?view=indicators" replace />} />
                     <Route path="/app/journal" element={<PaidProtected><JournalPage /></PaidProtected>} />
                     <Route path="/app/challenges" element={<Protected><ChallengesPage /></Protected>} />
                     <Route path="/app/paper" element={<Protected><PaperPage /></Protected>} />

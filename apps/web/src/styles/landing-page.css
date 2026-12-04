@@ -382,3 +382,40 @@ html.light .landing-mobile-sub__link:hover { color: #14202c; }
 @media (max-width: 1279px) {
   .landing-mega { display: none !important; }
 }
+
+/* Twelve public groups fit the header at the common 1280–1439 laptop
+   widths by tightening the trigger rhythm. The full-size treatment returns
+   at 1440, where the groups have room to breathe. */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .landing-nav-pill { gap: 0 !important; }
+  html .landing-nav-pill .landing-nav-trigger {
+    gap: 3px !important;
+    padding: 6px 4px !important;
+    font-size: 10px !important;
+    letter-spacing: -0.01em;
+  }
+  html .landing-nav-pill .landing-nav-trigger svg { width: 10px; height: 10px; }
+  .landing-word { font-size: 1.12rem !important; }
+}
+
+/* The public header has twelve groups. Keep the desktop menus visible at
+   1280px, then reintroduce the utility cluster as space appears instead of
+   letting the right edge clip. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .landing-header .landing-action--theme,
+  .landing-header .landing-action--language,
+  .landing-header .landing-action--login { display: none !important; }
+  .landing-header .landing-action--pricing { display: inline-flex !important; }
+  .landing-header .landing-action--menu { display: grid !important; }
+}
+@media (min-width: 1536px) {
+  .landing-header .landing-action--login { display: block !important; }
+}
+
+@media (min-width: 1440px) and (max-width: 1535px) {
+  html .landing-nav-pill .landing-nav-trigger {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    font-size: 11px !important;
+  }
+}

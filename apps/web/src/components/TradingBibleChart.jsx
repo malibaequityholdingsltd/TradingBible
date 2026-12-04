@@ -31,7 +31,6 @@ import {
   Lock,
   Magnet,
   Maximize2,
-  Minimize2,
   Minus,
   MousePointer2,
   MoveUpRight,
@@ -373,6 +372,7 @@ export default function TradingBibleChart({
   onSnapshot,
   onShare,
   replaySignal = 0,
+  openIndicatorsSignal = 0,
   layout = 'single',
   onLayoutChange,
   focusPanes = [],
@@ -464,6 +464,9 @@ export default function TradingBibleChart({
   }, [activeSymbol, compareSymbol, setCompareSymbol]);
 
   const [pickerOpen, setPickerOpen] = useState(false);
+  useEffect(() => {
+    if (openIndicatorsSignal) setPickerOpen(true);
+  }, [openIndicatorsSignal]);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [objectsOpen, setObjectsOpen] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
@@ -597,10 +600,16 @@ export default function TradingBibleChart({
     candlesRef.current = visibleCandles;
   }, [visibleCandles]);
 
+  // The focus deck unmounts the single-chart host when the trader opens a
+  // split layout or a desk panel. The chart engine must follow the host out
+  // of the DOM and rebuild when it returns; otherwise the new host div stays
+  // empty because the effect dependencies have not changed.
+  const chartHostVisible = !fullscreen || (deskTab === 'chart' && layout === 'single');
+
   // Build the chart canvas. Rebuilt only when the engine, theme or fullscreen
   // host changes; data, indicators and settings update in place.
   useEffect(() => {
-    if (isTv || !wrapRef.current) return undefined;
+    if (isTv || !wrapRef.current || !chartHostVisible) return undefined;
     const el = wrapRef.current;
     const chart = createChart(el, {
       autoSize: true,
@@ -780,7 +789,7 @@ export default function TradingBibleChart({
       lastPriceLine.current = null;
       lastView.current = '';
     };
-  }, [effectiveType, isLight, accentTick, compact, isTv, fullscreen, instanceKey, activeSymbol, activeTimeframe]);
+  }, [effectiveType, isLight, accentTick, compact, isTv, fullscreen, instanceKey, chartHostVisible]);
 
   // Push price data, volume, compare overlay, indicators and the last-price
   // line whenever the feed changes. The main viewport is fitted once per
@@ -2432,18 +2441,20 @@ export default function TradingBibleChart({
                 </div>
               ) : null}
             </div>
-            {focusDesk && focusRailVisible ? (
-              <div className="tb-focus-side">
-                <FocusMarketRail
-                  desk={focusDesk}
-                  activeSymbol={activeSymbol}
-                  onSelectSymbol={focusDesk.onSelectSymbol}
-                  panel={focusPanel}
-                  onPanelChange={(next) => { setFocusPanel(next); setFocusRailVisible(true); }}
-                  onClose={() => setFocusRailVisible(false)}
-                  alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
-                  showMarketsTab={false}
-                />
+            {focusDesk ? (
+              <div className={`tb-focus-side${focusRailVisible ? '' : ' is-collapsed'}`}>
+                {focusRailVisible ? (
+                  <FocusMarketRail
+                    desk={focusDesk}
+                    activeSymbol={activeSymbol}
+                    onSelectSymbol={focusDesk.onSelectSymbol}
+                    panel={focusPanel}
+                    onPanelChange={(next) => { setFocusPanel(next); setFocusRailVisible(true); }}
+                    onClose={() => setFocusRailVisible(false)}
+                    alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
+                    showMarketsTab={false}
+                  />
+                ) : null}
                 <FocusSideRail
                   active={focusRailVisible ? focusPanel : ''}
                   onChange={(next) => {

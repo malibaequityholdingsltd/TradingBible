@@ -11,7 +11,7 @@ export const PRODUCT_SURFACES = [
   { id: 'analytics', name: 'Trader Analytics', to: '/app/analytics', gate: 'Premium', area: 'Trading', note: 'Equity, drawdown, performance and discipline analytics.' },
   { id: 'signals', name: 'Signals', to: '/app/signals', gate: 'Premium', area: 'Markets', note: 'Published signal ideas, market tab and resolution.' },
   { id: 'alerts', name: 'Price Alerts', to: '/app/alerts', gate: 'Premium', area: 'Markets', note: 'Price-level alerts; delivery depends on configured channels.' },
-  { id: 'indicators', name: 'Indicators', to: '/app/indicators', gate: 'Premium', area: 'Markets', note: 'Indicator library and chart overlays.' },
+  { id: 'indicators', name: 'Indicators', to: '/app/terminal?view=indicators', gate: 'Premium', area: 'Markets', note: 'Indicator library and chart overlays.' },
   { id: 'heatmaps', name: 'Heatmaps', to: '/app/heatmaps', gate: 'Premium', area: 'Markets', note: 'Sector and market heatmaps.' },
   { id: 'orderflow', name: 'Order Flow', to: '/app/orderflow', gate: 'Premium', area: 'Markets', note: 'Footprint, volume delta and depth views.' },
   { id: 'calendar', name: 'Economic Calendar', to: '/app/economic-calendar', gate: 'Ever-paid', area: 'Markets', note: 'Curated events merged above provider data.' },

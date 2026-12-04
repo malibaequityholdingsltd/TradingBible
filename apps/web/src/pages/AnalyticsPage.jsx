@@ -350,10 +350,10 @@ export default function AnalyticsPage() {
             <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ex-muted)]">{t('ana.openCharts', null, 'Open the full chart workspace with drawings, layouts and live quotes.')}</p>
             <span className="mt-2 flex items-center gap-1 text-[10.5px] font-semibold text-[var(--ex-accent)]">Open terminal <ArrowRight className="h-3 w-3" /></span>
           </Link>
-          <Link to="/app/indicators" className="ex-card ex-card--pad ex-card--hover">
+          <Link to="/app/terminal?view=indicators" className="ex-card ex-card--pad ex-card--hover">
             <div className="flex items-center gap-2"><Gauge className="h-4 w-4 text-[var(--ex-accent)]" /><h2 className="ex-card-title">{t('ana.techInd', null, 'Technical indicators')}</h2></div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--ex-muted)]">{t('ana.fullStudio', null, 'Build and inspect indicator studies in the full studio.')}</p>
-            <span className="mt-2 flex items-center gap-1 text-[10.5px] font-semibold text-[var(--ex-accent)]">Open studio <ArrowRight className="h-3 w-3" /></span>
+            <span className="mt-2 flex items-center gap-1 text-[10.5px] font-semibold text-[var(--ex-accent)]">Open in terminal <ArrowRight className="h-3 w-3" /></span>
           </Link>
           <Link to="/app/heatmaps" className="ex-card ex-card--pad ex-card--hover">
             <div className="flex items-center gap-2"><Grid2x2 className="h-4 w-4 text-[var(--ex-accent)]" /><h2 className="ex-card-title">{t('ana.mktHm', null, 'Market heatmaps')}</h2></div>
