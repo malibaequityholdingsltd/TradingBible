@@ -363,6 +363,16 @@ export default function TradingBibleChart({
   hidePicker = true,
   showToolbar = true,
   showDrawingToolbar = true,
+  sharedTool = null,
+  onSharedToolChange,
+  sharedMagnet = null,
+  onSharedMagnetChange,
+  sharedLocked = null,
+  onSharedLockedChange,
+  sharedHideDrawings = null,
+  onSharedHideDrawingsChange,
+  onPaneApi,
+  paneIndex = 0,
   allowFullscreen = true,
   paneMode = false,
   instanceKey = 'main',
@@ -483,13 +493,56 @@ export default function TradingBibleChart({
     return 'markets';
   });
   const [focusDrawerPanel, setFocusDrawerPanel] = useState('markets');
-  const [tool, setTool] = useState('cursor');
+  const [localTool, setLocalTool] = useState('cursor');
+  const tool = sharedTool ?? localTool;
+  const setTool = useCallback((next) => {
+    if (onSharedToolChange) onSharedToolChange(next);
+    else setLocalTool(next);
+  }, [onSharedToolChange]);
   const [pending, setPending] = useState([]);
   const [selected, setSelected] = useState(null);
-  const [magnet, setMagnet] = useState(false);
-  const [locked, setLocked] = useState(false);
-  const [hideDrawings, setHideDrawings] = useState(false);
+  const [localMagnet, setLocalMagnet] = useState(false);
+  const magnet = sharedMagnet ?? localMagnet;
+  const setMagnet = useCallback((next) => {
+    const value = typeof next === 'function' ? next(sharedMagnet ?? localMagnet) : next;
+    if (onSharedMagnetChange) onSharedMagnetChange(value);
+    else setLocalMagnet(value);
+  }, [localMagnet, onSharedMagnetChange, sharedMagnet]);
+  const [localLocked, setLocalLocked] = useState(false);
+  const locked = sharedLocked ?? localLocked;
+  const setLocked = useCallback((next) => {
+    const value = typeof next === 'function' ? next(sharedLocked ?? localLocked) : next;
+    if (onSharedLockedChange) onSharedLockedChange(value);
+    else setLocalLocked(value);
+  }, [localLocked, onSharedLockedChange, sharedLocked]);
+  const [localHideDrawings, setLocalHideDrawings] = useState(false);
+  const hideDrawings = sharedHideDrawings ?? localHideDrawings;
+  const setHideDrawings = useCallback((next) => {
+    const value = typeof next === 'function' ? next(sharedHideDrawings ?? localHideDrawings) : next;
+    if (onSharedHideDrawingsChange) onSharedHideDrawingsChange(value);
+    else setLocalHideDrawings(value);
+  }, [localHideDrawings, onSharedHideDrawingsChange, sharedHideDrawings]);
   const [textPrompt, setTextPrompt] = useState(null);
+  const [activePaneIndex, setActivePaneIndex] = useState(0);
+  const [activePaneApiState, setActivePaneApiState] = useState(null);
+  const activePaneIndexRef = useRef(0);
+  const paneApisRef = useRef({});
+  const paneApiLatestRef = useRef(null);
+  const registerPaneApi = useCallback((index, api) => {
+    if (api) paneApisRef.current[index] = api;
+    else delete paneApisRef.current[index];
+    if (index === activePaneIndexRef.current) setActivePaneApiState(api || null);
+  }, []);
+  const activatePane = useCallback((index) => {
+    activePaneIndexRef.current = index;
+    setActivePaneIndex(index);
+    setActivePaneApiState(paneApisRef.current[index] || null);
+  }, []);
+  const splitStageActive = fullscreen && deskTab === 'chart' && (layout === 'split' || layout === 'quad');
+  useEffect(() => {
+    if (!splitStageActive) return;
+    activatePane(0);
+  }, [splitStageActive, activatePane]);
   const [hover, setHover] = useState(null);
   const [accentTick, setAccentTick] = useState(0);
   const [chartEpoch, setChartEpoch] = useState(0);
@@ -1850,6 +1903,30 @@ export default function TradingBibleChart({
     </div>
   ) : null;
 
+  // The fullscreen split/quad deck has one shared tool rail. Drawing tools
+  // apply to every pane; object actions follow the pane the trader last used.
+  const paneAwareAction = useCallback((name, fallback) => {
+    if (splitStageActive) {
+      const api = paneApisRef.current[activePaneIndexRef.current];
+      if (typeof api?.[name] === 'function') {
+        api[name]();
+        return;
+      }
+    }
+    fallback?.();
+  }, [splitStageActive]);
+  const openIndicators = useCallback(() => paneAwareAction('openIndicators', () => setPickerOpen(true)), [paneAwareAction]);
+  const openSettings = useCallback(() => paneAwareAction('openSettings', () => setSettingsOpen(true)), [paneAwareAction]);
+  const openActions = useCallback(() => paneAwareAction('openActions', () => setActionsOpen(true)), [paneAwareAction]);
+  const railUndo = useCallback(() => paneAwareAction('undo', undo), [paneAwareAction, undo]);
+  const railRedo = useCallback(() => paneAwareAction('redo', redo), [paneAwareAction, redo]);
+  const railRemoveSelected = useCallback(() => paneAwareAction('removeSelected', removeSelected), [paneAwareAction, removeSelected]);
+  const railCanUndo = splitStageActive ? Boolean(activePaneApiState?.canUndo) : dz.canUndo;
+  const railCanRedo = splitStageActive ? Boolean(activePaneApiState?.canRedo) : dz.canRedo;
+  const railHasSelection = splitStageActive ? Boolean(activePaneApiState?.hasSelection) : Boolean(selected);
+  const railIndicatorCount = splitStageActive ? Number(activePaneApiState?.indicatorCount || 0) : indicators.length;
+  const railDrawingsCount = splitStageActive ? Number(activePaneApiState?.drawingsCount || 0) : dz.drawings.length;
+
   const chartRail = useLeftRail ? (
     <aside className={`tb-chart-rail flex w-11 shrink-0 flex-col border-r border-white/8 bg-[#0a0a0f] sm:w-12 ${fullscreen ? 'tb-focus-tools' : ''}`} aria-label="Chart tools">
       {brandHref && !fullscreen && (
@@ -1890,9 +1967,9 @@ export default function TradingBibleChart({
             <button type="button" onClick={() => setMagnet((value) => !value)} title="Magnet: snap to OHLC" aria-label="Magnet: snap to OHLC" aria-pressed={magnet} className={railIconClass(magnet)}><Magnet className="h-4 w-4" /></button>
             <button type="button" onClick={() => setLocked((value) => !value)} title={locked ? 'Unlock drawings' : 'Lock drawings'} aria-label={locked ? 'Unlock drawings' : 'Lock drawings'} aria-pressed={locked} className={railIconClass(locked)}>{locked ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}</button>
             <button type="button" onClick={() => setHideDrawings((value) => !value)} title={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-label={hideDrawings ? 'Show drawings' : 'Hide drawings'} aria-pressed={hideDrawings} className={railIconClass(hideDrawings)}>{hideDrawings ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>
-            <button type="button" onClick={undo} disabled={!dz.canUndo || locked} title="Undo" aria-label="Undo drawing" className={`${railIconClass(false)} disabled:opacity-35`}><RotateCcw className="h-4 w-4" /></button>
-            <button type="button" onClick={redo} disabled={!dz.canRedo || locked} title="Redo" aria-label="Redo drawing" className={`${railIconClass(false)} disabled:opacity-35`}><Redo2 className="h-4 w-4" /></button>
-            <button type="button" onClick={removeSelected} disabled={!selected || locked} title="Delete selected drawing" aria-label="Delete selected drawing" className={`${railIconClass(false)} text-red-400/80 hover:text-red-400 disabled:opacity-35`}><Trash2 className="h-4 w-4" /></button>
+            <button type="button" onClick={railUndo} disabled={!railCanUndo || locked} title="Undo" aria-label="Undo drawing" className={`${railIconClass(false)} disabled:opacity-35`}><RotateCcw className="h-4 w-4" /></button>
+            <button type="button" onClick={railRedo} disabled={!railCanRedo || locked} title="Redo" aria-label="Redo drawing" className={`${railIconClass(false)} disabled:opacity-35`}><Redo2 className="h-4 w-4" /></button>
+            <button type="button" onClick={railRemoveSelected} disabled={!railHasSelection || locked} title="Delete selected drawing" aria-label="Delete selected drawing" className={`${railIconClass(false)} text-red-400/80 hover:text-red-400 disabled:opacity-35`}><Trash2 className="h-4 w-4" /></button>
             {tool === 'path' && pending.length >= 2 && (
               <button type="button" onClick={finishPath} title="Finish path" aria-label="Finish path" className={railIconClass(true)}><Check className="h-4 w-4" /></button>
             )}
@@ -1908,13 +1985,13 @@ export default function TradingBibleChart({
         {showToolbar && (
           <>
             <div className="my-1 h-px w-7 shrink-0 bg-white/8" />
-            <button type="button" onClick={() => setPickerOpen(true)} title={`Indicators (${indicators.length})`} aria-label="Configure indicators" className={railIconClass(false)}>
+            <button type="button" onClick={openIndicators} title={`Indicators (${railIndicatorCount})`} aria-label="Configure indicators" className={railIconClass(false)}>
               <Layers className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => setSettingsOpen(true)} title="Chart settings" aria-label="Chart settings" className={railIconClass(false)}><Settings2 className="h-4 w-4" /></button>
-            <button type="button" onClick={() => setActionsOpen(true)} title="More chart actions" aria-label="More chart actions" className={`${railIconClass(false)} relative`}>
+            <button type="button" onClick={openSettings} title="Chart settings" aria-label="Chart settings" className={railIconClass(false)}><Settings2 className="h-4 w-4" /></button>
+            <button type="button" onClick={openActions} title="More chart actions" aria-label="More chart actions" className={`${railIconClass(false)} relative`}>
               <Ellipsis className="h-4 w-4" />
-              {(compareSymbol || dz.drawings.length > 0) && <span aria-hidden className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#d4af37]" />}
+              {(compareSymbol || railDrawingsCount > 0) && <span aria-hidden className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#d4af37]" />}
             </button>
           </>
         )}
@@ -2224,7 +2301,7 @@ export default function TradingBibleChart({
       status={status}
       showSim={showSim}
       showClosed={showClosed}
-      indicators={indicators.length}
+      indicators={railIndicatorCount}
       candle={lastCandle}
       tabs={focusTabs}
       activeTab={activeDeskTab}
@@ -2232,7 +2309,7 @@ export default function TradingBibleChart({
       onSymbolChange={changeSymbol}
       onTimeframeChange={changeTimeframe}
       onChartTypeChange={changeChartType}
-      onIndicators={() => setPickerOpen(true)}
+      onIndicators={openIndicators}
       onSnapshot={handleSnapshot}
       onShare={handleShare}
       publicMode={publicMode}
@@ -2252,12 +2329,12 @@ export default function TradingBibleChart({
       alertHref={publicMode ? '' : `/app/alerts?symbol=${encodeURIComponent(activeSymbol)}`}
       replayActive={replayActive}
       onReplay={focusPaneCount === 1 ? toggleReplay : undefined}
-      onUndo={undo}
-      onRedo={redo}
-      canUndo={dz.canUndo}
-      canRedo={dz.canRedo}
-      onSettings={() => setSettingsOpen(true)}
-      onCompare={() => setActionsOpen(true)}
+      onUndo={railUndo}
+      onRedo={railRedo}
+      canUndo={railCanUndo}
+      canRedo={railCanRedo}
+      onSettings={openSettings}
+      onCompare={openActions}
       compareSymbol={compareSymbol}
       layout={layout}
       onLayoutChange={onLayoutChange}
@@ -2272,7 +2349,7 @@ export default function TradingBibleChart({
       bars={visibleCandles.length}
       totalBars={candles.length}
       replayActive={replayActive}
-      objects={dz.drawings.length}
+      objects={railDrawingsCount}
       timeframe={activeTimeframe}
       chartType={effectiveType}
       viewLabel={activeDeskTabLabel}
@@ -2311,7 +2388,11 @@ export default function TradingBibleChart({
   const focusMultiChart = focusPaneCount > 1 ? (
     <div className={`tb-focus-multi tb-focus-multi--${layout}`}>
       {focusPaneItems.map((pane, index) => (
-        <section className="tb-focus-pane" key={index}>
+        <section
+          className={`tb-focus-pane${activePaneIndex === index ? ' is-active' : ''}`}
+          key={index}
+          onPointerDownCapture={() => activatePane(index)}
+        >
           <div className="tb-focus-pane__head">
             <SymbolSearchPicker
               value={pane.symbol}
@@ -2353,8 +2434,19 @@ export default function TradingBibleChart({
               compact
               paneMode
               allowFullscreen={false}
-              showToolbar
-              showDrawingToolbar
+              showToolbar={false}
+              showDrawingToolbar={false}
+              sharedTool={tool}
+              onSharedToolChange={setTool}
+              sharedMagnet={magnet}
+              onSharedMagnetChange={setMagnet}
+              sharedLocked={locked}
+              onSharedLockedChange={setLocked}
+              sharedHideDrawings={hideDrawings}
+              onSharedHideDrawingsChange={setHideDrawings}
+              onPaneApi={registerPaneApi}
+              paneIndex={index}
+              publicMode={publicMode}
               showLegend={false}
               hidePicker
             />
@@ -2363,6 +2455,45 @@ export default function TradingBibleChart({
       ))}
     </div>
   ) : null;
+
+  // A split pane registers the controls the shared rail needs. The API object
+  // is stable but reads live state, so status updates notify the rail without
+  // retriggering registration on every render.
+  paneApiLatestRef.current = {
+    undo,
+    redo,
+    removeSelected,
+    canUndo: dz.canUndo,
+    canRedo: dz.canRedo,
+    hasSelection: Boolean(selected),
+    indicatorCount: indicators.length,
+    drawingsCount: dz.drawings.length,
+    openIndicators: () => setPickerOpen(true),
+    openSettings: () => setSettingsOpen(true),
+    openActions: () => setActionsOpen(true),
+  };
+  const buildPaneApi = useCallback(() => ({
+    undo: () => paneApiLatestRef.current?.undo?.(),
+    redo: () => paneApiLatestRef.current?.redo?.(),
+    removeSelected: () => paneApiLatestRef.current?.removeSelected?.(),
+    get canUndo() { return Boolean(paneApiLatestRef.current?.canUndo); },
+    get canRedo() { return Boolean(paneApiLatestRef.current?.canRedo); },
+    get hasSelection() { return Boolean(paneApiLatestRef.current?.hasSelection); },
+    get indicatorCount() { return Number(paneApiLatestRef.current?.indicatorCount || 0); },
+    get drawingsCount() { return Number(paneApiLatestRef.current?.drawingsCount || 0); },
+    openIndicators: () => paneApiLatestRef.current?.openIndicators?.(),
+    openSettings: () => paneApiLatestRef.current?.openSettings?.(),
+    openActions: () => paneApiLatestRef.current?.openActions?.(),
+  }), []);
+  useEffect(() => {
+    if (!onPaneApi) return undefined;
+    onPaneApi(paneIndex, buildPaneApi());
+    return () => onPaneApi(paneIndex, null);
+  }, [buildPaneApi, onPaneApi, paneIndex]);
+  useEffect(() => {
+    if (!onPaneApi) return;
+    onPaneApi(paneIndex, buildPaneApi());
+  }, [buildPaneApi, onPaneApi, paneIndex, dz.canUndo, dz.canRedo, selected, indicators.length, dz.drawings.length]);
 
   const replayBar = replayActive ? (
     <ChartReplayBar
