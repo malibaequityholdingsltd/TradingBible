@@ -48,12 +48,12 @@
 | Production browser check | Desktop header exposed all 12 groups; Company dropdown opened on hover; login and pricing were visible at 1440px. Mobile accordion exposed all groups and Company sublinks. |
 | Production terminal check | `?desk=1&fullscreen=1` was stripped to `?symbol=BTCUSD&view=chart`; stage and chart background were `rgb(0, 0, 0)`; Chart, Order Flow, Footprint, Heatmap, DOM, TV and News tabs rendered. |
 | Production split/quad check | Split and quad rendered two and four panes with zero per-pane toolbars and one shared left rail. A tool selected in the rail appeared in both panes; drawing on the active pane persisted to its pane-scoped storage; shared undo removed it and redo restored it. The active pane had the gold border. |
-| Production TV check | The TV tab mounted a visible YouTube provider iframe. Play/pause and mute/unmute toggles worked, `iframe_api` returned 200, and the floating TradingBible TV panel and live-chat widget opened above the chart. |
+| Production TV check | Re-verified on the current `index-lF8pOSJm.js` build with a disposable premium test account. The TV tab mounted a YouTube iframe; `iframe_api` returned 200 and `window.YT.Player` was available. Pause TV → Play TV → Pause TV and Unmute TV → Mute TV → Unmute TV all toggled; no CSP console errors were recorded. |
 | Production `/tv` page check | Desktop 1440×900 and mobile 390×844 rendered the “LIVE TV · …” pill at the bottom (y=858/806), clear of the 36px market ticker. The previous/sound/next transport sat above it with no overlap and no page errors. |
 | Indicator deep link and active-pane controls | `/app/indicators` resolved to `/app/terminal?view=indicators` with the Indicators picker visible over the chart. In split, the shared rail’s Indicators button opened the picker for the last-used pane. |
 
 ## Remaining limits
 
-- The authenticated terminal was verified by code inspection, lint and build, but not with a real member session because no test account was available.
+- The authenticated terminal was verified with a disposable premium test account, not a real member account. Real-account browser checks still need a member session.
 - No fund vehicle, AUM, track record, investor offering, card programme or live gate exists. The real-data-only portal and prior pre-launch statuses are unchanged.
 - Monarx agent installation was not part of this deployment and remains pending explicit safety review and confirmation.
