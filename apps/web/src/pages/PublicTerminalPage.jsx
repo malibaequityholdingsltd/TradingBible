@@ -179,31 +179,34 @@ export default function PublicTerminalPage() {
               : null;
 
   return (
-    <TradingBibleChart
-      symbol={symbol}
-      timeframe={timeframe}
-      chartType={chartType}
-      quote={quote}
-      height="h-full"
-      hidePicker={false}
-      brandHref="/"
-      publicMode
-      fullscreenSignal="public-terminal"
-      layout={layout}
-      onLayoutChange={setLayout}
-      focusPanes={focusPanes}
-      onFocusPaneChange={changePane}
-      openIndicatorsSignal={urlView === 'indicators' ? 'public-indicators' : 0}
-      onSymbolChange={changeSymbol}
-      onTimeframeChange={setTimeframe}
-      onChartTypeChange={setChartType}
-      onShare={shareView}
-      onSnapshot={shareView}
-      desk={desk}
-      deskTabs={PUBLIC_TABS}
-      deskTab={tab}
-      onDeskTabChange={changeTab}
-      deskPanel={tab !== 'chart' ? deskPanel : null}
-    />
+    <>
+      <h2 className="sr-only">TradingBible public terminal — charts, order flow, footprint, heatmap, DOM, TV and news</h2>
+      <TradingBibleChart
+        symbol={symbol}
+        timeframe={timeframe}
+        chartType={chartType}
+        quote={quote}
+        height="h-full"
+        hidePicker={false}
+        brandHref="/"
+        publicMode
+        fullscreenSignal="public-terminal"
+        layout={layout}
+        onLayoutChange={setLayout}
+        focusPanes={focusPanes}
+        onFocusPaneChange={changePane}
+        openIndicatorsSignal={urlView === 'indicators' ? 'public-indicators' : 0}
+        onSymbolChange={changeSymbol}
+        onTimeframeChange={setTimeframe}
+        onChartTypeChange={setChartType}
+        onShare={shareView}
+        onSnapshot={shareView}
+        desk={desk}
+        deskTabs={PUBLIC_TABS}
+        deskTab={tab}
+        onDeskTabChange={changeTab}
+        deskPanel={tab !== 'chart' ? deskPanel : null}
+      />
+    </>
   );
 }
