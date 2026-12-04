@@ -587,7 +587,7 @@ function AppLayoutContent({ children, title }) {
           <div className="ex-sheet ex-sheet--above-dock">
             <div className="ex-sheet__grab" aria-hidden />
             <div className="ex-sheet__head">
-              <strong>All sections</strong>
+              <strong>TradingBible</strong>
               <button type="button" onClick={() => setMoreOpen(false)} className="ex-icon-btn" aria-label="Close menu"><X /></button>
             </div>
 
@@ -688,8 +688,8 @@ function AppLayoutContent({ children, title }) {
           <div className="ex-nav-drawer__panel">
             <div className="ex-nav-drawer__head">
               <div className="ex-nav-drawer__heading">
-                <span className="ex-nav-drawer__eyebrow">TradingBible workspace</span>
-                <strong>All sections</strong>
+                <span className="ex-nav-drawer__eyebrow">Workspace navigation</span>
+                <strong>TradingBible</strong>
               </div>
               <button type="button" onClick={() => setNavOpen(false)} className="ex-icon-btn" aria-label="Close navigation" autoFocus>
                 <X />
