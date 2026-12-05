@@ -50,6 +50,15 @@ export function isStaffUser(user) {
   return user?.user_settings?.staff?.hired === true;
 }
 
+// Fund workspace access is an explicit approval stored in Supabase Auth
+// app_metadata, which users cannot edit themselves. Admins and hired staff
+// inherit access. A paid plan alone does not grant it.
+export function hasFundAccess(user) {
+  if (!user) return false;
+  if (isAdminUser(user) || isStaffUser(user)) return true;
+  return user.fundAccess === true || user.fundAccess === 'approved';
+}
+
 export function requiredPlanFor(feature) {
   return FEATURE_PLANS[feature] || null;
 }

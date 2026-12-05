@@ -109,7 +109,7 @@ export default function HedgeFundsPage() {
               This page explains the proposition. The workspace tracks the build.
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#8e8e93]">
-              The portal is a pre-launch fund-construction workspace, not a live fund. It records the legal, regulatory, fiduciary and operating work that remains: vehicle, offering, providers, controls, capital, reporting and evidence. Every section shows a verified fact or a real gap. There are no illustrative NAVs, positions, investors or performance figures.
+              The portal is a restricted pre-launch fund-construction workspace, not a live fund. It records the legal, regulatory, fiduciary and operating work that remains: vehicle, offering, providers, controls, capital, reporting and evidence. Access is limited to admins, hired staff and accounts explicitly approved by the operator. Every section shows a verified fact or a real gap. There are no illustrative NAVs, positions, investors or performance figures.
             </p>
           </div>
           <GoldButton to="/hedge-funds/portal" className="shrink-0">Open the fund workspace <ArrowRight className="h-4 w-4" /></GoldButton>

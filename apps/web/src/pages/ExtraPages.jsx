@@ -335,7 +335,7 @@ const forex = filtered.filter((p) => p.kind?.toLowerCase().includes('forex') || 
 }
 
 export function PricingPage() {
-  const { user, isAuthed, updateProfile } = useAuth();
+  const { user, isAuthed } = useAuth();
   const { t } = useI18n();
   const { toast } = useToast();
   const homeTo = homeRouteForUser(isAuthed ? user : null);
@@ -359,11 +359,9 @@ export function PricingPage() {
     try {
       if (kind === 'wallet') {
         await payWithWallet(plan.id, 'month');
-        await updateProfile({ plan: plan.id });
         toast({ title: t('bill.payWallet'), description: plan.name });
       } else if (hasSub) {
         await switchPlan(checkoutPlan);
-        await updateProfile({ plan: plan.id });
         toast({ title: t('c.done'), description: t('bill.switchTo', { name: plan.name }) });
       } else {
         await openCheckout(checkoutPlan);

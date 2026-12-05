@@ -77,8 +77,11 @@ export async function assertAdmin(req) {
 		err.status = 401;
 		throw err;
 	}
-	const profile = await supabase.getUserById(user.id);
-	if (profile?.role === 'admin' || isAdminEmail(user.email)) {
+	// Do not trust public.users.role on its own: that table's row-level policy
+	// lets an authenticated user update their own row, so a self-written role
+	// value is not proof of admin access. The allowlisted owner emails and
+	// server-controlled app_metadata are the authorities.
+	if (isAdminEmail(user.email) || user.app_metadata?.role === 'admin') {
 		assertAdminMfa(req);
 		return user;
 	}
@@ -160,6 +163,7 @@ router.get('/users', supabaseAuth, async (req, res, next) => {
 				plan: p?.plan || au.user_metadata?.plan || null,
 				accountType: p?.accountType || au.user_metadata?.accountType || 'individual',
 				user_settings: p?.user_settings || null,
+				fundAccess: au.app_metadata?.fundAccess === true || au.app_metadata?.fundAccess === 'approved',
 				paddleCustomerId: p?.paddleCustomerId || null,
 				created_at: au.created_at || p?.created_at,
 				confirmed: Boolean(au.email_confirmed_at || au.confirmed_at || au.last_sign_in_at),
@@ -176,6 +180,7 @@ router.get('/users', supabaseAuth, async (req, res, next) => {
 					plan: u.plan || null,
 					accountType: u.accountType || 'individual',
 					user_settings: u.user_settings || null,
+					fundAccess: false,
 					paddleCustomerId: u.paddleCustomerId || null,
 					created_at: u.created_at,
 					confirmed: true,
@@ -196,20 +201,51 @@ router.patch('/users/:id/profile', supabaseAuth, async (req, res, next) => {
 		await assertAdmin(req);
 		const id = String(req.params.id || '').trim();
 		if (!id) return res.status(422).json({ error: 'user id required' });
-		const allowed = ['first_name', 'last_name', 'name', 'dob', 'phone', 'plan', 'role'];
+		const authUser = await supabaseRest(`/auth/v1/admin/users/${encodeURIComponent(id)}`).catch(() => null);
+		if (!authUser?.id) return res.status(404).json({ error: 'user not found' });
+
+		// The public.users table carries name/plan/role, not first/last name,
+		// dob or phone. Names belong in Auth user_metadata; contact fields
+		// belong in user_settings, matching the browser profile path.
 		const patch = {};
-		for (const key of allowed) {
-			if (req.body?.[key] !== undefined) patch[key] = req.body[key];
-		}
-		if (patch.plan === '') patch.plan = null;
+		if (req.body?.name !== undefined) patch.name = req.body.name;
+		if (req.body?.plan !== undefined) patch.plan = req.body.plan === '' ? null : req.body.plan;
+		if (req.body?.role !== undefined) patch.role = req.body.role;
 		if (patch.role && !['user', 'admin', 'trader', 'teacher', 'student'].includes(patch.role)) {
 			return res.status(422).json({ error: 'invalid role' });
 		}
-		if (!Object.keys(patch).length) return res.status(422).json({ error: 'no editable fields supplied' });
-		patch.updated_at = new Date().toISOString();
+
+		const identity = {};
+		for (const key of ['first_name', 'last_name']) {
+			if (req.body?.[key] !== undefined) identity[key] = String(req.body[key] || '').trim();
+		}
+		const contact = {};
+		for (const key of ['dob', 'phone']) {
+			if (req.body?.[key] !== undefined) contact[key] = req.body[key] === '' ? null : req.body[key];
+		}
+
+		if (!Object.keys(patch).length && !Object.keys(identity).length && !Object.keys(contact).length) {
+			return res.status(422).json({ error: 'no editable fields supplied' });
+		}
+
 		const existing = await supabaseRest('/rest/v1/users', {
-			query: { select: 'id', id: `eq.${id}`, limit: 1 },
+			query: { select: 'id,user_settings', id: `eq.${id}`, limit: 1 },
 		}).catch(() => null);
+		const currentSettings = existing?.[0]?.user_settings && typeof existing[0].user_settings === 'object'
+			? existing[0].user_settings
+			: {};
+		const nextSettings = { ...currentSettings, ...contact };
+		if (Object.keys(contact).length) patch.user_settings = nextSettings;
+
+		if (Object.keys(identity).length) {
+			const nextMetadata = { ...(authUser.user_metadata && typeof authUser.user_metadata === 'object' ? authUser.user_metadata : {}), ...identity };
+			await supabaseRest(`/auth/v1/admin/users/${encodeURIComponent(id)}`, {
+				method: 'PUT',
+				body: { user_metadata: nextMetadata },
+			});
+		}
+
+		patch.updated_at = new Date().toISOString();
 		let row;
 		if (existing?.[0]) {
 			const rows = await supabaseRest(`/rest/v1/users?id=eq.${encodeURIComponent(id)}`, {
@@ -219,13 +255,57 @@ router.patch('/users/:id/profile', supabaseAuth, async (req, res, next) => {
 		} else {
 			const rows = await supabaseRest('/rest/v1/users', {
 				method: 'POST',
-				body: { id, ...patch },
+				body: { id, role: 'user', academyAccess: false, user_settings: {}, ...patch },
 				prefer: 'return=representation,resolution=merge-duplicates',
 			});
 			row = rows?.[0];
 		}
-		logger.info(`admin profile update ${id}: ${Object.keys(patch).join(', ')}`);
-		res.json({ ok: true, user: row || { id, ...patch } });
+		logger.info(`admin profile update ${id}: ${[...Object.keys(patch), ...Object.keys(identity)].join(', ')}`);
+		res.json({
+			ok: true,
+			user: {
+				...(row || {}),
+				id,
+				email: authUser.email || row?.email || null,
+				first_name: identity.first_name ?? authUser.user_metadata?.first_name ?? null,
+				last_name: identity.last_name ?? authUser.user_metadata?.last_name ?? null,
+				dob: nextSettings.dob ?? null,
+				phone: nextSettings.phone ?? null,
+			},
+		});
+	} catch (err) { next(err); }
+});
+
+// PATCH /api/admin/users/:id/fund-access — approve or revoke the fund
+// workspace. The flag lives in Supabase Auth app_metadata, which users cannot
+// write themselves, unlike public.users.user_settings.
+router.patch('/users/:id/fund-access', supabaseAuth, async (req, res, next) => {
+	try {
+		const actor = await assertAdmin(req);
+		const id = String(req.params.id || '').trim();
+		if (!id) return res.status(422).json({ error: 'user id required' });
+		if (typeof req.body?.approved !== 'boolean') {
+			return res.status(422).json({ error: 'approved must be true or false' });
+		}
+		const authUser = await supabaseRest(`/auth/v1/admin/users/${encodeURIComponent(id)}`).catch(() => null);
+		if (!authUser?.id) return res.status(404).json({ error: 'user not found' });
+		const appMetadata = {
+			...(authUser.app_metadata && typeof authUser.app_metadata === 'object' ? authUser.app_metadata : {}),
+			fundAccess: req.body.approved,
+			fundAccessUpdatedAt: new Date().toISOString(),
+			fundAccessUpdatedBy: String(actor?.email || 'admin').toLowerCase(),
+		};
+		const updated = await supabaseRest(`/auth/v1/admin/users/${encodeURIComponent(id)}`, {
+			method: 'PUT',
+			body: { app_metadata: appMetadata },
+		});
+		logger.info(`admin fund access ${req.body.approved ? 'approved' : 'revoked'} ${id} by ${actor?.email || 'admin'}`);
+		res.setHeader('Cache-Control', 'private, no-store');
+		res.json({
+			ok: true,
+			fundAccess: req.body.approved,
+			user: { id: updated?.id || id, email: updated?.email || authUser.email || null },
+		});
 	} catch (err) { next(err); }
 });
 

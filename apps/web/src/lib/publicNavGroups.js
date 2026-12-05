@@ -37,7 +37,7 @@ export const NAV_GROUPS = [
       ['Hedge fund desk', '/hedge-funds', 'Terminal, journal, risk book and research for funds.'],
       ['TradingBible Capital', '/fund', 'Proposed fund. No vehicle, AUM or track record.'],
       ['Financial services status', '/financial', 'Licensing readiness and the gates still closed.'],
-      ['Fund portal', '/hedge-funds/portal/overview', 'The pre-launch operating workspace.'],
+      ['Fund portal', '/hedge-funds/portal/overview', 'Restricted pre-launch workspace · sign in required.'],
       ['Investor relations', '/investors', 'The public company record and disclosures.'],
     ],
   },

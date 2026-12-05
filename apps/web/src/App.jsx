@@ -8,7 +8,7 @@ import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { I18nProvider } from '@/lib/i18n';
 import { homeRouteForUser } from '@/lib/homeRoute';
-import { meetsPlan, isStaffUser } from '@/lib/entitlements';
+import { hasFundAccess, meetsPlan, isStaffUser } from '@/lib/entitlements';
 import { isAdminPreview } from '@/lib/adminPreview';
 import { usePlatformSettings } from '@/lib/platformSettings';
 import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
@@ -74,6 +74,7 @@ const ResearchDetailPage = lazy(() => import('./pages/ResearchPage').then((m) =>
 const DataSourcesPage = lazy(() => import('./pages/DataSourcesPage'));
 const ChangelogPage = lazy(() => import('./pages/ChangelogPage'));
 const HedgeFundPortalPage = lazy(() => import('./pages/HedgeFundPortalPage'));
+const FundAccessGate = lazy(() => import('./components/FundAccessGate'));
 const FundraisingStatusPage = lazy(() => import('./pages/FundraisingStatusPage'));
 const PublicFeaturesPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.FeatureHubPage })));
 const PublicFeatureDetailPage = lazy(() => import('./pages/PublicFeaturePages').then((m) => ({ default: m.PublicFeaturePage })));
@@ -211,12 +212,14 @@ function Protected({ children }) {
     return children;
 }
 
-// Login required, but admins are not bounced to the admin console. The fund
-// workspace is a shared pre-launch surface, not an app-area route.
-function AuthOnly({ children }) {
-    const { isAuthed, isAuthReady } = useAuth();
+// The fund workspace is restricted to admins, hired staff and accounts
+// explicitly approved in Supabase Auth app_metadata. A plan alone is not
+// enough, and admins are not bounced to the admin console.
+function FundProtected({ children }) {
+    const { isAuthed, isAuthReady, user } = useAuth();
     if (!isAuthReady) return <PageFallback />;
     if (!isAuthed) return <LoginRedirect />;
+    if (!hasFundAccess(user)) return <FundAccessGate />;
     return children;
 }
 
@@ -461,7 +464,7 @@ function RoutesWithBoundary() {
                     <Route path="/research/:slug" element={<ResearchDetailPage />} />
                     <Route path="/data-sources" element={<DataSourcesPage />} />
                     <Route path="/changelog" element={<ChangelogPage />} />
-                    <Route path="/hedge-funds/portal/*" element={<AuthOnly><HedgeFundPortalPage /></AuthOnly>} />
+                    <Route path="/hedge-funds/portal/*" element={<FundProtected><HedgeFundPortalPage /></FundProtected>} />
                     <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
                     <Route path="/financial" element={<FinancialServicesPage />} />

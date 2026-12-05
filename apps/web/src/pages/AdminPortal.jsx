@@ -78,6 +78,7 @@ function normalizeAdminUser(raw, source) {
       : raw.accountType || raw.account_type || (role === 'teacher' ? 'teacher' : 'trader'),
     trialEndsAt: computeTrialEndsAt(raw),
     subscriptionStatus: raw.subscriptionStatus || (isPaidPlan(raw.plan) ? 'active' : null),
+    fundAccess: raw.fundAccess === true || raw.fundAccess === 'approved',
   };
   return normalized;
 }
@@ -232,10 +233,11 @@ function EditUserModal({ user, userSource, onClose, onSaved }) {
       ? 'professional'
       : ['pro', 'elite'].includes(planKey(user.plan))
         ? 'premium'
-        : planKey(user.plan),
+        : (planKey(user.plan) || ''),
     role: user.role || 'user',
     email: user.email || '',
     phone: user.phone || '',
+    fundAccess: user.fundAccess === true,
   });
   const [saving, setSaving] = useState(false);
 
@@ -252,20 +254,34 @@ function EditUserModal({ user, userSource, onClose, onSaved }) {
         });
         const payload = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(payload?.error || `Update failed (${res.status})`);
-        updated = { ...user, ...(payload.user || form) };
+        updated = { ...user, ...(payload.user || form), fundAccess: form.fundAccess };
+        if (form.fundAccess !== (user.fundAccess === true)) {
+          const accessRes = await fetch(`${API_SERVER_URL}/admin/users/${encodeURIComponent(user.id)}/fund-access`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${pb.authStore.token}` },
+            body: JSON.stringify({ approved: form.fundAccess }),
+          });
+          const accessPayload = await accessRes.json().catch(() => ({}));
+          if (!accessRes.ok) throw new Error(accessPayload?.error || `Fund access update failed (${accessRes.status})`);
+        }
       } else if (userSource === 'profiles') {
         updated = await pb.collection('profiles').update(user.id, {
           user_role: ['admin', 'trader', 'teacher', 'student'].includes(form.role) ? form.role : 'student',
         });
       } else {
-        updated = await pb.collection('users').update(user.id, {
-          first_name: form.first_name,
-          last_name: form.last_name,
+        // The users table has name/plan/role, not first_name, last_name, dob
+        // or phone. Keep the fallback path aligned with the browser profile
+        // writer so it does not fail on a missing column.
+        const nextSettings = {
+          ...(user.user_settings && typeof user.user_settings === 'object' ? user.user_settings : {}),
           dob: form.dob || null,
+          phone: form.phone || null,
+        };
+        updated = await pb.collection('users').update(user.id, {
           name: `${String(form.first_name).trim()} ${String(form.last_name).trim()}`.trim() || form.name,
           plan: form.plan,
           role: form.role,
-          phone: form.phone,
+          user_settings: nextSettings,
         });
       }
       toast({ title: 'User updated', description: `${form.email} saved.` });
@@ -325,6 +341,27 @@ function EditUserModal({ user, userSource, onClose, onSaved }) {
               </select>
             </div>
           </div>
+          <div className="rounded-xl border border-[var(--at-line-soft)] bg-[var(--at-panel-2)] p-3">
+            <label className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                checked={form.fundAccess}
+                onChange={(e) => setForm({ ...form, fundAccess: e.target.checked })}
+                disabled={userSource !== 'api-admin'}
+                className="mt-0.5 h-4 w-4 accent-[var(--at-gold)] disabled:opacity-40"
+              />
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold text-[var(--at-ink)]">Fund workspace access</span>
+                <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--at-mut)]">
+                  Admins and hired staff already have access. Approve this account only for the pre-launch fund workspace; it does not create a fund seat, investor record or offering.
+                </span>
+              </span>
+            </label>
+            <p className="mt-2 text-[10px] leading-relaxed text-[var(--at-mut-2)]">
+              Stored in Supabase Auth app metadata. The account must sign out and back in before the new permission appears.
+              {userSource !== 'api-admin' && ' Fund access can only be changed while the admin API is available.'}
+            </p>
+          </div>
           {userSource === 'profiles' && (
             <p className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/8 px-3 py-2 text-xs text-[var(--at-ink-2)]">
               This account comes from the Supabase profiles table. Role updates are enabled; billing-plan fields are read-only here.
@@ -353,6 +390,7 @@ function UserDetailModal({ user, onClose }) {
     ['Phone', user.phone || '—'],
     ['Plan', planLabel(user.plan)],
     ['Role', user.role || 'user'],
+    ['Fund access', user.fundAccess ? 'Approved' : 'Not approved'],
     ['Verified', user.verified ? 'Yes' : 'No'],
     ['Primary Market', user.primaryMarket || '—'],
     ['Experience', user.experience || '—'],
@@ -1067,10 +1105,13 @@ export function AdminUsers() {
                     </td>
                     <td data-label="Plan">{planBadge(u.plan)}</td>
                     <td data-label="Role">
-                      {u.user_settings?.suspended && <Badge color="red"><Ban className="h-3 w-3" /> Suspended</Badge>}
-                      {!u.user_settings?.suspended && (u.role === 'admin'
-                        ? <Badge color="gold"><Shield className="h-3 w-3" /> Admin</Badge>
-                        : <Badge color="muted">{(u.role || 'user').charAt(0).toUpperCase() + (u.role || 'user').slice(1)}</Badge>)}
+                      <div className="flex flex-wrap items-center gap-1">
+                        {u.user_settings?.suspended && <Badge color="red"><Ban className="h-3 w-3" /> Suspended</Badge>}
+                        {!u.user_settings?.suspended && (u.role === 'admin'
+                          ? <Badge color="gold"><Shield className="h-3 w-3" /> Admin</Badge>
+                          : <Badge color="muted">{(u.role || 'user').charAt(0).toUpperCase() + (u.role || 'user').slice(1)}</Badge>)}
+                        {u.fundAccess && <Badge color="gold"><Briefcase className="h-3 w-3" /> Fund</Badge>}
+                      </div>
                     </td>
                     <td data-label="Status">
                       {u.verified

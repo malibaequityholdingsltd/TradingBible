@@ -32,7 +32,7 @@ function statusBadge(status) {
 }
 
 export default function BillingPage() {
-  const { user, updateProfile } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useI18n();
   const plans = PLANS.filter((plan) => plan.id !== 'free').map((plan) => translatePlan(t, plan));
@@ -79,7 +79,6 @@ export default function BillingPage() {
     setBusy(plan);
     try {
       await switchPlan(plan);
-      await updateProfile({ plan });
       toast({ title: t('c.done'), description: t('bill.switchTo', { name: plan }) });
       await load();
     } catch (err) {
@@ -115,7 +114,6 @@ export default function BillingPage() {
       await payWithWallet(plan);
       toast({ title: t('bill.payWallet'), description: `${plan}` });
       await load();
-      await updateProfile({ plan });
     } catch (err) {
       toast({ variant: 'destructive', title: t('bill.payWallet'), description: err?.message || t('c.retry') });
     } finally { setBusy(null); }

@@ -191,7 +191,10 @@ function createSupabaseCompatClient() {
   function mapRecord(user, profile) {
     if (!user) return null;
     const normalized = normalizeProfile(profile, profile?.profileSource || 'users');
-    const admin = isAdminEmail(user.email);
+    // app_metadata is server-controlled. A public.users.role value is not
+    // proof of admin access because RLS lets a user update their own row.
+    const admin = isAdminEmail(user.email) || user.app_metadata?.role === 'admin';
+    const fundAccess = user.app_metadata?.fundAccess === true || user.app_metadata?.fundAccess === 'approved';
     // OAuth providers ship full_name instead of first/last — split it as a
     // last-resort fallback so social signups still get a real name.
     const metaName = String(user.user_metadata?.full_name || user.user_metadata?.name || '').trim();
@@ -216,7 +219,8 @@ function createSupabaseCompatClient() {
       teacherBio: normalized?.teacherBio || user.user_metadata?.teacherBio || null,
       collectionName: 'users',
       ...normalized,
-      role: admin ? 'admin' : (normalized?.role || user.user_metadata?.role || 'user'),
+      fundAccess,
+      role: admin ? 'admin' : (normalized?.role === 'admin' ? 'user' : (normalized?.role || user.user_metadata?.role || 'user')),
     };
   }
 
