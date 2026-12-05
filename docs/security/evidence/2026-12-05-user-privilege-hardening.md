@@ -1,6 +1,7 @@
 # User privilege hardening and fund workspace entitlement — 5 December 2026
 
 **Scope:** Supabase `public.users` self-write path, admin authorization, fund workspace access, admin user editing and production rollout.
+**Commit:** `a74a922` on `origin/rewrite`.
 **Production assets:** `assets/index-DEAOP9a5.js`, `assets/index-Wjq8d_Nx.css`, `assets/FundAccessGate-BCR7ousq.js`, `assets/AdminPortal-w93_LMxR.js`, `assets/HedgeFundPortalPage-BJw8SC6z.js`.
 **Status:** Application and API changes are live. The database trigger in `deploy/APPLY_USER_PRIVILEGE_HARDENING.sql` was applied to production on 5 December 2026 through the Supabase Management API and verified. A fresh Supabase CLI login replaced the expired stored token for this operation.
 
@@ -59,6 +60,7 @@ The test accounts were deleted immediately afterwards. No real account or produc
 | `npm run lint --prefix apps/api` | Passed. |
 | `npm run test --prefix apps/web` | 13 files / 64 tests passed. |
 | `npm run build --prefix apps/web` | Passed; 3,084 modules. |
+| `npm run verify` | Academy 17 paths / 76 courses / 347 lessons; public routes 78 / 72 sitemap / 72 llms / 4 notes; release guards passed; security audit passed for 1,570 tracked files with two known large-file skip warnings. |
 | Local fund gate | Anonymous → `/login?next=…`; normal member → gate; approved account → portal; admin → portal. |
 | Local admin UI | Checkbox approved a disposable account; `app_metadata.fundAccess` became `true` with the approving admin's email. |
 | Production API | `PATCH /hcgi/api/admin/users/:id/fund-access` returned 200; non-admin attempt returned 403. |
