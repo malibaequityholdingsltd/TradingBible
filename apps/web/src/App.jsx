@@ -211,6 +211,15 @@ function Protected({ children }) {
     return children;
 }
 
+// Login required, but admins are not bounced to the admin console. The fund
+// workspace is a shared pre-launch surface, not an app-area route.
+function AuthOnly({ children }) {
+    const { isAuthed, isAuthReady } = useAuth();
+    if (!isAuthReady) return <PageFallback />;
+    if (!isAuthed) return <LoginRedirect />;
+    return children;
+}
+
 function AdminProtected({ children }) {
     const { isAuthed, isAuthReady, user } = useAuth();
     if (!isAuthReady) return <PageFallback />;
@@ -452,7 +461,7 @@ function RoutesWithBoundary() {
                     <Route path="/research/:slug" element={<ResearchDetailPage />} />
                     <Route path="/data-sources" element={<DataSourcesPage />} />
                     <Route path="/changelog" element={<ChangelogPage />} />
-                    <Route path="/hedge-funds/portal/*" element={<HedgeFundPortalPage />} />
+                    <Route path="/hedge-funds/portal/*" element={<AuthOnly><HedgeFundPortalPage /></AuthOnly>} />
                     <Route path="/fund-portal" element={<Navigate to="/hedge-funds/portal/overview" replace />} />
                     <Route path="/fund" element={<FundPage />} />
                     <Route path="/financial" element={<FinancialServicesPage />} />
