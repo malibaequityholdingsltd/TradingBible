@@ -69,6 +69,16 @@ const FinancialServicesPage = lazy(() => import('./pages/FinancialServicesPage')
 const HedgeFundsPage = lazy(() => import('./pages/HedgeFundsPage'));
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
 const MarketsPage = lazy(() => import('./pages/MarketsPage'));
+const MarketScreenerPage = lazy(() => import('./pages/market-lab/MarketScreenerPage'));
+const MarketHeatmapsPage = lazy(() => import('./pages/market-lab/MarketHeatmapsPage'));
+const MarketCalendarsPage = lazy(() => import('./pages/market-lab/MarketCalendarsPage'));
+const MarketNewsFlowPage = lazy(() => import('./pages/market-lab/MarketNewsFlowPage'));
+const MarketPortfoliosPage = lazy(() => import('./pages/market-lab/MarketPortfoliosPage'));
+const MarketYieldCurvesPage = lazy(() => import('./pages/market-lab/MarketYieldCurvesPage'));
+const MarketOptionsPage = lazy(() => import('./pages/market-lab/MarketOptionsPage'));
+const MarketMacroMapPage = lazy(() => import('./pages/market-lab/MarketMacroMapPage'));
+const PineLabPage = lazy(() => import('./pages/market-lab/PineLabPage'));
+const McpServerPage = lazy(() => import('./pages/market-lab/McpServerPage'));
 const ResearchHubPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchHubPage })));
 const ResearchDetailPage = lazy(() => import('./pages/ResearchPage').then((m) => ({ default: m.ResearchDetailPage })));
 const DataSourcesPage = lazy(() => import('./pages/DataSourcesPage'));
@@ -460,6 +470,16 @@ function RoutesWithBoundary() {
                     <Route path="/hedge-funds" element={<HedgeFundsPage />} />
                     <Route path="/methodology" element={<MethodologyPage />} />
                     <Route path="/markets" element={<MarketsPage />} />
+                    <Route path="/markets/screener" element={<MarketScreenerPage />} />
+                    <Route path="/markets/heatmaps" element={<MarketHeatmapsPage />} />
+                    <Route path="/markets/calendars" element={<MarketCalendarsPage />} />
+                    <Route path="/markets/news" element={<MarketNewsFlowPage />} />
+                    <Route path="/markets/portfolios" element={<MarketPortfoliosPage />} />
+                    <Route path="/markets/yield-curves" element={<MarketYieldCurvesPage />} />
+                    <Route path="/markets/options" element={<MarketOptionsPage />} />
+                    <Route path="/markets/macro" element={<MarketMacroMapPage />} />
+                    <Route path="/pine" element={<PineLabPage />} />
+                    <Route path="/mcp" element={<McpServerPage />} />
                     <Route path="/research" element={<ResearchHubPage />} />
                     <Route path="/research/:slug" element={<ResearchDetailPage />} />
                     <Route path="/data-sources" element={<DataSourcesPage />} />

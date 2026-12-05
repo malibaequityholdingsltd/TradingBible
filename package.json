@@ -15,7 +15,8 @@
     "verify:public": "node scripts/verify-public-routes.mjs",
     "generate:public": "npm run generate:public --prefix apps/web",
     "audit:public": "node scripts/audit-public.mjs",
-    "audit:public:prod": "BASE_URL=https://tradingbible.app node scripts/audit-public.mjs"
+    "audit:public:prod": "BASE_URL=https://tradingbible.app node scripts/audit-public.mjs",
+    "mcp:tradingbible": "node tools/tradingbible-mcp.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.0.3"
