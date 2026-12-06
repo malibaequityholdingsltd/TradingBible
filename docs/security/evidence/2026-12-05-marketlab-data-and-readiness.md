@@ -87,6 +87,8 @@ The server was spawned over stdio against the local API:
   - `/api/news-flow?category=markets` returned 80 items with both source labels.
   - `/api/yield-curve` and `/api/macro-map` returned 200; macro had 38 countries.
 - `/markets`, `/markets/screener`, `/markets/options`, `/pine`, `/mcp` and `/data-sources` returned 200.
+- The MCP server was smoke-tested against its default production base: 8 tools listed, `screen_market` returned 2 of 250 crypto rows, and `get_macro` returned 38 countries.
+- A Playwright probe rendered 150 screener rows, 21 visible option rows (from the 486-row chain), the calendar, and the runtime data-source cards with no page errors. The runtime cards reported 9 `WIRED · CONFIGURED` providers and 2 `WIRED · KEY MISSING` providers.
 - The first production audit found one light-mode contrast failure on the options table header (`4.33:1`). The shared `Th` component now uses `--ex-text-2`; the rebuilt SPA passed the 12-route targeted audit and then the **full 82-route × 2-theme production audit**. The full audit report is `.tmp/public-audit-2026-12-06T02-46-33-402Z.json`; 486 non-fatal console entries were local/API `429`s from the audit burst.
 
 ## 3. Fallback-specific evidence
