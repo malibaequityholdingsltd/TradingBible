@@ -681,6 +681,7 @@ export default {
     'hm.commodity': '大宗商品',
     'hm.sector': '板块',
     'hm.stock': '股票',
+    'hm.etf': 'ETF',
     'ch.candles': 'K线',
     'ch.line': '折线',
     'ch.area': '面积',

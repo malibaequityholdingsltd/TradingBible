@@ -2,9 +2,9 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   ChartCandlestick, Grid2x2, CalendarDays, Newspaper, Briefcase, LineChart,
-  Layers3, Globe2, Code2, Server, Gauge, ArrowUpRight, Database,
+  Layers3, Globe2, Code2, Server, Gauge,
 } from 'lucide-react';
-import PublicSiteShell from '@/components/PublicSiteShell';
+import AppLayout from '@/components/AppLayout';
 import { GhostButton, Kicker } from '@/components/ui-kit';
 
 export const MARKET_LAB_TABS = [
@@ -18,9 +18,11 @@ export const MARKET_LAB_TABS = [
   { to: '/markets/macro', label: 'Macro map', icon: Globe2 },
   { to: '/pine', label: 'Pine Lab', icon: Code2 },
   { to: '/mcp', label: 'MCP server', icon: Server },
-  { to: '/data-sources', label: 'Data sources', icon: Database },
 ];
 
+// MarketLab is a signed-in workstation, not a public landing page. It uses the
+// same AppLayout as the rest of the member product so the sidebar, command
+// search and top bar never disappear when a member opens a market tool.
 export default function MarketLabShell({
   title,
   description,
@@ -30,21 +32,18 @@ export default function MarketLabShell({
   status,
 }) {
   return (
-    <PublicSiteShell>
-      <div className="mx-auto w-full max-w-[110rem] px-4 pb-16 pt-[calc(7rem+var(--safe-top))] sm:px-8">
+    <AppLayout title={`MarketLab · ${title}`}>
+      <div className="mx-auto w-full max-w-[110rem] pb-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl">
             <Kicker>{eyebrow}</Kicker>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ex-text)] sm:text-4xl">{title}</h1>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ex-text)] sm:text-3xl">{title}</h1>
             <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[var(--ex-text-2)] sm:text-sm">{description}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {actions}
             <GhostButton to="/app/terminal" className="!px-3.5 !py-2 !text-xs">
               <ChartCandlestick className="mr-1.5 h-3.5 w-3.5" /> Open terminal
-            </GhostButton>
-            <GhostButton to="/markets" className="!px-3.5 !py-2 !text-xs">
-              Atlas <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
             </GhostButton>
           </div>
         </div>
@@ -54,7 +53,7 @@ export default function MarketLabShell({
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--ex-up)] opacity-50" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--ex-up)]" />
           </span>
-          <span className="font-mono uppercase tracking-[0.08em] text-[var(--ex-accent)]">Public market data</span>
+          <span className="font-mono uppercase tracking-[0.08em] text-[var(--ex-accent)]">Source-labelled market data</span>
           <span className="hidden h-3 w-px bg-[var(--ex-line)] sm:block" />
           <span>
             Keyless public feeds — crypto via Binance/DEX, equities and ETFs via Nasdaq, rates via US Treasury,
@@ -88,6 +87,6 @@ export default function MarketLabShell({
 
         <div className="mt-5">{children}</div>
       </div>
-    </PublicSiteShell>
+    </AppLayout>
   );
 }

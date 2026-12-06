@@ -2533,7 +2533,7 @@ export default function TradingBibleChart({
           {focusTop}
           <div className="tb-focus-body">
             {showingChart ? chartRail : null}
-            {focusDesk ? (
+            {showingChart && focusDesk ? (
               <div className={`tb-focus-watch${focusWatchCollapsed ? ' is-collapsed' : ''}`}>
                 {focusWatchCollapsed ? (
                   <button
@@ -2572,7 +2572,7 @@ export default function TradingBibleChart({
                 </div>
               ) : null}
             </div>
-            {focusDesk ? (
+            {showingChart && focusDesk ? (
               <div className={`tb-focus-side${focusRailVisible ? '' : ' is-collapsed'}`}>
                 {focusRailVisible ? (
                   <FocusMarketRail
@@ -2602,7 +2602,7 @@ export default function TradingBibleChart({
           </div>
           {focusStatus}
           {zoomDock}
-          {focusRailOpen && focusDesk ? (
+          {showingChart && focusRailOpen && focusDesk ? (
             <div className="tb-focus-drawer">
               <button type="button" className="tb-focus-drawer__backdrop" aria-label="Close market panel" onClick={() => setFocusRailOpen(false)} />
               <FocusMarketRail

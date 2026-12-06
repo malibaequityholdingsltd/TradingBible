@@ -1,7 +1,8 @@
 // Market heatmap data. Crypto cells pull live 24h stats from Binance; every
 // other category resolves through the same Yahoo-first feed as /quotes —
-// live price plus real period-over-period change from history. The seeded
-// generator below is a last-resort fallback for Yahoo outages only.
+// price plus real period-over-period change from history. A provider miss
+// drops that symbol; it never substitutes a synthetic move or scales a 24h
+// move into another period.
 
 import { yahooQuote, yahooPeriodChange, yahooSymbolFor } from '../utils/yahoo.js';
 import { fetchTimeout, firstUpstream } from '../utils/fetchTimeout.js';
@@ -75,6 +76,24 @@ const SECTOR = [
 	['XAR', 'Aerospace & Defense'], ['TAN', 'Solar'], ['JETS', 'Airlines'],
 ];
 
+const ETF = [
+	['SPY', 'S&P 500 ETF'], ['QQQ', 'Nasdaq 100 ETF'], ['DIA', 'Dow 30 ETF'], ['IWM', 'Russell 2000 ETF'],
+	['VTI', 'Total US Market ETF'], ['VOO', 'Vanguard S&P 500 ETF'], ['IVV', 'iShares S&P 500 ETF'],
+	['VEA', 'Developed Markets ETF'], ['VWO', 'Emerging Markets ETF'], ['IEFA', 'Core MSCI EAFE ETF'],
+	['AGG', 'US Aggregate Bond ETF'], ['BND', 'Total Bond Market ETF'], ['TLT', '20+ Year Treasury ETF'],
+	['IEF', '7-10 Year Treasury ETF'], ['SHY', '1-3 Year Treasury ETF'], ['LQD', 'Investment Grade Credit ETF'],
+	['HYG', 'High Yield Credit ETF'], ['GLD', 'Gold ETF'], ['SLV', 'Silver ETF'], ['USO', 'Crude Oil ETF'],
+	['XLE', 'Energy Select Sector ETF'], ['XLK', 'Technology Select Sector ETF'], ['XLF', 'Financial Select Sector ETF'],
+	['XLV', 'Health Care Select Sector ETF'], ['XLY', 'Consumer Discretionary ETF'], ['XLI', 'Industrial Select Sector ETF'],
+	['XLB', 'Materials Select Sector ETF'], ['XLU', 'Utilities Select Sector ETF'], ['XLRE', 'Real Estate Select Sector ETF'],
+	['XLC', 'Communication Services ETF'], ['SMH', 'Semiconductor ETF'], ['SOXX', 'Semiconductor ETF'],
+	['XBI', 'Biotech ETF'], ['KRE', 'Regional Banks ETF'], ['XRT', 'Retail ETF'], ['XHB', 'Homebuilders ETF'],
+	['JETS', 'Airlines ETF'], ['TAN', 'Solar ETF'], ['ICLN', 'Clean Energy ETF'], ['ARKK', 'ARK Innovation ETF'],
+	['ARKG', 'ARK Genomic ETF'], ['ARKW', 'ARK Next Generation ETF'], ['IBIT', 'Spot Bitcoin ETF'],
+	['FBTC', 'Fidelity Bitcoin ETF'], ['BITO', 'Bitcoin Futures ETF'], ['UUP', 'US Dollar Index ETF'],
+	['FXE', 'Euro Currency ETF'], ['FXY', 'Japanese Yen ETF'], ['EEM', 'Emerging Markets ETF'], ['EWJ', 'Japan ETF'],
+];
+
 const STOCK = [
 	['AAPL', 'Apple', 224.5], ['MSFT', 'Microsoft', 428], ['GOOGL', 'Alphabet', 178],
 	['AMZN', 'Amazon', 186], ['TSLA', 'Tesla', 248], ['META', 'Meta', 512], ['NVDA', 'NVIDIA', 128],
@@ -109,31 +128,6 @@ const STOCK = [
 ];
 
 const PERIODS = ['1h', '4h', '1d', '1w', '1M', '1Y'];
-const PERIOD_VOL = { '1h': 0.6, '4h': 1.4, '1d': 2.6, '1w': 5.5, '1M': 11, '1Y': 42 };
-
-function mulberry32(seed) {
-	let a = seed;
-	return () => {
-		a |= 0; a = (a + 0x6d2b79f5) | 0;
-		let t = Math.imul(a ^ (a >>> 15), 1 | a);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
-function seedStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h) + 1; }
-
-function synthCell(symbol, name, price, period) {
-	const rand = mulberry32(seedStr(symbol + period));
-	const spread = PERIOD_VOL[period];
-	const changePercent = +(((rand() - 0.5) * 2) * spread).toFixed(2);
-	const base = price || (rand() * 400 + 20);
-	const changeAmount = +((base * changePercent) / 100).toFixed(2);
-	// Deterministic pseudo-volume (separate stream so price/change stay stable).
-	// Gives non-crypto bubbles meaningful relative sizes in Volume mode.
-	const vrand = mulberry32(seedStr(symbol + period + ':vol'));
-	const quoteVolume = Math.round(base * (2000 + vrand() * 800000));
-	return { symbol, name, price: +base.toFixed(2), changePercent, changeAmount, volume: quoteVolume, quoteVolume, live: false };
-}
 
 // Bounded parallelism so a cold 160-symbol poll doesn't 429 Yahoo.
 async function mapLimit(items, limit, fn) {
@@ -155,20 +149,30 @@ async function mapLimit(items, limit, fn) {
 async function yahooCells(entries, period, market) {
 	const cells = await mapLimit(entries, 10, async ([disp, name]) => {
 		const ySym = yahooSymbolFor(disp);
-		if (!ySym) return synthCell(disp, name, 0, period);
+		if (!ySym) return null;
 		const [q, hist] = await Promise.all([
 			yahooQuote(disp).catch(() => null),
 			period === '1d' ? null : yahooPeriodChange(ySym, period).catch(() => null),
 		]);
-		if (!q) return synthCell(disp, name, 0, period);
+		if (!q) return null;
+		// Never substitute a different period's move (or a synthetic move) for
+		// the requested period. A missing history window drops the row instead.
+		if (period !== '1d' && hist == null) return null;
 		const changePercent = hist ?? q.changePercent;
+		if (!Number.isFinite(Number(changePercent))) return null;
+		// Propagate the real provider and real-time flag. Yahoo is treated as
+		// delayed; CNBC explicitly reports whether its cached quote is live.
+		const delayed = q.source === 'yahoo' || q.delayed === true;
 		return {
 			symbol: disp, name, price: q.price, changePercent,
 			changeAmount: +((q.price * changePercent) / 100).toFixed(2),
-			volume: q.volume || 0, quoteVolume: 0, live: true, source: 'yahoo',
+			volume: q.volume || 0, quoteVolume: 0,
+			live: !delayed,
+			delayed,
+			source: q.source || 'yahoo',
 		};
 	});
-	return cells.map((c) => ({ ...c, market }));
+	return cells.filter(Boolean).map((c) => ({ ...c, market }));
 }
 
 async function cryptoLive(period) {
@@ -178,6 +182,7 @@ async function cryptoLive(period) {
 	// from the 24h ticker). Cache keeps the 15s poll cheap: one Binance
 	// batch per TTL window instead of 60 klines requests per poll.
 	const realChanges = period === '1d' ? null : await periodChanges(period).catch(() => null);
+	if (period !== '1d' && !realChanges) return [];
 	try {
 		const upstream = await firstUpstream(
 			['https://data-api.binance.vision', 'https://api.binance.com', 'https://api.binance.us'],
@@ -187,19 +192,22 @@ async function cryptoLive(period) {
 		if (!upstream.ok) throw new Error('binance');
 		const data = await upstream.json();
 		const byId = Object.fromEntries(data.map((t) => [t.symbol, t]));
-		const scale = PERIOD_VOL[period] / PERIOD_VOL['1d'];
 		return CRYPTO.map(([disp, id, name]) => {
 			const t = byId[id];
-			if (!t) return synthCell(disp, name, 0, period);
+			if (!t) return null;
 			const price = Number(t.lastPrice);
-			const real = realChanges?.get(id);
-			const changePercent = +(real ?? Number(t.priceChangePercent) * scale).toFixed(2);
+			// For 1d, the 24h ticker change is the actual 1d change. For every
+			// other period, require the kline-derived change — do not scale 24h.
+			const changePercent = period === '1d'
+				? Number(t.priceChangePercent)
+				: Number(realChanges?.get(id));
+			if (!Number.isFinite(price) || !Number.isFinite(changePercent)) return null;
 			const volume = Number(t.volume) || 0; // base-asset volume
 			const quoteVolume = Number(t.quoteVolume) || 0; // USDT volume — bubble-size proxy
-			return { symbol: disp, name, price: +price.toFixed(2), changePercent, changeAmount: +((price * changePercent) / 100).toFixed(2), volume, quoteVolume };
-		});
+			return { symbol: disp, name, price: +price.toFixed(2), changePercent: +changePercent.toFixed(2), changeAmount: +((price * changePercent) / 100).toFixed(2), volume, quoteVolume, live: true, delayed: false, source: 'binance' };
+		}).filter(Boolean);
 	} catch {
-		return CRYPTO.map(([disp, , name]) => synthCell(disp, name, 0, period));
+		return [];
 	}
 }
 
@@ -239,27 +247,54 @@ export default async (req, res) => {
 	const period = PERIODS.includes(String(req.query.period)) ? String(req.query.period) : '1d';
 
 	const tag = (cells, market) => cells.map((c) => ({ ...c, market }));
+	const yahooCrypto = () => yahooCells(
+		CRYPTO.map(([display, , name]) => [display, name]),
+		period,
+		'crypto',
+	);
 	let cells;
+	let source = '';
+	let delayed = false;
+	const yahooLabel = 'yahoo finance / cnbc';
 	switch (type) {
-		case 'crypto': cells = tag(await cryptoLive(period), 'crypto'); break;
-		case 'forex': cells = await yahooCells(FOREX, period, 'forex'); break;
-		case 'commodity': cells = await yahooCells(COMMODITY, period, 'commodity'); break;
-		case 'sector': cells = await yahooCells(SECTOR, period, 'sector'); break;
-		case 'stock': cells = await yahooCells(STOCK, period, 'stock'); break;
+		case 'crypto': {
+			const binance = await cryptoLive(period);
+			if (binance.length) {
+				cells = tag(binance, 'crypto');
+				source = 'binance';
+			} else {
+				// Binance DNS/geo failures are real; fall back to the same
+				// keyless Yahoo/CNBC quotes every other category uses.
+				cells = await yahooCrypto();
+				source = yahooLabel;
+				delayed = true;
+			}
+			break;
+		}
+		case 'forex': cells = await yahooCells(FOREX, period, 'forex'); source = yahooLabel; delayed = true; break;
+		case 'commodity': cells = await yahooCells(COMMODITY, period, 'commodity'); source = yahooLabel; delayed = true; break;
+		case 'sector': cells = await yahooCells(SECTOR, period, 'sector'); source = yahooLabel; delayed = true; break;
+		case 'stock': cells = await yahooCells(STOCK, period, 'stock'); source = yahooLabel; delayed = true; break;
+		case 'etf': cells = await yahooCells(ETF, period, 'etf'); source = yahooLabel; delayed = true; break;
 		case 'all': {
-			const [c, f, cm, se, st] = await Promise.all([
+			const [c, f, cm, se, st, et] = await Promise.all([
 				cryptoLive(period),
 				yahooCells(FOREX, period, 'forex'),
 				yahooCells(COMMODITY, period, 'commodity'),
 				yahooCells(SECTOR, period, 'sector'),
 				yahooCells(STOCK, period, 'stock'),
+				yahooCells(ETF, period, 'etf'),
 			]);
-			cells = [...tag(c, 'crypto'), ...f, ...cm, ...se, ...st];
+			const liveCrypto = c.length > 0;
+			const cryptoCells = liveCrypto ? tag(c, 'crypto') : await yahooCrypto();
+			cells = [...cryptoCells, ...f, ...cm, ...se, ...st, ...et];
+			source = liveCrypto ? `binance + ${yahooLabel}` : yahooLabel;
+			delayed = true;
 			break;
 		}
 		default:
-			return res.status(422).json({ error: 'type must be crypto, forex, commodity, sector, stock or all' });
+			return res.status(422).json({ error: 'type must be crypto, forex, commodity, sector, stock, etf or all' });
 	}
 
-	res.json({ type, period, cells });
+	res.json({ type, period, source, delayed, cells });
 };

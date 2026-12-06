@@ -415,11 +415,22 @@ function RootRedirect() {
 // header, footer and phone dock do not remount on every click.
 function PersistentChrome({ children }) {
     const { pathname } = useLocation();
+    const { isAuthed } = useAuth();
     const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+    // MarketLab tools are member surfaces. Mount the member chrome for a
+    // signed-in user so opening a market tool never drops them into the
+    // public site header/footer. Guests are redirected by the route guards;
+    // the public /markets atlas stays on the public shell.
+    const isMemberMarketLab = isAuthed && (
+        pathname === '/pine'
+        || pathname === '/mcp'
+        || pathname.startsWith('/markets/')
+    );
     const isApp = pathname === '/app'
         || pathname.startsWith('/app/')
         || pathname === '/leaderboard'
-        || pathname === '/student';
+        || pathname === '/student'
+        || isMemberMarketLab;
     const isCapital = pathname === '/stock'
         || pathname === '/stock/TB'
         || pathname === '/investors'
@@ -470,16 +481,16 @@ function RoutesWithBoundary() {
                     <Route path="/hedge-funds" element={<HedgeFundsPage />} />
                     <Route path="/methodology" element={<MethodologyPage />} />
                     <Route path="/markets" element={<MarketsPage />} />
-                    <Route path="/markets/screener" element={<MarketScreenerPage />} />
-                    <Route path="/markets/heatmaps" element={<MarketHeatmapsPage />} />
-                    <Route path="/markets/calendars" element={<MarketCalendarsPage />} />
-                    <Route path="/markets/news" element={<MarketNewsFlowPage />} />
-                    <Route path="/markets/portfolios" element={<MarketPortfoliosPage />} />
-                    <Route path="/markets/yield-curves" element={<MarketYieldCurvesPage />} />
-                    <Route path="/markets/options" element={<MarketOptionsPage />} />
-                    <Route path="/markets/macro" element={<MarketMacroMapPage />} />
-                    <Route path="/pine" element={<PineLabPage />} />
-                    <Route path="/mcp" element={<McpServerPage />} />
+                    <Route path="/markets/screener" element={<Protected><MarketScreenerPage /></Protected>} />
+                    <Route path="/markets/heatmaps" element={<Protected><MarketHeatmapsPage /></Protected>} />
+                    <Route path="/markets/calendars" element={<Protected><MarketCalendarsPage /></Protected>} />
+                    <Route path="/markets/news" element={<Protected><MarketNewsFlowPage /></Protected>} />
+                    <Route path="/markets/portfolios" element={<Protected><MarketPortfoliosPage /></Protected>} />
+                    <Route path="/markets/yield-curves" element={<Protected><MarketYieldCurvesPage /></Protected>} />
+                    <Route path="/markets/options" element={<Protected><MarketOptionsPage /></Protected>} />
+                    <Route path="/markets/macro" element={<Protected><MarketMacroMapPage /></Protected>} />
+                    <Route path="/pine" element={<Protected><PineLabPage /></Protected>} />
+                    <Route path="/mcp" element={<Protected><McpServerPage /></Protected>} />
                     <Route path="/research" element={<ResearchHubPage />} />
                     <Route path="/research/:slug" element={<ResearchDetailPage />} />
                     <Route path="/data-sources" element={<DataSourcesPage />} />

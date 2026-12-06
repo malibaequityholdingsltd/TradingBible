@@ -31,13 +31,14 @@ const CATEGORIES = [
   { id: 'commodity', key: 'hm.commodity' },
   { id: 'sector', key: 'hm.sector' },
   { id: 'stock', key: 'hm.stock' },
+  { id: 'etf', key: 'hm.etf' },
 ];
 
-export default function MarketHeatmap({ type, setType, period, setPeriod, onSelect, showCategoryTabs = true }) {
+export default function MarketHeatmap({ type, setType, period, setPeriod, onSelect, showCategoryTabs = true, fill = false }) {
   const { t } = useI18n();
 
   return (
-    <div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         {showCategoryTabs && (
           <div className="flex flex-wrap gap-1.5">
@@ -59,9 +60,11 @@ export default function MarketHeatmap({ type, setType, period, setPeriod, onSele
         </div>
       </div>
 
-      <HeatmapGuard key={`${type}-${period}`}>
-        <CryptoBubbles key={type} type={type} period={period} onSelect={onSelect} />
-      </HeatmapGuard>
+      <div className={fill ? 'min-h-0 flex-1' : undefined}>
+        <HeatmapGuard key={`${type}-${period}`}>
+          <CryptoBubbles key={type} type={type} period={period} onSelect={onSelect} fill={fill} />
+        </HeatmapGuard>
+      </div>
     </div>
   );
 }

@@ -11,7 +11,8 @@ function cleanCell(c) {
     symbol: str(c.symbol), name: str(c.name),
     price: num(c.price), changePercent: num(c.changePercent),
     changeAmount: num(c.changeAmount), volume: num(c.volume),
-    quoteVolume: num(c.quoteVolume), live: c.live === true,
+    quoteVolume: num(c.quoteVolume), marketCap: num(c.marketCap),
+    live: c.live === true, delayed: c.delayed === true,
     source: str(c.source), market: str(c.market),
   };
 }
@@ -20,6 +21,7 @@ function cleanCell(c) {
 export function useHeatmap(type, period, refreshMs = 25000) {
   const [cells, setCells] = useState([]);
   const [status, setStatus] = useState('loading');
+  const [meta, setMeta] = useState({ source: '', delayed: false, asOf: '' });
   const [nonce, setNonce] = useState(0);
   const timer = useRef(null);
 
@@ -29,14 +31,22 @@ export function useHeatmap(type, period, refreshMs = 25000) {
       if (!res.ok) throw new Error(`status ${res.status}`);
       const data = await res.json();
       setCells((data.cells || []).map(cleanCell).filter(Boolean));
+      setMeta({
+        source: str(data.source),
+        delayed: data.delayed === true,
+        asOf: str(data.asOf),
+      });
       setStatus('ready');
     } catch {
-      setStatus((prev) => (prev === 'ready' ? 'ready' : 'error'));
+      // Keep the last successful cells on screen, but never keep claiming
+      // they are live: the feed state must surface the failed refresh.
+      setStatus('error');
     }
   }, [type, period, nonce]);
 
   useEffect(() => {
     setStatus('loading');
+    setMeta({ source: '', delayed: false, asOf: '' });
     fetchData();
     timer.current = setInterval(fetchData, refreshMs);
     return () => clearInterval(timer.current);
@@ -47,7 +57,7 @@ export function useHeatmap(type, period, refreshMs = 25000) {
     setNonce((n) => n + 1);
   }, []);
 
-  return { cells, status, retry };
+  return { cells, status, retry, ...meta };
 }
 
 export default useHeatmap;

@@ -400,7 +400,14 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 }
 .tb-focus-tab.is-active svg { opacity: 1; }
 
-.tb-focus-stage--panel { overflow: hidden; }
+/* Non-chart desks are full-screen workstations, not cards inside the chart
+ * stage. The stage gives the whole viewport to Order Flow, Footprint,
+ * Heatmap, DOM, TV and News; the chart stays mounted underneath so switching
+ * back is still instant. */
+.tb-focus-stage--panel {
+  padding: 0;
+  overflow: hidden;
+}
 /* Keep the chart mounted (so switching back is instant) but hide its canvas,
  * legend and floating controls behind the desk panel. */
 .tb-focus-stage--panel > .tb-focus-chart { visibility: hidden; }
@@ -409,17 +416,18 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
   inset: 0;
   z-index: 6;
   display: flex;
-  padding: 10px;
+  padding: 0;
   background: var(--tbv-bg);
 }
 .tb-focus-panel {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
-  overflow-y: auto;
-  border: 1px solid var(--tbv-line);
-  border-radius: 10px;
-  background: rgba(8, 10, 13, 0.72);
-  padding: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 .tb-focus-panel__empty {
   padding: 24px;
@@ -1462,8 +1470,8 @@ html.light .tb-app-shell .tb-term.tb-term--fixed .tb-term-tab--active {
   .tb-focus-tabs { padding: 0 6px; }
   .tb-focus-tab { height: 36px; padding: 0 9px; font-size: 9px; }
   .tb-focus-stage--panel { padding: 0; }
-  .tb-focus-panel-overlay { padding: 6px; }
-  .tb-focus-panel { border-radius: 8px; padding: 6px; }
+  .tb-focus-panel-overlay { padding: 0; }
+  .tb-focus-panel { border-radius: 0; padding: 0; }
   .tb-focus-top { gap: 10px; }
   .tb-focus-tool--label span,
   .tb-focus-tool--label b { display: none; }

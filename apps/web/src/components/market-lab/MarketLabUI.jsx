@@ -116,14 +116,19 @@ export function Panel({ title, sub, actions, children, className = '', padded = 
   );
 }
 
-export function SourceLine({ source, delayed, asOf, count, className = '' }) {
+export function SourceLine({ source, delayed, asOf, count, loading = false, className = '' }) {
+  const hasRows = count == null || count > 0;
+  const pending = loading && !source;
+  const available = Boolean(source) && hasRows;
   return (
     <div className={`flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--ex-muted)] ${className}`}>
       <span className="inline-flex items-center gap-1.5">
-        <span className={`h-1.5 w-1.5 rounded-full ${source ? 'bg-[var(--ex-up)]' : 'bg-[var(--ex-warning)]'}`} />
-        {source || 'feed unavailable'}
+        <span className={`h-1.5 w-1.5 rounded-full ${pending ? 'animate-pulse bg-[var(--ex-accent)]' : available ? (delayed ? 'bg-[var(--ex-warning)]' : 'bg-[var(--ex-up)]') : 'bg-[var(--ex-warning)]'}`} />
+        {pending ? 'connecting' : source || 'feed unavailable'}
       </span>
-      {delayed ? <Pill tone="warning">Delayed</Pill> : <Pill tone="up">Live</Pill>}
+      {pending
+        ? <Pill tone="muted">Loading</Pill>
+        : available ? (delayed ? <Pill tone="warning">Delayed</Pill> : <Pill tone="up">Live</Pill>) : <Pill tone="muted">Unavailable</Pill>}
       {asOf && <span>As of {String(asOf)}</span>}
       {count != null && <span>{count} rows</span>}
     </div>

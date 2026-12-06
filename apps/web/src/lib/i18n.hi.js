@@ -681,6 +681,7 @@ export default {
     'hm.commodity': 'कमोडिटी',
     'hm.sector': 'सेक्टर',
     'hm.stock': 'स्टॉक',
+    'hm.etf': 'ईटीएफ',
     'ch.candles': 'कैंडल',
     'ch.line': 'लाइन',
     'ch.area': 'एरिया',

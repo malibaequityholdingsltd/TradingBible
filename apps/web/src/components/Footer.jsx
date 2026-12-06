@@ -37,11 +37,8 @@ const COLUMNS = [
     links: [
       { labelKey: 'fot.l_features_overview', to: '/features' },
       { label: 'Public terminal', to: '/app/terminal' },
-      { label: 'MarketLab screener', to: '/markets/screener' },
-      { label: 'Market calendars', to: '/markets/calendars' },
-      { label: 'Options lab', to: '/markets/options' },
-      { label: 'Pine Lab', to: '/pine' },
-      { label: 'MCP server', to: '/mcp' },
+      { label: 'MarketLab · members', to: '/markets' },
+      { label: 'Data sources', to: '/data-sources' },
       { labelKey: 'fot.l_pricing', to: '/pricing' },
       { labelKey: 'fot.l_tbc', to: '/tbc', badge: 'Proposed' },
       { labelKey: 'fot.l_plans_comparison', to: '/pricing#plans' },

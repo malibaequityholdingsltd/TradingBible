@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity, ArrowRight, BarChart3, Bitcoin, Briefcase, CalendarDays, Code2, Coins,
-  Database, DollarSign, Gauge, Globe2, Grid2x2, Layers, Layers3, LineChart, Newspaper,
+  Database, DollarSign, Gauge, Globe2, Grid2x2, Layers, Layers3, LineChart, LockKeyhole, Newspaper,
   Server, ShieldCheck, Wallet,
 } from 'lucide-react';
 import { Card, GhostButton, GoldButton } from '@/components/ui-kit';
@@ -14,17 +14,17 @@ import { ATLAS_NON_CLAIMS, MARKET_GROUPS, REFERENCE_COVERAGE } from '@/lib/marke
 const ICONS = { Activity, BarChart3, Bitcoin, Coins, DollarSign, Layers, Wallet };
 
 const MARKETLAB_TOOLS = [
-  { to: '/markets/screener', label: 'Screener', body: 'Stocks, ETFs, crypto, CEX, DEX and bond ETFs.', icon: Gauge },
-  { to: '/markets/heatmaps', label: 'Heatmaps', body: 'Cross-asset bubble map by period and category.', icon: Grid2x2 },
-  { to: '/markets/calendars', label: 'Calendars', body: 'Economic releases, earnings, dividends and IPOs.', icon: CalendarDays },
-  { to: '/markets/news', label: 'News flow', body: 'Source-labelled headlines across six market groups.', icon: Newspaper },
-  { to: '/markets/portfolios', label: 'Portfolios', body: 'A browser-local ledger with average cost and P&L.', icon: Briefcase },
-  { to: '/markets/yield-curves', label: 'Yield curves', body: 'US Treasury curve, history and 2s10s / 3m10y.', icon: LineChart },
-  { to: '/markets/options', label: 'Options', body: 'Delayed chain, IV, Greeks and a payoff lab.', icon: Layers3 },
-  { to: '/markets/macro', label: 'Macro map', body: 'World Bank growth, inflation, debt and population.', icon: Globe2 },
-  { to: '/pine', label: 'Pine Lab', body: 'Run a safe Pine-like subset on real OHLC candles.', icon: Code2 },
-  { to: '/mcp', label: 'MCP server', body: 'Read-only market tools for MCP-capable agents.', icon: Server },
-  { to: '/data-sources', label: 'Data sources', body: 'Live status, delay and licensing for every feed.', icon: Database },
+  { to: '/markets/screener', label: 'Screener', body: 'Stocks, ETFs, crypto, CEX, DEX and bond ETFs.', icon: Gauge, access: 'member' },
+  { to: '/markets/heatmaps', label: 'Heatmaps', body: 'Cross-asset weighted map by period and sector.', icon: Grid2x2, access: 'member' },
+  { to: '/markets/calendars', label: 'Calendars', body: 'Economic releases, earnings, dividends and IPOs.', icon: CalendarDays, access: 'member' },
+  { to: '/markets/news', label: 'News flow', body: 'Source-labelled headlines across six market groups.', icon: Newspaper, access: 'member' },
+  { to: '/markets/portfolios', label: 'Portfolios', body: 'A browser-local ledger with average cost and P&L.', icon: Briefcase, access: 'member' },
+  { to: '/markets/yield-curves', label: 'Yield curves', body: 'US Treasury curve, history and 2s10s / 3m10y.', icon: LineChart, access: 'member' },
+  { to: '/markets/options', label: 'Options', body: 'Delayed chain, IV, Greeks and a payoff lab.', icon: Layers3, access: 'member' },
+  { to: '/markets/macro', label: 'Macro map', body: 'World Bank growth, inflation, debt and population.', icon: Globe2, access: 'member' },
+  { to: '/pine', label: 'Pine Lab', body: 'Run a safe Pine-like subset on real OHLC candles.', icon: Code2, access: 'member' },
+  { to: '/mcp', label: 'MCP server', body: 'Read-only market tools for MCP-capable agents.', icon: Server, access: 'member' },
+  { to: '/data-sources', label: 'Data sources', body: 'Live status, delay and licensing for every feed.', icon: Database, access: 'public' },
 ];
 
 const TONE = {
@@ -139,9 +139,9 @@ export default function MarketsPage() {
       </PublicSection>
 
       <PublicSection
-        eyebrow="MarketLab"
-        title="Nine working surfaces, each with its source on the page."
-        sub="MarketLab is the public research layer: real keyless feeds where they exist, an explicit unavailable state where they do not, and no synthetic prices. Portfolio and watchlist state stays in your browser."
+        eyebrow="MarketLab · members"
+        title="Ten member surfaces, each with its source on the page."
+        sub="The atlas is public. The MarketLab workstation is not: screener, heatmaps, calendars, news flow, portfolios, yield curves, options, macro maps, Pine Lab and the MCP server require a signed-in account and open inside the member app shell. The data-sources register stays public."
       >
         <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
           {MARKETLAB_TOOLS.map((tool) => {
@@ -151,12 +151,16 @@ export default function MarketsPage() {
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#d4af37]/20 bg-[#d4af37]/[0.06] text-[#d4af37]">
                   <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden />
                 </span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ex-text)]">
                     {tool.label}
-                    <ArrowRight className="h-3 w-3 text-[var(--ex-muted)] transition group-hover:translate-x-0.5 group-hover:text-[#d4af37]" />
+                    {tool.access === 'member' && <LockKeyhole className="h-3 w-3 text-[var(--ex-muted)]" aria-label="Sign-in required" />}
+                    <ArrowRight className="ml-auto h-3 w-3 text-[var(--ex-muted)] transition group-hover:translate-x-0.5 group-hover:text-[#d4af37]" />
                   </span>
                   <span className="mt-1 block text-[11px] leading-relaxed text-[var(--ex-muted)]">{tool.body}</span>
+                  <span className="mt-1.5 block font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[var(--ex-muted)]">
+                    {tool.access === 'member' ? 'Member tool · sign in required' : 'Public reference'}
+                  </span>
                 </span>
               </Link>
             );

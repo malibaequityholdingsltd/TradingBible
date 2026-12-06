@@ -1,0 +1,330 @@
+{
+  "at": "2026-12-06T06:30:54.048Z",
+  "results": [
+    {
+      "route": "/markets/screener",
+      "final": "/login?next=%2Fmarkets%2Fscreener",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/heatmaps",
+      "final": "/login?next=%2Fmarkets%2Fheatmaps",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/calendars",
+      "final": "/login?next=%2Fmarkets%2Fcalendars",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/news",
+      "final": "/login?next=%2Fmarkets%2Fnews",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/portfolios",
+      "final": "/login?next=%2Fmarkets%2Fportfolios",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/yield-curves",
+      "final": "/login?next=%2Fmarkets%2Fyield-curves",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/options",
+      "final": "/login?next=%2Fmarkets%2Foptions",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets/macro",
+      "final": "/login?next=%2Fmarkets%2Fmacro",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/pine",
+      "final": "/login?next=%2Fpine",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/mcp",
+      "final": "/login?next=%2Fmcp",
+      "hasLogin": true,
+      "toolHeading": false,
+      "ok": true
+    },
+    {
+      "route": "/markets",
+      "final": "/markets",
+      "thin": 10451,
+      "ok": true
+    },
+    {
+      "route": "/data-sources",
+      "final": "/data-sources",
+      "thin": 15692,
+      "ok": true
+    }
+  ],
+  "desktopTabs": [
+    {
+      "tab": "Chart",
+      "box": null,
+      "stage": null,
+      "fill": null,
+      "exits": [],
+      "panelText": ""
+    },
+    {
+      "tab": "Order Flow",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "Order flow · crypto book AAPL has no public order book. Order Flow needs a crypto market "
+    },
+    {
+      "tab": "Footprint",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "● LIVE FEED 5m tick-rule · 1 prints candle Δ +1.00 gold line = POC Built from live feed t"
+    },
+    {
+      "tab": "Heatmap",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Loading fee"
+    },
+    {
+      "tab": "DOM",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "DOM · AAPL L1 quote · ladder indicative Size 355.87 ASK 353.87 ASK 351.87 ASK 349.87 ASK 3"
+    },
+    {
+      "tab": "TV",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "TRADINGBIBLE TV Bloomberg News Live 23 LIVE FULL GUIDE NEWS · LIVE Bloomberg News Live ORI"
+    },
+    {
+      "tab": "News",
+      "box": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "stage": {
+        "x": 0,
+        "y": 90,
+        "width": 1440,
+        "height": 780
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "HIGH-IMPACT · AAPL Full calendar No high-impact events for AAPL this week. HEADLINES · "
+    }
+  ],
+  "phoneTabs": [
+    {
+      "tab": "Chart",
+      "box": null,
+      "stage": null,
+      "fill": null,
+      "exits": [],
+      "panelText": ""
+    },
+    {
+      "tab": "Order Flow",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "Order flow · crypto book AAPL has no public order book. Order Flow needs a crypto market "
+    },
+    {
+      "tab": "Footprint",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "● LIVE FEED 5m tick-rule · 1 prints candle Δ +1.00 gold line = POC Built from live feed t"
+    },
+    {
+      "tab": "Heatmap",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Loading fee"
+    },
+    {
+      "tab": "DOM",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "DOM · AAPL L1 quote · ladder indicative Size 355.87 ASK 353.87 ASK 351.87 ASK 349.87 ASK 3"
+    },
+    {
+      "tab": "TV",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "TRADINGBIBLE TV Bloomberg News Live 23 LIVE FULL GUIDE NEWS · LIVE Bloomberg News Live ORI"
+    },
+    {
+      "tab": "News",
+      "box": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "stage": {
+        "x": 0,
+        "y": 192,
+        "width": 390,
+        "height": 568
+      },
+      "fill": true,
+      "exits": [],
+      "panelText": "HIGH-IMPACT · AAPL Full calendar No high-impact events for AAPL this week. HEADLINES · "
+    }
+  ],
+  "consoleErrors": [
+    "Fetch error from : ",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"message\":\"Something went wrong!\",\"requestId\":\"6f31518c-546b-456f-b697-e2173ae25f09\"}",
+    "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"failed to load ads\"}"
+  ],
+  "failures": []
+}

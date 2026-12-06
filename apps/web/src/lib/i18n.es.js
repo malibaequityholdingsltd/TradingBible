@@ -681,6 +681,7 @@ export default {
     'hm.commodity': 'Materias primas',
     'hm.sector': 'Sectores',
     'hm.stock': 'Acciones',
+    'hm.etf': 'ETFs',
     'ch.candles': 'Velas',
     'ch.line': 'Línea',
     'ch.area': 'Área',

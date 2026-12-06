@@ -113,6 +113,7 @@ const EXCHANGE_LABEL = { binance: 'Binance', coinbase: 'Coinbase', nyse: 'NYSE',
 const EXCHANGES_BY_TYPE = {
   crypto: ['binance', 'coinbase'],
   stock: ['nyse', 'nasdaq'],
+  etf: ['nyse', 'nasdaq'],
   sector: ['nyse'],
   forex: ['oanda'],
   commodity: ['spot'],
@@ -126,7 +127,7 @@ function exchangeOf(cell, type) {
   if (m === 'forex') return 'oanda';
   if (m === 'commodity') return 'spot';
   if (m === 'sector') return 'nyse';
-  if (m === 'stock') return NASDAQ_STOCKS.has(cell.symbol) ? 'nasdaq' : 'nyse';
+  if (m === 'stock' || m === 'etf') return NASDAQ_STOCKS.has(cell.symbol) ? 'nasdaq' : 'nyse';
   return 'spot';
 }
 function exchangeMatch(cell, type, exchange) {
@@ -135,9 +136,9 @@ function exchangeMatch(cell, type, exchange) {
   return exchangeOf(cell, type) === exchange;
 }
 
-export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
+export default function CryptoBubbles({ type = 'crypto', period, onSelect, fill = false }) {
   const { t } = useI18n();
-  const { cells, status, retry } = useHeatmap(type, period, 15000);
+  const { cells, status, retry, delayed } = useHeatmap(type, period, 15000);
   const [mode, setMode] = useState('move'); // 'move' | 'volume'
   const [schemeId, setSchemeId] = useState(() => {
     try { return THEMES[localStorage.getItem(SCHEME_KEY)] ? localStorage.getItem(SCHEME_KEY) : 'meadow'; }
@@ -200,11 +201,11 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
     if (!el) return undefined;
     const ro = new ResizeObserver(() => {
       const r = el.getBoundingClientRect();
-      setSize({ w: Math.max(300, r.width), h: 460 });
+      setSize({ w: Math.max(300, r.width), h: Math.max(300, Math.round(fill ? r.height : 460)) });
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [fill]);
 
   // Sync nodes with the visible page (keep positions across refreshes).
   const compact = type === 'all';
@@ -336,7 +337,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
   const labelColor = scheme.label;
 
   return (
-    <div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
       {/* Premium glass control bar: search + size mode + live status */}
       <div className="mb-2 flex flex-wrap items-center gap-2 rounded-2xl border border-[#d4af37]/15 bg-gradient-to-b from-white/[0.04] to-transparent p-2 shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur">
         <div className="relative min-w-[180px] flex-1 sm:max-w-xs">
@@ -366,9 +367,15 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
             <BarChart3 className="h-3.5 w-3.5" />{t('hm.volume', null, 'Volume')}
           </button>
         </div>
-        <span className="ml-auto flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-[11px] font-semibold text-[#8e8e93]">
-          <span className={`h-1.5 w-1.5 rounded-full ${status === 'ready' ? 'bg-emerald-400 animate-pulse' : status === 'error' ? 'bg-red-400' : 'bg-[#d4af37]'}`} />
-          {t('hm.live15s', null, 'Live · refreshes every 15s')}
+        <span className={`ml-auto flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-[#8e8e93] ${status === 'error' ? 'border-red-400/20 bg-red-400/5' : delayed ? 'border-amber-400/20 bg-amber-400/5' : 'border-emerald-400/20 bg-emerald-400/5'}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${status === 'ready' ? (delayed ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse') : status === 'error' ? 'bg-red-400' : 'bg-[#d4af37]'}`} />
+          {status === 'error'
+            ? t('hm.feedError', null, 'Feed unavailable')
+            : status === 'loading' && !cells.length
+              ? t('hm.loadingShort', null, 'Loading feed…')
+              : delayed
+                ? t('hm.delayed15s', null, 'Delayed · refreshes every 15s')
+                : t('hm.live15s', null, 'Live · refreshes every 15s')}
         </span>
       </div>
 
@@ -487,7 +494,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect }) {
       )}
 
       {/* Bubble field */}
-      <div ref={wrapRef} className="relative w-full touch-none select-none overflow-hidden rounded-2xl border border-[#d4af37]/20 shadow-[0_0_80px_rgba(212,175,55,0.10),0_24px_80px_rgba(0,0,0,0.5)]" style={{ height: 460, ...(scheme.fieldBg ? { background: scheme.fieldBg } : {}) }}>
+      <div ref={wrapRef} className={`relative w-full touch-none select-none overflow-hidden rounded-2xl border border-[#d4af37]/20 shadow-[0_0_80px_rgba(212,175,55,0.10),0_24px_80px_rgba(0,0,0,0.5)]${fill ? ' min-h-[240px] flex-1' : ''}`} style={{ ...(fill ? {} : { height: 460 }), ...(scheme.fieldBg ? { background: scheme.fieldBg } : {}) }}>
         <div className="pointer-events-none absolute inset-0 grain opacity-20" />
         {status === 'loading' && !cells.length ? (
           <div className="grid h-full place-items-center text-sm text-[#8e8e93]">{t('mkt.loadingHeat')}</div>

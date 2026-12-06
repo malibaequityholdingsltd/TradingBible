@@ -99,17 +99,7 @@ export const PUBLIC_ROUTES = [
   route('/launch', 'Launch', 'Launch · TradingBible', 'TradingBible launch status and what is live today. A launch date is not a claim that every product is available.', { priority: 0.7 }),
   route('/hedge-funds', 'Hedge funds', 'TradingBible for hedge funds · Platform live, fund proposed', 'A terminal, journal, risk book and research desk for funds. The platform is live. TradingBible Capital is proposed, with no fund vehicle, AUM, track record or investor offering.', { priority: 0.9 }),
   route('/methodology', 'Methodology', 'Methodology · Data labels, sources and corrections', 'How TradingBible labels verified, sourced, estimated and unavailable data; the source hierarchy; coverage limits; non-claims; and the correction process.', { priority: 0.8 }),
-  route('/markets', 'Markets atlas', 'Markets atlas · Five traded markets · TradingBible', 'A reference atlas of the five traded market groups, their sessions, example instruments and the feed status behind each surface. No live prices are displayed.', { priority: 0.9 }),
-  route('/markets/screener', 'Screener', 'Screener · Stocks, ETFs, crypto, DEX and bonds · TradingBible', 'Filter stocks, ETFs, crypto, CEX pairs, DEX pairs and bond ETFs by price, move, size, volume and liquidity. Each universe names its public provider and delay.', { parent: '/markets', priority: 0.85 }),
-  route('/markets/heatmaps', 'Heatmaps', 'Heatmaps · Cross-asset market map · TradingBible', 'A cross-asset heatmap for crypto, forex, commodities, sectors and large-cap stocks. Click a bubble to inspect the instrument and open its chart.', { parent: '/markets', priority: 0.8 }),
-  route('/markets/calendars', 'Calendars', 'Calendars · Economic, earnings, dividends and IPOs · TradingBible', 'Economic releases, earnings, ex-dividend dates and IPO filings in one calendar surface, with the provider and delay shown on every tab.', { parent: '/markets', priority: 0.85 }),
-  route('/markets/news', 'News flow', 'News flow · Source-labelled market headlines · TradingBible', 'A deduplicated headline stream across indices, tech, crypto, commodities, FX and rates. Headlines are tagged by the symbol feed that returned them.', { parent: '/markets', priority: 0.8 }),
-  route('/markets/portfolios', 'Portfolios', 'Portfolios · Browser-local position ledger · TradingBible', 'Track holdings, average cost, market value and realised/unrealised P&L in a browser-local ledger. No broker connection or server portfolio is created.', { parent: '/markets', priority: 0.75 }),
-  route('/markets/yield-curves', 'Yield curves', 'Yield curves · US Treasury curve and spreads · TradingBible', 'The US Treasury daily par yield curve, 2s10s and 3m10y spreads, and recent history from the public Treasury feed.', { parent: '/markets', priority: 0.8 }),
-  route('/markets/options', 'Options', 'Options · Delayed chain and payoff lab · TradingBible', 'A delayed US options chain with implied volatility, Black-Scholes Greeks and a multi-leg payoff lab. Analysis only; no order routing.', { parent: '/markets', priority: 0.8 }),
-  route('/markets/macro', 'Macro map', 'Macro map · World Bank country data · TradingBible', 'Compare growth, inflation, unemployment, government debt, GDP per capita and population across major economies from annual World Bank observations.', { parent: '/markets', priority: 0.75 }),
-  route('/pine', 'Pine Lab', 'Pine Lab · Pine-like indicator sandbox · TradingBible', 'Write and run a safe Pine-like subset against real OHLC candles. PineLite supports series math, ta.* indicators, plot, hline and plotshape; it is not full Pine Script.', { parent: '/markets', priority: 0.7 }),
-  route('/mcp', 'MCP server', 'MCP server · Read-only market tools for agents · TradingBible', 'A stdio MCP server that exposes public quotes, candles, screener, news, calendars, Treasury curves, options chains and World Bank macro data as read-only tools.', { parent: '/markets', priority: 0.65 }),
+  route('/markets', 'Markets atlas', 'Markets atlas · Five traded markets · TradingBible', 'A reference atlas of the five traded market groups, their sessions, example instruments and the feed status behind each surface. MarketLab tools open after sign-in.', { priority: 0.9 }),
   route('/research', 'Research', 'Research · TradingBible', 'Public research notes on market structure, risk, data standards and the limits of performance claims. Sources and review status are shown.', { priority: 0.8 }),
   ...researchRoutes,
   route('/data-sources', 'Data sources', 'Data sources · TradingBible', 'The public register of market-data, broker-sync, calendar and fund-data sources, including delay, status and the fallback labels used when a feed fails.', { priority: 0.8 }),
@@ -165,10 +155,26 @@ const ROUTE_BY_PATH = new Map(PUBLIC_ROUTES.map((item) => [item.path, item]));
 
 export const PRIVATE_PREFIXES = ['/app', '/admin', '/staff', '/student', '/hedge-funds/portal', '/investors/shareholders'];
 const PUBLIC_APP_PATHS = new Set(['/app/terminal']);
+// MarketLab is a signed-in workstation. These exact paths stay out of the
+// public route manifest, sitemap, structured data and page metadata. The
+// /markets atlas remains public.
+const PRIVATE_TOOL_PATHS = new Set([
+  '/markets/screener',
+  '/markets/heatmaps',
+  '/markets/calendars',
+  '/markets/news',
+  '/markets/portfolios',
+  '/markets/yield-curves',
+  '/markets/options',
+  '/markets/macro',
+  '/pine',
+  '/mcp',
+]);
 
 export function isPrivatePath(pathname = '/') {
   const clean = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
   if (PUBLIC_APP_PATHS.has(clean)) return false;
+  if (PRIVATE_TOOL_PATHS.has(clean)) return true;
   return PRIVATE_PREFIXES.some((root) => clean === root || clean.startsWith(`${root}/`));
 }
 

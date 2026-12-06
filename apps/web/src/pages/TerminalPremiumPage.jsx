@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   CandlestickChart, Layers, Grid2x2, ListOrdered,
-  Bell, CircleDot, Save, Tv, Camera, Plus, X, ArrowUpRight,
+  Bell, CircleDot, Save, Tv, Camera, Plus, X,
   Square, Columns2, ChevronDown, Newspaper, Share2,
   PanelLeft, PanelRight, PanelBottom, SlidersHorizontal,
 } from 'lucide-react';
@@ -49,16 +49,6 @@ const CENTER_TABS = [
 
 const TFS = ['1m', '5m', '15m', '1h', '4h', '1d'];
 const fmtPx = (n) => { const v = typeof n === 'number' ? n : Number(n); return n == null || !Number.isFinite(v) ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: 5 }); };
-
-// Deep links from the focused pages land here with ?symbol=XXX.
-const FULL_VIEW = {
-  orderflow: () => '/app/orderflow',
-  footprint: () => '/app/orderflow',
-  heatmap: () => '/app/heatmaps',
-  dom: () => '/app/orderflow',
-  tv: () => '/tv',
-  news: () => '/tv',
-};
 
 // Multi-chart desk layouts.
 const CHART_LAYOUTS = [
@@ -506,7 +496,7 @@ export default function TerminalPremiumPage() {
   const renderDeskPanel = (tab, inFocus = false) => {
     // The fullscreen stage is a fixed-height desk: let each panel own the
     // free space instead of leaving a half-empty card floating at the top.
-    const wrap = inFocus ? 'flex h-full min-h-0 flex-col p-2' : 'h-full min-h-0 overflow-y-auto p-2';
+    const wrap = inFocus ? 'flex h-full min-h-0 flex-col p-0' : 'h-full min-h-0 overflow-y-auto p-2';
     if (tab === 'orderflow' && hasFeature(features, 'orderflow')) {
       return <div className={wrap}><TBOrderflow fill={inFocus} symbol={symbol} onSymbolChange={(s) => { patch({ symbol: s }); log(`symbol → ${s}`); }} /></div>;
     }
@@ -828,11 +818,6 @@ export default function TerminalPremiumPage() {
                           <Share2 className="h-4 w-4" />
                         </button>
                       )}
-                      {!bareCluster && centerTab !== 'chart' && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} target="_blank" rel="noreferrer" className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-[#8e8e93] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]" title="Full view (opens in a new tab)">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      )}
                     </div>
                   </div>
                   )}
@@ -851,11 +836,6 @@ export default function TerminalPremiumPage() {
                         className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#d4af37]/30 text-[#d4af37] disabled:opacity-50">
                         <Camera className={`h-4 w-4 ${snapBusy ? 'animate-pulse' : ''}`} />
                       </button>
-                      {!bareCluster && (
-                        <Link to={FULL_VIEW[centerTab](symbol)} target="_blank" rel="noreferrer" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-[#8e8e93]" title="Full view (opens in a new tab)">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      )}
                       {snapFlash && <span className="shrink-0 px-1 text-xs font-bold text-emerald-400">Saved ✓</span>}
                     </div>
                   </div>

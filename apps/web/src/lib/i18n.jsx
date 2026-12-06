@@ -881,6 +881,7 @@ const STRINGS = {
     'hm.commodity': 'Commodities',
     'hm.sector': 'Sectors',
     'hm.stock': 'Stocks',
+    'hm.etf': 'ETFs',
     'ch.candles': 'Candles',
     'ch.line': 'Line',
     'ch.area': 'Area',

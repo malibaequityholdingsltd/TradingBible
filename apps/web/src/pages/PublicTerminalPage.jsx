@@ -163,7 +163,7 @@ export default function PublicTerminalPage() {
     onOpenData: () => { window.location.href = '/data-sources'; },
   };
 
-  const wrap = 'flex h-full min-h-0 flex-col p-2';
+  const wrap = 'flex h-full min-h-0 flex-col p-0';
   const deskPanel = tab === 'orderflow'
     ? <div className={wrap}><TBOrderflow fill symbol={symbol} onSymbolChange={changeSymbol} /></div>
     : tab === 'footprint'

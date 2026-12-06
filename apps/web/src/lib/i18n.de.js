@@ -681,6 +681,7 @@ export default {
     'hm.commodity': 'Rohstoffe',
     'hm.sector': 'Sektoren',
     'hm.stock': 'Aktien',
+    'hm.etf': 'ETFs',
     'ch.candles': 'Kerzen',
     'ch.line': 'Linie',
     'ch.area': 'Fläche',

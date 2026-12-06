@@ -681,6 +681,7 @@ export default {
     'hm.commodity': 'سلع',
     'hm.sector': 'قطاعات',
     'hm.stock': 'أسهم',
+    'hm.etf': 'صناديق المؤشرات',
     'ch.candles': 'شموع',
     'ch.line': 'خط',
     'ch.area': 'منطقة',

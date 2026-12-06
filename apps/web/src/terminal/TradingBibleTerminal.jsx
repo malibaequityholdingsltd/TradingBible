@@ -114,23 +114,27 @@ export function TBFootprint({ symbol, onSymbolChange, fill = false }) {
   );
 }
 
-export function TBHeatmap({ category, period, onSelect }) {
+export function TBHeatmap({ category, period, onSelect, fill = false }) {
   const [type, setType] = React.useState(category || 'all');
   const [per, setPer] = React.useState(period || '1d');
   return (
-    <div>
-      <MarketHeatmap type={type} setType={setType} period={per} setPeriod={setPer} onSelect={onSelect} />
-      <div className="mt-1.5 flex justify-end"><Attribution /></div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
+      <div className={fill ? 'min-h-0 flex-1 overflow-hidden' : undefined}>
+        <MarketHeatmap fill={fill} type={type} setType={setType} period={per} setPeriod={setPer} onSelect={onSelect} />
+      </div>
+      <div className="mt-1.5 flex shrink-0 justify-end"><Attribution /></div>
     </div>
   );
 }
 
 // News desk: high-impact calendar events + headlines + news TV channels.
-export function TBNews({ symbol }) {
+export function TBNews({ symbol, fill = false }) {
   return (
-    <div>
-      <NewsPanel symbol={symbol} headlineLimit={8} channelLimit={8} />
-      <div className="mt-1.5 flex justify-end"><Attribution full /></div>
+    <div className={fill ? 'flex h-full min-h-0 flex-col' : undefined}>
+      <div className={fill ? 'min-h-0 flex-1 overflow-hidden' : undefined}>
+        <NewsPanel fill={fill} symbol={symbol} headlineLimit={8} channelLimit={8} />
+      </div>
+      <div className="mt-1.5 flex shrink-0 justify-end"><Attribution full /></div>
     </div>
   );
 }

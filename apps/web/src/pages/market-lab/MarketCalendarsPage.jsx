@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  CalendarDays, ChevronLeft, ChevronRight, RefreshCw,
+  ChevronLeft, ChevronRight, RefreshCw,
 } from 'lucide-react';
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
@@ -18,18 +18,24 @@ const TABS = [
 
 const IMPACT_TONE = { high: 'down', medium: 'warning', low: 'muted' };
 
+function localIso(value = Date.now()) {
+  const date = new Date(value);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
 function shiftDate(iso, days) {
-  const date = new Date(`${iso}T12:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
+  const date = new Date(`${iso}T12:00:00`);
+  date.setDate(date.getDate() + days);
+  return localIso(date.getTime());
 }
 function shiftMonth(month, delta) {
   const [year, m] = month.split('-').map(Number);
-  const date = new Date(Date.UTC(year, m - 1 + delta, 1));
-  return date.toISOString().slice(0, 7);
+  const date = new Date(year, m - 1 + delta, 1, 12);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 }
 function dateLabel(iso) {
-  const date = new Date(`${iso}T12:00:00Z`);
+  const date = new Date(`${iso}T12:00:00`);
   return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
@@ -44,6 +50,7 @@ export default function MarketCalendarsPage() {
   const [impact, setImpact] = useState('all');
   const [country, setCountry] = useState('all');
   const [ipoStatus, setIpoStatus] = useState('all');
+  const [view, setView] = useState('week');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -77,7 +84,7 @@ export default function MarketCalendarsPage() {
 
   const economic = useMemo(() => payload.events.map((event) => ({
     ...event,
-    iso: new Date(Number(event.time)).toISOString().slice(0, 10),
+    iso: localIso(Number(event.time)),
   })), [payload.events]);
 
   const countries = useMemo(() => [...new Set(economic.map((event) => event.country).filter(Boolean))].sort(), [economic]);
@@ -103,12 +110,27 @@ export default function MarketCalendarsPage() {
 
   const groupedEconomic = useMemo(() => {
     const map = new Map();
-    for (const event of filteredEconomic) {
+    const sorted = [...filteredEconomic].sort((a, b) => Number(a.time) - Number(b.time));
+    for (const event of sorted) {
       if (!map.has(event.iso)) map.set(event.iso, []);
       map.get(event.iso).push(event);
     }
     return [...map.entries()].sort(([a], [b]) => a.localeCompare(b));
   }, [filteredEconomic]);
+
+  // A week board keeps the Mon-Fri frame even when a day has no matching
+  // events; weekend events, when the provider sends them, get their own column.
+  const weekColumns = useMemo(() => {
+    if (!groupedEconomic.length) return [];
+    const firstIso = groupedEconomic[0][0];
+    const first = new Date(`${firstIso}T12:00:00`);
+    const mondayShift = first.getDay() === 0 ? -6 : 1 - first.getDay();
+    const monday = shiftDate(firstIso, mondayShift);
+    const days = new Set(Array.from({ length: 5 }, (_, index) => shiftDate(monday, index)));
+    for (const [iso] of groupedEconomic) days.add(iso);
+    const byDate = new Map(groupedEconomic);
+    return [...days].sort().map((iso) => [iso, byDate.get(iso) || []]);
+  }, [groupedEconomic]);
 
   const highImpact = economic.filter((event) => event.impact === 'high').length;
   const released = economic.filter((event) => event.released).length;
@@ -139,7 +161,7 @@ export default function MarketCalendarsPage() {
         <Panel padded={false}>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ex-line)] px-3.5 py-3">
             <Segmented options={TABS} value={tab} onChange={setTab} ariaLabel="Calendar type" />
-            <SourceLine source={payload.source} delayed={tab !== 'economic' || payload.delayed || payload.stale} count={tab === 'economic' ? filteredEconomic.length : filteredRows.length} />
+            <SourceLine source={payload.source} delayed={tab !== 'economic' || payload.delayed || payload.stale} count={tab === 'economic' ? filteredEconomic.length : filteredRows.length} loading={loading} />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 px-3.5 py-3">
@@ -153,7 +175,6 @@ export default function MarketCalendarsPage() {
               <>
                 <Select value={impact} onChange={setImpact} ariaLabel="Impact" options={[{ id: 'all', label: 'All impacts' }, { id: 'high', label: 'High impact' }, { id: 'medium', label: 'Medium impact' }, { id: 'low', label: 'Low impact' }]} />
                 <Select value={country} onChange={setCountry} ariaLabel="Country" options={[{ id: 'all', label: 'All countries' }, ...countries.map((c) => ({ id: c, label: c }))]} />
-                <button onClick={() => setDate(todayIso())} className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--ex-line)] bg-[var(--ex-panel)] px-2.5 text-xs text-[var(--ex-text-2)]"><CalendarDays className="h-3.5 w-3.5" /> This week</button>
               </>
             ) : (
               <div className="flex items-center gap-1.5">
@@ -164,6 +185,16 @@ export default function MarketCalendarsPage() {
               </div>
             )}
             <SearchInput value={query} onChange={setQuery} placeholder={tab === 'economic' ? 'Event or country…' : 'Symbol or company…'} />
+            {tab === 'economic' && (
+              <div className="ml-auto">
+                <Segmented
+                  options={[{ id: 'week', label: 'Week' }, { id: 'list', label: 'List' }]}
+                  value={view}
+                  onChange={setView}
+                  ariaLabel="Calendar layout"
+                />
+              </div>
+            )}
             {tab === 'ipos' && (
               <Select value={ipoStatus} onChange={setIpoStatus} ariaLabel="IPO status" options={[{ id: 'all', label: 'All stages' }, { id: 'priced', label: 'Priced' }, { id: 'upcoming', label: 'Upcoming' }, { id: 'filed', label: 'Filed' }, { id: 'withdrawn', label: 'Withdrawn' }]} />
             )}
@@ -171,9 +202,56 @@ export default function MarketCalendarsPage() {
 
           {loading ? (
             <Loading label="Loading calendar…" />
-          ) : error && tab !== 'economic' && !payload.rows.length ? (
+          ) : error && !(tab === 'economic' ? payload.events.length : payload.rows.length) ? (
             <div className="p-3.5"><Unavailable reason={error} onRetry={load} /></div>
           ) : tab === 'economic' ? (
+            view === 'week' ? (
+              <div className="overflow-x-auto p-3">
+                <div className="mb-2 flex min-w-[980px] flex-wrap items-center gap-3 font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--ex-muted)]">
+                  <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--ex-down)]" />High</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--ex-warning)]" />Medium</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--ex-muted)]" />Low</span>
+                  <span className="ml-auto">Times shown in your local timezone</span>
+                </div>
+                {!groupedEconomic.length && <div className="px-4 py-14 text-center text-sm text-[var(--ex-muted)]">No events match these filters.</div>}
+                <div
+                  className="grid gap-2"
+                  style={{
+                    minWidth: Math.max(980, weekColumns.length * 190),
+                    gridTemplateColumns: `repeat(${Math.max(weekColumns.length, 5)}, minmax(190px, 1fr))`,
+                  }}
+                >
+                  {weekColumns.map(([iso, events]) => (
+                    <section key={iso} className="min-w-0 overflow-hidden rounded-xl border border-[var(--ex-line)] bg-[var(--ex-panel)]">
+                      <header className="flex items-center justify-between gap-2 border-b border-[var(--ex-line)] bg-[var(--ex-panel-2)] px-2.5 py-2">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ex-accent)]">{dateLabel(iso)}</span>
+                        <span className="font-mono text-[9px] text-[var(--ex-muted)]">{events.length}</span>
+                      </header>
+                      <div className="min-h-[120px] space-y-1 p-1.5">
+                        {events.map((event) => (
+                          <div
+                            key={event.id}
+                            title={`${event.name} · ${event.country}`}
+                            className="block w-full rounded-lg border border-transparent bg-[var(--ex-panel-2)] px-2 py-1.5 text-left"
+                          >
+                            <span className="flex items-center justify-between gap-1.5">
+                              <span className="flex min-w-0 items-center gap-1.5">
+                                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.impact === 'high' ? 'bg-[var(--ex-down)]' : event.impact === 'medium' ? 'bg-[var(--ex-warning)]' : 'bg-[var(--ex-muted)]'}`} />
+                                <span className="font-mono text-[9px] text-[var(--ex-muted)]">{fmtTime(Number(event.time))}</span>
+                                <span className="font-mono text-[9px] font-bold text-[var(--ex-text-2)]">{event.country}</span>
+                              </span>
+                              <span className="shrink-0 font-mono text-[9px] text-[var(--ex-muted)]">{event.actual ?? '—'}</span>
+                            </span>
+                            <span className="mt-1 line-clamp-2 block text-[11px] font-medium leading-snug text-[var(--ex-text)]">{event.name}</span>
+                            <span className="mt-0.5 block font-mono text-[9px] text-[var(--ex-muted)]">F {event.forecast ?? '—'} · P {event.previous ?? '—'}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            ) : (
             <div className="divide-y divide-[var(--ex-line)]">
               {!groupedEconomic.length && <div className="px-4 py-14 text-center text-sm text-[var(--ex-muted)]">No events match these filters.</div>}
               {groupedEconomic.map(([iso, events]) => (
@@ -202,6 +280,7 @@ export default function MarketCalendarsPage() {
                 </div>
               ))}
             </div>
+            )
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] border-collapse">
