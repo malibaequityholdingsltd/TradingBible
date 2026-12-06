@@ -2,8 +2,8 @@
 
 **Date:** 5 December 2026 (local), 6 December 2026 UTC for the final command run.  
 **Operator:** automated workspace agent, local workstation.  
-**Scope:** public MarketLab routes, provider adapters, read-only external readiness checks, and release verification.  
-**Production change:** none. This record does not claim a deployment, a live charge, a vendor installation or a real-member login test.
+**Scope:** public MarketLab routes, provider adapters, read-only external readiness checks, release verification and production deployment.  
+**Production change:** SPA and API source deployed on 6 December 2026 UTC after a pre-deploy backup; PM2 restarted and smoke-tested. No live charge, vendor installation or real-member login test was performed.
 
 ## 1. What changed
 
@@ -69,6 +69,25 @@ The server was spawned over stdio against the local API:
 - `get_options` with `limit=2` returned `returned=2` of `total=486`.
 - `get_macro` returned 38 countries.
 - Exit code 0.
+
+### Production deployment (6 December 2026 UTC)
+
+- Pre-deploy backups:
+  - `/var/www/tradingbible/backups/web-dist.20261206T024016Z.tgz` (9.8 MB)
+  - `/var/www/tradingbible/backups/api-src.20261206T024016Z.tgz` (364 KB)
+  - `/var/www/tradingbible/backups/web-dist-precontrast.20261206T024429Z.tgz` before the contrast correction.
+- Deployed `dist/apps/web/` by rsync with `--delete`; deployed `apps/api/src/` by rsync without delete; restarted `tradingbible-api` with `pm2 restart --update-env`.
+- PM2 remained `online`; restart count 265; `/health` returned `200 {"status":"ok"}`; no recent error-log entries.
+- Production SPA served `assets/index-C5AUdq4K.js` and `assets/index-DrgK6whc.css` after the contrast correction.
+- Public API smoke tests:
+  - `/api/data-sources` and `/hcgi/api/data-sources` returned 200 with 17 providers (9 keyless, 11 wired, 9 configured, 6 expansion).
+  - `/api/screener?type=crypto` returned 250 Binance rows.
+  - `/api/options?symbol=AAPL` returned 486 Nasdaq rows.
+  - `/api/economic-calendar` returned 106 Forex Factory events from the production IP.
+  - `/api/news-flow?category=markets` returned 80 items with both source labels.
+  - `/api/yield-curve` and `/api/macro-map` returned 200; macro had 38 countries.
+- `/markets`, `/markets/screener`, `/markets/options`, `/pine`, `/mcp` and `/data-sources` returned 200.
+- The first production audit found one light-mode contrast failure on the options table header (`4.33:1`). The shared `Th` component now uses `--ex-text-2`; the rebuilt SPA passed the 12-route targeted audit and then the **full 82-route × 2-theme production audit**. The full audit report is `.tmp/public-audit-2026-12-06T02-46-33-402Z.json`; 486 non-fatal console entries were local/API `429`s from the audit burst.
 
 ## 3. Fallback-specific evidence
 
@@ -143,7 +162,6 @@ The app uses Stripe-hosted Checkout with automatic payment methods. A live charg
 
 ## 5. What is still not proven
 
-- Production deployment of this exact worktree.
 - A live Stripe purchase, webhook or refund.
 - Exchange-grade real-time prices, consolidated depth or exchange-reported Greeks.
 - Global real-time coverage beyond the keyless providers.

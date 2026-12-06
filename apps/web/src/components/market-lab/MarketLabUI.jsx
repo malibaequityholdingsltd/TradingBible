@@ -159,7 +159,7 @@ const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' };
 
 export function Th({ children, align = 'left', className = '', ...rest }) {
   return (
-    <th {...rest} className={`whitespace-nowrap px-2.5 py-2 ${ALIGN[align] || ALIGN.left} font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[var(--ex-muted)] ${className}`}>
+    <th {...rest} className={`whitespace-nowrap px-2.5 py-2 ${ALIGN[align] || ALIGN.left} font-mono text-[9px] font-bold uppercase tracking-[0.09em] text-[var(--ex-text-2)] ${className}`}>
       {children}
     </th>
   );

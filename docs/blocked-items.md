@@ -1,6 +1,6 @@
 # Blocked and Non-Working Inventory
 
-**Status:** 5 December 2026 (local) / 6 December 2026 (UTC) — MarketLab data stack and external-readiness checks completed locally; this pass has not been deployed
+**Status:** 6 December 2026 (UTC) — MarketLab data stack and external-readiness checks completed; SPA and API deployed and smoke-tested
 **Operator:** TradingBible Holdings. Inc. (filed name) · intended commercial form: TradingBible Holdings, Inc.  
 **Scope:** web app, API, billing, cards, fund, fundraising packet, company communications, legal/corporate records and production validation.
 
@@ -118,6 +118,7 @@ This is the honest readiness list. It separates work that is complete from work 
 | MCP | Added read-only stdio server with 8 bounded tools over public GET endpoints. | `initialize`, `tools/list`, `get_quote`, bounded `screen_market`/`get_options` and `get_macro` passed; exit 0. |
 | External readiness scripts | Added read-only DNS, Stripe and production-host preflight scripts plus a real-member terminal Playwright audit. | DNS found Hostinger MX, SPF `~all`, DMARC `p=none` without `rua`, no common-selector DKIM; Stripe live account charges/payouts enabled, `card_payments` active, Stripe-hosted domains Apple Pay active, `tradingbible.app` not registered, five price env names absent. |
 | Readiness documents | Added market-data cost/coverage matrix, Monarx readiness, email-authentication readiness, payment-activation readiness and the 5 December evidence record. | Docs reviewed; no secrets included. Full record: `docs/security/evidence/2026-12-05-marketlab-data-and-readiness.md`. |
+| Production deployment | Backed up the SPA and API source, deployed `dist/apps/web/` by rsync and `apps/api/src/` without delete, restarted `tradingbible-api`, and deployed a shared table-header contrast correction after the first audit. | PM2 online, `/health` 200, `/api/data-sources` 200 with 17 providers, crypto 250 rows, AAPL options 486 rows, economic calendar 106 events, news 80 items, macro 38 countries. Full **82 routes × 2 themes** production audit passed. Backups: `web-dist.20261206T024016Z.tgz`, `api-src.20261206T024016Z.tgz`, `web-dist-precontrast.20261206T024429Z.tgz`. |
 
 ## 2. Blocked — external
 
@@ -257,12 +258,6 @@ No DNS credentials were found in the workspace. The exact sequence is in `docs/s
 **Status:** Blocked — licensing/procurement.  
 **Current behaviour:** MarketLab runs on keyless public feeds. US equities/ETFs and options are delayed; crypto and DEX are public best-effort; Treasury is daily; World Bank is annual; headlines are RSS. The UI labels source and delay.  
 **What is missing:** Exchange-grade real-time and consolidated depth, exchange-reported options Greeks and implied volatility, global real-time coverage, redistribution/display rights and entitlement reporting. These require a licensed vendor or exchange agreement and budget. The research/cost matrix is in `docs/marketlab-data-sources.md`; no provider has been purchased or contacted.
-
-### 2.14 Deployment of this pass
-
-**Status:** Blocked — access/approval.  
-**Current behaviour:** The MarketLab work and readiness documents are verified locally but have not been deployed to production. The production site remains on the prior build.  
-**What is missing:** A reviewed commit, explicit deployment approval, SSH/rsync access, a pre-deploy backup, an API restart plan and a production smoke test. Do not describe the new routes or provider fallbacks as live until this is completed.
 
 ## 3. Legal and corporate confirmations
 
