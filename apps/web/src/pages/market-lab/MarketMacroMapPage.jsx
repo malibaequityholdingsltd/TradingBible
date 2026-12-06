@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Globe2, RefreshCw, X } from 'lucide-react';
+import { RefreshCw, X } from 'lucide-react';
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
-  Loading, Panel, Pill, SearchInput, Select, SourceLine, StatTile, Unavailable,
+  Loading, Panel, SearchInput, Select, SourceLine, StatTile, Unavailable,
 } from '@/components/market-lab/MarketLabUI';
 import apiServerClient from '@/lib/apiServerClient';
 import { fmtCompact, fmtNum } from '@/lib/marketLab';
@@ -47,7 +47,7 @@ function heatStyle(metric, value, allValues) {
     return {
       background: value >= 0 ? `rgba(14,203,129,${intensity})` : `rgba(246,70,93,${intensity})`,
       borderColor: value >= 0 ? 'rgba(14,203,129,.35)' : 'rgba(246,70,93,.35)',
-      color: '#f5f1e8',
+      color: 'var(--ex-text)',
     };
   }
   const numeric = allValues.filter((v) => v != null);
@@ -57,7 +57,7 @@ function heatStyle(metric, value, allValues) {
   return {
     background: `rgba(${color},${intensity})`,
     borderColor: `rgba(${color},.32)`,
-    color: '#f5f1e8',
+    color: 'var(--ex-text)',
   };
 }
 
@@ -145,7 +145,7 @@ export default function MarketMacroMapPage() {
       description="Compare growth, inflation, unemployment, government debt, GDP per capita and population across major economies. Annual World Bank observations, colour-coded by the selected metric."
       status={data.updated ? `World Bank · updated ${data.updated}` : 'World Bank annual data'}
       actions={
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }
@@ -200,7 +200,7 @@ export default function MarketMacroMapPage() {
                         >
                           <div className="flex items-center justify-between gap-1">
                             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] opacity-80">{country.iso2}</span>
-                            <span className="font-mono text-[9px] opacity-60">{country.year || ''}</span>
+                            <span className="font-mono text-[9px] opacity-60">{country.years?.[metric] || country.year || ''}</span>
                           </div>
                           <div className="mt-1 truncate text-[11px] font-semibold">{country.name}</div>
                           <div className="mt-0.5 font-mono text-sm font-bold">{metricLabel(metric, value)}</div>
@@ -226,7 +226,7 @@ export default function MarketMacroMapPage() {
                 <div key={m.id} className={`rounded-lg border p-2.5 ${m.id === metric ? 'border-[var(--ex-accent)]/35 bg-[var(--ex-accent)]/5' : 'border-[var(--ex-line)] bg-[var(--ex-panel-2)]'}`}>
                   <div className="font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-[var(--ex-muted)]">{m.label}</div>
                   <div className="mt-1 font-mono text-base font-semibold text-[var(--ex-text)]">{metricLabel(m.id, metricValue(selected, m.id))}</div>
-                  <div className="mt-0.5 text-[9px] text-[var(--ex-faint)]">{selected.year ? `latest ${selected.year}` : 'no observation'}</div>
+                  <div className="mt-0.5 text-[9px] text-[var(--ex-faint)]">{selected.years?.[m.id] ? `latest ${selected.years[m.id]}` : 'no observation'}</div>
                 </div>
               ))}
             </div>

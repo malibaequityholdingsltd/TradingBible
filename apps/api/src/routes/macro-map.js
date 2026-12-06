@@ -76,6 +76,7 @@ export default async (req, res) => {
 
 	const results = await Promise.allSettled(Object.entries(INDICATORS).map(async ([field, code]) => {
 		const json = await worldBank(`country/${COUNTRIES.join(';')}/indicator/${code}?format=json&per_page=500&date=2019:2026`);
+		if (!lastUpdated) lastUpdated = json?.[0]?.lastupdated || null;
 		return [field, latestByCountry(json?.[1] || [])];
 	}));
 	const values = {};
@@ -109,6 +110,14 @@ export default async (req, res) => {
 				perCapita?.year || 0,
 				population?.year || 0,
 			) || null,
+			years: {
+				gdpGrowth: gdp?.year ?? null,
+				inflation: inflation?.year ?? null,
+				unemployment: unemployment?.year ?? null,
+				debt: debt?.year ?? null,
+				gdpPerCapita: perCapita?.year ?? null,
+				population: population?.year ?? null,
+			},
 			gdpGrowth: gdp?.value ?? null,
 			inflation: inflation?.value ?? null,
 			unemployment: unemployment?.value ?? null,

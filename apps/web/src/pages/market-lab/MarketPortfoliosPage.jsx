@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Download, Plus, Trash2, Wallet } from 'lucide-react';
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
-  Change, Loading, Panel, Pill, Select, SourceLine, StatTile, Td, Th, Unavailable,
+  Change, Loading, Panel, Pill, Select, SourceLine, StatTile, Td, Th,
 } from '@/components/market-lab/MarketLabUI';
 import { useQuotes } from '@/hooks/useQuotes';
 import { ALL_SYMBOLS } from '@/lib/symbols';
@@ -109,7 +109,7 @@ export default function MarketPortfoliosPage() {
       description="Track holdings, average cost, market value and realised/unrealised P&L with a simple transaction ledger. Everything stays in this browser — there is no account, broker or server portfolio."
       status={`${transactions.length} local transactions`}
       actions={
-        <button onClick={clearAll} disabled={!transactions.length} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] disabled:opacity-40">
+        <button onClick={clearAll} disabled={!transactions.length} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] disabled:opacity-40">
           <Trash2 className="h-3.5 w-3.5" /> Clear
         </button>
       }
@@ -167,7 +167,7 @@ export default function MarketPortfoliosPage() {
               </div>
               {error && <div className="rounded-lg border border-[var(--ex-down)]/25 bg-[var(--ex-down)]/10 px-2.5 py-2 text-[11px] text-[var(--ex-down)]">{error}</div>}
               {message && <div className="rounded-lg border border-[var(--ex-up)]/25 bg-[var(--ex-up)]/10 px-2.5 py-2 text-[11px] text-[var(--ex-up)]">{message}</div>}
-              <button type="submit" className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--ex-accent)] px-3 text-xs font-bold text-black hover:brightness-105">
+              <button type="submit" className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--ex-accent)] px-3 text-xs font-bold text-[var(--ex-accent-ink)] hover:brightness-105">
                 <Plus className="h-3.5 w-3.5" /> Add to ledger
               </button>
               <p className="text-[10px] leading-relaxed text-[var(--ex-muted)]">

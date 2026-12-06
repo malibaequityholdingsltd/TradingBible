@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Bookmark, ExternalLink, RefreshCw, Search } from 'lucide-react';
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
-  Loading, Panel, Pill, SearchInput, Segmented, Select, SourceLine, Toolbar, Unavailable,
+  Loading, Panel, Pill, SearchInput, Segmented, Select, SourceLine, Unavailable,
 } from '@/components/market-lab/MarketLabUI';
 import apiServerClient from '@/lib/apiServerClient';
 import { loadLocal, relativeTime, saveLocal } from '@/lib/marketLab';
@@ -81,7 +81,7 @@ export default function MarketNewsFlowPage() {
       description="A single, source-labelled headline stream across indices, mega-cap tech, crypto, commodities, FX and rates. Headlines are pulled from Yahoo Finance RSS and deduplicated."
       status={source ? `${source} · ${items.length} items` : undefined}
       actions={
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }

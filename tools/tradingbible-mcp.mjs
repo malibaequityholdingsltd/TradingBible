@@ -40,10 +40,13 @@ const TOOLS = [
   },
   {
     name: 'screen_market',
-    description: 'Screen stocks, ETFs, crypto, CEX pairs, DEX pairs or bond ETFs. Returns the provider rows and source/delay labels.',
+    description: 'Screen stocks, ETFs, crypto, CEX pairs, DEX pairs or bond ETFs. Returns a bounded slice of provider rows plus source/delay labels.',
     inputSchema: {
       type: 'object',
-      properties: { type: { type: 'string', enum: ['stocks', 'etfs', 'crypto', 'cex', 'dex', 'bonds'], default: 'stocks' } },
+      properties: {
+        type: { type: 'string', enum: ['stocks', 'etfs', 'crypto', 'cex', 'dex', 'bonds'], default: 'stocks' },
+        limit: { type: 'number', default: 50, description: 'Rows to return (1-500)' },
+      },
     },
   },
   {
@@ -77,7 +80,14 @@ const TOOLS = [
   {
     name: 'get_options',
     description: 'Get a delayed US options chain with mid, implied volatility and Black-Scholes Greeks.',
-    inputSchema: { type: 'object', properties: { symbol: { type: 'string', default: 'AAPL' } }, required: ['symbol'] },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        symbol: { type: 'string', default: 'AAPL' },
+        limit: { type: 'number', default: 80, description: 'Rows to return (1-500)' },
+      },
+      required: ['symbol'],
+    },
   },
   {
     name: 'get_macro',
@@ -109,7 +119,13 @@ async function callTool(name, args = {}) {
     return callApi(`/candles?symbol=${encodeURIComponent(String(args.symbol).toUpperCase())}&interval=${encodeURIComponent(interval)}&limit=${limit}`);
   }
   if (name === 'screen_market') {
-    return callApi(`/screener?type=${encodeURIComponent(args.type || 'stocks')}`);
+    const limit = Math.min(Math.max(Number(args.limit) || 50, 1), 500);
+    const result = await callApi(`/screener?type=${encodeURIComponent(args.type || 'stocks')}`);
+    if (Array.isArray(result.body?.rows)) {
+      const total = result.body.rows.length;
+      result.body = { ...result.body, rows: result.body.rows.slice(0, limit), returned: Math.min(limit, total), total };
+    }
+    return result;
   }
   if (name === 'get_news') {
     const custom = args.symbols ? `&symbols=${encodeURIComponent(args.symbols)}` : '';
@@ -126,7 +142,15 @@ async function callTool(name, args = {}) {
     return callApi(`/market-calendar?type=${encodeURIComponent(type)}&date=${encodeURIComponent(date)}`);
   }
   if (name === 'get_yield_curve') return callApi('/yield-curve');
-  if (name === 'get_options') return callApi(`/options?symbol=${encodeURIComponent(String(args.symbol || 'AAPL').toUpperCase())}`);
+  if (name === 'get_options') {
+    const limit = Math.min(Math.max(Number(args.limit) || 80, 1), 500);
+    const result = await callApi(`/options?symbol=${encodeURIComponent(String(args.symbol || 'AAPL').toUpperCase())}`);
+    if (Array.isArray(result.body?.rows)) {
+      const total = result.body.rows.length;
+      result.body = { ...result.body, rows: result.body.rows.slice(0, limit), returned: Math.min(limit, total), total };
+    }
+    return result;
+  }
   if (name === 'get_macro') return callApi('/macro-map');
   throw new Error(`Unknown tool: ${name}`);
 }

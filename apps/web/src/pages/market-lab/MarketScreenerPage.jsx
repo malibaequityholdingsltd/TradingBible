@@ -6,7 +6,7 @@ import {
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
   Change, Loading, Panel, Pill, SearchInput, Segmented, Select, SourceLine,
-  Td, Th, Toolbar, Unavailable,
+  Td, Th, Unavailable,
 } from '@/components/market-lab/MarketLabUI';
 import apiServerClient from '@/lib/apiServerClient';
 import { downloadCsv, fmtCompact, fmtNum, fmtPrice, loadLocal, saveLocal } from '@/lib/marketLab';
@@ -167,7 +167,7 @@ export default function MarketScreenerPage() {
       description="Filter the listed universe by price, move, size, volume, sector and liquidity. Stocks and ETFs are delayed Nasdaq data; crypto and DEX pairs are live public feeds."
       status={source ? `${source} · ${delayed ? 'delayed' : 'live'}` : undefined}
       actions={
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }

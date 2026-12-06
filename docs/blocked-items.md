@@ -1,6 +1,6 @@
 # Blocked and Non-Working Inventory
 
-**Status:** 3 December 2026 (UTC) — fund workspace, public trust layer and all-markets positioning updated; production deployed and smoke-tested
+**Status:** 5 December 2026 (local) / 6 December 2026 (UTC) — MarketLab data stack and external-readiness checks completed locally; this pass has not been deployed
 **Operator:** TradingBible Holdings. Inc. (filed name) · intended commercial form: TradingBible Holdings, Inc.  
 **Scope:** web app, API, billing, cards, fund, fundraising packet, company communications, legal/corporate records and production validation.
 
@@ -103,19 +103,36 @@ This is the honest readiness list. It separates work that is complete from work 
 
 | Production deployment | Committed the public-trust package as `8f1fc57`, the audit/contrast fix as `e376647` and the audit resilience fix as `f4aaab9`, then deployed `dist/apps/web/` by rsync. Production serves `assets/index-BLf81h0d.js` and `assets/index-tzhan1Cg.css`; the pre-deploy web archive is `/var/www/tradingbible/backups/pre-deploy-20261203T062920Z.tar.gz`. | Production audit: **72 routes × 2 themes passed**, 0 failures. The 545 recorded console entries were the expected API/ads 429s from the audit burst; 0 uncaught page errors. `/markets`, `/research`, the four research notes, `/data-sources`, `/changelog`, `/methodology`, `/faq` and `/app/terminal` returned 200. `sitemap.xml` has 72 URLs and `llms.txt` 72 entries. Full record: `docs/security/evidence/2026-12-03-public-trust-layer.md`. |
 
+### 1.6 Fixed 5 December 2026 (local) — MarketLab and external-readiness evidence
+
+| Item | What changed | Verification |
+|---|---|---|
+| MarketLab suite | Added public screener, heatmaps, calendars, news flow, portfolio ledger, yield curves, options chain/Greeks, macro map, PineLite lab and MCP server pages under `/markets/*`, `/pine` and `/mcp`. | Full 82-route public audit passed in light and dark; web tests 16 files / 82 tests. |
+| Equity and ETF feeds | Nasdaq public screener and calendars; Yahoo/CNBC quote fallback; bond ETF basket. | 3,000 stock rows, 2,500 ETF rows, 17 bond rows; earnings/dividends/IPO probes returned 9/41/1 rows for the tested dates. |
+| Crypto and DEX feeds | Binance 24h ticker with CoinGecko market-cap enrichment and full fallback; DexScreener search with self-pair and zero-liquidity filtering. | 250 crypto rows (Binance); 202 DEX rows on retest; CoinGecko fallback path exercised when Binance was unreachable. |
+| Options | Nasdaq delayed chain primary; Yahoo cookie+crumb chain fallback; Black-Scholes IV/Greeks computed server-side. | AAPL 8 expiries / 486 rows from Nasdaq; SPY 8 expiries / 1,200 rows from `yahoo-options`. |
+| News flow | Yahoo Finance RSS plus Nasdaq category RSS, deduplicated and labelled. | 80 markets items; 76 tech items; both source labels present. |
+| Yield curve and macro | US Treasury daily par curve merged across years; World Bank annual indicators with per-metric years. | 14 curve points, 260 history points; 38 countries with per-indicator year metadata. |
+| Economic calendar resilience | Forex Factory weekly feed now caches, serves stale data with a label, and falls back to Nasdaq's public daily calendar when rate-limited. | Forex Factory returned `429 retry-after: 241`; fallback returned 286 Nasdaq events, labelled `source: nasdaq`, `delayed: true`, `impactEstimated: true`. |
+| Runtime source inventory | Added `/data-sources` API manifest and expanded public register with runtime counts, key names (never values), delay and licensing non-claims. | 17 providers: 9 keyless, 11 wired, 9 configured, 6 expansion. |
+| MCP | Added read-only stdio server with 8 bounded tools over public GET endpoints. | `initialize`, `tools/list`, `get_quote`, bounded `screen_market`/`get_options` and `get_macro` passed; exit 0. |
+| External readiness scripts | Added read-only DNS, Stripe and production-host preflight scripts plus a real-member terminal Playwright audit. | DNS found Hostinger MX, SPF `~all`, DMARC `p=none` without `rua`, no common-selector DKIM; Stripe live account charges/payouts enabled, `card_payments` active, Stripe-hosted domains Apple Pay active, `tradingbible.app` not registered, five price env names absent. |
+| Readiness documents | Added market-data cost/coverage matrix, Monarx readiness, email-authentication readiness, payment-activation readiness and the 5 December evidence record. | Docs reviewed; no secrets included. Full record: `docs/security/evidence/2026-12-05-marketlab-data-and-readiness.md`. |
+
 ## 2. Blocked — external
 
 ### 2.1 Live Stripe checkout and webhook acceptance
 
-**Status:** Blocked — external.  
-**Current behaviour:** Test-mode secret/publishable keys have been validated locally. The exact app routes created checkout sessions for Premium monthly ($19.99), Premium annual ($199), Platform Teams monthly ($199), Academy individual ($150), Academy Pro ($199), Academy Family ($299), Academy Teams ($499) and a $25 wallet deposit. All were `livemode: false` and matched the expected mode and amount. Test payments were completed for every product through Stripe test PaymentIntents and subscription invoices, then test subscriptions were cancelled; one incorrect Teams $19.99 test price was refunded. The hosted Checkout UI itself was not completed, so the browser card-entry path is still unverified. Stripe also flagged the temporary sandbox harness for confirming PaymentIntents without `return_url`; that harness was test-only and has been removed. The app itself uses Checkout Sessions with `success_url`/`cancel_url`, and the Stripe Connect and Identity flows already send `return_url`. The `/stripe/webhook` handler accepted a correctly signed `customer.subscription.updated` event (`200`) and rejected an invalid signature (`400`) in a local harness with mocked user storage; real webhook delivery has not been observed. The supplied test keys belong to a separate Stripe account from the production live keys; they were not written to the repo or production `.env`. The test account currently reports `charges_enabled: false` and `payouts_enabled: false`, so live activation is not complete.  
+**Status:** Blocked — external for a completed purchase and webhook; price-ID configuration is open.  
+**Current behaviour:** A read-only live-mode Stripe check on 5 December 2026 found `charges_enabled` and `payouts_enabled` true, `card_payments: active`, `transfers: active`, and a business type of company. The app uses Stripe-hosted Checkout with automatic payment methods. `buy.stripe.com` and `checkout.stripe.com` report Apple Pay and Google Pay active; `tradingbible.app` is not registered as a Stripe payment-method domain (that is only needed for a custom-domain Stripe.js/Payment Element flow). No live charge, refund or real webhook delivery was performed.  
+**Prior test-mode evidence:** The exact app routes created checkout sessions for Premium monthly ($19.99), Premium annual ($199), Platform Teams monthly ($199), Academy individual ($150), Academy Pro ($199), Academy Family ($299), Academy Teams ($499) and a $25 wallet deposit. All were `livemode: false` and matched the expected mode and amount. Test payments were completed through Stripe test PaymentIntents and subscription invoices, then test subscriptions were cancelled; one incorrect Teams $19.99 test price was refunded. The hosted Checkout browser path was not completed. A temporary sandbox harness that confirmed PaymentIntents without `return_url` was removed; the app's Checkout Sessions include `success_url`/`cancel_url`. The `/stripe/webhook` handler accepted a correctly signed `customer.subscription.updated` event (`200`) and rejected an invalid signature (`400`) in a local harness with mocked user storage.  
 **What is missing:**
 
-- A Stripe test webhook signing secret and a test webhook endpoint.
-- A real non-admin learner account for the hosted checkout and seat-redemption flow.
-- Stripe account activation for live charges/payouts.
+- A real non-admin learner account for the hosted Checkout, webhook and seat-redemption flow.
+- Real webhook delivery and a completed refund/cancellation test.
 - Explicit written authorisation before any live charge.
-- Confirmation of the live price IDs for Premium monthly and annual (and any Academy tier that is offered).
+- Live price IDs for `STRIPE_PRICE_PREMIUM_ANNUAL`, `STRIPE_PRICE_ACADEMY_FAMILY`, `STRIPE_PRICE_ACADEMY_PRO`, `STRIPE_PRICE_ACADEMY_TEAM` and `STRIPE_PRICE_TEAMS`; the read-only check found these environment names absent.
+- Confirmation that every fallback/inline price matches the public price page and the Stripe Price object.
 - Confirm the Platform Teams price. The code and AdminPortal currently use **$199/month**, not $19.99; if Teams should be $19.99, the product copy and price must change together.
 
 **Environment names:** `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PREMIUM`, `STRIPE_PRICE_PREMIUM_ANNUAL`, `STRIPE_PRICE_ACADEMY`, `STRIPE_PRICE_ACADEMY_FAMILY`, and optionally `STRIPE_PRICE_ACADEMY_PRO`, `STRIPE_PRICE_ACADEMY_TEAM`, `STRIPE_PRICE_TEAMS`. Sandbox aliases use `STRIPE_SANDBOX_*`.
@@ -215,6 +232,38 @@ Fundraising templates remain restricted even if ordinary transactional email is 
 **Current behaviour:** `/fund` presents TradingBible Capital as a proposed division **in formation**. There is no fund vehicle, outside capital, AUM, track record, PPM, subscription document or investor offering.  
 **What is missing:** Fund entity, investment-adviser registration or exemption, PPM/LPA and subscription documents, auditor, administrator, prime broker, custody, AML/KYC programme, compliance manual, insurance, seed capital and a real track record. The public page must not claim any of these until they exist.
 
+### 2.11 Email authentication and public signup
+
+**Status:** Blocked — external DNS/provider access and product decision.  
+**Current behaviour:** Login email delivery works, but the public read-only check on 5 December 2026 found Hostinger MX records, an SPF record ending in `~all`, a DMARC record of `v=DMARC1; p=none` without `rua=`, and no DKIM public key under 20 common selectors. Public signup remains gated behind `VITE_PUBLIC_SIGNUP_ENABLED` and the platform `signupsOpen` flag.  
+**What is missing:**
+
+- Hostinger-confirmed DKIM selector and public key.
+- A DMARC reporting mailbox and `rua=` record; monitor, then quarantine, then reject.
+- SPF cleanup to a single record with a hard fail after confirming every legitimate sender.
+- DNS panel/API access or provider support authorisation to apply the records.
+- An explicit product decision to open public signup after the records pass.
+
+No DNS credentials were found in the workspace. The exact sequence is in `docs/security/EMAIL-AUTHENTICATION-READINESS.md`.
+
+### 2.12 Monarx endpoint security
+
+**Status:** Blocked — vendor and host authorisation.  
+**Current behaviour:** Monarx is not installed. A prior read-only host check recorded Ubuntu 26.10, kernel 7.3.0-9-generic, no Monarx package/service/process and no agent credential. Monarx Protect is a PHP RASP extension; this application has no PHP runtime, so it would not protect the Node API or React SPA. The agent-only package may still scan files/processes, but the vendor must confirm support for the host and Node stack.  
+**What is missing:** Monarx account and agent credential, written support confirmation for Ubuntu 26.10 (non-LTS) and the Node/Nginx host, an approved maintenance window, a detect-only rollout plan, and rollback evidence. See `docs/security/MONARX-READINESS.md`.
+
+### 2.13 Licensed market data and global coverage
+
+**Status:** Blocked — licensing/procurement.  
+**Current behaviour:** MarketLab runs on keyless public feeds. US equities/ETFs and options are delayed; crypto and DEX are public best-effort; Treasury is daily; World Bank is annual; headlines are RSS. The UI labels source and delay.  
+**What is missing:** Exchange-grade real-time and consolidated depth, exchange-reported options Greeks and implied volatility, global real-time coverage, redistribution/display rights and entitlement reporting. These require a licensed vendor or exchange agreement and budget. The research/cost matrix is in `docs/marketlab-data-sources.md`; no provider has been purchased or contacted.
+
+### 2.14 Deployment of this pass
+
+**Status:** Blocked — access/approval.  
+**Current behaviour:** The MarketLab work and readiness documents are verified locally but have not been deployed to production. The production site remains on the prior build.  
+**What is missing:** A reviewed commit, explicit deployment approval, SSH/rsync access, a pre-deploy backup, an API restart plan and a production smoke test. Do not describe the new routes or provider fallbacks as live until this is completed.
+
 ## 3. Legal and corporate confirmations
 
 | Item | Status | What is needed |
@@ -258,7 +307,8 @@ These are not bugs and must not be “fixed” by inventing data:
 - A real Stripe test webhook endpoint and its signing secret (the handler itself has passed a locally signed event test).
 - Stripe test price IDs for Academy individual/family (Premium monthly/annual work through the fixed inline prices).
 - A real test learner account.
-- Stripe account activation for live charges/payouts, plus written authorisation for one live charge and refund **after** test-mode acceptance.
+- Written authorisation for one live charge and refund **after** test-mode acceptance; the live account already reports charges and payouts enabled.
+- Live price IDs for `STRIPE_PRICE_PREMIUM_ANNUAL`, `STRIPE_PRICE_ACADEMY_FAMILY`, `STRIPE_PRICE_ACADEMY_PRO`, `STRIPE_PRICE_ACADEMY_TEAM` and `STRIPE_PRICE_TEAMS`.
 - Rotate the test keys after acceptance because they were shared in chat.
 
 ### Priority 2 — cards

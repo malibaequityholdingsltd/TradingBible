@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { Plus, RefreshCw, Trash2, X } from 'lucide-react';
+import { Minus, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import MarketLabShell from '@/components/market-lab/MarketLabShell';
 import {
-  Loading, Panel, Pill, SearchInput, Select, SourceLine, StatTile, Td, Th, Unavailable,
+  Loading, Panel, Pill, SearchInput, Segmented, Select, SourceLine, StatTile, Td, Th, Unavailable,
 } from '@/components/market-lab/MarketLabUI';
 import apiServerClient from '@/lib/apiServerClient';
 import {
@@ -36,6 +36,7 @@ export default function MarketOptionsPage() {
   const [error, setError] = useState('');
   const [windowMode, setWindowMode] = useState('10');
   const [legs, setLegs] = useState([]);
+  const [legSide, setLegSide] = useState('buy');
   const [strikeQuery, setStrikeQuery] = useState('');
 
   const load = useCallback(async (nextSymbol) => {
@@ -100,6 +101,7 @@ export default function MarketOptionsPage() {
   const days = selectedExpiry?.days ?? chain[0]?.days ?? 30;
   const ivs = chain.flatMap((row) => [row.call?.iv, row.put?.iv]).filter((v) => Number(v) > 0);
   const medianIv = ivs.length ? [...ivs].sort((a, b) => a - b)[Math.floor(ivs.length / 2)] : null;
+  const atmRow = chain.find((row) => row.strike === atm) || null;
 
   const addLeg = (row, type, side) => {
     const sideData = row[type];
@@ -167,7 +169,7 @@ export default function MarketOptionsPage() {
       description="A delayed US options chain with implied volatility, Black-Scholes Greeks and a multi-leg payoff lab. Data comes from Nasdaq's public delayed option-chain feed."
       status={symbol ? `${symbol} · ${expiry || 'loading'}` : undefined}
       actions={
-        <button onClick={() => load(symbol)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={() => load(symbol)} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }
@@ -181,6 +183,34 @@ export default function MarketOptionsPage() {
           <StatTile label="Legs" value={String(legs.length)} sub={legs.length ? `${netPremium(legs) >= 0 ? 'net credit' : 'net debit'} $${fmtNum(Math.abs(netPremium(legs)), 2)}` : 'add from chain'} tone="gold" />
         </div>
 
+        {atmRow && (
+          <Panel
+            title="ATM Greeks"
+            sub={`$${fmtPrice(atmRow.strike)} strike · solved from mid IV · ${days} days to expiry · r = 4%`}
+          >
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+              {[
+                ['Call Δ', atmRow.call?.greeks?.delta],
+                ['Call Γ', atmRow.call?.greeks?.gamma],
+                ['Call Θ', atmRow.call?.greeks?.theta],
+                ['Call ν', atmRow.call?.greeks?.vega],
+                ['Put Δ', atmRow.put?.greeks?.delta],
+                ['Put Γ', atmRow.put?.greeks?.gamma],
+                ['Put Θ', atmRow.put?.greeks?.theta],
+                ['Put ν', atmRow.put?.greeks?.vega],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-lg border border-[var(--ex-line)] bg-[var(--ex-panel-2)] p-2.5">
+                  <div className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[var(--ex-muted)]">{label}</div>
+                  <div className="mt-1 font-mono text-sm font-semibold text-[var(--ex-text)]">{fmtNum(value, 4)}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-[10px] leading-relaxed text-[var(--ex-muted)]">
+              Δ per 1.00 move, Γ per 1.00 move, Θ per contract per day, ν per 1 volatility point. Model outputs, not exchange-reported Greeks.
+            </p>
+          </Panel>
+        )}
+
         <Panel padded={false}>
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ex-line)] px-3.5 py-3">
             <form onSubmit={submitSymbol} className="flex flex-wrap items-end gap-2">
@@ -188,7 +218,7 @@ export default function MarketOptionsPage() {
                 Underlying
                 <div className="flex gap-1.5">
                   <input value={draft} onChange={(event) => setDraft(event.target.value.toUpperCase())} className="min-h-[34px] w-28 rounded-lg border border-[var(--ex-line)] bg-[var(--ex-panel-2)] px-2.5 font-mono text-xs font-semibold text-[var(--ex-text)] outline-none focus:border-[var(--ex-accent)]/60" />
-                  <button type="submit" className="rounded-lg bg-[var(--ex-accent)] px-3 text-[10px] font-bold text-black">Load</button>
+                  <button type="submit" className="rounded-lg bg-[var(--ex-accent)] px-3 text-[10px] font-bold text-[var(--ex-accent-ink)]">Load</button>
                 </div>
               </label>
               <label className="grid gap-1 text-[9px] font-bold uppercase tracking-[0.09em] text-[var(--ex-muted)]">
@@ -197,6 +227,15 @@ export default function MarketOptionsPage() {
               </label>
               <SearchInput value={strikeQuery} onChange={setStrikeQuery} placeholder="Strike filter…" />
               <Select value={windowMode} onChange={setWindowMode} ariaLabel="Strike window" options={WINDOWS} />
+              <label className="grid gap-1 text-[9px] font-bold uppercase tracking-[0.09em] text-[var(--ex-muted)]">
+                Add as
+                <Segmented
+                  options={[{ id: 'buy', label: 'Buy' }, { id: 'sell', label: 'Sell' }]}
+                  value={legSide}
+                  onChange={setLegSide}
+                  ariaLabel="Leg side"
+                />
+              </label>
             </form>
             <SourceLine source={payload.source} delayed={payload.delayed} count={chain.length} />
           </div>
@@ -219,7 +258,7 @@ export default function MarketOptionsPage() {
                 <tbody>
                   {visibleChain.map((row) => (
                     <tr key={`${row.expiry}:${row.strike}`} className={`border-t border-[var(--ex-line)]/70 hover:bg-[var(--ex-panel-2)]/50 ${row.strike === atm ? 'bg-[var(--ex-accent)]/5' : ''}`}>
-                      <Td align="center"><button onClick={() => addLeg(row, 'call', 'buy')} className="grid h-6 w-6 place-items-center rounded border border-[var(--ex-up)]/30 text-[var(--ex-up)]" aria-label={`Buy ${row.strike} call`}><Plus className="h-3 w-3" /></button></Td>
+                      <Td align="center"><button onClick={() => addLeg(row, 'call', legSide)} className={`grid h-6 w-6 place-items-center rounded border ${legSide === 'buy' ? 'border-[var(--ex-up)]/30 text-[var(--ex-up)]' : 'border-[var(--ex-down)]/30 text-[var(--ex-down)]'}`} aria-label={`${legSide} ${row.strike} call`}>{legSide === 'buy' ? <Plus className="h-3 w-3" /> : <Minus className="h-3 w-3" />}</button></Td>
                       <Td align="right" className="font-mono">{fmtPrice(row.call?.bid)}</Td>
                       <Td align="right" className="font-mono">{fmtPrice(row.call?.ask)}</Td>
                       <Td align="right" className="font-mono text-[var(--ex-text)]">{fmtPrice(row.call?.mid)}</Td>
@@ -231,7 +270,7 @@ export default function MarketOptionsPage() {
                       <Td align="right" className="font-mono text-[var(--ex-text)]">{fmtPrice(row.put?.mid)}</Td>
                       <Td align="right" className="font-mono text-[var(--ex-info)]">{row.put?.iv != null ? `${(row.put.iv * 100).toFixed(1)}%` : '—'}</Td>
                       <Td align="right" className="font-mono">{fmtCompact(row.put?.openInterest)}</Td>
-                      <Td align="center"><button onClick={() => addLeg(row, 'put', 'buy')} className="grid h-6 w-6 place-items-center rounded border border-[var(--ex-down)]/30 text-[var(--ex-down)]" aria-label={`Buy ${row.strike} put`}><Plus className="h-3 w-3" /></button></Td>
+                      <Td align="center"><button onClick={() => addLeg(row, 'put', legSide)} className={`grid h-6 w-6 place-items-center rounded border ${legSide === 'buy' ? 'border-[var(--ex-down)]/30 text-[var(--ex-down)]' : 'border-[var(--ex-up)]/30 text-[var(--ex-up)]'}`} aria-label={`${legSide} ${row.strike} put`}>{legSide === 'buy' ? <Plus className="h-3 w-3" /> : <Minus className="h-3 w-3" />}</button></Td>
                     </tr>
                   ))}
                 </tbody>
@@ -266,16 +305,18 @@ export default function MarketOptionsPage() {
                         </linearGradient>
                       </defs>
                       <CartesianGrid stroke="var(--ex-line)" strokeDasharray="2 4" vertical={false} />
-                      <XAxis dataKey="spot" tickFormatter={(v) => `$${Number(v).toFixed(0)}`} stroke="var(--ex-muted)" tick={{ fontSize: 9 }} minTickGap={28} />
-                      <YAxis tickFormatter={(v) => `$${Number(v).toFixed(0)}`} stroke="var(--ex-muted)" tick={{ fontSize: 9 }} width={52} />
+                      <XAxis dataKey="spot" tickFormatter={(v) => `$${Number(v).toFixed(0)}`} stroke="var(--ex-muted)" tick={{ fontSize: 9, fill: 'var(--ex-muted)' }} minTickGap={28} />
+                      <YAxis tickFormatter={(v) => `$${Number(v).toFixed(0)}`} stroke="var(--ex-muted)" tick={{ fontSize: 9, fill: 'var(--ex-muted)' }} width={52} />
                       <ReferenceLine y={0} stroke="var(--ex-faint)" strokeDasharray="3 3" />
-                      <ReferenceLine x={Number(underlying.toFixed(2))} stroke="#d4af37" strokeDasharray="4 4" label={{ value: 'Spot', fill: '#d4af37', fontSize: 9 }} />
+                      <ReferenceLine x={Number(underlying.toFixed(2))} stroke="var(--ex-accent)" strokeDasharray="4 4" label={{ value: 'Spot', fill: 'var(--ex-accent)', fontSize: 9 }} />
                       <Tooltip
-                        contentStyle={{ background: '#0b0e11', border: '1px solid rgba(212,175,55,.25)', borderRadius: 8, fontSize: 10 }}
+                        contentStyle={{ background: 'var(--ex-panel)', border: '1px solid var(--ex-line)', borderRadius: 8, fontSize: 10, color: 'var(--ex-text)' }}
+                        labelStyle={{ color: 'var(--ex-text)' }}
+                        itemStyle={{ color: 'var(--ex-text-2)' }}
                         formatter={(value) => [`$${Number(value).toFixed(2)}`, 'P&L']}
                         labelFormatter={(value) => `Spot $${Number(value).toFixed(2)}`}
                       />
-                      <Area type="monotone" dataKey="pnl" stroke="#0ecb81" strokeWidth={2} fill="url(#payoffFill)" />
+                      <Area type="monotone" dataKey="pnl" stroke="var(--ex-up)" strokeWidth={2} fill="url(#payoffFill)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>

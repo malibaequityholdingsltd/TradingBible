@@ -154,10 +154,10 @@ export default function PineLabPage() {
       status={`${symbol} · ${interval} · ${candleSource || status}`}
       actions={
         <>
-          <button onClick={() => execute(source)} disabled={!candles.length || running} className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-bold text-black disabled:opacity-40">
+          <button onClick={() => execute(source)} disabled={!candles.length || running} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ex-accent)] px-3 py-2 text-xs font-bold text-[var(--ex-accent-ink)] disabled:opacity-40">
             <Play className="h-3.5 w-3.5" /> Run script
           </button>
-          <button onClick={refresh} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+          <button onClick={refresh} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
             <RotateCcw className="h-3.5 w-3.5" /> Reload bars
           </button>
         </>
@@ -191,13 +191,15 @@ export default function PineLabPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
                     <CartesianGrid stroke="var(--ex-line)" strokeDasharray="2 4" vertical={false} />
-                    <XAxis dataKey="time" tickFormatter={(value) => formatTime(value, interval)} stroke="var(--ex-muted)" tick={{ fontSize: 9 }} minTickGap={38} />
-                    <YAxis domain={['auto', 'auto']} stroke="var(--ex-muted)" tick={{ fontSize: 9 }} width={52} tickFormatter={(v) => Number(v).toFixed(Math.abs(v) < 10 ? 2 : 0)} />
+                    <XAxis dataKey="time" tickFormatter={(value) => formatTime(value, interval)} stroke="var(--ex-muted)" tick={{ fontSize: 9, fill: 'var(--ex-muted)' }} minTickGap={38} />
+                    <YAxis domain={['auto', 'auto']} stroke="var(--ex-muted)" tick={{ fontSize: 9, fill: 'var(--ex-muted)' }} width={52} tickFormatter={(v) => Number(v).toFixed(Math.abs(v) < 10 ? 2 : 0)} />
                     <Tooltip
-                      contentStyle={{ background: '#0b0e11', border: '1px solid rgba(212,175,55,.25)', borderRadius: 8, fontSize: 10 }}
+                      contentStyle={{ background: 'var(--ex-panel)', border: '1px solid var(--ex-line)', borderRadius: 8, fontSize: 10, color: 'var(--ex-text)' }}
+                      labelStyle={{ color: 'var(--ex-text)' }}
+                      itemStyle={{ color: 'var(--ex-text-2)' }}
                       labelFormatter={(value) => formatTime(value, interval)}
                     />
-                    {result.overlay && <Area type="monotone" dataKey="close" name="Close" stroke="#5e6673" fill="rgba(94,102,115,.12)" strokeWidth={1.2} dot={false} />}
+                    {result.overlay && <Area type="monotone" dataKey="close" name="Close" stroke="var(--ex-muted)" fill="rgba(94,102,115,.12)" strokeWidth={1.2} dot={false} />}
                     {result.plots.map((plot, index) => (
                       <Line key={`${plot.title}:${index}`} type="monotone" dataKey={`p${index}`} name={plot.title} stroke={plot.color} strokeWidth={plot.width} dot={false} connectNulls />
                     ))}
@@ -237,7 +239,7 @@ export default function PineLabPage() {
             <div className="flex flex-wrap items-center gap-2 border-t border-[var(--ex-line)] px-3 py-2.5">
               <Select value={symbol} onChange={setSymbol} ariaLabel="Symbol" options={ALL_SYMBOLS.slice(0, 160).map((item) => ({ id: item.symbol, label: `${item.symbol} · ${item.name}` }))} className="max-w-[190px]" />
               <Select value={interval} onChange={setIntervalValue} ariaLabel="Timeframe" options={TIMEFRAMES.map((t) => ({ id: t, label: t }))} />
-              <button onClick={() => execute(source)} disabled={!candles.length || running} className="ml-auto rounded-lg bg-[var(--ex-accent)] px-3 py-2 text-[10px] font-bold text-black disabled:opacity-40">Run</button>
+              <button onClick={() => execute(source)} disabled={!candles.length || running} className="ml-auto rounded-lg bg-[var(--ex-accent)] px-3 py-2 text-[10px] font-bold text-[var(--ex-accent-ink)] disabled:opacity-40">Run</button>
             </div>
             {error && <div className="border-t border-[var(--ex-down)]/25 bg-[var(--ex-down)]/10 px-3 py-2.5 font-mono text-[10px] leading-relaxed text-[var(--ex-down)]">{error}</div>}
           </Panel>

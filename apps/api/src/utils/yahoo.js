@@ -1,11 +1,13 @@
 // Yahoo Finance chart API — free, no key required. Covers stocks, ETFs,
 // forex (SYM=X), metals/energy futures (GC=F, SI=F, CL=F…), and index
 // futures (^GSPC, NQ=F…). Used for live quotes + intraday candles for every
-// symbol Binance doesn't serve. Responses cached briefly; anything failing
-// returns null so callers fall back to synthetic instead of 500ing.
+// symbol Binance doesn't serve. Responses cached briefly; quote failures fall
+// through to CNBC's public quote cache before callers decide what to show.
 
 // Minimal UA: Yahoo throttles full browser fingerprints (429) but serves
 // a plain UA reliably. Rotate hosts so one throttled host can't blind us.
+import { cnbcQuote } from './cnbc.js';
+
 const UA = { 'User-Agent': 'Mozilla/5.0' };
 
 const cache = new Map();
@@ -123,10 +125,15 @@ function toQuote(symbol, result) {
 
 export async function yahooQuote(symbol) {
 	const ySym = yahooSymbolFor(symbol);
-	if (!ySym) return null;
-	const result = await fetchChart(ySym, '5m', '1d');
-	if (!result) return null;
-	return toQuote(symbol, result);
+	if (ySym) {
+		const result = await fetchChart(ySym, '5m', '1d');
+		const quote = result ? toQuote(symbol, result) : null;
+		if (quote) return quote;
+	}
+	// Yahoo throttles aggressively and has gaps for some indices/futures.
+	// CNBC's public quote cache is the second keyless source; it returns null
+	// for symbols it cannot map, so callers can still show an honest gap.
+	return cnbcQuote(symbol);
 }
 
 // Period-over-period % change from real history (heatmap). 1d is served by

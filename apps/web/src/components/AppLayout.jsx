@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useLayoutEffect, useState 
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, SquareTerminal, BookOpen, Trophy, FlaskConical, Plug, Wallet,
-  Radar, Grid2x2, Activity, CalendarClock, Medal, Landmark, BarChart3,
+  Radar, Grid2x2, Activity, CalendarClock, Medal, Landmark, BarChart3, Gauge,
   FileText, Calculator, Code2, GraduationCap, Bot, Users, Compass, MonitorPlay,
   CreditCard, Share2, ShieldCheck, Palette, KeyRound, User, Settings, LogOut,
   Menu, Search, Bell, HelpCircle, ChevronDown, PanelLeftClose, PanelLeftOpen,
@@ -88,6 +88,7 @@ const NAV_GROUPS = [
       { to: '/app/heatmaps', labelKey: 'nav.heatmaps', icon: Grid2x2, requiresSubscriber: true },
       { to: '/app/orderflow', labelKey: 'nav.orderflow', icon: Activity, requiresSubscriber: true },
       { to: '/app/economic-calendar', labelKey: 'nav.economic', icon: CalendarClock },
+      { to: '/markets/screener', label: 'MarketLab', icon: Gauge },
       { to: '/leaderboard', labelKey: 'nav.leaderboard', icon: Medal },
       { to: '/app/investors', label: 'Investor access', icon: Landmark },
     ],

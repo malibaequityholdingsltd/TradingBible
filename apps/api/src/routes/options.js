@@ -121,6 +121,165 @@ function withAnalytics(s, type, strike, underlying, T) {
 	};
 }
 
+// Yahoo's public option chain is the second keyless source. It needs a
+// short-lived cookie + crumb, then one request per expiration date. We fetch
+// the nearest eight expiries so a Nasdaq outage still leaves a usable chain
+// rather than an empty strategy lab. IV is Yahoo's when present; otherwise we
+// solve it from the mid with the same Black-Scholes model used above.
+let yahooAuth = null;
+
+async function getYahooAuth(force = false) {
+	if (!force && yahooAuth && yahooAuth.expires > Date.now()) return yahooAuth;
+	const cookieRes = await fetchTimeout('https://fc.yahoo.com', {
+		timeoutMs: 8_000,
+		headers: { ...UA, Accept: 'text/html' },
+		redirect: 'follow',
+	});
+	const rawCookies = typeof cookieRes.headers.getSetCookie === 'function'
+		? cookieRes.headers.getSetCookie()
+		: (cookieRes.headers.get('set-cookie') ? [cookieRes.headers.get('set-cookie')] : []);
+	const cookie = rawCookies
+		.map((line) => String(line || '').split(';')[0].trim())
+		.filter(Boolean)
+		.join('; ');
+	if (!cookie) throw new Error('Yahoo cookie unavailable');
+	const crumbRes = await fetchTimeout('https://query1.finance.yahoo.com/v1/test/getcrumb', {
+		timeoutMs: 8_000,
+		headers: { ...UA, Cookie: cookie, Accept: 'text/plain' },
+	});
+	if (!crumbRes.ok) throw new Error(`Yahoo crumb HTTP ${crumbRes.status}`);
+	const crumb = text(await crumbRes.text());
+	if (!crumb) throw new Error('Yahoo crumb unavailable');
+	yahooAuth = { cookie, crumb, expires: Date.now() + 30 * 60_000 };
+	return yahooAuth;
+}
+
+async function yahooOptionRequest(symbol, date, auth) {
+	const params = new URLSearchParams({ crumb: auth.crumb });
+	if (date) params.set('date', String(date));
+	const res = await fetchTimeout(
+		`https://query1.finance.yahoo.com/v7/finance/options/${encodeURIComponent(symbol)}?${params.toString()}`,
+		{ timeoutMs: 10_000, headers: { ...UA, Cookie: auth.cookie, Accept: 'application/json' } },
+	);
+	if (!res.ok) throw new Error(`Yahoo options HTTP ${res.status}`);
+	const json = await res.json();
+	const result = json?.optionChain?.result?.[0];
+	if (!result) throw new Error('Yahoo options shape');
+	return result;
+}
+
+function expiryLabel(ms) {
+	return new Intl.DateTimeFormat('en-US', {
+		month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+	}).format(new Date(ms * 1000));
+}
+
+function yahooSide(raw, type, strike, underlying, T) {
+	const source = raw || {};
+	const bid = num(source.bid);
+	const ask = num(source.ask);
+	const last = num(source.lastPrice);
+	const mid = bid != null && ask != null && ask >= bid ? round((bid + ask) / 2, 4) : last;
+	const quotedIv = num(source.impliedVolatility);
+	const iv = quotedIv != null && quotedIv > 0 && quotedIv <= 10
+		? round(quotedIv, 4)
+		: (mid != null ? impliedVol(type, mid, underlying, strike, T, RISK_FREE) : null);
+	return {
+		last,
+		change: num(source.change),
+		bid,
+		ask,
+		volume: num(source.volume),
+		openInterest: num(source.openInterest),
+		mid,
+		iv,
+		greeks: iv != null ? bsGreeks(type, underlying, strike, T, RISK_FREE, iv) : null,
+	};
+}
+
+export async function fetchYahooChain(symbol) {
+	let auth = await getYahooAuth();
+	let first;
+	try {
+		first = await yahooOptionRequest(symbol, null, auth);
+	} catch {
+		auth = await getYahooAuth(true);
+		first = await yahooOptionRequest(symbol, null, auth);
+	}
+	const quote = first.quote || {};
+	const underlying = num(quote.regularMarketPrice) ?? num(quote.postMarketPrice);
+	const dates = Array.isArray(first.expirationDates) ? first.expirationDates.slice(0, 8) : [];
+	const nearest = Array.isArray(first.options) ? first.options[0] : null;
+	const expiryResults = [];
+	if (nearest) expiryResults.push(nearest);
+	const nearestDate = nearest?.expirationDate;
+	const remaining = dates.filter((date) => date !== nearestDate).slice(0, 7);
+	const settled = await Promise.allSettled(remaining.map((date) => yahooOptionRequest(symbol, date, auth)));
+	for (const result of settled) {
+		if (result.status === 'fulfilled' && Array.isArray(result.value?.options) && result.value.options[0]) {
+			expiryResults.push(result.value.options[0]);
+		}
+	}
+	if (!expiryResults.length) throw new Error('Yahoo returned no expiries');
+
+	const rows = [];
+	for (const expiry of expiryResults) {
+		const ms = Number(expiry?.expirationDate);
+		if (!Number.isFinite(ms)) continue;
+		const date = new Date(ms * 1000);
+		const days = daysTo(date);
+		const T = days == null ? 0 : days / 365;
+		const label = expiryLabel(ms);
+		const iso = date.toISOString().slice(0, 10);
+		const byStrike = new Map();
+		for (const call of Array.isArray(expiry.calls) ? expiry.calls : []) {
+			const strike = num(call.strike);
+			if (strike == null) continue;
+			const row = byStrike.get(strike) || {};
+			row.call = call;
+			byStrike.set(strike, row);
+		}
+		for (const put of Array.isArray(expiry.puts) ? expiry.puts : []) {
+			const strike = num(put.strike);
+			if (strike == null) continue;
+			const row = byStrike.get(strike) || {};
+			row.put = put;
+			byStrike.set(strike, row);
+		}
+		for (const [strike, sides] of [...byStrike.entries()].sort((a, b) => a[0] - b[0])) {
+			rows.push({
+				expiry: label,
+				expiryIso: iso,
+				days,
+				strike,
+				call: yahooSide(sides.call, 'call', strike, underlying || 0, T),
+				put: yahooSide(sides.put, 'put', strike, underlying || 0, T),
+			});
+		}
+	}
+	if (!rows.length) throw new Error('Yahoo returned no option rows');
+	const expirations = [...new Map(rows.map((row) => [row.expiryIso, {
+		label: row.expiry,
+		iso: row.expiryIso,
+		days: row.days,
+	}])).values()].sort((a, b) => String(a.iso).localeCompare(String(b.iso)));
+	const quoteTime = Number(quote.regularMarketTime);
+	return {
+		available: true,
+		symbol,
+		underlyingPrice: underlying,
+		lastTrade: Number.isFinite(quoteTime) ? new Date(quoteTime * 1000).toISOString() : null,
+		source: 'yahoo-options',
+		delayed: true,
+		fallbackFrom: 'nasdaq',
+		note: 'Nasdaq chain unavailable; using Yahoo Finance delayed options.',
+		riskFree: RISK_FREE,
+		asOf: new Date().toISOString(),
+		expirations,
+		rows: rows.slice(0, 5000),
+	};
+}
+
 export default async (req, res) => {
 	const symbol = String(req.query.symbol || 'AAPL').toUpperCase().replace(/[^A-Z0-9.-]/g, '').slice(0, 12);
 	if (!symbol) return res.status(422).json({ error: 'symbol required' });
@@ -161,13 +320,14 @@ export default async (req, res) => {
 				put,
 			});
 		}
+		if (!rows.length) throw new Error('Nasdaq returned no option rows');
 		const expirations = [...new Map(rows.map((r) => [r.expiry, {
 			label: r.expiry,
 			iso: r.expiryIso,
 			days: r.days,
 		}])).values()].filter((e) => e.label);
 		const payload = {
-			available: rows.length > 0,
+			available: true,
 			symbol,
 			underlyingPrice: underlying,
 			lastTrade,
@@ -180,14 +340,21 @@ export default async (req, res) => {
 		};
 		return res.json(remember(key, payload, 90_000));
 	} catch (err) {
-		return res.json({
-			available: false,
-			symbol,
-			source: 'nasdaq',
-			delayed: true,
-			reason: String(err?.message || 'Options provider unavailable'),
-			expirations: [],
-			rows: [],
-		});
+		const nasdaqReason = String(err?.message || 'Nasdaq unavailable');
+		try {
+			const fallback = await fetchYahooChain(symbol);
+			return res.json(remember(key, fallback, 90_000));
+		} catch (fallbackErr) {
+			return res.json({
+				available: false,
+				symbol,
+				source: 'unavailable',
+				delayed: true,
+				sourcesTried: ['nasdaq', 'yahoo-options'],
+				reason: `Nasdaq: ${nasdaqReason}. Yahoo: ${String(fallbackErr?.message || 'unavailable')}.`,
+				expirations: [],
+				rows: [],
+			});
+		}
 	}
 };

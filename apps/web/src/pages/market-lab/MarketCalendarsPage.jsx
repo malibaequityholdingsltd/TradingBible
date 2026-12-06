@@ -37,7 +37,7 @@ export default function MarketCalendarsPage() {
   const [tab, setTab] = useState('economic');
   const [date, setDate] = useState(todayIso());
   const [month, setMonth] = useState(currentMonth());
-  const [payload, setPayload] = useState({ rows: [], events: [], source: '', available: true });
+  const [payload, setPayload] = useState({ rows: [], events: [], source: '', available: true, delayed: false, stale: false, reason: '' });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
@@ -59,6 +59,8 @@ export default function MarketCalendarsPage() {
         events: Array.isArray(json.events) ? json.events : [],
         source: json.source || '',
         available: json.available !== false,
+        delayed: json.delayed === true,
+        stale: json.stale === true,
         reason: json.reason || '',
       });
       if (json.available === false) setError(json.reason || 'The calendar feed is unavailable.');
@@ -122,7 +124,7 @@ export default function MarketCalendarsPage() {
       description="One calendar surface for macro releases, company earnings, ex-dividend dates and IPO filings. Economic events use Forex Factory's weekly feed; company events use Nasdaq's public calendar."
       status={tab}
       actions={
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }
@@ -131,13 +133,13 @@ export default function MarketCalendarsPage() {
         <div className="grid gap-3 sm:grid-cols-3">
           <Panel><div className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ex-muted)]">Events in view</div><div className="mt-1 font-mono text-2xl font-semibold text-[var(--ex-text)]">{tab === 'economic' ? filteredEconomic.length : filteredRows.length}</div><div className="mt-1 text-[10px] text-[var(--ex-muted)]">{tab === 'economic' ? 'weekly macro feed' : `${tab} calendar`}</div></Panel>
           <Panel><div className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ex-muted)]">{tab === 'economic' ? 'High impact' : 'Rows available'}</div><div className="mt-1 font-mono text-2xl font-semibold text-[var(--ex-warning)]">{tab === 'economic' ? highImpact : payload.rows.length}</div><div className="mt-1 text-[10px] text-[var(--ex-muted)]">{tab === 'economic' ? `${released} already released` : 'provider rows before filters'}</div></Panel>
-          <Panel><div className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ex-muted)]">Feed state</div><div className="mt-1 flex items-center gap-2"><Pill tone={payload.available ? 'up' : 'warning'}>{payload.available ? 'Connected' : 'Unavailable'}</Pill></div><div className="mt-1 text-[10px] text-[var(--ex-muted)]">{payload.source || 'no provider'} · {tab === 'economic' ? 'weekly' : 'delayed'}</div></Panel>
+          <Panel><div className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ex-muted)]">Feed state</div><div className="mt-1 flex items-center gap-2"><Pill tone={payload.available ? 'up' : 'warning'}>{payload.available ? 'Connected' : 'Unavailable'}</Pill></div><div className="mt-1 text-[10px] text-[var(--ex-muted)]">{payload.source || 'no provider'} · {tab === 'economic' ? (payload.source === 'nasdaq' ? 'daily fallback' : payload.stale ? 'cached' : 'weekly') : 'delayed'}</div></Panel>
         </div>
 
         <Panel padded={false}>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ex-line)] px-3.5 py-3">
             <Segmented options={TABS} value={tab} onChange={setTab} ariaLabel="Calendar type" />
-            <SourceLine source={payload.source} delayed={tab !== 'economic'} count={tab === 'economic' ? filteredEconomic.length : filteredRows.length} />
+            <SourceLine source={payload.source} delayed={tab !== 'economic' || payload.delayed || payload.stale} count={tab === 'economic' ? filteredEconomic.length : filteredRows.length} />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 px-3.5 py-3">

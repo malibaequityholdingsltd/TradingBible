@@ -28,4 +28,6 @@ backups/
 # Local screenshot + Python scratch artifacts
 .tmp-shots/
 .tmp-mff-*.png
+.tmp/public-audit-*.json
+.tmp/auth-terminal-audit*
 scripts/__pycache__/

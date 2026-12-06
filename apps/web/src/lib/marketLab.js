@@ -1,14 +1,19 @@
 // Shared formatting and local-model helpers for the MarketLab pages.
 // No network calls here; each surface owns its own feed state.
 
+function finiteNumber(value) {
+  if (value == null || value === '') return NaN;
+  return Number(value);
+}
+
 export function fmtNum(value, digits = 2) {
-  const n = Number(value);
+  const n = finiteNumber(value);
   if (!Number.isFinite(n)) return '—';
   return n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 export function fmtPrice(value) {
-  const n = Number(value);
+  const n = finiteNumber(value);
   if (!Number.isFinite(n)) return '—';
   if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
   if (Math.abs(n) >= 10) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -17,7 +22,7 @@ export function fmtPrice(value) {
 }
 
 export function fmtCompact(value) {
-  const n = Number(value);
+  const n = finiteNumber(value);
   if (!Number.isFinite(n)) return '—';
   const abs = Math.abs(n);
   if (abs >= 1e12) return `${(n / 1e12).toFixed(2)}T`;
@@ -28,7 +33,7 @@ export function fmtCompact(value) {
 }
 
 export function fmtPct(value, digits = 2) {
-  const n = Number(value);
+  const n = finiteNumber(value);
   if (!Number.isFinite(n)) return '—';
   return `${n >= 0 ? '+' : ''}${n.toFixed(digits)}%`;
 }
@@ -116,6 +121,11 @@ export function buildPortfolio(transactions, quotes = {}) {
       current.cost += signed * price + fees;
     } else {
       const sellQty = Math.min(Math.abs(signed), Math.max(current.quantity, 0));
+      if (sellQty <= 0) {
+        current.last = tx.date;
+        bySymbol.set(symbol, current);
+        continue;
+      }
       const avg = current.quantity > 0 ? current.cost / current.quantity : 0;
       current.realised += sellQty * (price - avg) - fees;
       current.quantity -= sellQty;
@@ -128,7 +138,7 @@ export function buildPortfolio(transactions, quotes = {}) {
   return [...bySymbol.values()].map((position) => {
     const quote = quotes[position.symbol];
     const price = Number(quote?.price);
-    const marketValue = Number.isFinite(price) ? price * position.quantity : null;
+    const marketValue = position.quantity === 0 ? 0 : Number.isFinite(price) ? price * position.quantity : null;
     const avgPrice = position.quantity > 0 ? position.cost / position.quantity : null;
     const unrealised = marketValue != null && avgPrice != null ? marketValue - position.cost : null;
     const changePercent = Number(quote?.changePercent);

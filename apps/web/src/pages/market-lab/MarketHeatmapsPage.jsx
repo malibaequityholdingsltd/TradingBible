@@ -49,7 +49,7 @@ export default function MarketHeatmapsPage() {
                 <Pill tone={Number(selected.changePercent) >= 0 ? 'up' : 'down'}>{fmtPct(selected.changePercent)}</Pill>
                 <a
                   href={`/app/terminal?symbol=${encodeURIComponent(selected.symbol)}`}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--ex-accent)] px-3 py-1.5 text-[11px] font-bold text-black"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--ex-accent)] px-3 py-1.5 text-[11px] font-bold text-[var(--ex-accent-ink)]"
                 >
                   Open chart <ArrowUpRight className="h-3 w-3" />
                 </a>

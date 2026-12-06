@@ -1,6 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
-  Activity, ArrowRight, BarChart3, Bitcoin, Coins, DollarSign, Layers, ShieldCheck, Wallet,
+  Activity, ArrowRight, BarChart3, Bitcoin, Briefcase, CalendarDays, Code2, Coins,
+  Database, DollarSign, Gauge, Globe2, Grid2x2, Layers, Layers3, LineChart, Newspaper,
+  Server, ShieldCheck, Wallet,
 } from 'lucide-react';
 import { Card, GhostButton, GoldButton } from '@/components/ui-kit';
 import PublicSiteShell, {
@@ -9,6 +12,20 @@ import PublicSiteShell, {
 import { ATLAS_NON_CLAIMS, MARKET_GROUPS, REFERENCE_COVERAGE } from '@/lib/marketsAtlas';
 
 const ICONS = { Activity, BarChart3, Bitcoin, Coins, DollarSign, Layers, Wallet };
+
+const MARKETLAB_TOOLS = [
+  { to: '/markets/screener', label: 'Screener', body: 'Stocks, ETFs, crypto, CEX, DEX and bond ETFs.', icon: Gauge },
+  { to: '/markets/heatmaps', label: 'Heatmaps', body: 'Cross-asset bubble map by period and category.', icon: Grid2x2 },
+  { to: '/markets/calendars', label: 'Calendars', body: 'Economic releases, earnings, dividends and IPOs.', icon: CalendarDays },
+  { to: '/markets/news', label: 'News flow', body: 'Source-labelled headlines across six market groups.', icon: Newspaper },
+  { to: '/markets/portfolios', label: 'Portfolios', body: 'A browser-local ledger with average cost and P&L.', icon: Briefcase },
+  { to: '/markets/yield-curves', label: 'Yield curves', body: 'US Treasury curve, history and 2s10s / 3m10y.', icon: LineChart },
+  { to: '/markets/options', label: 'Options', body: 'Delayed chain, IV, Greeks and a payoff lab.', icon: Layers3 },
+  { to: '/markets/macro', label: 'Macro map', body: 'World Bank growth, inflation, debt and population.', icon: Globe2 },
+  { to: '/pine', label: 'Pine Lab', body: 'Run a safe Pine-like subset on real OHLC candles.', icon: Code2 },
+  { to: '/mcp', label: 'MCP server', body: 'Read-only market tools for MCP-capable agents.', icon: Server },
+  { to: '/data-sources', label: 'Data sources', body: 'Live status, delay and licensing for every feed.', icon: Database },
+];
 
 const TONE = {
   green: 'var(--ex-up)',
@@ -116,6 +133,32 @@ export default function MarketsPage() {
                 <h3 className="mt-3 text-base font-semibold text-[var(--ex-text)]">{item.label}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--ex-text-2)]">{item.body}</p>
               </Card>
+            );
+          })}
+        </div>
+      </PublicSection>
+
+      <PublicSection
+        eyebrow="MarketLab"
+        title="Nine working surfaces, each with its source on the page."
+        sub="MarketLab is the public research layer: real keyless feeds where they exist, an explicit unavailable state where they do not, and no synthetic prices. Portfolio and watchlist state stays in your browser."
+      >
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {MARKETLAB_TOOLS.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <Link key={tool.to} to={tool.to} className="group flex items-start gap-3 rounded-xl border border-[var(--ex-line)] bg-[var(--ex-panel)] p-4 transition hover:border-[#d4af37]/35 hover:bg-[var(--ex-panel-2)]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#d4af37]/20 bg-[#d4af37]/[0.06] text-[#d4af37]">
+                  <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ex-text)]">
+                    {tool.label}
+                    <ArrowRight className="h-3 w-3 text-[var(--ex-muted)] transition group-hover:translate-x-0.5 group-hover:text-[#d4af37]" />
+                  </span>
+                  <span className="mt-1 block text-[11px] leading-relaxed text-[var(--ex-muted)]">{tool.body}</span>
+                </span>
+              </Link>
             );
           })}
         </div>

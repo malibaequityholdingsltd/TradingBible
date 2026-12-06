@@ -14,6 +14,7 @@ import newsFlow from './news-flow.js';
 import yieldCurve from './yield-curve.js';
 import options from './options.js';
 import macroMap from './macro-map.js';
+import dataSources from './data-sources.js';
 import economicCalendar from './economic-calendar.js';
 import authSendEmail, { authSendEmailStatus } from './auth-send-email.js';
 import { intraday, daily, weekly, monthly } from './market-series.js';
@@ -72,6 +73,7 @@ export default () => {
     router.get('/yield-curve', yieldCurve);
     router.get('/options', options);
     router.get('/macro-map', macroMap);
+    router.get('/data-sources', dataSources);
     router.get('/economic-calendar', economicCalendar);
     router.get('/intraday', intraday);
     router.get('/daily', daily);

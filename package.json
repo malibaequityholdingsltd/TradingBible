@@ -16,6 +16,11 @@
     "generate:public": "npm run generate:public --prefix apps/web",
     "audit:public": "node scripts/audit-public.mjs",
     "audit:public:prod": "BASE_URL=https://tradingbible.app node scripts/audit-public.mjs",
+    "audit:auth-terminal": "node scripts/audit-auth-terminal.mjs",
+    "verify:email-dns": "node scripts/verify-email-dns.mjs",
+    "verify:payments": "node --env-file-if-exists=apps/api/.env scripts/verify-payment-readiness.mjs",
+    "verify:readiness": "npm run verify:email-dns && npm run verify:payments",
+    "verify:server-readiness": "bash scripts/server-readiness.sh",
     "mcp:tradingbible": "node tools/tradingbible-mcp.mjs"
   },
   "devDependencies": {

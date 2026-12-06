@@ -23,15 +23,16 @@ const RESERVED = new Set([
 
 function tokenize(source) {
   const tokens = [];
-  const re = /\s*(?:([0-9]*\.?[0-9]+)|([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?)|(>=|<=|==|!=|>|<|\+|-|\*|\/|%|\?|:|\(|\)|\[|\]|,))/g;
+  const re = /\s*(?:([0-9]*\.?[0-9]+)|("(?:[^"\\]|\\.)*")|([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?)|(>=|<=|==|!=|>|<|\+|-|\*|\/|%|\?|:|\(|\)|\[|\]|,))/g;
   let last = 0;
   let match;
   while ((match = re.exec(source))) {
     if (match.index !== last) throw new Error(`Unexpected character near "${source.slice(last, match.index + 1).trim()}"`);
     last = re.lastIndex;
     if (match[1] != null) tokens.push({ type: 'number', value: Number(match[1]) });
-    else if (match[2] != null) tokens.push({ type: 'name', value: match[2] });
-    else tokens.push({ type: 'op', value: match[3] });
+    else if (match[2] != null) tokens.push({ type: 'string', value: match[2].slice(1, -1) });
+    else if (match[3] != null) tokens.push({ type: 'name', value: match[3] });
+    else tokens.push({ type: 'op', value: match[4] });
   }
   if (source.slice(last).trim()) throw new Error(`Unexpected character near "${source.slice(last).trim()}"`);
   return tokens;
@@ -48,14 +49,6 @@ function isSeries(value) {
 function toSeries(value, length) {
   if (Array.isArray(value)) return value;
   return Array.from({ length }, () => value);
-}
-
-function numberAt(value, index, fallback = null) {
-  if (Array.isArray(value)) {
-    const v = value[index];
-    return Number.isFinite(v) ? v : fallback;
-  }
-  return Number.isFinite(value) ? value : fallback;
 }
 
 function lastNumber(value, fallback = null) {
@@ -88,6 +81,11 @@ function mapUnary(a, fn, length) {
     return a.map((value) => value == null ? null : fn(value));
   }
   return a == null ? null : fn(a);
+}
+
+function nz(value, fallback = 0) {
+  if (isSeries(value)) return value.map((item) => item == null ? fallback : item);
+  return value == null ? fallback : value;
 }
 
 function shiftSeries(value, shift, length) {
@@ -356,7 +354,7 @@ class Parser {
   parsePrimary() {
     const token = this.next();
     if (!token) throw new Error('Unexpected end of expression');
-    if (token.type === 'number') return token.value;
+    if (token.type === 'number' || token.type === 'string') return token.value;
     if (token.value === '(') {
       const value = this.parseTernary();
       this.expect(')');
@@ -398,7 +396,7 @@ class Parser {
       case 'math.max': return mapBinary(args[0], args[1], Math.max, length);
       case 'math.min': return mapBinary(args[0], args[1], Math.min, length);
       case 'math.pow': return mapBinary(args[0], args[1], Math.pow, length);
-      case 'nz': return mapBinary(args[0], args[1] ?? 0, (a, b) => a ?? b, length);
+      case 'nz': return nz(args[0], args[1] ?? 0);
       case 'input.int':
       case 'input.float': return args[0];
       case 'input.bool': return args[0];

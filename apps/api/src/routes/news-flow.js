@@ -1,6 +1,6 @@
-// Cross-market headline flow from Yahoo Finance RSS.
-// The feed is public and keyless. Items are deduplicated, sorted by publish
-// time and tagged with the symbol that produced them. No generated headlines.
+// Cross-market headline flow from Yahoo Finance RSS plus Nasdaq's public
+// category RSS. Both are keyless. Items are deduplicated, sorted by publish
+// time and tagged with the feed that produced them. No generated headlines.
 
 import { yahooSymbolFor } from '../utils/yahoo.js';
 import { fetchTimeout } from '../utils/fetchTimeout.js';
@@ -18,7 +18,16 @@ const CATEGORIES = {
 	rates: ['TLT', 'IEF', 'SHY', 'TIP'],
 };
 
-function parseItems(xml, symbol, limit = 12) {
+const NASDAQ_CATEGORIES = {
+	markets: 'Markets',
+	tech: 'Technology',
+	crypto: 'Crypto',
+	commodities: 'Commodities',
+	forex: 'Markets',
+	rates: 'Economy',
+};
+
+function parseItems(xml, symbol, limit = 12, defaultSource = 'Yahoo Finance') {
 	const items = [];
 	const blocks = String(xml || '').split('<item>').slice(1);
 	for (const block of blocks) {
@@ -42,7 +51,7 @@ function parseItems(xml, symbol, limit = 12) {
 			symbol,
 			title,
 			link,
-			source: pick('source') || 'Yahoo Finance',
+			source: pick('source') || defaultSource,
 			publishedAt: Number.isNaN(published) ? null : new Date(published).toISOString(),
 			pubDate,
 		});
@@ -67,6 +76,23 @@ async function feedFor(symbol) {
 	return items;
 }
 
+async function nasdaqFeedFor(category) {
+	const nasdaqCategory = NASDAQ_CATEGORIES[category];
+	if (!nasdaqCategory) return [];
+	const key = `nasdaq-news:${nasdaqCategory}`;
+	const hit = cache.get(key);
+	if (hit && hit.expires > Date.now()) return hit.items;
+	const res = await fetchTimeout(
+		`https://www.nasdaq.com/feed/rssoutbound?category=${encodeURIComponent(nasdaqCategory)}`,
+		{ timeoutMs: 9_000, headers: UA },
+	);
+	if (!res.ok) throw new Error(`Nasdaq RSS ${res.status}`);
+	const items = parseItems(await res.text(), 'NASDAQ', 20, 'Nasdaq');
+	if (cache.size > 120) cache.clear();
+	cache.set(key, { items, expires: Date.now() + 5 * 60_000 });
+	return items;
+}
+
 export default async (req, res) => {
 	const category = String(req.query.category || 'markets').toLowerCase();
 	const requested = String(req.query.symbols || '')
@@ -76,20 +102,26 @@ export default async (req, res) => {
 		.slice(0, 12);
 	const symbols = requested.length ? requested : (CATEGORIES[category] || CATEGORIES.markets);
 	try {
-		const settled = await Promise.allSettled(symbols.map((symbol) => feedFor(symbol)));
+		const [settled, nasdaqItems] = await Promise.all([
+			Promise.allSettled(symbols.map((symbol) => feedFor(symbol))),
+			nasdaqFeedFor(category).catch(() => []),
+		]);
 		const byId = new Map();
 		for (const result of settled) {
 			if (result.status !== 'fulfilled') continue;
 			for (const item of result.value) byId.set(item.link || item.id, item);
 		}
+		for (const item of nasdaqItems) byId.set(item.link || item.id, item);
 		const items = [...byId.values()]
 			.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0))
 			.slice(0, 80);
+		const sources = [...new Set(items.map((item) => item.source).filter(Boolean))];
 		return res.json({
-			available: true,
+			available: items.length > 0,
 			category,
 			symbols,
-			source: 'yahoo',
+			source: sources.join('+') || 'unavailable',
+			sources,
 			items,
 		});
 	} catch (err) {

@@ -64,7 +64,7 @@ export default function McpServerPage() {
       description="Give an MCP-capable agent read-only access to the same public market feeds behind MarketLab. The server is a small stdio bridge; it has no write tools and no credentials."
       status="read-only · stdio"
       actions={
-        <button onClick={check} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={check} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <Wifi className={`h-3.5 w-3.5 ${checking ? 'animate-pulse' : ''}`} /> Check API
         </button>
       }

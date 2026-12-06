@@ -91,6 +91,14 @@ Host hardening performed on **12 November 2026** is recorded in:
 
 Remaining observed gaps include public DNS at Hostinger parking nameservers, no observed DNSSEC, no CAA record, DMARC at `p=none`, no observed Cloudflare edge, a directly reachable origin, public SSH on port 22 without private access or administrator MFA, no WAF/DDoS provider, no central SIEM or alert destination, and no database restore test. These are evidence inputs and open risks, not permission to change a live server.
 
+Supplier and email readiness records reviewed on **5 December 2026**:
+
+- `MONARX-READINESS.md` — vendor-dependent host security agent; not installed; Ubuntu 26.10 and Node-host support need written vendor confirmation.
+- `EMAIL-AUTHENTICATION-READINESS.md` — Hostinger MX/SPF present; DMARC monitor-only; no common-selector DKIM; public signup remains gated.
+- `evidence/2026-12-05-marketlab-data-and-readiness.md` — MarketLab provider tests, public audit, Stripe/DNS findings and remaining gaps.
+
+The MarketLab data-source register and budget matrix are maintained outside this security library at `docs/marketlab-data-sources.md`; the payment activation record is at `docs/financial/PAYMENT-ACTIVATION-READINESS.md`.
+
 ## Change boundary
 
 Do not apply the firewall, SSH, DNS, Cloudflare, Tailscale, Supabase policy or Nginx changes in this library directly to production without:

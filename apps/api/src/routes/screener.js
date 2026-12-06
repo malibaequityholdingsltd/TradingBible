@@ -100,11 +100,14 @@ async function dexRows() {
 		if (result.status !== 'fulfilled' || !result.value) continue;
 		for (const p of result.value.pairs || []) {
 			if (!p?.pairAddress || !p?.baseToken?.symbol) continue;
+			const base = text(p.baseToken.symbol).toUpperCase();
+			const quote = text(p.quoteToken?.symbol).toUpperCase();
+			if (!base || !quote || base === quote) continue;
 			const key = `${p.chainId}:${p.pairAddress}`;
 			if (byPair.has(key)) continue;
 			byPair.set(key, {
-				symbol: text(p.baseToken.symbol).toUpperCase(),
-				pair: `${text(p.baseToken.symbol)}/${text(p.quoteToken?.symbol)}`,
+				symbol: base,
+				pair: `${base}/${quote}`,
 				name: text(p.baseToken.name || p.baseToken.symbol),
 				chain: text(p.chainId),
 				dex: text(p.dexId),
@@ -129,23 +132,88 @@ async function dexRows() {
 const CRYPTO_HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api.binance.us'];
 const LEVERAGED = /(UP|DOWN|BULL|BEAR)USDT$/;
 const STABLE = new Set(['USDCUSDT', 'FDUSDUSDT', 'TUSDUSDT', 'USDPUSDT', 'DAIUSDT', 'BUSDUSDT', 'EURUSDT']);
+const COINGECKO_BASE = 'https://api.coingecko.com/api/v3';
+
+// CoinGecko adds market cap/rank to Binance's exchange prices, and acts as a
+// complete crypto screener fallback when every Binance host is blocked. The
+// free endpoint is rate-limited, so cache it for five minutes.
+async function coinGeckoMarkets() {
+	const hit = cached('coingecko:markets', 300_000);
+	if (hit) return hit;
+	const key = process.env.COINGECKO_API_KEY;
+	const headers = key ? { ...UA, 'x-cg-demo-api-key': key } : UA;
+	const res = await fetchTimeout(
+		`${COINGECKO_BASE}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=false`,
+		{ timeoutMs: 12_000, headers },
+	);
+	if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
+	const data = await res.json();
+	if (!Array.isArray(data)) throw new Error('CoinGecko markets shape');
+	const bySymbol = new Map();
+	for (const coin of data) {
+		const symbol = text(coin.symbol).toUpperCase();
+		if (!symbol) continue;
+		const marketCap = num(coin.market_cap);
+		const previous = bySymbol.get(symbol);
+		if (!previous || (marketCap || 0) > (previous.marketCap || 0)) {
+			bySymbol.set(symbol, {
+				symbol,
+				name: text(coin.name) || symbol,
+				price: num(coin.current_price),
+				changePercent: num(coin.price_change_percentage_24h),
+				change: num(coin.price_change_24h),
+				high: num(coin.high_24h),
+				low: num(coin.low_24h),
+				volume: num(coin.total_volume),
+				quoteVolume: num(coin.total_volume),
+				marketCap,
+				marketCapRank: num(coin.market_cap_rank),
+			});
+		}
+	}
+	return remember('coingecko:markets', bySymbol, 300_000);
+}
+
+async function coinGeckoRows(type) {
+	const markets = await coinGeckoMarkets();
+	return [...markets.values()]
+		.filter((row) => row.price != null)
+		.sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0))
+		.slice(0, type === 'cex' ? 350 : 250)
+		.map((row) => ({
+			...row,
+			pair: `${row.symbol}/USD`,
+			market: type,
+			source: 'coingecko',
+			delayed: true,
+		}));
+}
 
 async function cryptoRows(type = 'crypto') {
 	const cacheKey = `crypto:${type}`;
 	const hit = cached(cacheKey, 45_000);
 	if (hit) return hit;
-	const upstream = await firstUpstream(
-		CRYPTO_HOSTS,
-		(host) => `${host}/api/v3/ticker/24hr`,
-		{ timeoutMs: 10_000, headers: UA },
-	);
-	const data = await upstream.json();
-	if (!Array.isArray(data)) throw new Error('Binance ticker shape');
+	let data;
+	try {
+		const upstream = await firstUpstream(
+			CRYPTO_HOSTS,
+			(host) => `${host}/api/v3/ticker/24hr`,
+			{ timeoutMs: 10_000, headers: UA },
+		);
+		data = await upstream.json();
+		if (!Array.isArray(data)) throw new Error('Binance ticker shape');
+	} catch (err) {
+		const fallback = await coinGeckoRows(type).catch(() => []);
+		if (fallback.length) return remember(cacheKey, fallback, 120_000);
+		throw err;
+	}
+	const markets = await coinGeckoMarkets().catch(() => new Map());
 	const rows = data
 		.filter((t) => String(t.symbol || '').endsWith('USDT'))
 		.filter((t) => !LEVERAGED.test(t.symbol) && !STABLE.has(t.symbol))
 		.map((t) => {
 			const base = t.symbol.slice(0, -4);
+			const cap = markets.get(base);
 			return {
 				symbol: base,
 				pair: `${base}/USDT`,
@@ -157,6 +225,9 @@ async function cryptoRows(type = 'crypto') {
 				low: num(t.lowPrice),
 				volume: num(t.volume),
 				quoteVolume: num(t.quoteVolume),
+				marketCap: cap?.marketCap ?? null,
+				marketCapRank: cap?.marketCapRank ?? null,
+				marketCapSource: cap ? 'coingecko' : null,
 				market: type,
 				source: 'binance',
 				delayed: false,
@@ -165,6 +236,10 @@ async function cryptoRows(type = 'crypto') {
 		.filter((r) => r.price != null && (r.quoteVolume || 0) > 0)
 		.sort((a, b) => (b.quoteVolume || 0) - (a.quoteVolume || 0))
 		.slice(0, type === 'cex' ? 350 : 250);
+	if (!rows.length) {
+		const fallback = await coinGeckoRows(type).catch(() => []);
+		if (fallback.length) return remember(cacheKey, fallback, 120_000);
+	}
 	return remember(cacheKey, rows, 45_000);
 }
 
@@ -235,12 +310,15 @@ export default async (req, res) => {
 			});
 		}
 		if (type === 'crypto' || type === 'cex') {
+			const rows = await cryptoRows(type);
+			const sources = [...new Set(rows.map((row) => row.source).filter(Boolean))];
 			return res.json({
-				available: true,
+				available: rows.length > 0,
 				type,
-				source: 'binance',
-				delayed: false,
-				rows: await cryptoRows(type),
+				source: sources[0] || 'unavailable',
+				sources,
+				delayed: rows.some((row) => row.delayed),
+				rows,
 			});
 		}
 		if (type === 'dex') {

@@ -23,12 +23,12 @@ const TICK_LABEL = { 1: '1M', 3: '3M', 6: '6M', 12: '1Y', 24: '2Y', 60: '5Y', 12
 function ChartTooltip({ active, payload, label, suffix = '%' }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-[#d4af37]/25 bg-[#0b0e11] px-2.5 py-2 text-[10px] text-[#eaecef] shadow-xl">
-      <div className="font-mono font-bold text-[#d4af37]">{payload[0]?.payload?.date || TICK_LABEL[label] || label}</div>
+    <div className="rounded-lg border border-[var(--ex-line)] bg-[var(--ex-panel)] px-2.5 py-2 text-[10px] text-[var(--ex-text)] shadow-xl">
+      <div className="font-mono font-bold text-[var(--ex-accent)]">{payload[0]?.payload?.date || TICK_LABEL[label] || label}</div>
       {payload.map((entry) => (
         <div key={entry.dataKey} className="mt-1 flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
-          <span className="text-[#aeaeb2]">{entry.name}</span>
+          <span className="text-[var(--ex-text-2)]">{entry.name}</span>
           <span className="ml-auto font-mono font-semibold">{Number(entry.value).toFixed(2)}{suffix}</span>
         </div>
       ))}
@@ -88,7 +88,7 @@ export default function MarketYieldCurvesPage() {
       description="The US Treasury daily par yield curve, the 2s10s and 3m10y spreads, and recent history. Public Treasury data, no key and no synthetic fills."
       status={data.asOf ? `Treasury · ${data.asOf}` : undefined}
       actions={
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4af37]/25 px-3 py-2 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/10">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ex-accent)]/30 px-3 py-2 text-xs font-semibold text-[var(--ex-accent)] hover:bg-[var(--ex-accent)]/10">
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       }
@@ -115,10 +115,10 @@ export default function MarketYieldCurvesPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={latest} margin={{ top: 8, right: 20, left: -10, bottom: 4 }}>
                   <CartesianGrid stroke="var(--ex-line)" strokeDasharray="2 4" vertical={false} />
-                  <XAxis dataKey="months" type="number" domain={[0, 360]} ticks={MATURITY_TICKS} tickFormatter={(m) => TICK_LABEL[m] || m} stroke="var(--ex-muted)" tick={{ fontSize: 10 }} />
-                  <YAxis domain={['auto', 'auto']} tickFormatter={(v) => `${v}%`} stroke="var(--ex-muted)" tick={{ fontSize: 10 }} width={46} />
+                  <XAxis dataKey="months" type="number" domain={[0, 360]} ticks={MATURITY_TICKS} tickFormatter={(m) => TICK_LABEL[m] || m} stroke="var(--ex-muted)" tick={{ fontSize: 10, fill: 'var(--ex-muted)' }} />
+                  <YAxis domain={['auto', 'auto']} tickFormatter={(v) => `${v}%`} stroke="var(--ex-muted)" tick={{ fontSize: 10, fill: 'var(--ex-muted)' }} width={46} />
                   <Tooltip content={<ChartTooltip />} />
-                  <Line type="monotone" dataKey="yield" name="Yield" stroke="#d4af37" strokeWidth={2.5} dot={{ r: 2.5, fill: '#d4af37' }} activeDot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="yield" name="Yield" stroke="var(--ex-accent)" strokeWidth={2.5} dot={{ r: 2.5, fill: 'var(--ex-accent)' }} activeDot={{ r: 4 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -136,18 +136,18 @@ export default function MarketYieldCurvesPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={history} margin={{ top: 8, right: 16, left: -14, bottom: 4 }}>
                   <CartesianGrid stroke="var(--ex-line)" strokeDasharray="2 4" vertical={false} />
-                  <XAxis dataKey="date" tickFormatter={(d) => fmtDate(d, { year: '2-digit' })} stroke="var(--ex-muted)" tick={{ fontSize: 9 }} minTickGap={28} />
-                  <YAxis tickFormatter={(v) => `${v}`} stroke="var(--ex-muted)" tick={{ fontSize: 10 }} width={40} />
+                  <XAxis dataKey="date" tickFormatter={(d) => fmtDate(d, { year: '2-digit' })} stroke="var(--ex-muted)" tick={{ fontSize: 9, fill: 'var(--ex-muted)' }} minTickGap={28} />
+                  <YAxis tickFormatter={(v) => `${v}`} stroke="var(--ex-muted)" tick={{ fontSize: 10, fill: 'var(--ex-muted)' }} width={40} />
                   <ReferenceLine y={0} stroke="var(--ex-faint)" strokeDasharray="3 3" />
                   <Tooltip content={<ChartTooltip suffix=" pp" />} />
-                  <Line type="monotone" dataKey="spread2s10s" name="2s10s" stroke="#d4af37" strokeWidth={2} dot={false} connectNulls />
-                  <Line type="monotone" dataKey="spread3m10y" name="3m10y" stroke="#1e90ff" strokeWidth={1.5} dot={false} connectNulls />
+                  <Line type="monotone" dataKey="spread2s10s" name="2s10s" stroke="var(--ex-accent)" strokeWidth={2} dot={false} connectNulls />
+                  <Line type="monotone" dataKey="spread3m10y" name="3m10y" stroke="var(--ex-info)" strokeWidth={1.5} dot={false} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
             </div>
             <div className="flex flex-wrap items-center gap-3 border-t border-[var(--ex-line)] px-3.5 py-2.5 text-[10px] text-[var(--ex-muted)]">
-              <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#d4af37]" /> 2s10s</span>
-              <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#1e90ff]" /> 3m10y</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[var(--ex-accent)]" /> 2s10s</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[var(--ex-info)]" /> 3m10y</span>
               <span className="ml-auto">Lower is flatter; below zero is inversion.</span>
             </div>
           </Panel>

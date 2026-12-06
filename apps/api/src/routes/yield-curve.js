@@ -68,12 +68,18 @@ function rowCurve(row) {
 export default async (req, res) => {
 	const year = /^\d{4}$/.test(String(req.query.year || '')) ? Number(req.query.year) : new Date().getUTCFullYear();
 	try {
-		let rows = await fetchYear(year);
-		if (!rows.length) rows = await fetchYear(year - 1);
-		const sorted = [...rows].sort((a, b) => Date.parse(a.Date) - Date.parse(b.Date));
+		const settled = await Promise.allSettled([fetchYear(year), fetchYear(year - 1)]);
+		const byDate = new Map();
+		for (const result of settled) {
+			if (result.status !== 'fulfilled') continue;
+			for (const row of result.value) byDate.set(row.Date, row);
+		}
+		const rows = [...byDate.values()];
+		if (!rows.length) throw new Error('Treasury CSV empty');
+		const sorted = rows.sort((a, b) => Date.parse(a.Date) - Date.parse(b.Date));
 		const latest = sorted[sorted.length - 1];
 		const curve = rowCurve(latest);
-		const history = sorted.slice(-120).map((row) => ({
+		const history = sorted.slice(-260).map((row) => ({
 			date: isoDate(row.Date),
 			'3m': Number(row['3 Mo']) || null,
 			'2y': Number(row['2 Yr']) || null,
