@@ -112,14 +112,14 @@ export const DATA_SOURCES = [
     note: 'A backup source, not the primary market record. Cached values keep their source label.',
   },
   {
-    id: 'synthetic',
-    name: 'Synthetic fallback',
-    coverage: 'Last-resort chart series when upstream feeds fail',
-    status: 'Labelled synthetic',
+    id: 'licensed-feeds',
+    name: 'Licensed exchange feeds',
+    coverage: 'Real-time equities, options, FX, futures and news — provider slots are catalogued server-side',
+    status: 'Not connected',
     tone: 'red',
-    delay: 'Not a market price and not executable',
-    access: 'None',
-    note: 'The API returns source: "synthetic" and delayed: true. Synthetic data must never be represented as real, live or executable.',
+    delay: 'No licensed provider key is configured on this server',
+    access: 'Server-side licence and API key',
+    note: 'Polygon, Twelve Data, FMP, EODHD and Cboe LiveVol appear in the provider register as licensed slots, but all show configured: false. Until a key is present, the app uses Yahoo/Alpha Vantage references and labels them delayed; it does not promote them to real-time and does not generate synthetic prices.',
   },
   {
     id: 'broker-sync',
@@ -146,7 +146,7 @@ export const DATA_SOURCES = [
 export const SOURCE_RULES = [
   'A source is named, not implied. If the page cannot name the source, it cannot present the value as verified.',
   'A timestamp is part of the value. A quote without an as-of time is a reference, not a live price.',
-  'A fallback keeps its label. Synthetic or cached data is never rewritten as an exchange print.',
+  'A fallback keeps its label. Cached or delayed data is never rewritten as an exchange print, and a failed feed is never replaced by a synthetic row.',
   'A missing feed is a state, not a prompt to invent a number. Empty states stay empty.',
   'A partnership, licence or venue relationship is not inferred from a data connection.',
 ];

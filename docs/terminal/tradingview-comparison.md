@@ -34,7 +34,7 @@ The defensible product position is **one workspace for analysis, practice and le
 | Journal and learning | Trade journal, paper/challenge journal, AI coach, Academy, programmes and webinars | Not an education or journaling product in the same sense | This is TradingBible's clearest differentiated surface |
 | Mobile | Responsive web terminal with touch drawing and mobile chart controls | Native mobile and desktop applications | TradingBible has no native app; mobile is browser-based |
 | Community and publishing | No public idea/script marketplace | Large public ideas, scripts and follower graph | TradingBible deliberately has no social trading layer |
-| Data transparency | Source labels, `SIM`/`CLOSED` states, honest empty/error states, no backfilled footprint claim | Broad data with plan-dependent real-time entitlements | TradingBible is transparent about synthetic/closed data; TradingView has more data but plan-dependent access |
+| Data transparency | Source labels, `LIVE`/`DELAYED`/`CLOSED`/`NO FEED` states, honest empty/error states, no backfilled footprint claim and no synthetic series | Broad data with plan-dependent real-time entitlements | TradingBible is transparent about provider, delay and missing feeds; TradingView has more data but plan-dependent access |
 | Security and assurance | Pre-launch; no ISO/IEC 27001, SOC 2, PCI DSS, audit opinion or independent penetration test claimed | Established commercial platform with its own assurance and compliance programme | Do not compare security certifications; TradingBible has none to claim |
 
 ## What is verified
@@ -67,7 +67,7 @@ The defensible product position is **one workspace for analysis, practice and le
 
 ## Next comparison work
 
-- Benchmark the same 20 symbols and 5 timeframes against the live candle provider, recording gaps, latency and synthetic/closed states.
+- Benchmark the same 20 symbols and 5 timeframes against the live candle provider, recording gaps, latency, delay and closed-market states.
 - Measure drawing interaction at 50, 100 and 500 objects on desktop and mobile.
 - Test cloud save, reload, second device, conflict and offline recovery with a real account.
 - Verify alert creation, evaluation, delivery and history end to end.

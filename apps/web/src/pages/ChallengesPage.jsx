@@ -220,7 +220,7 @@ export default function ChallengesPage() {
               Earn the seat.<br /><span className="text-[#d4af37]">Keep the split.</span>
             </h1>
             <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#8e8e93]">
-              Two-step CFD, one-step CFD or dollar-ruled futures — traded and evaluated inside TradingBible on live prices, paid to your TBC credit wallet.
+              Two-step CFD, one-step CFD or dollar-ruled futures — traded and evaluated inside TradingBible on the labelled market feed, paid to your TBC credit wallet.
             </p>
             <div className="relative mt-5 flex flex-wrap gap-2.5">
               <button onClick={() => document.getElementById('tickets')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#f4e6a8] to-[#c99a25] px-6 text-sm font-bold text-[#0a0a0f] transition hover:opacity-90">

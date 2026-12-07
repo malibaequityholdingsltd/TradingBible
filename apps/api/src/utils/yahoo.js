@@ -104,6 +104,87 @@ async function fetchChart(ySym, interval, range, ttlMs = 45000) {
 	);
 }
 
+// Yahoo's spark endpoint accepts a comma-separated symbol list, so a whole
+// heatmap category does not need one chart request per instrument. That is
+// the difference between a ~15s cold board and a sub-second one. The payload
+// carries the same real quote metadata as /v8/chart; callers still label it
+// delayed because Yahoo is not an exchange-grade real-time feed.
+export async function yahooSparkBatch(symbols, {
+	range = '1d', interval = '5m', points = 0, ttlMs = 45000, timeoutMs = 6000,
+} = {}) {
+	const list = [...new Set(symbols.filter(Boolean))];
+	if (!list.length) return new Map();
+	const key = `spark:${range}:${interval}:${points}:${list.join(',')}`;
+	const cached = getCache(key);
+	if (cached) return cached;
+
+	const params = new URLSearchParams({
+		symbols: list.join(','),
+		range,
+		interval,
+	});
+	const controllers = [];
+	const attempts = HOSTS.map(async (host) => {
+		const ctrl = new AbortController();
+		controllers.push(ctrl);
+		const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+		try {
+			const res = await fetch(`${host}/v7/finance/spark?${params.toString()}`, { headers: UA, signal: ctrl.signal });
+			if (!res.ok) throw new Error(`http ${res.status}`);
+			const json = await res.json();
+			if (!Array.isArray(json?.spark?.result)) throw new Error('no result');
+			return json.spark.result;
+		} finally {
+			clearTimeout(timer);
+		}
+	});
+	attempts.forEach((p) => p.catch(() => {}));
+	let rows;
+	try {
+		rows = await Promise.any(attempts);
+	} catch {
+		return new Map();
+	} finally {
+		controllers.forEach((ctrl) => { try { ctrl.abort(); } catch { /* already done */ } });
+	}
+
+	const quotes = new Map();
+	for (const row of rows) {
+		const response = row?.response?.[0];
+		const meta = response?.meta;
+		const price = Number(meta?.regularMarketPrice);
+		if (!Number.isFinite(price) || price <= 0) continue;
+		let changePercent = Number(meta?.regularMarketChangePercent);
+		if (!Number.isFinite(changePercent)) {
+			const prev = Number(meta?.chartPreviousClose ?? meta?.previousClose);
+			changePercent = Number.isFinite(prev) && prev > 0 ? ((price - prev) / prev) * 100 : NaN;
+		}
+		if (points > 0) {
+			const closes = response?.indicators?.quote?.[0]?.close?.filter(Number.isFinite) || [];
+			if (closes.length < 2) continue;
+			const window = closes.slice(-points);
+			const first = window[0];
+			if (!Number.isFinite(first) || first <= 0) continue;
+			changePercent = ((window[window.length - 1] - first) / first) * 100;
+		}
+		if (!Number.isFinite(changePercent)) continue;
+		quotes.set(row.symbol, {
+			symbol: row.symbol,
+			price,
+			changePercent: +changePercent.toFixed(2),
+			changeAmount: +((price * changePercent) / 100).toFixed(2),
+			volume: Number(meta?.regularMarketVolume) || 0,
+			live: false,
+			delayed: true,
+			source: 'yahoo',
+		});
+	}
+	// Cache a partial success, but only briefly cache an empty batch so a
+	// throttled request cannot stampede the provider on every retry.
+	setCache(key, quotes, quotes.size ? ttlMs : 5000);
+	return quotes;
+}
+
 function toQuote(symbol, result) {
 	const meta = result?.meta;
 	const price = Number(meta?.regularMarketPrice);
@@ -120,6 +201,8 @@ function toQuote(symbol, result) {
 		low: Number(meta?.regularMarketDayLow) || price,
 		volume: Number(meta?.regularMarketVolume) || 0,
 		source: 'yahoo',
+		live: false,
+		delayed: true,
 	};
 }
 

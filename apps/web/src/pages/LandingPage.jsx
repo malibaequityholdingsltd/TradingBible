@@ -538,7 +538,7 @@ export default function LandingPage() {
         <div className="mt-8 grid gap-3 md:grid-cols-3">
           {[
             { n: '01', title: 'One record', body: 'Chart, journal and review stay connected, so the decision and its outcome live together.' },
-            { n: '02', title: 'Honest states', body: 'Simulated and closed-market data are labelled. Empty and error states say what happened instead of hiding it.' },
+            { n: '02', title: 'Honest states', body: 'Delayed, closed-market and unavailable feeds are labelled. Empty and error states say what happened instead of hiding it.' },
             { n: '03', title: 'Practice first', body: 'Paper and challenge work stays separate from live records. Funding and profit are never promised.' },
           ].map((item) => (
             <Card key={item.n} hover className="rounded-xl p-5">

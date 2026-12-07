@@ -70,8 +70,9 @@ export function FocusTopBar({
   price,
   change,
   status,
-  showSim = false,
+  showNoFeed = false,
   showClosed = false,
+  showDelayed = false,
   indicators = 0,
   candle = null,
   tabs = [],
@@ -102,6 +103,16 @@ export function FocusTopBar({
 }) {
   const up = (Number(change) || 0) >= 0;
   const clock = useUtcClock();
+  const feedLabel = showNoFeed
+    ? 'NO FEED'
+    : showClosed
+      ? 'CLOSED'
+      : showDelayed
+        ? 'DELAYED'
+        : status === 'live'
+          ? 'LIVE'
+          : String(status || 'FEED').toUpperCase();
+  const feedLive = !showNoFeed && !showClosed && !showDelayed && status === 'live';
 
   return (
     <>
@@ -232,15 +243,16 @@ export function FocusTopBar({
             dropdownClassName="!z-[170]"
           />
           <span className="tb-focus-name">{symbolName}</span>
-          {showSim && <span className="tb-focus-tag is-sim">SIM</span>}
+          {showNoFeed && <span className="tb-focus-tag is-sim">NO FEED</span>}
           {showClosed && <span className="tb-focus-tag is-closed">CLOSED</span>}
+          {showDelayed && <span className="tb-focus-tag is-delayed">DELAYED</span>}
         </div>
 
         <div className="tb-focus-quote__price" aria-label={`${symbol} ${fmtPx(price)} ${changeText(change)}`}>
           <span className="tb-focus-price">{fmtPx(price)}</span>
           <span className={`tb-focus-change ${up ? 'is-up' : 'is-down'}`}>{changeText(change)}</span>
-          <span className={`tb-focus-pulse ${status === 'live' ? 'is-live' : ''}`}>
-            <i aria-hidden /> {status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}
+          <span className={`tb-focus-pulse ${feedLive ? 'is-live' : ''}`}>
+            <i aria-hidden /> {feedLabel}
           </span>
         </div>
 
@@ -302,14 +314,25 @@ export function FocusTopBar({
 
 export function FocusStatusBar({
   status, source, bars, totalBars = 0, replayActive = false, objects, timeframe,
-  chartType, viewLabel = '', workspace, publicMode = false, onZoomIn, onZoomOut, onResetView,
+  chartType, viewLabel = '', workspace, publicMode = false, feedState = '', onZoomIn, onZoomOut, onResetView,
 }) {
   const clock = useUtcClock();
+  const label = replayActive
+    ? 'REPLAY'
+    : feedState === 'unavailable'
+      ? 'NO FEED'
+      : feedState === 'closed'
+        ? 'CLOSED'
+        : feedState === 'delayed'
+          ? 'DELAYED'
+          : feedState === 'live' || status === 'live'
+            ? 'LIVE'
+            : String(feedState || status || 'FEED').toUpperCase();
   return (
     <footer className="tb-focus-status">
       <span className="tb-focus-status__feed">
-        <i className={status === 'live' ? 'is-live' : ''} aria-hidden />
-        <b>{replayActive ? 'REPLAY' : status === 'live' ? 'LIVE' : String(status || 'FEED').toUpperCase()}</b>
+        <i className={label === 'LIVE' ? 'is-live' : ''} aria-hidden />
+        <b>{label}</b>
         <span>{replayActive ? 'practice' : source}</span>
       </span>
       <span>{bars}{totalBars ? `/${totalBars}` : ''} bars</span>
@@ -479,8 +502,17 @@ export function FocusMarketRail({
               />
             </div>
             <div className="tb-focus-rail__mini">
-              <span><i className="is-live" aria-hidden /> Market data</span>
-              <span>{desk.feed || 'Live feed'}</span>
+              <span>
+                <i className={desk.feedState === 'live' ? 'is-live' : ''} aria-hidden />{' '}
+                {desk.feedState === 'live'
+                  ? 'Live market data'
+                  : desk.feedState === 'closed'
+                    ? 'Closed market'
+                    : desk.feedState === 'unavailable'
+                      ? 'No market feed'
+                      : 'Delayed market data'}
+              </span>
+              <span>{desk.feed || 'No provider'}</span>
             </div>
           </>
         )}

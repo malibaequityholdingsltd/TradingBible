@@ -3013,7 +3013,7 @@ export function AdminApiKeys() {
 
 /* ─── ADMIN PLUGINS ──────────────────────────────────────────────── */
 const BUILTIN_PLUGINS = [
-  { slug: 'market-data', name: 'Market Data Engine', version: '2.1.0', description: 'Real-time quotes, candles, and order book from Alpha Vantage, Binance, Polygon.', author: 'TradingBible Core', enabled: true, status: 'installed' },
+  { slug: 'market-data', name: 'Market Data Engine', version: '2.1.0', description: 'Source-labelled quotes and candles from Yahoo, Binance and keyed providers. Licensed real-time slots are catalogued but not configured.', author: 'TradingBible Core', enabled: true, status: 'installed' },
   { slug: 'ai-coach', name: 'SI Trade Coach', version: '1.4.0', description: 'GPT-powered trade analysis, emotion scoring, and improvement suggestions.', author: 'TradingBible Core', enabled: true, status: 'installed' },
   { slug: 'economic-calendar', name: 'Economic Calendar', version: '1.2.0', description: 'Forex Factory event feed with impact levels and real-time countdowns.', author: 'TradingBible Core', enabled: true, status: 'installed' },
   { slug: 'chart-drawings', name: 'Chart Drawing Tools', version: '1.0.3', description: 'Persistent trendlines, fibonacci, annotations and templates per user.', author: 'TradingBible Core', enabled: true, status: 'installed' },

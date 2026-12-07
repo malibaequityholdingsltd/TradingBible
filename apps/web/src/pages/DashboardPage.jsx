@@ -106,7 +106,7 @@ function MarketRow({ symbol, quote }) {
         <span className="ex-market-row__mark">{symbol.slice(0, 2)}</span>
         <span className="min-w-0">
           <span className="ex-market-row__name">{symbol}</span>
-          <span className="ex-market-row__meta">{quote?.source || 'Live feed'}</span>
+          <span className="ex-market-row__meta">{quote?.source ? `${quote.source}${quote.delayed ? ' · delayed' : ''}` : 'No feed'}</span>
         </span>
       </span>
       <span className="ex-market-row__price">{formatPrice(quote?.price)}</span>
@@ -299,7 +299,7 @@ export default function DashboardPage() {
               <div className="ex-card-head">
                 <div>
                   <div className="ex-card-title">Market watch</div>
-                  <div className="ex-card-sub">Live quotes · refreshes every 30 seconds</div>
+                  <div className="ex-card-sub">Market quotes · source and delay labels · refreshes every 30 seconds</div>
                 </div>
                 <Link to="/app/signals" className="ex-btn ex-btn--ghost ex-btn--sm">All markets <ArrowRight /></Link>
               </div>

@@ -296,9 +296,23 @@ export default function TerminalPremiumPage() {
   const price = typeof live?.price === 'number' ? live.price : null;
   const liveChg = numOrNull(live?.changePercent);
   const up = (liveChg ?? 0) >= 0;
+  const feedState = !live
+    ? status
+    : live.source === 'unavailable' || live.price == null
+      ? 'unavailable'
+      : live.source === 'close' || live.closed
+        ? 'closed'
+        : live.live === true
+          ? 'live'
+          : 'delayed';
+  const feedLabel = feedState === 'live'
+    ? 'LIVE'
+    : feedState === 'delayed'
+      ? 'DELAYED'
+      : String(feedState || 'feed').toUpperCase();
 
   // ── Challenge↔chart binding: trade the chart symbol on a challenge
-  // paper account at the live quote. Challenge attempts own
+  // paper account at the latest labelled quote. Challenge attempts own
   // paper_accounts named `challenge:{attemptId}` (see challenges.js buy).
   const [paperAccounts, setPaperAccounts] = useState([]);
   const [attempts, setAttempts] = useState([]);
@@ -327,7 +341,7 @@ export default function TerminalPremiumPage() {
     if (qtyOverride != null) setTradeQty(String(qtyOverride));
     if (!tradeAccountId) { setTradeMsg('Pick an account first.'); return; }
     if (!(qty > 0)) { setTradeMsg('Qty must be > 0.'); return; }
-    if (price == null) { setTradeMsg('Waiting for live quote…'); return; }
+    if (price == null) { setTradeMsg('Waiting for a quote…'); return; }
     setTradeBusy(side);
     setTradeMsg('');
     try {
@@ -567,16 +581,15 @@ export default function TerminalPremiumPage() {
                   {liveChg != null ? `${up ? '▲' : '▼'} ${up ? '+' : ''}${liveChg.toFixed(2)}%` : '—'}
                 </span>
               </div>
-              {live?.source === 'close' ? (
+              {feedState === 'closed' ? (
                 <span className="tb-desk-pill is-closed" title="Market closed — frozen at the last close">
                   <CircleDot aria-hidden /> CLOSED
                 </span>
               ) : (
-                <span className={`tb-desk-pill ${status === 'live' ? 'is-live' : ''}`}>
-                  <CircleDot aria-hidden /> {status === 'live' ? 'LIVE' : String(status || 'feed').toUpperCase()}
+                <span className={`tb-desk-pill ${feedState === 'live' ? 'is-live' : ''}`} title={live?.source ? `Feed: ${live.source}` : 'No quote available'}>
+                  <CircleDot aria-hidden /> {feedLabel}
                 </span>
               )}
-              {live?.source === 'synthetic' && <span className="tb-desk-pill is-sim" title="Simulated price — no live feed for this symbol yet">SIM</span>}
             </div>
 
             <div className="tb-desk-header__actions">
@@ -852,7 +865,7 @@ export default function TerminalPremiumPage() {
                 <button type="button" onClick={() => setTicketOpen(false)} aria-label="Close order ticket" className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-[#8e8e93] hover:text-[#f5f5f7]"><X className="h-4 w-4" /></button>
               </div>
               <Card className="term-panel min-w-0 !p-3">
-                <SectionTitle right={<span className={`font-mono text-[10px] ${status === 'live' ? 'text-emerald-400' : 'text-[#8e8e93]'}`}>{status === 'live' ? 'LIVE' : String(status || '').toUpperCase()}</span>}>
+                <SectionTitle right={<span className={`font-mono text-[10px] ${feedState === 'live' ? 'text-emerald-400' : 'text-[#8e8e93]'}`}>{feedLabel}</span>}>
                   Order ticket
                 </SectionTitle>
                 <div className="rounded-xl border border-[#d4af37]/20 bg-[#d4af37]/[0.04] p-2.5">

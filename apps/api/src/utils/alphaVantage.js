@@ -134,6 +134,8 @@ export async function avQuote(symbol) {
 			low: Number(q['04. low'] || price),
 			volume: Number(q['06. volume'] || 0),
 			source: 'alphavantage',
+			live: false,
+			delayed: true,
 		};
 	}
 
@@ -158,6 +160,8 @@ export async function avQuote(symbol) {
 			low: Math.min(price, bid),
 			volume: 0,
 			source: 'alphavantage',
+			live: false,
+			delayed: true,
 		};
 	}
 

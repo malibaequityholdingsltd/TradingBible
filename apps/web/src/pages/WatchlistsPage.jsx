@@ -125,7 +125,7 @@ export default function WatchlistsPage() {
           meta={[
             `${lists.length} lists`,
             `${totalTracked} tracked symbols`,
-            status === 'live' ? 'Live quotes' : 'Connecting',
+            status === 'loading' ? 'Connecting' : status === 'live' ? 'Live quotes' : status === 'delayed' ? 'Delayed quotes' : status === 'mixed' ? 'Mixed feeds' : status === 'partial' ? 'Partial feed' : status === 'closed' ? 'Market closed' : status === 'stale' ? 'Stale quotes' : 'No quote feed',
           ]}
           actions={(
             <>

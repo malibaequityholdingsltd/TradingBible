@@ -153,7 +153,7 @@ export default function PublicTerminalPage() {
     })),
     accounts: [],
     positions: [],
-    feed: status === 'live' ? 'Live feed' : String(status || 'Public feed').toUpperCase(),
+    feed: status === 'live' ? 'Live feed' : status === 'delayed' ? 'Delayed feed' : String(status || 'Public feed').toUpperCase(),
     price,
     change,
     symbolName: NAME_BY_SYMBOL.get(symbol) || symbol,

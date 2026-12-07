@@ -73,7 +73,7 @@ export default function PaperPage() {
     try {
       await api('/paper/accounts', { name: name.trim() || 'Paper', contest: contest.trim() || undefined });
       setName('Paper'); setContest('');
-      toast({ title: 'Paper account created', description: '$100,000 virtual. Fills at live quoted prices.' });
+      toast({ title: 'Paper account created', description: '$100,000 virtual. Fills at the latest labelled quoted price.' });
       await load();
     } catch (e) { toast({ variant: 'destructive', title: 'Create failed', description: e.message }); }
     finally { setBusy(''); }
@@ -94,7 +94,7 @@ export default function PaperPage() {
     const sym = trade.symbol.trim().toUpperCase();
     const q = quotes[sym]?.price;
     if (q != null) setTrade((t) => ({ ...t, price: String(q) }));
-    else toast({ variant: 'destructive', title: 'No live quote yet', description: 'Wait a moment or type the price.' });
+    else toast({ variant: 'destructive', title: 'No quote yet', description: 'Wait a moment or type the price.' });
   };
 
   const openTrade = async () => {
@@ -215,7 +215,7 @@ export default function PaperPage() {
         </Card>
 
         {accounts.length === 0 ? (
-          <EmptyState icon={FlaskConical} title="No paper accounts" sub="Create one above to start simulating at live prices." />
+          <EmptyState icon={FlaskConical} title="No paper accounts" sub="Create one above to start simulating on the labelled market feed." />
         ) : (
           accounts.map((a) => {
             const liveUnrealized = (a.open || []).reduce((s, t) => s + (upl(t, quotes[t.symbol]?.price) ?? 0), 0);
@@ -289,7 +289,7 @@ export default function PaperPage() {
         {accounts.length > 0 && (
           <Card className="p-5">
             <h3 className="text-sm font-semibold text-[#f5f5f7]">New paper trade</h3>
-            <p className="mt-0.5 text-xs text-[#8e8e93]">Pull the live quote, set stop/target — settlement and one-tap closes fill at live prices with 0.05% slippage.</p>
+            <p className="mt-0.5 text-xs text-[#8e8e93]">Pull the latest quote, set stop/target — settlement and one-tap closes fill at the latest labelled feed price with 0.05% slippage.</p>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div><div className={lab}>Account</div>
                 <select className={input} value={trade.accountId} onChange={(e) => setTrade({ ...trade, accountId: e.target.value })}>
@@ -310,8 +310,8 @@ export default function PaperPage() {
               </div>
               <div><div className={lab}>Entry price</div>
                 <div className="flex gap-1.5">
-                  <input className={`${input} min-w-0 flex-1`} type="number" min="0" value={trade.price} onChange={(e) => setTrade({ ...trade, price: e.target.value })} placeholder="Live price" />
-                  <button onClick={useLivePrice} title="Fill live quote" className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-xl border border-[#d4af37]/30 text-[#d4af37]"><Crosshair className="h-4 w-4" /></button>
+                  <input className={`${input} min-w-0 flex-1`} type="number" min="0" value={trade.price} onChange={(e) => setTrade({ ...trade, price: e.target.value })} placeholder="Market price" />
+                  <button onClick={useLivePrice} title="Fill latest quote" className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-xl border border-[#d4af37]/30 text-[#d4af37]"><Crosshair className="h-4 w-4" /></button>
                 </div>
               </div>
               <div><div className={lab}>Stop-loss (optional)</div>
@@ -345,7 +345,7 @@ export default function PaperPage() {
         )}
 
         <Note icon={FlaskConical}>
-          Simulator only — paper fills never touch your wallet, journal, or challenges. Stops and targets settle against the same live feeds as your charts.
+          Simulator only — paper fills never touch your wallet, journal, or challenges. Stops and targets settle against the same source-labelled feeds as your charts, including delayed feeds.
         </Note>
       </div>
     <PromptDialog open={closeFor != null} onOpenChange={(o) => !o && setCloseFor(null)} title="Close at what price?" label="Exit price" placeholder="e.g. 67250" inputProps={{ inputMode: 'decimal' }} confirmLabel="Close position" onSubmit={(v) => closeManual(closeFor, v)} />

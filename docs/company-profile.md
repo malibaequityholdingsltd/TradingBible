@@ -24,7 +24,7 @@
 - **Response target:** team aims to respond within one business day; this is a service target, not a guarantee.
 
 ## 2. What TradingBible is
-TradingBible is a global financial technology (FinTech) platform that delivers market intelligence, practical trading tools, real-time market analysis, educational resources, and SI-powered insights — in one terminal.
+TradingBible is a global financial technology (FinTech) platform that delivers market intelligence, practical trading tools, source-labelled market analysis, educational resources, and SI-powered insights — in one terminal.
 
 - **Mission:** empower individuals with transparent, data-driven market intelligence, innovative technology, and world-class educational resources that support smarter financial decision-making.
 - **Vision:** become one of the world's leading financial technology platforms by making professional trading intelligence accessible to every trader and investor.
@@ -52,11 +52,11 @@ AI-powered trading journal and analytics platform with a professional terminal e
 - **Onboarding:** 24-mission Pro-Guide checklist; auth via Supabase (OTP, magic links, WebAuthn passkeys) with branded emails.
 
 ## 4. Markets & data coverage
-- **Crypto (~60):** BTC, ETH, SOL, BNB, XRP, ADA, DOGE, PEPE, SHIB, BONK, WIF, FLOKI, and more — real-time via Binance.
+- **Crypto (~60):** BTC, ETH, SOL, BNB, XRP, ADA, DOGE, PEPE, SHIB, BONK, WIF, FLOKI, and more — live via Binance when reachable; CoinGecko aggregate fallback is labelled delayed.
 - **Forex (~40):** majors, minors, exotics (EURUSD, GBPUSD, USDJPY … USDTRY, USDSEK, USDNOK).
 - **Commodities (20):** gold (XAU/USD), silver, WTI, Brent, natgas, copper, platinum, coffee, cocoa, and more — dedicated gold & Bitcoin coverage.
 - **Indices (6):** NQ, ES, DJI, SPX, RUT, VIX, plus 20 sector ETFs and ~100 US stocks (AAPL, MSFT, GOOGL, AMZN, TSLA, META, NVDA, JPM, V …).
-- **Feeds:** Binance klines (crypto), Finnhub (US stocks, when keyed), public Yahoo quotes/candles and Alpha Vantage (cached, when keyed). Synthetic fallback is labelled `synthetic` and must never be represented as an executable price. Economic-calendar endpoint included.
+- **Feeds:** Binance klines (crypto, live when reachable), CoinGecko aggregate fallback, public Yahoo reference quotes/candles, Finnhub (US stocks, when keyed) and Alpha Vantage (cached, when keyed). Licensed provider slots exist in the register but are not configured. Every response carries source and delay; failed feeds return unavailable/empty, never a synthetic price. Economic-calendar endpoint included.
 
 ## 5. Technology, security & compliance posture
 - **Stack:** React 18 + Vite + Tailwind (web) · Node.js + Express 5 (API) · Supabase Postgres with row-level security as the designed tenant boundary · Stripe billing · VPS Ubuntu + PM2 + Nginx + Let's Encrypt TLS.

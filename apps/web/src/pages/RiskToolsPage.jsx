@@ -271,7 +271,7 @@ export default function RiskToolsPage() {
           <PortfolioHeat />
         </div>
         <Note icon={Wallet}>
-          Calculators only — nothing here places orders. Live prices come from the same feeds as your charts; sizing math runs 100% in your browser and never leaves the page.
+          Calculators only — nothing here places orders. Market prices come from the same source-labelled feeds as your charts, including delayed feeds; sizing math runs 100% in your browser and never leaves the page.
         </Note>
         <p className="text-center text-xs text-[#6e6e73]">Evaluating for TradingBible Funded? The guard rails match the <Link to="/app/challenges" className="font-semibold text-[#d4af37] hover:underline">program rulebook</Link>.</p>
       </div>

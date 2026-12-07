@@ -1,83 +1,53 @@
-// Deterministic economic calendar generator. Produces a stable set of major
-// macro events spread across a date window, seeded so results are consistent
-// between renders but realistic in distribution.
+// Real economic-calendar helpers. Events come from GET /economic-calendar
+// (Forex Factory weekly feed, curated admin events, Nasdaq/fallback cache).
+// Nothing here generates an event, forecast or actual value.
 
-const INDICATORS = [
-  { name: 'Non-Farm Payrolls', code: 'NFP', country: 'US', currency: 'USD', importance: 'high', unit: 'K', affects: ['EURUSD', 'GBPUSD', 'XAUUSD', 'NQ', 'ES'] },
-  { name: 'CPI (YoY)', code: 'CPI', country: 'US', currency: 'USD', importance: 'high', unit: '%', affects: ['EURUSD', 'XAUUSD', 'BTCUSD', 'NQ'] },
-  { name: 'Fed Interest Rate Decision', code: 'RATE', country: 'US', currency: 'USD', importance: 'high', unit: '%', affects: ['EURUSD', 'USDJPY', 'XAUUSD', 'NQ', 'ES'] },
-  { name: 'GDP Growth Rate (QoQ)', code: 'GDP', country: 'US', currency: 'USD', importance: 'high', unit: '%', affects: ['ES', 'NQ', 'DJI'] },
-  { name: 'Unemployment Rate', code: 'UNEMP', country: 'US', currency: 'USD', importance: 'medium', unit: '%', affects: ['EURUSD', 'NQ'] },
-  { name: 'Retail Sales (MoM)', code: 'RETAIL', country: 'US', currency: 'USD', importance: 'medium', unit: '%', affects: ['ES', 'AAPL', 'AMZN'] },
-  { name: 'Manufacturing PMI', code: 'MPMI', country: 'US', currency: 'USD', importance: 'medium', unit: '', affects: ['ES', 'WTIUSD'] },
-  { name: 'Services PMI', code: 'SPMI', country: 'US', currency: 'USD', importance: 'medium', unit: '', affects: ['ES', 'NQ'] },
-  { name: 'ECB Interest Rate Decision', code: 'ECB', country: 'EU', currency: 'EUR', importance: 'high', unit: '%', affects: ['EURUSD', 'EURJPY', 'EURGBP'] },
-  { name: 'Eurozone CPI (YoY)', code: 'EUCPI', country: 'EU', currency: 'EUR', importance: 'high', unit: '%', affects: ['EURUSD', 'EURGBP'] },
-  { name: 'BoE Interest Rate Decision', code: 'BOE', country: 'UK', currency: 'GBP', importance: 'high', unit: '%', affects: ['GBPUSD', 'GBPJPY', 'EURGBP'] },
-  { name: 'UK CPI (YoY)', code: 'UKCPI', country: 'UK', currency: 'GBP', importance: 'medium', unit: '%', affects: ['GBPUSD', 'GBPJPY'] },
-  { name: 'BoJ Interest Rate Decision', code: 'BOJ', country: 'JP', currency: 'JPY', importance: 'high', unit: '%', affects: ['USDJPY', 'GBPJPY', 'EURJPY'] },
-  { name: 'China Manufacturing PMI', code: 'CNPMI', country: 'CN', currency: 'CNY', importance: 'medium', unit: '', affects: ['AUDUSD', 'COPPER', 'WTIUSD'] },
-  { name: 'Crude Oil Inventories', code: 'OIL', country: 'US', currency: 'USD', importance: 'low', unit: 'M', affects: ['WTIUSD', 'BRENT'] },
-  { name: 'Consumer Confidence', code: 'CONF', country: 'US', currency: 'USD', importance: 'low', unit: '', affects: ['ES', 'NQ'] },
-  { name: 'Building Permits', code: 'PERMIT', country: 'US', currency: 'USD', importance: 'low', unit: 'M', affects: ['ES'] },
-  { name: 'Trade Balance', code: 'TRADE', country: 'US', currency: 'USD', importance: 'low', unit: 'B', affects: ['USDJPY', 'EURUSD'] },
-];
+const COUNTRY_TO_CURRENCY = {
+  US: 'USD', USA: 'USD', 'UNITED STATES': 'USD',
+  EU: 'EUR', EUROZONE: 'EUR', 'EURO AREA': 'EUR',
+  GB: 'GBP', UK: 'GBP', 'UNITED KINGDOM': 'GBP',
+  JP: 'JPY', JAPAN: 'JPY',
+  CN: 'CNY', CHINA: 'CNY',
+  AU: 'AUD', AUSTRALIA: 'AUD',
+  CA: 'CAD', CANADA: 'CAD',
+  CH: 'CHF', SWITZERLAND: 'CHF',
+  NZ: 'NZD', 'NEW ZEALAND': 'NZD',
+};
 
-export const COUNTRIES = [
-  { code: 'US', name: 'United States', flag: '🇺🇸' },
-  { code: 'EU', name: 'Eurozone', flag: '🇪🇺' },
-  { code: 'UK', name: 'United Kingdom', flag: '🇬🇧' },
-  { code: 'JP', name: 'Japan', flag: '🇯🇵' },
-  { code: 'CN', name: 'China', flag: '🇨🇳' },
-];
+const FIAT = new Set(['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD', 'NZD', 'CNY', 'HKD', 'SGD', 'SEK', 'NOK', 'DKK', 'MXN', 'BRL', 'INR', 'KRW', 'TRY', 'ZAR']);
 
-export const FLAGS = Object.fromEntries(COUNTRIES.map((c) => [c.code, c.flag]));
+const USD_COMMODITIES = /^(XAU|XAG|WTI|BRENT|NATGAS|COPPER|PLATINUM|PALLADIUM|WHEAT|CORN|SOY|SUGAR|COFFEE|COCOA|COTTON|ALUM|ZINC|NICKEL|GASOLINE|HEATOIL)/;
+const USD_INDICES = /^(NQ|ES|SPX|DJI|RUT|VIX)$/;
+const CRYPTO = /^(BTC|ETH|BNB|XRP|SOL|ADA|DOGE|AVAX|DOT|LINK|MATIC|POL|LTC|TRX|ATOM|UNI|NEAR|APT|FIL|ICP|ETC|ARB|OP|SUI|SEI|TIA|ONDO|INJ|STX|IMX|HBAR|VET|ALGO|QNT|GRT|THETA|EGLD|RUNE|KAS|FET|RENDER|GALA|SAND|MANA|AXS|AAVE|MKR|SKY|LDO|ENA|PENDLE|JUP|PYTH|WLD|PEPE|SHIB|BONK|WIF|FLOKI|JASMY|ORDI|BLUR)/;
 
-function mulberry32(seed) {
-  let a = seed;
-  return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+export function currenciesForSymbol(symbol) {
+  const value = String(symbol || '').toUpperCase().trim();
+  if (!value) return [];
+  const pair = value.match(/^([A-Z]{3})([A-Z]{3})$/);
+  if (pair && FIAT.has(pair[1]) && FIAT.has(pair[2])) return [pair[1], pair[2]];
+  if (USD_COMMODITIES.test(value) || USD_INDICES.test(value) || CRYPTO.test(value)) return ['USD'];
+  // The curated catalogue is dominated by US listings; a US macro print is
+  // the relevant default when the instrument has no explicit currency.
+  return ['USD'];
 }
 
-// Generate events across [startOffset, endOffset] days relative to now.
-export function generateEvents({ startOffset = -7, endOffset = 21 } = {}) {
-  const events = [];
-  const base = new Date();
-  base.setHours(0, 0, 0, 0);
-  let id = 0;
-  for (let day = startOffset; day <= endOffset; day++) {
-    const rand = mulberry32((day + 1000) * 7919);
-    const dayDate = new Date(base);
-    dayDate.setDate(base.getDate() + day);
-    const dow = dayDate.getDay();
-    if (dow === 0 || dow === 6) continue; // skip weekends
-    const count = 1 + Math.floor(rand() * 3);
-    for (let i = 0; i < count; i++) {
-      const ind = INDICATORS[Math.floor(rand() * INDICATORS.length)];
-      const hour = 8 + Math.floor(rand() * 8);
-      const minute = rand() > 0.5 ? 30 : 0;
-      const when = new Date(dayDate);
-      when.setHours(hour, minute, 0, 0);
-      const isPast = when.getTime() < Date.now();
-      const forecast = +(rand() * (ind.unit === 'K' ? 250 : 6) + (ind.unit === '%' ? 0.1 : 1)).toFixed(ind.unit === '%' || ind.unit === '' ? 1 : 0);
-      const previous = +(forecast * (0.85 + rand() * 0.3)).toFixed(ind.unit === '%' || ind.unit === '' ? 1 : 0);
-      const actual = isPast ? +(forecast * (0.9 + rand() * 0.2)).toFixed(ind.unit === '%' || ind.unit === '' ? 1 : 0) : null;
-      events.push({
-        id: `ev-${id++}`,
-        ...ind,
-        time: when.toISOString(),
-        forecast,
-        previous,
-        actual,
-        released: isPast,
-      });
-    }
-  }
-  return events.sort((a, b) => new Date(a.time) - new Date(b.time));
+function eventCurrency(event) {
+  const raw = String(event?.currency || event?.country || '').toUpperCase().trim();
+  if (!raw) return '';
+  return COUNTRY_TO_CURRENCY[raw] || raw;
+}
+
+export function eventsForSymbol(events, symbol, { limit = 8, since = Date.now() - 6 * 3600000 } = {}) {
+  const wanted = new Set(currenciesForSymbol(symbol));
+  return (Array.isArray(events) ? events : [])
+    .filter((event) => {
+      const time = Number(event?.time);
+      if (!Number.isFinite(time) || time < since) return false;
+      if (!wanted.size) return true;
+      return wanted.has(eventCurrency(event));
+    })
+    .sort((a, b) => Number(a.time) - Number(b.time))
+    .slice(0, limit);
 }
 
 export const IMPORTANCE_COLOR = {

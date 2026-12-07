@@ -1,9 +1,10 @@
 // Footprint chart — bid x ask volume at every price level, per candle.
 // Crypto: built ONLY from the live aggTrade tape (Binance). Everything else:
-// built from the live price feed itself — each polled tick is a real print,
-// classified buy/sell by the standard tick rule (uptick = buy, downtick =
-// sell, unchanged repeats the last side), sized by print count. The header
-// always says which tape you're looking at. Nothing is backfilled.
+// samples the source-labelled quote feed — each poll is one sampled quote,
+// not an exchange print, classified buy/sell by the standard tick rule
+// (uptick = buy, downtick = sell, unchanged repeats the last side), sized by
+// sample count. Delayed and closed feeds stay labelled. Nothing is
+// backfilled.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import orderflowFeed, { isFlowSymbol } from '@/lib/orderflowFeed';
 import apiServerClient from '@/lib/apiServerClient';
@@ -213,9 +214,10 @@ export default function FootprintChart({ symbol, onSymbolChange, fill = false })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [symbol, flow]);
 
-  // Non-crypto: no per-trade tape exists, so the footprint is built from the
-  // live price feed — every polled tick is a genuine print, side-classified
-  // by the tick rule. Slower to fill (one print per poll), never simulated.
+  // Non-crypto: no per-trade tape exists, so the footprint samples the
+  // source-labelled quote feed — one sampled quote per poll, side-classified
+  // by the tick rule. It is not an exchange print, and delayed/closed feeds
+  // stay labelled. Never simulated.
   useEffect(() => {
     if (flow) return undefined;
     let dead = false;
@@ -229,13 +231,18 @@ export default function FootprintChart({ symbol, onSymbolChange, fill = false })
         const r = await apiServerClient.fetch(`/quotes?symbols=${encodeURIComponent(symbol)}`);
         const d = await r.json();
         const q = (d.quotes || [])[0];
-        if (dead || !q || !Number.isFinite(q.price)) return;
+        if (dead) return;
+        if (!q || !Number.isFinite(q.price)) {
+          setStatus(q?.source === 'unavailable' ? 'unavailable' : 'error');
+          return;
+        }
+        if (q.source === 'close' || q.closed) { setStatus('closed'); return; }
         if (prev != null && q.price !== prev) lastDir = q.price > prev ? 'buy' : 'sell';
         prev = q.price;
         pushPrint(q.price, 1, lastDir, Date.now());
-        if (!dead) setStatus('live');
+        setStatus(q.live === true ? 'live' : 'delayed');
       } catch {
-        if (!dead) setStatus((s) => (s === 'live' ? 'live' : 'error'));
+        if (!dead) setStatus((s) => (s === 'live' || s === 'delayed' ? 'stale' : 'error'));
       }
     };
     poll();
@@ -273,7 +280,7 @@ export default function FootprintChart({ symbol, onSymbolChange, fill = false })
       <canvas ref={canvasRef} className={`w-full rounded-lg${fill ? ' min-h-[240px] flex-1' : ''}`} style={fill ? undefined : { height: H }} />
       <p className="mt-1 text-[11px] text-[#636366]">
         {tickMode
-          ? 'Built from live feed ticks (up = buy, down = sell) — fills one print per refresh, never backfilled.'
+          ? 'Sampled from the labelled quote feed (up = buy, down = sell) — one print per refresh, never backfilled.'
           : 'Tape-built from session open — cells fill in live, never backfilled.'}
       </p>
     </div>

@@ -189,6 +189,7 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 
 .tb-focus-tag.is-sim { background: var(--tbv-panel-2); color: var(--tbv-text-2); }
 .tb-focus-tag.is-closed { background: rgba(255, 255, 255, 0.08); color: var(--tbv-text-2); }
+.tb-focus-tag.is-delayed { background: rgba(212, 175, 55, 0.14); color: var(--tbv-gold); }
 
 .tb-focus-top__quote {
   display: flex;
@@ -1146,6 +1147,7 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 .tb-chart-legend__time { color: #8e8e93; }
 .tb-chart-legend__tag { border-radius: 3px; background: var(--tbv-panel-2); padding: 1px 4px; color: var(--tbv-muted); font-size: 9px; font-weight: 800; }
 .tb-chart-legend__tag.is-closed { background: rgba(255, 255, 255, 0.08); color: #c7c7cc; }
+.tb-chart-legend__tag.is-delayed { background: rgba(212, 175, 55, 0.14); color: #d4af37; }
 
 /* ── Mobile market drawer ────────────────────────────────────────────── */
 .tb-focus-drawer {

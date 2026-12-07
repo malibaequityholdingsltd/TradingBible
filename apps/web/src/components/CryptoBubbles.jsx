@@ -106,24 +106,22 @@ const PAGE_SIZE = 100;
 const NASDAQ_STOCKS = new Set(
   'AAPL MSFT GOOGL AMZN TSLA META NVDA NFLX AMD INTC CSCO ADBE COST GILD AMGN ISRG MU AMAT LRCX KLAC ADI PANW INTU BKNG CSX ADP AVGO EQIX MDLZ PEP TXN QCOM HON EXC UAL'.split(' '),
 );
-const COINBASE_COINS = new Set(
-  'BTCUSD ETHUSD SOLUSD XRPUSD ADAUSD DOGEUSD AVAXUSD DOTUSD LINKUSD LTCUSD UNIUSD NEARUSD APTUSD AAVEUSD MKRUSD GRTUSD SANDUSD MANAUSD GALAUSD AXSUSD'.split(' '),
-);
-const EXCHANGE_LABEL = { binance: 'Binance', coinbase: 'Coinbase', nyse: 'NYSE', nasdaq: 'NASDAQ', oanda: 'OANDA', spot: 'Spot' };
+const EXCHANGE_LABEL = { binance: 'Binance', nyse: 'NYSE', nasdaq: 'NASDAQ', oanda: 'OANDA', spot: 'Spot' };
 const EXCHANGES_BY_TYPE = {
-  crypto: ['binance', 'coinbase'],
+  crypto: ['binance', 'spot'],
   stock: ['nyse', 'nasdaq'],
   etf: ['nyse', 'nasdaq'],
   sector: ['nyse'],
   forex: ['oanda'],
   commodity: ['spot'],
-  all: ['binance', 'coinbase', 'nyse', 'nasdaq', 'oanda', 'spot'],
+  all: ['binance', 'nyse', 'nasdaq', 'oanda', 'spot'],
 };
 function exchangeOf(cell, type) {
-  // Default attribution follows the price source; Coinbase is an extra
-  // membership filter handled by exchangeMatch below.
+  // Attribute crypto to a venue only when the cell actually came from that
+  // venue. Aggregated CoinGecko/Yahoo fallback cells are "Spot", never
+  // mislabelled as Binance.
   const m = cell.market || type;
-  if (m === 'crypto') return 'binance';
+  if (m === 'crypto') return cell.source === 'binance' ? 'binance' : cell.source === 'coinbase' ? 'coinbase' : 'spot';
   if (m === 'forex') return 'oanda';
   if (m === 'commodity') return 'spot';
   if (m === 'sector') return 'nyse';
@@ -132,13 +130,12 @@ function exchangeOf(cell, type) {
 }
 function exchangeMatch(cell, type, exchange) {
   if (exchange === 'all') return true;
-  if (exchange === 'coinbase') return COINBASE_COINS.has(cell.symbol) && (cell.market || type) === 'crypto';
   return exchangeOf(cell, type) === exchange;
 }
 
 export default function CryptoBubbles({ type = 'crypto', period, onSelect, fill = false }) {
   const { t } = useI18n();
-  const { cells, status, retry, delayed } = useHeatmap(type, period, 15000);
+  const { cells, status, retry, delayed, source } = useHeatmap(type, period, 15000);
   const [mode, setMode] = useState('move'); // 'move' | 'volume'
   const [schemeId, setSchemeId] = useState(() => {
     try { return THEMES[localStorage.getItem(SCHEME_KEY)] ? localStorage.getItem(SCHEME_KEY) : 'meadow'; }
@@ -367,7 +364,7 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect, fill 
             <BarChart3 className="h-3.5 w-3.5" />{t('hm.volume', null, 'Volume')}
           </button>
         </div>
-        <span className={`ml-auto flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-[#8e8e93] ${status === 'error' ? 'border-red-400/20 bg-red-400/5' : delayed ? 'border-amber-400/20 bg-amber-400/5' : 'border-emerald-400/20 bg-emerald-400/5'}`}>
+        <span title={source ? `Source: ${source}` : undefined} className={`ml-auto flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-[#8e8e93] ${status === 'error' ? 'border-red-400/20 bg-red-400/5' : delayed ? 'border-amber-400/20 bg-amber-400/5' : 'border-emerald-400/20 bg-emerald-400/5'}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${status === 'ready' ? (delayed ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse') : status === 'error' ? 'bg-red-400' : 'bg-[#d4af37]'}`} />
           {status === 'error'
             ? t('hm.feedError', null, 'Feed unavailable')
@@ -376,8 +373,10 @@ export default function CryptoBubbles({ type = 'crypto', period, onSelect, fill 
               : delayed
                 ? t('hm.delayed15s', null, 'Delayed · refreshes every 15s')
                 : t('hm.live15s', null, 'Live · refreshes every 15s')}
+          {source && <span className="hidden font-normal text-[#8e8e93] md:inline">· {source}</span>}
         </span>
       </div>
+      {source && <p className="-mt-1 mb-2 text-right text-[10px] text-[#8e8e93] md:hidden">Source: {source}</p>}
 
       {/* Design themes */}
       <div className="mb-2 flex flex-wrap items-center gap-2">

@@ -45,7 +45,7 @@ export default function GlobalTicker() {
       symbol: s,
       price: q?.price ?? null,
       changePercent: q?.changePercent ?? null,
-      live: Boolean(q) && q.source !== 'synthetic',
+      live: q?.live === true,
     };
   }), [quotes]);
 

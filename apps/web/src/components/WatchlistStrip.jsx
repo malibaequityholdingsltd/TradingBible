@@ -4,7 +4,7 @@ import { useWatchlists } from '@/hooks/useWatchlists';
 import { useQuotes } from '@/hooks/useQuotes';
 import { useI18n } from '@/lib/i18n';
 
-// Horizontal watchlist strip with live prices. Selecting a symbol drives the
+// Horizontal watchlist strip with source-labelled market prices. Selecting a symbol drives the
 // connected chart (two-way synced via active/onSelect). Used on Charts.
 // `bare` renders content without the outer card for embedding in a deck.
 export default function WatchlistStrip({ active, onSelect, bare }) {
@@ -52,7 +52,15 @@ export default function WatchlistStrip({ active, onSelect, bare }) {
         <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {syms.map((s) => {
             const q = quotes[s];
-            const up = (q?.changePercent || 0) >= 0;
+            const hasChange = q?.changePercent != null;
+            const up = hasChange && Number(q.changePercent) >= 0;
+            const feed = !q || q.price == null || q.source === 'unavailable'
+              ? { label: 'N/A', title: 'No feed for this symbol', tone: 'bg-white/10 text-[#8e8e93]' }
+              : q.source === 'close' || q.closed
+                ? { label: 'CLOSE', title: 'Market closed — last real print', tone: 'bg-[#d4af37]/15 text-[#d4af37]' }
+                : q.live === true
+                  ? { label: 'LIVE', title: `Live via ${q.source}`, tone: 'bg-emerald-500/15 text-emerald-400' }
+                  : { label: 'DELAY', title: `Delayed via ${q.source}`, tone: 'bg-amber-400/15 text-amber-400' };
             const isActive = s === active;
             return (
               <button
@@ -63,15 +71,15 @@ export default function WatchlistStrip({ active, onSelect, bare }) {
                 <span className={`flex items-center gap-1.5 truncate font-mono text-xs font-bold ${isActive ? 'text-[#d4af37]' : 'text-[#f5f5f7]'}`}>
                   <span className="truncate">{s}</span>
                   {q && (
-                    <span title={q.source === 'synthetic' ? 'Simulated price — no live feed for this symbol yet' : `Live via ${q.source}`} className={`shrink-0 rounded px-1 font-sans text-[9px] font-bold ${q.source === 'synthetic' ? 'bg-white/10 text-[#8e8e93]' : 'bg-emerald-500/15 text-emerald-400'}`}>
-                      {q.source === 'synthetic' ? 'SIM' : 'LIVE'}
+                    <span title={feed.title} className={`shrink-0 rounded px-1 font-sans text-[9px] font-bold ${feed.tone}`}>
+                      {feed.label}
                     </span>
                   )}
                 </span>
                 <span className="mt-0.5 block font-mono text-[11px] text-[#f5f5f7]">
                   {q?.price != null ? q.price : '—'}{' '}
-                  <span className={up ? 'text-emerald-400' : 'text-red-400'}>
-                    {q?.changePercent != null ? `${up ? '+' : ''}${q.changePercent}%` : ''}
+                  <span className={hasChange ? (up ? 'text-emerald-400' : 'text-red-400') : 'text-[#636366]'}>
+                    {hasChange ? `${up ? '+' : ''}${q.changePercent}%` : '—'}
                   </span>
                 </span>
               </button>

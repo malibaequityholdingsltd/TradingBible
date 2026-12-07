@@ -97,6 +97,7 @@ export async function cnbcQuote(symbol) {
 			volume: num(q.volume) ?? 0,
 			source: 'cnbc',
 			provider: 'CNBC',
+			live: String(q.realTime).toLowerCase() === 'true',
 			delayed: String(q.realTime).toLowerCase() !== 'true',
 			asOf: text(q.last_timedate) || text(q.last_time) || null,
 		};

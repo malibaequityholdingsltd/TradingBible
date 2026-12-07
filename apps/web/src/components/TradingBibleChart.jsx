@@ -306,9 +306,10 @@ function applySeriesData(series, next, previous) {
 function sourceLabel(source) {
   if (source === 'yahoo') return 'Yahoo Finance';
   if (source === 'binance') return 'Binance';
+  if (source === 'cnbc') return 'CNBC';
   if (source === 'alphavantage') return 'Alpha Vantage';
   if (source === 'close') return 'Last close';
-  if (source === 'synthetic') return 'Simulated';
+  if (source === 'unavailable') return 'Unavailable';
   return source || '—';
 }
 
@@ -1544,10 +1545,23 @@ export default function TradingBibleChart({
     ? computedChange
     : (Number.isFinite(quoteChange) ? quoteChange : computedChange);
   const up = (displayChange ?? 0) >= 0;
-  const isSynthetic = quote?.source === 'synthetic' || source === 'synthetic';
   const hovered = hover || lastCandle;
-  const showSim = isSynthetic || source === 'synthetic';
+  const showNoFeed = quote?.source === 'unavailable' || source === 'unavailable';
   const showClosed = source === 'close' || quote?.source === 'close';
+  const showDelayed = !showNoFeed && !showClosed && (
+    quote?.delayed === true && quote?.live !== true
+    || source === 'yahoo'
+    || source === 'alphavantage'
+  );
+  const feedState = showNoFeed
+    ? 'unavailable'
+    : showClosed
+      ? 'closed'
+      : showDelayed
+        ? 'delayed'
+        : status === 'live'
+          ? 'live'
+          : status;
 
   const settingsModal = settingsOpen ? (
     <Modal title="Chart settings" onClose={() => setSettingsOpen(false)}>
@@ -2047,8 +2061,9 @@ export default function TradingBibleChart({
           <span className={`shrink-0 font-mono text-[11px] font-semibold ${up ? 'text-emerald-400' : 'text-red-400'}`}>
             {displayChange == null ? '—' : `${up ? '+' : ''}${Number(displayChange).toFixed(2)}%`}
           </span>
-          {showSim && <span className="shrink-0 rounded bg-amber-400/15 px-1 py-0.5 text-[9px] font-bold text-amber-400">SIM</span>}
+          {showNoFeed && <span className="shrink-0 rounded bg-red-400/15 px-1 py-0.5 text-[9px] font-bold text-red-400">NO FEED</span>}
           {showClosed && <span className="shrink-0 rounded bg-[#d4af37]/15 px-1 py-0.5 text-[9px] font-bold text-[#d4af37]">CLOSED</span>}
+          {showDelayed && <span className="shrink-0 rounded bg-amber-400/15 px-1 py-0.5 text-[9px] font-bold text-amber-400">DELAYED</span>}
         </div>
       )}
       <div className="ml-auto flex shrink-0 items-center justify-end gap-1">
@@ -2174,8 +2189,9 @@ export default function TradingBibleChart({
       </div>
       {hovered?.volume != null && <span className="tb-chart-legend__vol">V {fmtCompact(hovered.volume)}</span>}
       {hovered?.time != null && <span className="tb-chart-legend__time">{timeLabel(hovered.time)}</span>}
-      {showSim && <span className="tb-chart-legend__tag">SIMULATED</span>}
+      {showNoFeed && <span className="tb-chart-legend__tag">NO FEED</span>}
       {showClosed && <span className="tb-chart-legend__tag is-closed">CLOSED</span>}
+      {showDelayed && <span className="tb-chart-legend__tag is-delayed">DELAYED</span>}
     </div>
   ) : null;
 
@@ -2299,8 +2315,10 @@ export default function TradingBibleChart({
       price={displayPrice}
       change={displayChange}
       status={status}
-      showSim={showSim}
+      showNoFeed={showNoFeed}
       showClosed={showClosed}
+      showDelayed={showDelayed}
+      feedState={feedState}
       indicators={railIndicatorCount}
       candle={lastCandle}
       tabs={focusTabs}
@@ -2346,6 +2364,7 @@ export default function TradingBibleChart({
     <FocusStatusBar
       status={status}
       source={sourceLabel(source)}
+      feedState={feedState}
       bars={visibleCandles.length}
       totalBars={candles.length}
       replayActive={replayActive}
@@ -2364,6 +2383,7 @@ export default function TradingBibleChart({
   const focusDesk = desk ? {
     ...desk,
     feed: sourceLabel(source),
+    feedState,
     timeframe: activeTimeframe,
     chartType: effectiveType,
     price: displayPrice,

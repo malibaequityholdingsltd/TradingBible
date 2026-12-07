@@ -160,7 +160,7 @@ export default function DataSourcesPage() {
       <div className="mx-auto w-full max-w-[110rem] px-5 pt-4 sm:px-8">
         <PublicNotice>
           <span className="font-semibold text-[var(--ex-text)]">A source is named, not implied.</span>{' '}
-          If a page cannot name the source and timestamp behind a value, it cannot present that value as verified. Synthetic data is labelled and is never described as real or executable.
+          If a page cannot name the source and timestamp behind a value, it cannot present that value as verified. Missing feeds stay unavailable, and no generated series is described as real or executable.
         </PublicNotice>
       </div>
 
@@ -224,7 +224,7 @@ export default function DataSourcesPage() {
           {[
             'No exchange, broker, venue or data-provider partnership is announced by a connection.',
             'No fund administrator, NAV, auditor or investor record exists behind the fund workspace.',
-            'No synthetic series is a real price, a track record or an executable quote.',
+            'No fallback or generated series is a real price, a track record or an executable quote.',
             'No card, wallet or payment rail is live because a screen shows a balance or a card design.',
           ].map((item) => (
             <div key={item} className="flex items-start gap-2.5 rounded-xl border border-[var(--ex-line)] bg-[var(--ex-panel)] p-4">

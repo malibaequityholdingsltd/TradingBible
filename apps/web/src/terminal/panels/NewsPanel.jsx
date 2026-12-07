@@ -5,7 +5,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Tv, Flame } from 'lucide-react';
-import { generateEvents } from '@/lib/econEvents';
+import { eventsForSymbol } from '@/lib/econEvents';
+import { useEconomicCalendar } from '@/hooks/useEconomicCalendar';
 import { useLiveChannels } from '@/lib/liveChannels';
 import apiServerClient from '@/lib/apiServerClient';
 
@@ -27,12 +28,12 @@ export function useHeadlines(symbol) {
 }
 
 export default function NewsPanel({ symbol, headlineLimit = 6, channelLimit = 8, fill = false }) {
-  const highImpact = useMemo(() => {
-    const now = Date.now() - 6 * 3600000;
-    return generateEvents({ startOffset: -2, endOffset: 7 })
-      .filter((e) => e.importance === 'high' && new Date(e.time).getTime() >= now && (!symbol || (e.affects || []).includes(symbol)))
-      .slice(0, 5);
-  }, [symbol]);
+  const { events: calendarEvents, status: calendarStatus } = useEconomicCalendar();
+  const highImpact = useMemo(() => (
+    eventsForSymbol(calendarEvents, symbol, { limit: 200 })
+      .filter((event) => event.impact === 'high' || event.importance === 'high')
+      .slice(0, 5)
+  ), [calendarEvents, symbol]);
   const channels = useLiveChannels();
   const newsChannels = useMemo(() => channels.filter((c) => c.desk !== 'Music').slice(0, channelLimit), [channels, channelLimit]);
   const { items: headlines, loading: newsLoading } = useHeadlines(symbol);
@@ -49,12 +50,18 @@ export default function NewsPanel({ symbol, headlineLimit = 6, channelLimit = 8,
             <Link to="/app/economic-calendar" className="shrink-0 text-xs font-semibold text-[var(--tbv-gold)] hover:underline">Full calendar</Link>
           </div>
           {highImpact.length === 0
-            ? <p className="text-[13px] text-[var(--tbv-muted)]">No high-impact events for {symbol} this week.</p>
+            ? <p className="text-[13px] text-[var(--tbv-muted)]">
+              {calendarStatus === 'loading'
+                ? 'Loading the economic calendar…'
+                : calendarStatus === 'ready' || calendarStatus === 'stale'
+                  ? `No high-impact events for ${symbol} this week.`
+                  : 'Economic calendar feed unavailable — no events shown.'}
+            </p>
             : (
               <div className="space-y-1">
                 {highImpact.map((e) => (
                   <div key={e.id} className="flex items-center justify-between gap-3 rounded-lg border border-[var(--tbv-down)]/20 bg-[var(--tbv-down)]/[0.05] px-2.5 py-1.5">
-                    <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--tbv-text)]">{e.name} <span className="text-[var(--tbv-muted)]">({e.currency})</span></span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--tbv-text)]">{e.name} <span className="text-[var(--tbv-muted)]">({e.country || '—'})</span></span>
                     <span className="shrink-0 font-mono text-[11px] text-[var(--tbv-muted)]">
                       {new Date(e.time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </span>

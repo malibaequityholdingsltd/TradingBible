@@ -1,7 +1,13 @@
-// Quotes for arbitrary symbols. Crypto pulls live Binance 24h stats, US
-// stocks use Finnhub when keyed, everything else tradeable pulls live Yahoo
-// Finance quotes (no key). Synthetic random-walk quotes are the last resort
-// only — every quote carries its `source` so the UI can badge LIVE vs SIM.
+// Quotes for arbitrary symbols. Crypto pulls Binance 24h stats when reachable,
+// US stocks use Finnhub when keyed, and everything else resolves through Yahoo
+// (no key). A provider miss returns an explicit unavailable quote: no synthetic
+// random-walk price is ever manufactured. Every quote carries its `source` and
+// live/delayed flag so the UI can label it honestly.
+
+import { avQuote, isRateLimited } from '../utils/alphaVantage.js';
+import { yahooQuote } from '../utils/yahoo.js';
+import { isWeekendClosed } from '../utils/marketHours.js';
+import { fetchTimeout, firstUpstream } from '../utils/fetchTimeout.js';
 
 const CRYPTO_MAP = {
 	BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT', SOLUSD: 'SOLUSDT', BNBUSD: 'BNBUSDT',
@@ -23,82 +29,10 @@ const CRYPTO_MAP = {
 	XAUUSD: 'PAXGUSDT',
 };
 
-const BASE_PRICE = {
-	AAPL: 224.5, MSFT: 428, GOOGL: 178, AMZN: 186, TSLA: 248, META: 512, NVDA: 128,
-	JPM: 205, V: 276, WMT: 68, NFLX: 678, AMD: 158, INTC: 31, DIS: 98, ORCL: 142,
-	AVGO: 240, LLY: 770, UNH: 510, AMAT: 180, MU: 105, LRCX: 85, KLAC: 700,
-	ADI: 220, PANW: 380, NOW: 900, INTU: 640, AMGN: 270, GILD: 95, ISRG: 540,
-	SYK: 360, BSX: 85, SHW: 350, APD: 300, NEE: 80, DUK: 115, AMT: 230,
-	PLD: 125, EQIX: 800, MDLZ: 60, CL: 95, BKNG: 5200, RCL: 240, UAL: 85,
-	DAL: 60, FDX: 275, UNP: 250, CSX: 33, MMM: 135, LOW: 225, TJX: 120,
-	F: 11, GM: 55, MO: 55, ADP: 290, MSI: 440, NOC: 580, LMT: 600, RTX: 130,
-	D: 60, EXC: 40, WM: 210, EMR: 115, ETN: 340, AFL: 110, PRU: 115,
-	XLK: 230, XLF: 45, XLV: 155, XLE: 95, XLY: 210, XLI: 135, XLB: 95, XLU: 80,
-	XLRE: 45, XLC: 95, XBI: 95, XOP: 140, XHB: 115, XRT: 78, KRE: 60, SMH: 250,
-	XME: 60, XAR: 175, TAN: 45, JETS: 25,
-	NQ: 19560, ES: 5460, SPX: 5460, DJI: 39800, RUT: 2200, VIX: 15,
-	GBPJPY: 191.4, EURUSD: 1.084,
-	GBPUSD: 1.271, USDJPY: 156.8, AUDUSD: 0.662, USDCAD: 1.368, USDCHF: 0.902,
-	NZDUSD: 0.612, EURGBP: 0.853, EURJPY: 170.1, XAUUSD: 2340, XAGUSD: 30.4,
-	WTIUSD: 78.5, BRENT: 82.9, NATGAS: 2.9, COPPER: 4.5, PLATINUM: 1010,
-	PALLADIUM: 985, WHEAT: 592, CORN: 445,
-	EURCHF: 0.95, EURAUD: 1.65, EURNZD: 1.78, EURCAD: 1.49, EURSEK: 11.8,
-	EURNOK: 11.9, EURZAR: 19.7, EURMXN: 22.2, GBPAUD: 1.93, GBPCAD: 1.74,
-	GBPNZD: 2.08, GBPCHF: 1.14, GBPZAR: 23.6, AUDCAD: 0.91, AUDNZD: 1.09,
-	AUDCHF: 0.60, NZDCAD: 0.84, NZDCHF: 0.55, NZDJPY: 96.0, CADJPY: 114.5,
-	CADCHF: 0.66, USDSGD: 1.35, USDHKD: 7.79, USDMXN: 20.5, USDZAR: 18.2,
-	USDTRY: 34.0, USDSEK: 10.9, USDNOK: 11.1, AUDJPY: 103.8, CHFJPY: 173.9,
-	SOYUSD: 1050, SUGARUSD: 22.5, COFFEEUSD: 245, COCOAUSD: 7200, COTTONUSD: 72,
-	ALUMUSD: 2450, ZINCUSD: 2900, NICKELUSD: 16000, GASOLINEUSD: 2.1, HEATOILUSD: 2.4,
-};
-
-function mulberry32(seed) {
-	let a = seed;
-	return () => {
-		a |= 0; a = (a + 0x6d2b79f5) | 0;
-		let t = Math.imul(a ^ (a >>> 15), 1 | a);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
-
-function seedFromSymbol(sym) {
-	let h = 0;
-	for (let i = 0; i < sym.length; i++) h = (h * 31 + sym.charCodeAt(i)) | 0;
-	// bucket per 5-minute window so quotes move over time
-	const bucket = Math.floor(Date.now() / 300000);
-	return Math.abs(h ^ bucket) + 1;
-}
-
-function synthQuote(symbol) {
-	const base = BASE_PRICE[symbol] || 100;
-	const rand = mulberry32(seedFromSymbol(symbol));
-	const changePercent = +((rand() - 0.5) * 5).toFixed(2);
-	const price = +(base * (1 + changePercent / 100)).toFixed(base < 10 ? 4 : 2);
-	const high = +(price * (1 + rand() * 0.02)).toFixed(base < 10 ? 4 : 2);
-	const low = +(price * (1 - rand() * 0.02)).toFixed(base < 10 ? 4 : 2);
-	const volume = Math.round((rand() * 0.7 + 0.3) * base * 100000);
-	return {
-		symbol,
-		price,
-		changePercent,
-		change: +(price - base).toFixed(base < 10 ? 4 : 2),
-		high,
-		low,
-		volume,
-		source: 'synthetic',
-	};
-}
-
-import { avQuote, isRateLimited } from '../utils/alphaVantage.js';
-import { yahooQuote } from '../utils/yahoo.js';
-import { isWeekendClosed } from '../utils/marketHours.js';
-import { fetchTimeout, firstUpstream } from '../utils/fetchTimeout.js';
-
 const FINNHUB_API_KEY = process.env.FINNHUB_API_KEY;
 
-// Symbols Finnhub can quote live on the free tier (US equities). Forex,
-// indices and commodities require a paid plan, so those stay synthetic.
+// Symbols Finnhub can quote on the free tier (US equities). Forex, indices and
+// commodities are not in this list; they fall through to Yahoo/Alpha Vantage.
 const FINNHUB_STOCKS = new Set([
 	'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'NVDA', 'JPM', 'V', 'WMT',
 	'NFLX', 'AMD', 'INTC', 'DIS', 'ORCL', 'JNJ', 'PG', 'MA', 'HD', 'XOM',
@@ -134,6 +68,8 @@ async function finnhubQuote(symbol) {
 			low: d.l,
 			volume: 0,
 			source: 'finnhub',
+			live: false,
+			delayed: true,
 		};
 	} catch {
 		return null;
@@ -162,11 +98,11 @@ export default async (req, res) => {
 		.map((s) => rev.get(s) ?? s);
 	if (!symbols.length) return res.json({ quotes: [] });
 
-	// Single primary feed: Yahoo Finance first for every symbol (crypto via
-	// XXX-USD spot, forex via =X, metals/energy/index futures, US stocks).
-	// Keyed Finnhub stays ahead of it for stocks when configured; Binance is
-	// the automatic fallback for crypto only. Anything unresolved ends up
-	// synthetic — always labelled with its `source`.
+	// Yahoo is the broad primary reference feed (crypto spot, forex =X,
+	// metals/energy/index futures and US stocks). A keyed Finnhub query stays
+	// ahead of it for stocks when configured; Binance is the live fallback for
+	// crypto only. Anything unresolved is returned as unavailable — never
+	// replaced by a generated price.
 	const liveMap = {};
 	const stockSymbols = symbols.filter((s) => !CRYPTO_MAP[s] && FINNHUB_STOCKS.has(s));
 	if (stockSymbols.length) {
@@ -210,19 +146,22 @@ export default async (req, res) => {
 						low: Number(t.lowPrice),
 						volume: Number(t.quoteVolume),
 						source: 'binance',
+						live: true,
+						delayed: false,
+						asOf: Number(t.closeTime) || Date.now(),
 					};
 					want.delete(sym);
 				}
 			}
 		} catch {
-			// all hosts failed — fall through to synthetic for crypto too
+			// all Binance hosts failed — continue to Alpha Vantage, then
+			// return an unavailable quote if nothing resolves.
 		}
 	}
 
 	// Alpha Vantage as a backup source (cached 60s). Only queried for
 	// symbols not already resolved above and while not rate limited, since the
-	// free key is capped at 25 requests/day. Anything still unresolved ends
-	// up synthetic — always labelled with its `source`.
+	// free key is capped at 25 requests/day.
 	if (!isRateLimited()) {
 		const pending = symbols.filter((s) => !liveMap[s]);
 		const avResults = await Promise.all(pending.map((s) => avQuote(s).catch(() => null)));
@@ -249,11 +188,17 @@ export default async (req, res) => {
 			// and random-walk both lie about spot). With zero history,
 			// return an honest null print — the UI renders "—", not fiction.
 			const g = lastGood.get(s);
-			if (g) return { ...g.quote, source: 'close', closed: true, asOf: g.at };
-			return { symbol: s, price: null, changePercent: null, change: null, high: null, low: null, volume: 0, source: 'close', closed: true, asOf: null };
+			if (g) return { ...g.quote, source: 'close', closed: true, live: false, delayed: true, asOf: g.at };
+			return { symbol: s, price: null, changePercent: null, change: null, high: null, low: null, volume: 0, source: 'unavailable', closed: true, live: false, delayed: true, asOf: null };
 		}
-		return synthQuote(s);
+		// No upstream returned a price. Keep the symbol in the response with an
+		// explicit unavailable state; never invent a quote to fill the row.
+		return {
+			symbol: s, price: null, changePercent: null, change: null,
+			high: null, low: null, volume: 0,
+			source: 'unavailable', live: false, delayed: true, asOf: null,
+		};
 	});
-	const delayed = quotes.some((q) => q.source === 'synthetic') && isRateLimited();
+	const delayed = quotes.some((q) => q.delayed !== false || q.source === 'close');
 	res.json({ quotes, delayed });
 };

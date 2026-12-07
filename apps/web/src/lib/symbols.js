@@ -1,8 +1,10 @@
 // Tradable symbols grouped by market, used across the charting surfaces
 // (Terminal, LiveChart, ChartPanel, Watchlists, Indicators, Alerts, Signals).
 // Mirrors the API heatmap/quotes/candles registries so every pair is
-// available in every feature. Crypto resolves live via Binance, US stocks
-// via Finnhub when configured, everything else via Alpha Vantage/synthetic.
+// available in every feature. Crypto resolves via Binance when reachable,
+// US stocks via Finnhub when configured, everything else via Yahoo/Alpha
+// Vantage references. Missing feeds stay unavailable; there is no synthetic
+// price fallback.
 export const SYMBOL_GROUPS = [
   {
     label: 'Crypto',

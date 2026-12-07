@@ -1,10 +1,10 @@
 # TradingBible
 
-AI-powered trading journal and analytics platform with a Bloomberg-grade terminal experience. Matte-black + gold luxury fintech UI, real-time market data, technical-indicator signals, broker sync, community, academy, and more.
+AI-powered trading journal and analytics platform with a Bloomberg-grade terminal experience. Matte-black + gold luxury fintech UI, explicit market-data provenance and delay labels, technical-indicator signals, broker sync, community, academy, and more.
 
 ## Features
 
-- **Real-time market data** — crypto via Binance klines, equities/forex via Alpha Vantage (cached), with graceful synthetic fallback so charts never render empty. Endpoints: `/api/quotes`, `/api/candles`, `/api/market-data`, `/api/intraday`, `/api/daily`, `/api/weekly`, `/api/monthly`, `/api/heatmap`, `/api/economic-calendar`.
+- **Market data with visible provenance** — Binance crypto when reachable, with a CoinGecko aggregate fallback; US equities/ETFs, FX, commodities and indices via Yahoo reference feeds and Alpha Vantage when keyed. Licensed provider slots (Polygon, Twelve Data, FMP, EODHD, Cboe LiveVol) are catalogued but no licensed key is configured on this server. Every quote/candle carries its source and delay state; a failed feed returns unavailable or empty, never a synthetic price. Endpoints: `/api/quotes`, `/api/candles`, `/api/market-data`, `/api/intraday`, `/api/daily`, `/api/weekly`, `/api/monthly`, `/api/heatmap`, `/api/economic-calendar`.
 - **Indicator signals** — `/api/indicator` computes signals from 14 built-in indicators (RSI, MACD, Bollinger, EMA, etc.).
 - **Trading terminal** — charts, watchlists, terminal, signals, alerts, journal, reports, risk tools, AI coach, economic calendar.
 - **TradingBible TV** — broadcast ad system with rotation settings, view/click tracking.

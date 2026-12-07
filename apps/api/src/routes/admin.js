@@ -794,7 +794,7 @@ export const COMPANY_DEFAULTS = {
 	},
 	markets: {
 		coverage: 'Metals XAU/USD + silver · Crypto BTC/USD, ETH, SOL+ · Forex EUR/USD, GBP/USD, USD/JPY+ · U.S. (+eventually other) equities · S&P 500 / Nasdaq indices+ · Crude, natgas, copper, agriculturals · Sector + broad-market ETFs. Gold + Bitcoin are signature markets.',
-		feeds: 'Binance klines (crypto) · Finnhub (US stocks) · Alpha Vantage cached (equities/forex, 25 req/day free) · synthetic fallback so charts never render empty. SYNTHETIC DATA MUST NEVER BE REPRESENTED AS REAL OR EXECUTABLE PRICES.',
+		feeds: 'Binance klines (crypto, live when reachable) · CoinGecko aggregate fallback · Yahoo reference quotes/candles · Finnhub (US stocks, when keyed) · Alpha Vantage cached (25 req/day free). Licensed slots are catalogued but not configured. Every response carries source and delay; missing feeds return unavailable/empty, never synthetic prices.',
 		dataStandard: 'Institutional order flow needs licensed exchange-grade data: timestamps, provenance, venue-specific depth.',
 		categories: 'Forex · Gold · Bitcoin derivatives · Stocks & indices · Commodities · Crypto spot. Regulated launch starts with a manageable set.',
 		mt5: 'MT_BRIDGE_URL=https://bridge.tradingbible.app (PROPOSED — not deployed, needs domain/TLS/backend) · MT_BRIDGE_TOKEN = securely-generated server secret in a secrets manager, NEVER in client apps. A custom bridge grants NO MT5 server rights and NO brokerage authorization (needs commercial MT5 arrangements).',

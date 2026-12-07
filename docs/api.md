@@ -8,21 +8,21 @@ All responses are JSON. Non-2xx responses use `{ "error": "..." }`.
 
 ### `GET /market-data`
 
-Real-time ticker/state for the configured market. Query: `symbols` (comma-separated, optional), `interval`. Returns quotes with source attribution (`binance | alphavantage | finnhub | synthetic`).
+Ticker/state for the configured market. Query: `symbols` (comma-separated, optional), `interval`. Returns quotes with source attribution (`binance | yahoo | cnbc | alphavantage | finnhub | close | unavailable`).
 
 ### `GET /quotes?symbols=BTCUSD,ETHUSD,AAPL`
 
-Live quotes for up to 60 symbols. Crypto is batched from Binance 24h stats; US equities from Finnhub; everything else falls back to Alpha Vantage or synthetic. Symbol names are canonicalized (`BTCUSDT → BTCUSD`, `PAXGUSDT → XAUUSD`).
+Quotes for up to 120 symbols. Crypto is batched from Binance 24h stats when reachable; US equities try Finnhub when keyed; everything else resolves through Yahoo and Alpha Vantage. Unresolved symbols return `price: null` and `source: "unavailable"`; no synthetic quote is generated. Symbol names are canonicalized (`BTCUSDT → BTCUSD`, `PAXGUSDT → XAUUSD`).
 
 Response shape:
 
 ```json
-{ "quotes": [{ "symbol": "BTCUSD", "price": 61234.5, "changePercent": 1.23, "high": 0, "low": 0, "volume": 0, "source": "binance" }], "delayed": false }
+{ "quotes": [{ "symbol": "BTCUSD", "price": 61234.5, "changePercent": 1.23, "high": 0, "low": 0, "volume": 0, "source": "binance", "live": true, "delayed": false }], "delayed": false }
 ```
 
 ### `GET /candles?symbol=BTCUSD&interval=1h&limit=150`
 
-OHLCV candles. `interval` ∈ `1m,5m,15m,30m,1h,4h,1d,1w,1M`. Crypto → Binance klines; else Alpha Vantage → synthetic fallback.
+OHLCV candles. `interval` ∈ `1m,5m,15m,30m,1h,4h,1d,1w,1M`. Yahoo first, Binance klines for crypto when needed, then Alpha Vantage. If none returns data, the response is `source: "unavailable"` with an empty `candles` array; no synthetic series is generated.
 
 ```json
 { "symbol": "BTCUSD", "interval": "1h", "source": "binance", "candles": [{ "time": 1723000000000, "open": 1, "high": 1, "low": 1, "close": 1, "volume": 1 }] }
@@ -30,7 +30,7 @@ OHLCV candles. `interval` ∈ `1m,5m,15m,30m,1h,4h,1d,1w,1M`. Crypto → Binance
 
 ### `GET /intraday|/daily|/weekly|/monthly?symbol=&interval=&limit=`
 
-Timeframe series (default intervals `5m/1d/1w/1M`). Same provider waterfall as `/candles`.
+Timeframe series (default intervals `5m/1d/1w/1M`). Same provider waterfall as `/candles`, including the explicit unavailable/empty state.
 
 ### `GET /indicator?symbol=&interval=&indicator=rsi&period=14&limit=150`
 

@@ -1,0 +1,64 @@
+[
+  {
+    "label": "desktop",
+    "width": 1440,
+    "height": 900,
+    "heatMs": 1020,
+    "newsMs": 1035,
+    "heatInfo": {
+      "w": 1440,
+      "h": 780,
+      "overflow": 0,
+      "text": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Delayed · refreshes every 15s · coingecko + yahoo finance DESIGN Gold Design Amber Design Neon Design Silver Design Grass Design EXCHANGE All Binance NYSE NASDAQ OANDA Spot ← 1–100 101–200 201–271 → 1 TOP GAINER PEPE +23.72% 2 TOP LOSER ORCL -9.44% 3 MOST ACTIVE BTC +9.19% BTC +9.19% ETH +9.51% BNB +7.61% +6.4% SOL +10.74% ADA +7.76% DOGE +10.09% AVAX +7.6% DOT +8.89% +4.43% +6.35% +3.46% +1.9% ATOM +7.06% UNI +9.06% NEAR +9.76% APT +19.9% +5.39% ICP +13.56% ETC +9.79% ARB +22.77% OP +13.53% SUI +10.01% SEI +15.05% TIA +11.76% ONDO +7.91% INJ +17.28% STX +14.56% IMX +9.99% HBAR +14.32% VET +16.1% ALGO +19.99% +3.9"
+    },
+    "newsInfo": {
+      "w": 1440,
+      "h": 780,
+      "overflow": 0,
+      "text": "HIGH-IMPACT · AAPL Full calendar Federal Funds Rate (USD) Dec 9, 02:00 PM FOMC Economic Projections (USD) Dec 9, 02:00 PM FOMC Statement (USD) Dec 9, 02:00 PM FOMC Press Conference (USD) Dec 9, 02:30 PM Core CPI m/m (USD) Dec 10, 08:30 AM HEADLINES · AAPL Apple’s First Folding iPhone Is an “Insane, Imperfect Device,” Says NYT’s Kevin Roose. That’s Upside for Apple’s 4% Growth Forecast Dec 6, 08:20 AM Dan Ives Calls Apple “the Single Best Buy Here.” Here’s What It Has to Deliver Dec 6, 01:27 AM Apple, Google and Microsoft issue a rare warning on encryption Dec 5, 09:03 PM What Apple Shareholders Got Right Dec 5, 03:09 PM Billionaire Duan Yongping’s H&amp;H International Has 78% of Its $17.2 Billion Stock Portfolio in 3 Stocks, Led by Apple Dec 5, 03:01 PM Siri, Buy Me an iPhone: What Apple’s Bet on AI Commerce Means for AAPL Stock Dec 5, 01:30 PM Palo Alto Jumped 14% as Cybersecurity S"
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:3000/hcgi/api/heatmap?type=all&period=1d",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/hcgi/api/economic-calendar",
+        "status": 200
+      }
+    ],
+    "heatLoading": false,
+    "newsLoading": false
+  },
+  {
+    "label": "phone",
+    "width": 390,
+    "height": 844,
+    "heatMs": 20,
+    "newsMs": 1018,
+    "heatInfo": {
+      "w": 390,
+      "h": 568,
+      "overflow": 0,
+      "text": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Delayed · refreshes every 15s DESIGN Gold Design Amber Design Neon Design Silver Design Grass Design EXCHANGE All Binance NYSE NASDAQ OANDA Spot ← 1–100 101–200 201–271 → 1 TOP GAINER PEPE +23.72% 2 TOP LOSER ORCL -9.44% 3 MOST ACTIVE BTC +9.19% BTC +9.19% ETH +9.51% BNB +7.61% +6.4% SOL +10.74% ADA +7.76% DOGE +10.09% AVAX +7.6% DOT +8.89% +4.43% +6.35% +3.46% +1.9% ATOM +7.06% UNI +9.06% NEAR +9.76% APT +19.9% +5.39% ICP +13.56% ETC +9.79% ARB +22.77% OP +13.53% SUI +10.01% SEI +15.05% TIA +11.76% ONDO +7.91% INJ +17.28% STX +14.56% IMX +9.99% HBAR +14.32% VET +16.1% ALGO +19.99% +3.99% GRT +11.38% THETA +11.32%"
+    },
+    "newsInfo": {
+      "w": 390,
+      "h": 568,
+      "overflow": 0,
+      "text": "HIGH-IMPACT · AAPL Full calendar Federal Funds Rate (USD) Dec 9, 02:00 PM FOMC Economic Projections (USD) Dec 9, 02:00 PM FOMC Statement (USD) Dec 9, 02:00 PM FOMC Press Conference (USD) Dec 9, 02:30 PM Core CPI m/m (USD) Dec 10, 08:30 AM HEADLINES · AAPL Apple’s First Folding iPhone Is an “Insane, Imperfect Device,” Says NYT’s Kevin Roose. That’s Upside for Apple’s 4% Growth Forecast Dec 6, 08:20 AM Dan Ives Calls Apple “the Single Best Buy Here.” Here’s What It Has to Deliver Dec 6, 01:27 AM Apple, Google and Microsoft issue a rare warning on encryption Dec 5, 09:03 PM What Apple Shareholders Got Right Dec 5, 03:09 PM Billionaire Duan Yongping’s H&amp;H International Has 78% of Its $17.2 Billion Stock Portfolio in 3 Stocks, Led by Apple Dec 5, 03:01 PM Siri, Buy Me an iPhone: What Apple’s Bet on AI Commerce Means for AAPL Stock Dec 5, 01:30 PM Palo Alto Jumped 14% as Cybersecurity S"
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:3000/hcgi/api/heatmap?type=all&period=1d",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/hcgi/api/economic-calendar",
+        "status": 200
+      }
+    ],
+    "heatLoading": false,
+    "newsLoading": false
+  }
+]

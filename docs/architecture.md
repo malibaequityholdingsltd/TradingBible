@@ -29,7 +29,7 @@ Browser  ──▶ tradingbible.app (nginx: static SPA)
 
 - Boots from `src/main.js`, mounts routes via `src/routes/index.js` (see [API Reference](api.md)).
 - Environment loaded with `node --env-file=.env`.
-- **Market data chain (provider waterfall):** crypto → Binance → Alpha Vantage → deterministic synthetic. Non-crypto → Alpha Vantage → synthetic. This guarantees charts always render, even when free API keys are throttled (Alpha Vantage free tier: 25 req/day — the TTL cache in `src/utils/alphaVantage.js` compensates).
+- **Market data chain (provider waterfall):** Yahoo reference data first, Binance klines for crypto when needed, then Alpha Vantage when keyed. Heatmaps use batched Yahoo spark data and a CoinGecko aggregate crypto fallback. If every provider misses, the response is an explicit unavailable/empty state. There is no deterministic synthetic fallback: a chart may be empty, but it never shows an invented price. Free tiers are rate-limited (Alpha Vantage 25 req/day, cached in `src/utils/alphaVantage.js`).
   - `BTCUSDT`-style symbols are canonicalized to `BTCUSD` before classification (`binanceSymbolFor` in `routes/candles.js`).
 - **AI:** `/integrated-ai/*` proxies an AI backend (Chat), optional x402 paywall (Circle), with a DeepSeek/OpenAI-compatible fallback provider.
 

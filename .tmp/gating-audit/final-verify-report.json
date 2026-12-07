@@ -1,0 +1,162 @@
+{
+  "runs": [
+    {
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "symbol": "AAPL",
+      "heatTab": "Heatmap",
+      "newsTab": "News",
+      "heat": {
+        "panel": {
+          "w": 1440,
+          "h": 780,
+          "sw": 1440,
+          "sh": 780
+        },
+        "stage": {
+          "w": 1440,
+          "h": 780
+        },
+        "overflow": 0,
+        "textLen": 358,
+        "hasSpot": true,
+        "hasSource": true,
+        "hasDelayed": false,
+        "hasNoFeed": false,
+        "sample": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Loading feed… DESIGN Gold Design Amber Design Neon Design Silver Design Grass Design EXCHANGE All Binance NYSE NASDAQ OANDA Spot Loading heatmap… Up Down Size = move (or volume in Volume mode) · brighter = bigger move · ribbons = motion trail · drag to move Chart by TradingBible"
+      },
+      "news": {
+        "panel": {
+          "w": 1440,
+          "h": 780,
+          "sw": 1440,
+          "sh": 780
+        },
+        "stage": {
+          "w": 1440,
+          "h": 780
+        },
+        "overflow": 0,
+        "textLen": 843,
+        "hasSpot": false,
+        "hasSource": false,
+        "hasDelayed": false,
+        "hasNoFeed": false,
+        "sample": "HIGH-IMPACT · AAPL Full calendar Loading the economic calendar… HEADLINES · AAPL Loading AAPL headlines… NEWS TV Watch live Bloomberg News Live NEWS Bloomberg News live desk — breaking global news coverage. Bloomberg Originals Live ORIGINALS Originals, documentaries and long-form live coverage. Bloomberg Quicktake: Explained EXPLAINED Quicktake Explained — the numbers and stories behind the news, live. Bloomberg Markets Live MARKETS Bloomberg Markets — live market-hours coverage and analys"
+      },
+      "newsExcerpt": "HIGH-IMPACT · AAPL Full calendar Loading the economic calendar… HEADLINES · AAPL Loading AAPL headlines… NEWS TV Watch live Bloomberg News Live NEWS Bloomberg News live desk — breaking global news coverage. Bloomberg Originals Live ORIGINALS Originals, documentaries and long-form live coverage. Bloomberg Quicktake: Explained EXPLAINED Quicktake Explained — the numbers and stories behind the news, live. Bloomberg Markets Live MARKETS Bloomberg Markets — live market-hours coverage and analysis. ET Now Live INDIA India market hours — stocks, business news and live events. Times Now Live INDIA Breaking news and live debates with market-moving headlines. Mirror Now Live INDIA Live news, business and market coverage from Mumbai. NBC News NOW Live US NBC News NOW streaming — breaking US news around the clock. Powered by TradingBible",
+      "consoleErrors": [],
+      "rateLimited": 0
+    },
+    {
+      "label": "phone",
+      "width": 390,
+      "height": 844,
+      "symbol": "AAPL",
+      "heatTab": "Heatmap",
+      "newsTab": "News",
+      "heat": {
+        "panel": {
+          "w": 390,
+          "h": 568,
+          "sw": 390,
+          "sh": 568
+        },
+        "stage": {
+          "w": 390,
+          "h": 568
+        },
+        "overflow": 0,
+        "textLen": 1058,
+        "hasSpot": true,
+        "hasSource": true,
+        "hasDelayed": true,
+        "hasNoFeed": false,
+        "sample": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Delayed · refreshes every 15s DESIGN Gold Design Amber Design Neon Design Silver Design Grass Design EXCHANGE All Binance NYSE NASDAQ OANDA Spot ← 1–100 101–200 201–212 → 1 TOP GAINER F +5.83% 2 TOP LOSER ORCL -9.44% 3 MOST ACTIVE EUR +0.08% -0.59% -0.21% -0.26% -0.42% +0% -0.65% +0.2% +0.69% +0.37% +0.26% +0.71% +0.46% +0.78% +0.75% +0.39% +0.21% +0.38% -0.87% -0.27% -0.46% -0.41% -0.33% +0.42% +0.35% +0.3% +0.71% +0"
+      },
+      "news": {
+        "panel": {
+          "w": 390,
+          "h": 568,
+          "sw": 390,
+          "sh": 568
+        },
+        "stage": {
+          "w": 390,
+          "h": 568
+        },
+        "overflow": 0,
+        "textLen": 843,
+        "hasSpot": false,
+        "hasSource": false,
+        "hasDelayed": false,
+        "hasNoFeed": false,
+        "sample": "HIGH-IMPACT · AAPL Full calendar Loading the economic calendar… HEADLINES · AAPL Loading AAPL headlines… NEWS TV Watch live Bloomberg News Live NEWS Bloomberg News live desk — breaking global news coverage. Bloomberg Originals Live ORIGINALS Originals, documentaries and long-form live coverage. Bloomberg Quicktake: Explained EXPLAINED Quicktake Explained — the numbers and stories behind the news, live. Bloomberg Markets Live MARKETS Bloomberg Markets — live market-hours coverage and analys"
+      },
+      "newsExcerpt": "HIGH-IMPACT · AAPL Full calendar Loading the economic calendar… HEADLINES · AAPL Loading AAPL headlines… NEWS TV Watch live Bloomberg News Live NEWS Bloomberg News live desk — breaking global news coverage. Bloomberg Originals Live ORIGINALS Originals, documentaries and long-form live coverage. Bloomberg Quicktake: Explained EXPLAINED Quicktake Explained — the numbers and stories behind the news, live. Bloomberg Markets Live MARKETS Bloomberg Markets — live market-hours coverage and analysis. ET Now Live INDIA India market hours — stocks, business news and live events. Times Now Live INDIA Breaking news and live debates with market-moving headlines. Mirror Now Live INDIA Live news, business and market coverage from Mumbai. NBC News NOW Live US NBC News NOW streaming — breaking US news around the clock. Powered by TradingBible",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"message\":\"Something went wrong!\",\"requestId\":\"8fbdea9c-3f95-4008-9cd5-5610dbbf8967\"}",
+        "Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"failed to load ads\"}"
+      ],
+      "rateLimited": 0
+    },
+    {
+      "label": "desktop-fake",
+      "width": 1440,
+      "height": 900,
+      "symbol": "ZZZZZZ",
+      "heatTab": "Heatmap",
+      "newsTab": "News",
+      "heat": {
+        "panel": {
+          "w": 1440,
+          "h": 780,
+          "sw": 1440,
+          "sh": 780
+        },
+        "stage": {
+          "w": 1440,
+          "h": 780
+        },
+        "overflow": 0,
+        "textLen": 1230,
+        "hasSpot": true,
+        "hasSource": true,
+        "hasDelayed": true,
+        "hasNoFeed": false,
+        "sample": "All Crypto Forex Commodities Sectors Stocks ETFs 1h 4h 1d 1w 1M 1Y Move Volume Delayed · refreshes every 15s · coingecko + yahoo finance DESIGN Gold Design Amber Design Neon Design Silver Design Grass Design EXCHANGE All Binance NYSE NASDAQ OANDA Spot ← 1–100 101–200 201–271 → 1 TOP GAINER PEPE +23.72% 2 TOP LOSER ORCL -9.44% 3 MOST ACTIVE BTC +9.19% BTC +9.19% ETH +9.51% BNB +7.61% +6.4% SOL +10.74% ADA +7.76% DOGE +10.09% AVAX +7.6% DOT +8.89% +4.43% +6.35% +3.46% +1.9% ATOM +7.06% UNI +9.06% "
+      },
+      "news": {
+        "panel": {
+          "w": 1440,
+          "h": 780,
+          "sw": 1440,
+          "sh": 780
+        },
+        "stage": {
+          "w": 1440,
+          "h": 780
+        },
+        "overflow": 0,
+        "textLen": 1845,
+        "hasSpot": false,
+        "hasSource": false,
+        "hasDelayed": false,
+        "hasNoFeed": false,
+        "sample": "HIGH-IMPACT · BTCUSD Full calendar Federal Funds Rate (USD) Dec 9, 02:00 PM FOMC Economic Projections (USD) Dec 9, 02:00 PM FOMC Statement (USD) Dec 9, 02:00 PM FOMC Press Conference (USD) Dec 9, 02:30 PM Core CPI m/m (USD) Dec 10, 08:30 AM HEADLINES · BTCUSD Dow Jones Futures Due With Nvidia Accounting In Focus. 23-Hour Trading Begins Tonight. Dec 6, 08:42 AM Bitcoin’s Loss Could Be Gold’s Gain: Peter Schiff Predicts Crypto Collapse Will Send Gold Higher Dec 6, 08:00 AM Elon Musk Agrees Bitc"
+      },
+      "newsExcerpt": "HIGH-IMPACT · BTCUSD Full calendar Federal Funds Rate (USD) Dec 9, 02:00 PM FOMC Economic Projections (USD) Dec 9, 02:00 PM FOMC Statement (USD) Dec 9, 02:00 PM FOMC Press Conference (USD) Dec 9, 02:30 PM Core CPI m/m (USD) Dec 10, 08:30 AM HEADLINES · BTCUSD Dow Jones Futures Due With Nvidia Accounting In Focus. 23-Hour Trading Begins Tonight. Dec 6, 08:42 AM Bitcoin’s Loss Could Be Gold’s Gain: Peter Schiff Predicts Crypto Collapse Will Send Gold Higher Dec 6, 08:00 AM Elon Musk Agrees Bitcoin is ‘Extremely Safe’ From Quantum and AI Encryption Risk Dec 6, 06:55 AM Stablecoins hit $270B but are under 4% of the $7T T-bill market — analysts say crypto's selloff won't rattle Treasuries Dec 6, 05:45 AM Peter Schiff Warns Bitcoin Could Be Headed For Zero As AI Threatens To Crack Its Encryption: ‘Beginning Of The End’ Dec 6, 03:44 AM Why could Bitcoin struggle more than Ethereum with quantum-security upgrades? Dec 6, 03:15 AM Bitcoin holders lock in a record $4 billion in single-day losses Dec 6, 03:14 AM Nine Bitcoin Core Devs Pledge Post-Quantum Proposals by End of January 2027 Dec 6, 03:13 AM NEWS TV Watch live Bloomberg News Live NEWS Bloomberg News live desk — breaking global ",
+      "consoleErrors": [],
+      "rateLimited": 0
+    }
+  ],
+  "errors": [
+    "phone: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "phone: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "phone: Fetch error from http://127.0.0.1:3000/hcgi/api/admin/content-copy: {\"message\":\"Something went wrong!\",\"requestId\":\"8fbdea9c-3f95-4008-9cd5-5610dbbf8967\"}",
+    "phone: Fetch error from http://127.0.0.1:3000/hcgi/api/ads: {\"error\":\"failed to load ads\"}"
+  ]
+}

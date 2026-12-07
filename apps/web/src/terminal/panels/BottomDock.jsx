@@ -1,13 +1,14 @@
 // BottomDock — POSITIONS | ORDERS | TRADES | JOURNAL | ALERTS | NEWS | CALENDAR | LOGS
 // All tabs read honest sources only: broker_accounts (live authority),
-// trades journal, price_alerts, econ generator, and a local event log.
-// Nothing is fabricated; empty states say so.
+// trades journal, price_alerts, the real economic-calendar feed, and a local
+// event log. Nothing is fabricated; empty and unavailable states say so.
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTrades } from '@/hooks/useTrades';
 import { useAlerts } from '@/hooks/useAlerts';
 import { useAccounts } from '@/hooks/useAccounts';
-import { generateEvents } from '@/lib/econEvents';
+import { useEconomicCalendar } from '@/hooks/useEconomicCalendar';
+import { eventsForSymbol } from '@/lib/econEvents';
 import NewsPanel from '@/terminal/panels/NewsPanel';
 
 const TABS = ['positions', 'orders', 'trades', 'journal', 'alerts', 'news', 'calendar', 'logs'];
@@ -17,12 +18,12 @@ export default function BottomDock({ symbol, accountId, logLines = [] }) {
   const { trades } = useTrades();
   const { alerts } = useAlerts();
   const { live, prop } = useAccounts();
+  const { events: calendarEvents, status: calendarStatus } = useEconomicCalendar();
 
   const accounts = useMemo(() => [...live, ...prop], [live, prop]);
   const scoped = accountId ? accounts.filter((a) => a.id === accountId) : accounts;
 
-  const events = useMemo(() => generateEvents({ startOffset: -2, endOffset: 7 })
-    .filter((e) => !symbol || (e.affects || []).includes(symbol)).slice(0, 8), [symbol]);
+  const events = useMemo(() => eventsForSymbol(calendarEvents, symbol, { limit: 8 }), [calendarEvents, symbol]);
 
   const symTrades = useMemo(() => (trades || []).filter((t) => !symbol || t.symbol === symbol).slice(0, 20), [trades, symbol]);
 
@@ -58,8 +59,14 @@ export default function BottomDock({ symbol, accountId, logLines = [] }) {
           : <Rows items={alerts.slice(0, 10)} render={(a) => `${a.symbol} ${a.alertType} @ ${a.target}`} />)}
         {tab === 'news' && <NewsPanel symbol={symbol} />}
         {tab === 'calendar' && (events.length === 0
-          ? <p className="term-muted">No upcoming events affect {symbol}.</p>
-          : <Rows items={events} render={(e) => `${e.date} · ${e.name} (${e.currency}) · ${e.importance}`} />)}
+          ? <p className="term-muted">
+            {calendarStatus === 'loading'
+              ? 'Loading the economic calendar…'
+              : calendarStatus === 'ready' || calendarStatus === 'stale'
+                ? `No upcoming events affect ${symbol}.`
+                : 'Economic calendar feed unavailable — no events shown.'}
+          </p>
+          : <Rows items={events} render={(e) => `${new Date(e.time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${e.name} (${e.country || '—'}) · ${e.impact || e.importance || '—'}`} />)}
         {tab === 'logs' && (logLines.length === 0
           ? <p className="term-data term-faint font-mono text-[13px]">terminal ready · workspace autosaves locally · cloud backup best-effort</p>
           : <div className="term-data space-y-1.5 font-mono text-[13px] text-[#8e8e93]">{logLines.slice(-30).map((l, i) => <p key={i}>{l}</p>)}</div>)}

@@ -170,7 +170,7 @@ does not make the documents executable or the offering qualified.
 
 | Variable | Required | Description |
 |---|---|---|
-| `ALPHA_VANTAGE_API_KEY` | opt. | Free tier = 25 req/day; responses are cached, missing → synthetic fallback |
+| `ALPHA_VANTAGE_API_KEY` | opt. | Free tier = 25 req/day; responses are cached. Missing/rate-limited → Yahoo reference or an explicit unavailable state, never synthetic |
 | `FINNHUB_API_KEY` | opt. | Live US equity quotes |
 
 ## AI

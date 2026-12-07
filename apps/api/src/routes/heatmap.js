@@ -1,10 +1,12 @@
 // Market heatmap data. Crypto cells pull live 24h stats from Binance; every
-// other category resolves through the same Yahoo-first feed as /quotes —
-// price plus real period-over-period change from history. A provider miss
-// drops that symbol; it never substitutes a synthetic move or scales a 24h
-// move into another period.
+// other category resolves through Yahoo's batched spark feed — price plus a
+// real period-over-period change from the same history window. If Binance is
+// unreachable, crypto falls back to Yahoo quotes, still labelled delayed.
+// A provider miss drops that symbol; it never substitutes a synthetic move or
+// scales a 24h move into another period.
 
-import { yahooQuote, yahooPeriodChange, yahooSymbolFor } from '../utils/yahoo.js';
+import { yahooSparkBatch, yahooSymbolFor } from '../utils/yahoo.js';
+import { coinGeckoMarkets } from '../utils/coingecko.js';
 import { fetchTimeout, firstUpstream } from '../utils/fetchTimeout.js';
 
 const CRYPTO = [
@@ -129,69 +131,178 @@ const STOCK = [
 
 const PERIODS = ['1h', '4h', '1d', '1w', '1M', '1Y'];
 
-// Bounded parallelism so a cold 160-symbol poll doesn't 429 Yahoo.
+// Yahoo spark range/interval per period. `points` is the number of closes
+// compared for period-over-period change; 0 uses the quote's own daily move.
+const SPARK_PERIOD = {
+	'1h': { range: '1d', interval: '60m', points: 2 },
+	'4h': { range: '5d', interval: '60m', points: 4 },
+	'1d': { range: '1d', interval: '5m', points: 0 },
+	'1w': { range: '1mo', interval: '1d', points: 7 },
+	'1M': { range: '3mo', interval: '1d', points: 30 },
+	'1Y': { range: '2y', interval: '1wk', points: 52 },
+};
+// Yahoo's spark endpoint accepts at most 20 symbols per request; above that
+// it returns an empty result rather than an error.
+const SPARK_BATCH = 20;
+
+// Bounded parallelism for the spark batch pool. Yahoo throttles if every
+// category fires at once, so batches queue three at a time.
 async function mapLimit(items, limit, fn) {
 	const out = new Array(items.length);
-	let i = 0;
+	let index = 0;
 	const workers = new Array(Math.min(limit, items.length)).fill(null).map(async () => {
-		while (i < items.length) {
-			const idx = i++;
-			try { out[idx] = await fn(items[idx], idx); }
-			catch { out[idx] = null; }
+		while (index < items.length) {
+			const current = index++;
+			try { out[current] = await fn(items[current], current); }
+			catch { out[current] = null; }
 		}
 	});
 	await Promise.all(workers);
 	return out;
 }
 
-// Live Yahoo cells for one category. entries: [displaySymbol, name, base?]
-// — base is ignored unless Yahoo fails (fallback only).
-async function yahooCells(entries, period, market) {
-	const cells = await mapLimit(entries, 10, async ([disp, name]) => {
-		const ySym = yahooSymbolFor(disp);
-		if (!ySym) return null;
-		const [q, hist] = await Promise.all([
-			yahooQuote(disp).catch(() => null),
-			period === '1d' ? null : yahooPeriodChange(ySym, period).catch(() => null),
-		]);
-		if (!q) return null;
-		// Never substitute a different period's move (or a synthetic move) for
-		// the requested period. A missing history window drops the row instead.
-		if (period !== '1d' && hist == null) return null;
-		const changePercent = hist ?? q.changePercent;
-		if (!Number.isFinite(Number(changePercent))) return null;
-		// Propagate the real provider and real-time flag. Yahoo is treated as
-		// delayed; CNBC explicitly reports whether its cached quote is live.
-		const delayed = q.source === 'yahoo' || q.delayed === true;
-		return {
-			symbol: disp, name, price: q.price, changePercent,
-			changeAmount: +((q.price * changePercent) / 100).toFixed(2),
-			volume: q.volume || 0, quoteVolume: 0,
-			live: !delayed,
-			delayed,
-			source: q.source || 'yahoo',
-		};
-	});
-	return cells.filter(Boolean).map((c) => ({ ...c, market }));
+function requestedRows(entries, market) {
+	return entries
+		.map(([disp, name]) => ({ disp, name, market, ySym: yahooSymbolFor(disp) }))
+		.filter((entry) => entry.ySym);
 }
 
+async function fetchYahooQuotes(requested, period) {
+	const spec = SPARK_PERIOD[period] || SPARK_PERIOD['1d'];
+	const symbols = [...new Set(requested.map((entry) => entry.ySym))];
+	const batches = [];
+	for (let i = 0; i < symbols.length; i += SPARK_BATCH) {
+		batches.push(symbols.slice(i, i + SPARK_BATCH));
+	}
+	const results = await mapLimit(
+		batches,
+		3,
+		(batch) => yahooSparkBatch(batch, spec).catch(() => new Map()),
+	);
+	const quotes = new Map();
+	for (const batch of results || []) {
+		if (!batch) continue;
+		for (const [symbol, quote] of batch) quotes.set(symbol, quote);
+	}
+	return quotes;
+}
+
+function cellsFromYahoo(requested, quotes) {
+	return requested.map(({ disp, name, ySym, market }) => {
+		const quote = quotes.get(ySym);
+		if (!quote) return null;
+		return {
+			symbol: disp,
+			name,
+			price: quote.price,
+			changePercent: quote.changePercent,
+			changeAmount: quote.changeAmount,
+			volume: quote.volume || 0,
+			quoteVolume: 0,
+			live: quote.live === true,
+			delayed: quote.delayed === true,
+			source: quote.source || 'yahoo',
+			market,
+		};
+	}).filter(Boolean);
+}
+
+// Yahoo cells for one category. entries: [displaySymbol, name, base?].
+// The batch endpoint keeps a cold 100-symbol category to a handful of
+// upstream calls instead of one hundred, while still using each instrument's
+// real history for non-1d periods. Missing symbols are dropped, never
+// synthesised.
+async function yahooCells(entries, period, market) {
+	const requested = requestedRows(entries, market);
+	const quotes = await fetchYahooQuotes(requested, period);
+	return cellsFromYahoo(requested, quotes);
+}
+
+// One shared batch pool for every non-crypto category. Deduplicating by
+// display symbol avoids paying twice for sector ETFs that also appear in the
+// ETF universe.
+async function yahooAllCells(period) {
+	const requested = [];
+	const seen = new Set();
+	for (const [market, entries] of [
+		['forex', FOREX], ['commodity', COMMODITY], ['sector', SECTOR],
+		['stock', STOCK], ['etf', ETF],
+	]) {
+		for (const row of requestedRows(entries, market)) {
+			if (seen.has(row.disp)) continue;
+			seen.add(row.disp);
+			requested.push(row);
+		}
+	}
+	const quotes = await fetchYahooQuotes(requested, period);
+	return cellsFromYahoo(requested, quotes);
+}
+
+const GECKO_FIELD = {
+	'1h': 'price_change_percentage_1h_in_currency',
+	'1d': 'price_change_percentage_24h_in_currency',
+	'1w': 'price_change_percentage_7d_in_currency',
+	'1M': 'price_change_percentage_30d_in_currency',
+	'1Y': 'price_change_percentage_1y_in_currency',
+};
+// Tokens that changed ticker without changing the TradingBible symbol.
+const GECKO_ALIAS = { matic: 'pol', mkr: 'sky' };
+
+// Aggregated crypto fallback. CoinGecko publishes real 1h/24h/7d/30d/1y
+// changes in one response; 4h has no matching window, so it is dropped rather
+// than borrowing another period's move. This is not exchange live data.
+async function coinGeckoCells(period) {
+	const field = GECKO_FIELD[period];
+	if (!field) return [];
+	const coins = await coinGeckoMarkets();
+	if (!coins.length) return [];
+	const bySymbol = new Map(coins.map((coin) => [String(coin.symbol || '').toLowerCase(), coin]));
+	return CRYPTO.map(([disp, , name]) => {
+		const base = disp.slice(0, -3).toLowerCase();
+		const coin = bySymbol.get(GECKO_ALIAS[base] || base);
+		if (!coin) return null;
+		const price = Number(coin.current_price);
+		const changePercent = Number(coin[field]);
+		if (!Number.isFinite(price) || !Number.isFinite(changePercent)) return null;
+		const quoteVolume = Number(coin.total_volume) || 0;
+		const marketCap = Number(coin.market_cap) || 0;
+		return {
+			symbol: disp,
+			name,
+			price: price >= 1 ? +price.toFixed(2) : +price.toFixed(6),
+			changePercent: +changePercent.toFixed(2),
+			changeAmount: +((price * changePercent) / 100).toFixed(2),
+			volume: quoteVolume,
+			quoteVolume,
+			marketCap,
+			live: false,
+			delayed: true,
+			source: 'coingecko',
+		};
+	}).filter(Boolean);
+}
+
+let binanceDownUntil = 0;
 async function cryptoLive(period) {
+	// A dead DNS/geo-block must not add 8s to every poll before the fallback
+	// runs. Back off for a minute after a failed Binance request.
+	if (Date.now() < binanceDownUntil) return [];
 	const symbols = CRYPTO.map((c) => c[1]);
 	const query = encodeURIComponent(JSON.stringify(symbols));
-	// Real period-over-period changes via cached klines (1d comes straight
-	// from the 24h ticker). Cache keeps the 15s poll cheap: one Binance
-	// batch per TTL window instead of 60 klines requests per poll.
-	const realChanges = period === '1d' ? null : await periodChanges(period).catch(() => null);
-	if (period !== '1d' && !realChanges) return [];
 	try {
 		const upstream = await firstUpstream(
 			['https://data-api.binance.vision', 'https://api.binance.com', 'https://api.binance.us'],
 			(host) => `${host}/api/v3/ticker/24hr?symbols=${query}`,
-			{ timeoutMs: 8000 },
+			{ timeoutMs: 3000 },
 		);
 		if (!upstream.ok) throw new Error('binance');
 		const data = await upstream.json();
 		const byId = Object.fromEntries(data.map((t) => [t.symbol, t]));
+		// Real period-over-period changes via cached klines (1d comes straight
+		// from the 24h ticker). Cache keeps the 15s poll cheap: one Binance
+		// batch per TTL window instead of 60 klines requests per poll.
+		const realChanges = period === '1d' ? null : await periodChanges(period).catch(() => null);
+		if (period !== '1d' && !realChanges) return [];
 		return CRYPTO.map(([disp, id, name]) => {
 			const t = byId[id];
 			if (!t) return null;
@@ -207,6 +318,7 @@ async function cryptoLive(period) {
 			return { symbol: disp, name, price: +price.toFixed(2), changePercent: +changePercent.toFixed(2), changeAmount: +((price * changePercent) / 100).toFixed(2), volume, quoteVolume, live: true, delayed: false, source: 'binance' };
 		}).filter(Boolean);
 	} catch {
+		binanceDownUntil = Date.now() + 60_000;
 		return [];
 	}
 }
@@ -255,7 +367,7 @@ export default async (req, res) => {
 	let cells;
 	let source = '';
 	let delayed = false;
-	const yahooLabel = 'yahoo finance / cnbc';
+	const yahooLabel = 'yahoo finance';
 	switch (type) {
 		case 'crypto': {
 			const binance = await cryptoLive(period);
@@ -263,10 +375,16 @@ export default async (req, res) => {
 				cells = tag(binance, 'crypto');
 				source = 'binance';
 			} else {
-				// Binance DNS/geo failures are real; fall back to the same
-				// keyless Yahoo/CNBC quotes every other category uses.
-				cells = await yahooCrypto();
-				source = yahooLabel;
+				// Binance DNS/geo failures are real; try the aggregated
+				// CoinGecko window, then the keyless Yahoo batch.
+				const gecko = await coinGeckoCells(period);
+				if (gecko.length) {
+					cells = tag(gecko, 'crypto');
+					source = 'coingecko';
+				} else {
+					cells = await yahooCrypto();
+					source = cells.length ? yahooLabel : '';
+				}
 				delayed = true;
 			}
 			break;
@@ -277,18 +395,29 @@ export default async (req, res) => {
 		case 'stock': cells = await yahooCells(STOCK, period, 'stock'); source = yahooLabel; delayed = true; break;
 		case 'etf': cells = await yahooCells(ETF, period, 'etf'); source = yahooLabel; delayed = true; break;
 		case 'all': {
-			const [c, f, cm, se, st, et] = await Promise.all([
+			const [c, yahoo] = await Promise.all([
 				cryptoLive(period),
-				yahooCells(FOREX, period, 'forex'),
-				yahooCells(COMMODITY, period, 'commodity'),
-				yahooCells(SECTOR, period, 'sector'),
-				yahooCells(STOCK, period, 'stock'),
-				yahooCells(ETF, period, 'etf'),
+				yahooAllCells(period),
 			]);
-			const liveCrypto = c.length > 0;
-			const cryptoCells = liveCrypto ? tag(c, 'crypto') : await yahooCrypto();
-			cells = [...cryptoCells, ...f, ...cm, ...se, ...st, ...et];
-			source = liveCrypto ? `binance + ${yahooLabel}` : yahooLabel;
+			let cryptoCells;
+			let cryptoSource;
+			if (c.length) {
+				cryptoCells = tag(c, 'crypto');
+				cryptoSource = 'binance';
+			} else {
+				const gecko = await coinGeckoCells(period);
+				if (gecko.length) {
+					cryptoCells = tag(gecko, 'crypto');
+					cryptoSource = 'coingecko';
+				} else {
+					cryptoCells = await yahooCrypto();
+					cryptoSource = yahooLabel;
+				}
+			}
+			cells = [...cryptoCells, ...yahoo];
+			if (cryptoCells.length && yahoo.length) source = `${cryptoSource} + ${yahooLabel}`;
+			else if (yahoo.length) source = yahooLabel;
+			else source = cryptoCells.length ? cryptoSource : '';
 			delayed = true;
 			break;
 		}

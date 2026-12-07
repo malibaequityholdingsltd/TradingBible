@@ -38,7 +38,7 @@ const TEAM = [
 
 const PRINCIPLES = [
   { n: '01', title: 'Record first', body: 'The trade, the decision and the review belong in one reviewable record, not a folder of screenshots.' },
-  { n: '02', title: 'No invented performance', body: 'We do not publish results we cannot evidence. Simulated data is labelled and empty states stay empty.' },
+  { n: '02', title: 'No invented performance', body: 'We do not publish results we cannot evidence. Practice simulation is kept separate from market data, and empty or unavailable feeds stay empty.' },
   { n: '03', title: 'Private by default', body: 'The company is private and pre-IPO. Public signup stays invite-only while delivery and controls are completed.' },
 ];
 
