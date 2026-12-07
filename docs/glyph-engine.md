@@ -103,6 +103,9 @@ No order-book, bid/ask volume or trade-level data is manufactured from OHLCV.
 - Cached feeds can be a few bars older than the live series after a symbol or
   timeframe switch. The data adapter replaces the series instead of calling
   `update()` with an older tail, which would otherwise unmount the chart.
+- Candle requests are keyed to their symbol and timeframe; a late response for
+  a previous instrument is ignored so it cannot paint one market under another
+  market's label.
 
 ## Settings and persistence
 
