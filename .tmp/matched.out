@@ -1,8 +1,0 @@
-input, textarea, select, button :: color:fieldtext
-input[type="button" i], input[type="submit" i], input[type="reset" i], input[type="file" i]::-webkit-file-upload-button, button :: background-color:buttonface; color:buttontext
-button, input, optgroup, select, textarea :: color:inherit; color:inherit
-button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) :: background-color:transparent; background-image:none; background-color:transparent; background-image:none
-.bg-gradient-to-r :: background-image:linear-gradient(to right, var(--tw-gradient-stops)); background-image:linear-gradient(to right, var(--tw-gradient-stops))
-.text-\[\#0a0a0f\] :: color:rgb(10 10 15 / var(--tw-text-opacity, 1)); color:rgb(10 10 15 / var(--tw-text-opacity, 1))
-.tb-app-shell .btn-sheen, .tb-app-shell :is(button, a)[class*="from-[#f4e6a8]"], .tb-app-shell :is(button, a)[class*="from-[#e8c95a]"] :: background:var(--ex-accent) !important !important; color:var(--ex-accent-ink) !important !important; background-image: !important !important; background-color: !important !important; color:var(--ex-accent-ink) !important !important
-html.light [class*="from-[#f4e6a8]"]:not([class*="bg-clip-text"]), html.light [class*="to-[#c99a25]"]:not([class*="bg-clip-text"]), html.light [class*="from-[#d4af37]"]:not([class*="bg-clip-text"]), html.light [class*="to-[#d4af37]"]:not([class*="bg-clip-text"]), html.light [class*="from-[#e8c95a]"] :: background-image:none !important !important; background-color:color-mix(in srgb, var(--ios-blue) 10%, transparent) !important !important; background-image:none !important !important; background-color:color-mix(in srgb, var(--ios-blue) 10%, transparent) !important !important

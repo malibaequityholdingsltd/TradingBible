@@ -26,6 +26,7 @@ openclaw-workspace-state.json
 backups/
 
 # Local screenshot + Python scratch artifacts
+.tmp/
 .tmp-shots/
 .tmp-mff-*.png
 .tmp/public-audit-*.json
