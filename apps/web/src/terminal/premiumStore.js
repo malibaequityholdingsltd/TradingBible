@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import pb from '@/lib/pocketbaseClient';
 import { isKnownTimeframe } from '@/lib/chartTimeframes';
+import { GLYPH_CHART_TYPE_IDS } from '@/chart/glyphs/definitions';
 
 const LS_KEY = 'tb:terminal-premium:v1';
 const LS_VERSIONS = 'tb:terminal-premium:versions:v1';
@@ -81,7 +82,7 @@ function readLS() {
     // drawings in-house (Supabase + local mirror) so refresh survives.
     // TradingView is not offered in the terminal. Its free embed carries
     // required TradingView branding, which does not belong on our display.
-    const VALID_TYPES = ['candle', 'hollow', 'bar', 'line', 'area', 'baseline'];
+    const VALID_TYPES = ['candle', 'hollow', 'bar', 'line', 'area', 'baseline', ...GLYPH_CHART_TYPE_IDS];
     if (!VALID_TYPES.includes(ws.chartType)) ws.chartType = 'candle';
     if (typeof ws.centerTab !== 'string' || ws.centerTab === 'replay') ws.centerTab = 'chart';
     if (!['single', 'split', 'quad'].includes(ws.chartLayout)) ws.chartLayout = 'single';

@@ -10,13 +10,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeftRight, ArrowUpRight, Bell, Camera, ChevronDown, ChevronLeft, CircleDot,
-  Clock3, Columns2, Grid2x2, History, Info, Layers, ListOrdered, Menu,
+  Clock3, Columns2, Gem, Grid2x2, History, Info, Layers, ListOrdered, Menu,
   MessageSquare, MonitorPlay, Newspaper, PanelRight, Redo2, RotateCcw,
   Save, Settings2, Share2, Square, Wallet, X, ZoomIn, ZoomOut,
   Crosshair,
 } from 'lucide-react';
 import SymbolSearchPicker from '@/components/SymbolSearchPicker';
 import { BrandName, TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
+import { GLYPH_DEFINITIONS } from '@/chart/glyphs/definitions';
 import TerminalHeaderTools from '@/terminal/focus/TerminalHeaderTools';
 import DomPanel from '@/terminal/panels/DomPanel';
 import NewsPanel from '@/terminal/panels/NewsPanel';
@@ -82,6 +83,7 @@ export function FocusTopBar({
   onTimeframeChange,
   onChartTypeChange,
   onIndicators,
+  onGlyphs,
   onSnapshot,
   onShare,
   publicMode = false,
@@ -179,6 +181,28 @@ export function FocusTopBar({
               <span className="tb-focus-tool__label">{replayActive ? 'Exit replay' : 'Replay'}</span>
             </button>
           ) : null}
+          {onGlyphs ? (
+            <button
+              type="button"
+              onClick={onGlyphs}
+              className={`tb-focus-tool tb-focus-tool--icon md:hidden${String(chartType).startsWith('glyph-') ? ' is-on' : ''}`}
+              title="TradingBible Glyphs"
+              aria-label="Open TradingBible Glyph studio"
+            >
+              <Gem aria-hidden />
+            </button>
+          ) : null}
+          {onSettings ? (
+            <button
+              type="button"
+              onClick={onSettings}
+              className="tb-focus-tool tb-focus-tool--icon md:hidden"
+              title="Chart settings"
+              aria-label="Chart settings"
+            >
+              <Settings2 aria-hidden />
+            </button>
+          ) : null}
           <div className="tb-focus-history tb-focus-tool--desktop" role="group" aria-label="Chart history">
             <button type="button" onClick={onUndo} disabled={!canUndo} title="Undo drawing" aria-label="Undo drawing">
               <RotateCcw aria-hidden />
@@ -273,15 +297,34 @@ export function FocusTopBar({
           <label className="tb-focus-select-wrap">
             <span className="sr-only">Chart type</span>
             <select value={chartType} onChange={(event) => onChartTypeChange(event.target.value)} className="tb-focus-select">
-              <option value="candle">Candles</option>
-              <option value="hollow">Hollow</option>
-              <option value="bar">Bars</option>
-              <option value="line">Line</option>
-              <option value="area">Area</option>
-              <option value="baseline">Baseline</option>
+              <optgroup label="Classic">
+                <option value="candle">Candles</option>
+                <option value="hollow">Hollow</option>
+                <option value="bar">Bars</option>
+                <option value="line">Line</option>
+                <option value="area">Area</option>
+                <option value="baseline">Baseline</option>
+              </optgroup>
+              <optgroup label="TradingBible Glyphs">
+                {GLYPH_DEFINITIONS.map((definition) => (
+                  <option key={definition.id} value={definition.chartType}>{definition.name}</option>
+                ))}
+              </optgroup>
             </select>
             <ChevronDown aria-hidden />
           </label>
+          {onGlyphs ? (
+            <button
+              type="button"
+              className={`tb-focus-tool tb-focus-tool--label${String(chartType).startsWith('glyph-') ? ' is-on' : ''}`}
+              onClick={onGlyphs}
+              title="TradingBible Glyphs"
+              aria-label="Open TradingBible Glyph studio"
+            >
+              <Gem aria-hidden />
+              <span className="hidden sm:inline">Glyphs</span>
+            </button>
+          ) : null}
           <button type="button" className="tb-focus-tool tb-focus-tool--label" onClick={onIndicators} title="Indicators">
             <Layers aria-hidden />
             <span>Indicators</span>
@@ -317,6 +360,7 @@ export function FocusStatusBar({
   chartType, viewLabel = '', workspace, publicMode = false, feedState = '', onZoomIn, onZoomOut, onResetView,
 }) {
   const clock = useUtcClock();
+  const chartLabel = GLYPH_DEFINITIONS.find((definition) => definition.chartType === chartType)?.shortName || chartType;
   const label = replayActive
     ? 'REPLAY'
     : feedState === 'unavailable'
@@ -338,7 +382,7 @@ export function FocusStatusBar({
       <span>{bars}{totalBars ? `/${totalBars}` : ''} bars</span>
       <span>{objects} objects</span>
       <span className="tb-focus-status__mid">{publicMode ? 'PUBLIC DESK' : 'PAPER DESK'} <em>·</em> MARKET DATA ONLY</span>
-      <span>{viewLabel ? viewLabel.toUpperCase() : `${timeframe} · ${chartType}`}</span>
+      <span>{viewLabel ? viewLabel.toUpperCase() : `${timeframe} · ${chartLabel}`}</span>
       <span className="tb-focus-status__workspace">{workspace === 'synced' ? 'WORKSPACE SAVED' : String(workspace || 'LOCAL').toUpperCase()}</span>
       <div className="tb-focus-status__tools">
         {onZoomOut ? <button type="button" onClick={onZoomOut} title="Zoom out" aria-label="Zoom out"><ZoomOut aria-hidden /></button> : null}

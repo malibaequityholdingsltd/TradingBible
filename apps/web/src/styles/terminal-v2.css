@@ -1148,6 +1148,10 @@ html:has(.tb-focus-root) { scrollbar-gutter: auto; }
 .tb-chart-legend__tag { border-radius: 3px; background: var(--tbv-panel-2); padding: 1px 4px; color: var(--tbv-muted); font-size: 9px; font-weight: 800; }
 .tb-chart-legend__tag.is-closed { background: rgba(255, 255, 255, 0.08); color: #c7c7cc; }
 .tb-chart-legend__tag.is-delayed { background: rgba(212, 175, 55, 0.14); color: #d4af37; }
+.tb-chart-legend__tag.is-glyph { background: rgba(212, 175, 55, 0.13); color: #e7c66b; border: 1px solid rgba(212, 175, 55, 0.22); }
+html.light .tb-chart-legend__tag.is-glyph { color: #8a6514; background: rgba(212, 175, 55, 0.15); }
+.tb-chart-legend__tag.is-unavailable { background: rgba(255, 92, 122, 0.12); color: #ff8fa3; border: 1px solid rgba(255, 92, 122, 0.22); }
+html.light .tb-chart-legend__tag.is-unavailable { color: #b42334; background: rgba(255, 92, 122, 0.12); }
 
 /* ── Mobile market drawer ────────────────────────────────────────────── */
 .tb-focus-drawer {

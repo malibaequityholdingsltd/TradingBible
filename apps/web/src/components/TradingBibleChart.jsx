@@ -21,6 +21,7 @@ import {
   Eraser,
   Eye,
   EyeOff,
+  Gem,
   GitBranch,
   Grid2x2,
   History,
@@ -81,9 +82,26 @@ import TradingViewChart from '@/components/TradingViewChart';
 import { TRADINGBIBLE_LOGO } from '@/components/BrandLogo';
 import { DrawingPrimitive } from '@/chart/drawing/DrawingPrimitive';
 import { useDrawingInteraction } from '@/chart/drawing/useDrawingInteraction';
+import GlyphPicker from '@/chart/glyphs/GlyphPicker';
+import GlyphSettings from '@/chart/glyphs/GlyphSettings';
+import { GlyphPaneView } from '@/chart/glyphs/GlyphPaneView';
+import { buildGlyphData } from '@/chart/glyphs/math';
+import {
+  GLYPH_DEFINITIONS,
+  glyphDataBadge,
+  glyphDefinition,
+  glyphIdFromChartType,
+  isGlyphChartType,
+} from '@/chart/glyphs/definitions';
+import {
+  defaultGlyphSettings,
+  glyphSettingsFor,
+  readGlyphSettings,
+  writeGlyphSettings,
+} from '@/chart/glyphs/settings';
 import { FocusMarketRail, FocusSideRail, FocusStatusBar, FocusTopBar } from '@/terminal/focus/FocusChrome';
 
-const CHART_TYPES = [
+const CLASSIC_CHART_TYPES = [
   { id: 'candle', label: 'Candles', icon: CandlestickChart },
   { id: 'hollow', label: 'Hollow candles', icon: CandlestickChart },
   { id: 'bar', label: 'Bars', icon: BarChart3 },
@@ -91,6 +109,33 @@ const CHART_TYPES = [
   { id: 'area', label: 'Area', icon: AreaIcon },
   { id: 'baseline', label: 'Baseline', icon: Baseline },
 ];
+
+const CHART_TYPES = [
+  ...CLASSIC_CHART_TYPES,
+  ...GLYPH_DEFINITIONS.map((definition) => ({
+    id: definition.chartType,
+    label: definition.name,
+    icon: Gem,
+    glyphId: definition.id,
+  })),
+];
+
+function ChartTypeOptions({ types = CHART_TYPES }) {
+  const classic = types.filter((type) => !type.glyphId);
+  const glyphs = types.filter((type) => type.glyphId);
+  return (
+    <>
+      <optgroup label="Classic charts">
+        {classic.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+      </optgroup>
+      {glyphs.length ? (
+        <optgroup label="TradingBible Glyphs">
+          {glyphs.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+        </optgroup>
+      ) : null}
+    </>
+  );
+}
 
 const DRAW_TOOLS = [
   { id: 'cursor', label: 'Cursor', icon: MousePointer2, clicks: 0 },
@@ -284,6 +329,15 @@ function applySeriesData(series, next, previous) {
     series.setData(next);
     return next;
   }
+  // A cached feed can be a few bars behind the series after a symbol or
+  // timeframe switch. update() rejects an older tail, so treat that case as
+  // a full replacement instead of letting the chart error boundary unmount.
+  const nextLastTime = next[next.length - 1]?.time;
+  const previousLastTime = previous[previous.length - 1]?.time;
+  if (!Number.isFinite(nextLastTime) || !Number.isFinite(previousLastTime) || nextLastTime < previousLastTime) {
+    series.setData(next);
+    return next;
+  }
   if (next.length === previous.length) {
     if (!sameBar(next[next.length - 1], previous[previous.length - 1])) {
       series.update(next[next.length - 1]);
@@ -317,7 +371,7 @@ function Modal({ title, onClose, children, wide = false }) {
   return createPortal(
     <div className="fixed inset-0 z-[130] flex items-start justify-center overflow-y-auto bg-black/70 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
       <div
-        className={`w-full ${wide ? 'max-w-2xl' : 'max-w-md'} rounded-2xl border border-[#d4af37]/25 bg-[#0c0c11] shadow-2xl`}
+        className={`max-h-[calc(100vh-5rem)] w-full overflow-y-auto ${wide ? 'max-w-2xl' : 'max-w-md'} rounded-2xl border border-[#d4af37]/25 bg-[#0c0c11] shadow-2xl`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
@@ -464,9 +518,34 @@ export default function TradingBibleChart({
   }, [indicators, activeSymbol, indicatorSymbol, instanceKey]);
 
   const [settings, setSettings] = useState(readSettings);
+  const [glyphSettings, setGlyphSettings] = useState(readGlyphSettings);
+  const [glyphPickerOpen, setGlyphPickerOpen] = useState(false);
+  const activeGlyphId = glyphIdFromChartType(effectiveType);
+  const activeGlyphDefinition = glyphDefinition(effectiveType);
+  const activeGlyphSettings = useMemo(
+    () => glyphSettingsFor(glyphSettings, activeGlyphId),
+    [glyphSettings, activeGlyphId],
+  );
   useEffect(() => {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* ignore */ }
   }, [settings]);
+  useEffect(() => {
+    writeGlyphSettings(glyphSettings);
+  }, [glyphSettings]);
+  const updateActiveGlyphSettings = useCallback((patch) => {
+    if (!activeGlyphId) return;
+    setGlyphSettings((previous) => ({
+      ...previous,
+      [activeGlyphId]: {
+        ...glyphSettingsFor(previous, activeGlyphId),
+        ...(patch && typeof patch === 'object' ? patch : {}),
+      },
+    }));
+  }, [activeGlyphId]);
+  const resetActiveGlyphSettings = useCallback(() => {
+    if (!activeGlyphId) return;
+    setGlyphSettings((previous) => ({ ...previous, [activeGlyphId]: defaultGlyphSettings(activeGlyphId) }));
+  }, [activeGlyphId]);
   useEffect(() => {
     try { localStorage.setItem(COMPARE_MAP_KEY, JSON.stringify(compareMap)); } catch { /* ignore */ }
   }, [compareMap]);
@@ -739,6 +818,18 @@ export default function TradingBibleChart({
         wickUpColor: '#3ddc97',
         wickDownColor: '#ff5c7a',
       });
+    } else if (isGlyphChartType(effectiveType)) {
+      const glyphId = glyphIdFromChartType(effectiveType);
+      series = chart.addCustomSeries(new GlyphPaneView(glyphId), {
+        glyphId,
+        ...defaultGlyphSettings(glyphId),
+        color: accent,
+        upColor: '#3ddc97',
+        downColor: '#ff5c7a',
+        neutralColor: accent,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
     } else {
       series = chart.addSeries(CandlestickSeries, {
         upColor: '#3ddc97',
@@ -892,15 +983,20 @@ export default function TradingBibleChart({
       close: Number(candle.close),
     }));
 
-    const dataKey = `${activeSymbol}|${activeTimeframe}|${effectiveType}`;
+    const glyphKey = activeGlyphDefinition
+      ? `${activeGlyphId}:${JSON.stringify(activeGlyphSettings)}`
+      : '';
+    const dataKey = `${activeSymbol}|${activeTimeframe}|${effectiveType}|${glyphKey}`;
     if (dataKeyRef.current !== dataKey) {
       dataKeyRef.current = dataKey;
       mainDataRef.current = [];
       volDataRef.current = [];
     }
-    const nextMain = effectiveType === 'candle' || effectiveType === 'hollow' || effectiveType === 'bar'
-      ? data
-      : data.map((item) => ({ time: item.time, value: item.close }));
+    const nextMain = activeGlyphDefinition
+      ? buildGlyphData(clean, activeGlyphId, activeGlyphSettings)
+      : effectiveType === 'candle' || effectiveType === 'hollow' || effectiveType === 'bar'
+        ? data
+        : data.map((item) => ({ time: item.time, value: item.close }));
     mainDataRef.current = applySeriesData(series, nextMain, mainDataRef.current);
 
     const last = Number(clean[clean.length - 1].close);
@@ -1019,10 +1115,14 @@ export default function TradingBibleChart({
           const to = Math.max(from + 10, Math.min(data.length + 12, saved.to));
           chart.timeScale().setVisibleLogicalRange({ from, to });
         } else {
-          // First visit only: fullscreen opens on the loaded context, while
-          // embedded charts start with a readable window. Once the trader
-          // moves it, the saved range above wins on every reload.
-          const visibleBars = fullscreen ? data.length : 120;
+          // First visit only: fullscreen opens on the loaded context for
+          // candles, while embedded charts start with a readable window.
+          // Glyphs are objects, not pixels; opening all 20,000 bars collapses
+          // them to hairlines, so every glyph gets a readable object window.
+          // Once the trader moves it, the saved range above wins on reload.
+          const visibleBars = activeGlyphDefinition
+            ? activeGlyphDefinition.id === 'wave' ? 40 : 56
+            : fullscreen ? data.length : 120;
           chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, data.length - visibleBars), to: data.length + 7 });
         }
       } catch { /* ignore */ }
@@ -1030,7 +1130,7 @@ export default function TradingBibleChart({
     try {
       chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.12, bottom: settings.showVolume ? 0.18 : 0.08 } });
     } catch { /* ignore */ }
-  }, [visibleCandles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, compact, settings.showVolume, chartEpoch, fullscreen, instanceKey]);
+  }, [visibleCandles, compareCandles, compareSymbol, indicators, effectiveType, activeSymbol, activeTimeframe, activeGlyphId, activeGlyphDefinition, activeGlyphSettings, compact, settings.showVolume, chartEpoch, fullscreen, instanceKey]);
 
   // Apply display settings in place so toggling them never resets zoom.
   useEffect(() => {
@@ -1083,6 +1183,14 @@ export default function TradingBibleChart({
           bottomFillColor1: hexToRgba(settings.downColor, 0.02),
           bottomFillColor2: hexToRgba(settings.downColor, 0.25),
         });
+      } else if (isGlyphChartType(effectiveType)) {
+        series.applyOptions({
+          glyphId: activeGlyphId,
+          upColor: settings.upColor,
+          downColor: settings.downColor,
+          neutralColor: settings.lineColor,
+          ...activeGlyphSettings,
+        });
       } else {
         series.applyOptions({ color: settings.lineColor });
       }
@@ -1093,7 +1201,7 @@ export default function TradingBibleChart({
         axisLabelVisible: settings.showLastPrice,
       });
     } catch { /* ignore */ }
-  }, [settings, effectiveType, chartEpoch]);
+  }, [settings, effectiveType, chartEpoch, activeGlyphId, activeGlyphSettings]);
 
   useEffect(() => {
     if (!fullscreen) return undefined;
@@ -1462,6 +1570,7 @@ export default function TradingBibleChart({
         if (railPanel) { setRailPanel(null); return; }
         if (textPrompt) { setTextPrompt(null); setTool('cursor'); return; }
         if (pickerOpen) { setPickerOpen(false); return; }
+        if (glyphPickerOpen) { setGlyphPickerOpen(false); return; }
         if (settingsOpen) { setSettingsOpen(false); return; }
         if (objectsOpen) { setObjectsOpen(false); return; }
         if (templatesOpen) { setTemplatesOpen(false); return; }
@@ -1523,7 +1632,7 @@ export default function TradingBibleChart({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [railPanel, textPrompt, pickerOpen, settingsOpen, objectsOpen, templatesOpen, actionsOpen, pending, tool, fullscreen, selected, selectedDrawing, locked, removeSelected, undo, redo, cancelInteraction, finishPath, toggleFullscreen, replayActive, exitReplay, toggleReplayPlay, stepReplay, restartReplay]);
+  }, [railPanel, textPrompt, pickerOpen, glyphPickerOpen, settingsOpen, objectsOpen, templatesOpen, actionsOpen, pending, tool, fullscreen, selected, selectedDrawing, locked, removeSelected, undo, redo, cancelInteraction, finishPath, toggleFullscreen, replayActive, exitReplay, toggleReplayPlay, stepReplay, restartReplay]);
 
   const lastCandle = visibleCandles.length ? visibleCandles[visibleCandles.length - 1] : null;
   const quotePrice = Number(quote?.price);
@@ -1562,6 +1671,10 @@ export default function TradingBibleChart({
         : status === 'live'
           ? 'live'
           : status;
+  const glyphNeedsVolume = Boolean(activeGlyphDefinition && [
+    'hexa', 'orbit', 'particle', 'liquidity', 'spectrum', 'fusion',
+  ].includes(activeGlyphDefinition.id));
+  const glyphVolumeAvailable = !glyphNeedsVolume || visibleCandles.some((candle) => Number(candle.volume) > 0);
 
   const settingsModal = settingsOpen ? (
     <Modal title="Chart settings" onClose={() => setSettingsOpen(false)}>
@@ -1597,6 +1710,17 @@ export default function TradingBibleChart({
             </label>
           ))}
         </div>
+        {activeGlyphDefinition ? (
+          <div className="border-t border-white/5 pt-3">
+            <GlyphSettings
+              definition={activeGlyphDefinition}
+              settings={activeGlyphSettings}
+              onChange={updateActiveGlyphSettings}
+              onReset={resetActiveGlyphSettings}
+              onBrowse={() => { setSettingsOpen(false); setGlyphPickerOpen(true); }}
+            />
+          </div>
+        ) : null}
         <button type="button" onClick={() => setSettings(DEFAULT_SETTINGS)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-[#c7c7cc] hover:text-[#f5f5f7]">
           <RotateCcw className="h-3.5 w-3.5" /> Reset to defaults
         </button>
@@ -1695,6 +1819,11 @@ export default function TradingBibleChart({
           {!isTv && (
             <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); setSettingsOpen(true); }}>
               <Settings2 className="h-3.5 w-3.5 text-[#d4af37]" /> Settings
+            </button>
+          )}
+          {!isTv && (
+            <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); setGlyphPickerOpen(true); }}>
+              <Gem className="h-3.5 w-3.5 text-[#d4af37]" /> Glyph studio
             </button>
           )}
           <button type="button" className={actionButton} onClick={() => { setActionsOpen(false); toggleReplay(); }}>
@@ -1802,10 +1931,14 @@ export default function TradingBibleChart({
               <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#8e8e93]">
                 Chart
                 <select value={effectiveType} onChange={(event) => changeChartType(event.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] px-2 text-[11px] text-[#f5f5f7] outline-none">
-                  {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+                  <ChartTypeOptions types={availableChartTypes} />
                 </select>
               </label>
             </div>
+            <button type="button" onClick={() => setGlyphPickerOpen(true)} className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
+              <span className="flex items-center gap-2"><Gem className="h-3.5 w-3.5 text-[#d4af37]" /> Glyph studio</span>
+              <span className="rounded bg-[#d4af37]/12 px-1.5 py-0.5 font-mono text-[9px] text-[#d4af37]">{activeGlyphDefinition ? activeGlyphDefinition.shortName : '12 objects'}</span>
+            </button>
             <button type="button" onClick={() => setPickerOpen(true)} className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-lg border border-[#d4af37]/15 px-3 text-xs font-semibold text-[#c7c7cc] hover:border-[#d4af37]/40 hover:text-[#f5f5f7]">
               <span className="flex items-center gap-2"><Layers className="h-3.5 w-3.5 text-[#d4af37]" /> Indicators</span>
               <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px]">{indicators.length}</span>
@@ -2002,6 +2135,7 @@ export default function TradingBibleChart({
             <button type="button" onClick={openIndicators} title={`Indicators (${railIndicatorCount})`} aria-label="Configure indicators" className={railIconClass(false)}>
               <Layers className="h-4 w-4" />
             </button>
+            <button type="button" onClick={() => setGlyphPickerOpen(true)} title="TradingBible Glyph studio" aria-label="Open TradingBible Glyph studio" className={railIconClass(Boolean(activeGlyphDefinition))}><Gem className="h-4 w-4" /></button>
             <button type="button" onClick={openSettings} title="Chart settings" aria-label="Chart settings" className={railIconClass(false)}><Settings2 className="h-4 w-4" /></button>
             <button type="button" onClick={openActions} title="More chart actions" aria-label="More chart actions" className={`${railIconClass(false)} relative`}>
               <Ellipsis className="h-4 w-4" />
@@ -2085,8 +2219,20 @@ export default function TradingBibleChart({
           aria-label="Chart type"
           className="h-7 w-[7.75rem] shrink-0 rounded-lg border border-[#d4af37]/15 bg-[#0f0f14] pl-1.5 pr-5 text-[10px] text-[#f5f5f7] outline-none sm:w-auto sm:px-1.5 sm:text-[11px]"
         >
-          {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+          <ChartTypeOptions types={availableChartTypes} />
         </select>}
+        {!paneMode && (
+          <button
+            type="button"
+            onClick={() => setGlyphPickerOpen(true)}
+            className="flex h-7 w-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#d4af37]/15 text-[11px] text-[#d4af37] hover:border-[#d4af37]/40 sm:w-auto sm:px-2"
+            title="Open TradingBible Glyph studio"
+            aria-label="Open TradingBible Glyph studio"
+          >
+            <Gem className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">Glyphs</span>
+          </button>
+        )}
         {!isTv && (
           <button type="button" onClick={() => setPickerOpen(true)} className="flex h-7 w-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#d4af37]/15 text-[11px] text-[#d4af37] hover:border-[#d4af37]/40 sm:w-auto sm:px-2" title="Configure indicators">
             <Layers className="h-3.5 w-3.5" />
@@ -2189,6 +2335,19 @@ export default function TradingBibleChart({
       </div>
       {hovered?.volume != null && <span className="tb-chart-legend__vol">V {fmtCompact(hovered.volume)}</span>}
       {hovered?.time != null && <span className="tb-chart-legend__time">{timeLabel(hovered.time)}</span>}
+      {activeGlyphDefinition && (
+        <span
+          className="tb-chart-legend__tag is-glyph"
+          title={`${activeGlyphDefinition.description} ${activeGlyphDefinition.dataNote}`}
+        >
+          {activeGlyphDefinition.shortName} · {glyphDataBadge(activeGlyphDefinition)}
+        </span>
+      )}
+      {glyphNeedsVolume && !glyphVolumeAvailable && (
+        <span className="tb-chart-legend__tag is-unavailable" title="The candle feed returned no volume. The volume dimension is omitted; no synthetic volume is drawn.">
+          VOLUME UNAVAILABLE
+        </span>
+      )}
       {showNoFeed && <span className="tb-chart-legend__tag">NO FEED</span>}
       {showClosed && <span className="tb-chart-legend__tag is-closed">CLOSED</span>}
       {showDelayed && <span className="tb-chart-legend__tag is-delayed">DELAYED</span>}
@@ -2328,6 +2487,7 @@ export default function TradingBibleChart({
       onTimeframeChange={changeTimeframe}
       onChartTypeChange={changeChartType}
       onIndicators={openIndicators}
+      onGlyphs={() => setGlyphPickerOpen(true)}
       onSnapshot={handleSnapshot}
       onShare={handleShare}
       publicMode={publicMode}
@@ -2438,7 +2598,7 @@ export default function TradingBibleChart({
               aria-label={`Pane ${index + 1} chart type`}
               className="tb-focus-pane__tf"
             >
-              {availableChartTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}
+              <ChartTypeOptions types={availableChartTypes} />
             </select>
           </div>
           <div className="tb-focus-pane__body">
@@ -2657,6 +2817,12 @@ export default function TradingBibleChart({
 
   const modals = (
     <>
+      <GlyphPicker
+        open={glyphPickerOpen}
+        activeType={effectiveType}
+        onSelect={(next) => { changeChartType(next); setGlyphPickerOpen(false); }}
+        onClose={() => setGlyphPickerOpen(false)}
+      />
       <IndicatorPicker open={pickerOpen} onClose={() => setPickerOpen(false)} indicators={indicators} setIndicators={setIndicators} />
       {settingsModal}
       {objectsModal}
