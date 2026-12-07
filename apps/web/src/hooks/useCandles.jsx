@@ -47,11 +47,13 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
   const key = cacheKey(symbol, interval, limit, full);
   const cached = readCandles(key);
   const [candles, setCandles] = useState(() => cached?.candles || []);
+  const [candlesKey, setCandlesKey] = useState(cached ? key : null);
   const [status, setStatus] = useState(cached ? 'ready' : 'loading'); // idle | loading | ready | error
   const [source, setSource] = useState(cached?.source || '');
   const [delayed, setDelayed] = useState(cached?.delayed === true);
   const timer = useRef(null);
   const candlesRef = useRef(candles);
+  const activeKey = useRef(key);
   const fullLoaded = useRef(Boolean(cached && full));
   const baseInterval = baseTimeframeFor(interval);
   const tailLimit = Math.min(500, limit);
@@ -61,8 +63,10 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
   }, [candles]);
 
   const fetchData = useCallback(async () => {
+    if (activeKey.current !== key) return;
     if (!symbol) {
       setCandles([]);
+      setCandlesKey(null);
       candlesRef.current = [];
       setStatus('idle');
       setSource('');
@@ -76,8 +80,10 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
       : limit;
     try {
       const res = await apiServerClient.fetch(`/candles?symbol=${encodeURIComponent(symbol)}&interval=${baseInterval}&limit=${requestLimit}`);
+      if (activeKey.current !== key) return;
       if (!res.ok) throw new Error(`status ${res.status}`);
       const data = await res.json();
+      if (activeKey.current !== key) return;
       const raw = Array.isArray(data.candles) ? data.candles : [];
       const aggregated = aggregateCandles(raw, baseInterval, interval);
       const next = requestLimit === tailLimit && full && candlesRef.current.length
@@ -88,18 +94,22 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
       if (!(full && fullLoaded.current)) fullLoaded.current = true;
       candlesRef.current = next;
       setCandles(next);
+      setCandlesKey(key);
       setSource(nextSource);
       setDelayed(nextDelayed);
       setStatus('ready');
       writeCandles(key, { candles: next, source: nextSource, delayed: nextDelayed });
     } catch {
+      if (activeKey.current !== key) return;
       setStatus((prev) => (prev === 'ready' ? 'ready' : 'error'));
     }
   }, [symbol, interval, baseInterval, limit, full, tailLimit, key]);
 
   useEffect(() => {
+    activeKey.current = key;
     if (!symbol) {
       setCandles([]);
+      setCandlesKey(null);
       setSource('');
       setDelayed(false);
       setStatus('idle');
@@ -113,22 +123,35 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
     if (previous) {
       candlesRef.current = previous.candles;
       setCandles(previous.candles);
+      setCandlesKey(key);
       setSource(previous.source);
       setDelayed(previous.delayed === true);
       setStatus('ready');
     } else {
       candlesRef.current = [];
       setCandles([]);
+      setCandlesKey(null);
       setSource('');
       setDelayed(false);
       setStatus('loading');
     }
     fetchData();
     timer.current = setInterval(fetchData, refreshMs);
-    return () => clearInterval(timer.current);
+    return () => {
+      clearInterval(timer.current);
+      if (activeKey.current === key) activeKey.current = null;
+    };
   }, [fetchData, refreshMs, symbol, key, full]);
 
-  return { candles, status, refresh: fetchData, source, baseInterval, delayed };
+  const current = candlesKey === key;
+  return {
+    candles: current ? candles : [],
+    status: current ? status : 'loading',
+    refresh: fetchData,
+    source: current ? source : '',
+    baseInterval,
+    delayed: current ? delayed : false,
+  };
 }
 
 export default useCandles;
