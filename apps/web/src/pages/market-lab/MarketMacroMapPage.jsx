@@ -62,7 +62,7 @@ function heatStyle(metric, value, allValues) {
 }
 
 export default function MarketMacroMapPage() {
-  const [data, setData] = useState({ countries: [], source: '', indicators: {} });
+  const [data, setData] = useState({ countries: [], source: '', delayed: true, indicators: {} });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [metric, setMetric] = useState('gdpGrowth');
@@ -79,6 +79,7 @@ export default function MarketMacroMapPage() {
       setData({
         countries: Array.isArray(json.countries) ? json.countries : [],
         source: json.source || '',
+        delayed: json.delayed !== false,
         updated: json.updated || '',
         indicators: json.indicators || {},
         available: json.available !== false,
@@ -165,7 +166,7 @@ export default function MarketMacroMapPage() {
               <h2 className="text-sm font-semibold text-[var(--ex-text)]">Country heat map</h2>
               <p className="mt-0.5 text-[11px] text-[var(--ex-muted)]">Click a country for its full macro snapshot.</p>
             </div>
-            <SourceLine source={data.source} delayed={false} count={filtered.length} />
+            <SourceLine source={data.source} delayed={data.delayed !== false} count={filtered.length} />
           </div>
           <div className="flex flex-wrap items-center gap-2 px-3.5 py-3">
             <Select value={metric} onChange={setMetric} ariaLabel="Metric" options={METRICS.map((m) => ({ id: m.id, label: m.label }))} />

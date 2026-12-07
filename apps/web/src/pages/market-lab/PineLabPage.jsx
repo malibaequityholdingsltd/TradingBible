@@ -77,7 +77,7 @@ export default function PineLabPage() {
   const autoRan = useRef('');
   const sourceRef = useRef(source);
   const executeRef = useRef(null);
-  const { candles, status, source: candleSource, refresh } = useCandles(symbol, interval, { limit: 320, refreshMs: 60_000 });
+  const { candles, status, source: candleSource, delayed, refresh } = useCandles(symbol, interval, { limit: 320, refreshMs: 60_000 });
 
   const execute = useCallback((script = source) => {
     setRunning(true);
@@ -175,7 +175,7 @@ export default function PineLabPage() {
           <Panel
             title={result?.title || 'Chart output'}
             sub={`${candleSource || '# feed'} · ${candles.length} candles · ${plotCount} plots`}
-            actions={<SourceLine source={candleSource || 'candles'} delayed={false} count={candles.length} />}
+            actions={<SourceLine source={candleSource || 'candles'} delayed={delayed} count={candles.length} />}
             padded={false}
           >
             {status === 'loading' ? <Loading label="Loading candles…" /> : status === 'error' && !candles.length ? <div className="p-3.5"><Unavailable reason="Candles could not be loaded for this symbol." onRetry={refresh} /></div> : !result ? (

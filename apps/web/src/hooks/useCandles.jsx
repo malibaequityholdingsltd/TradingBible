@@ -49,6 +49,7 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
   const [candles, setCandles] = useState(() => cached?.candles || []);
   const [status, setStatus] = useState(cached ? 'ready' : 'loading'); // idle | loading | ready | error
   const [source, setSource] = useState(cached?.source || '');
+  const [delayed, setDelayed] = useState(cached?.delayed === true);
   const timer = useRef(null);
   const candlesRef = useRef(candles);
   const fullLoaded = useRef(Boolean(cached && full));
@@ -65,6 +66,7 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
       candlesRef.current = [];
       setStatus('idle');
       setSource('');
+      setDelayed(false);
       return;
     }
     // After the first full page, only refresh the tail. This keeps full
@@ -82,12 +84,14 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
         ? mergeCandles(candlesRef.current, aggregated, limit)
         : aggregated.slice(-limit);
       const nextSource = data.source || '';
+      const nextDelayed = data.delayed === true;
       if (!(full && fullLoaded.current)) fullLoaded.current = true;
       candlesRef.current = next;
       setCandles(next);
       setSource(nextSource);
+      setDelayed(nextDelayed);
       setStatus('ready');
-      writeCandles(key, { candles: next, source: nextSource });
+      writeCandles(key, { candles: next, source: nextSource, delayed: nextDelayed });
     } catch {
       setStatus((prev) => (prev === 'ready' ? 'ready' : 'error'));
     }
@@ -97,6 +101,7 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
     if (!symbol) {
       setCandles([]);
       setSource('');
+      setDelayed(false);
       setStatus('idle');
       return undefined;
     }
@@ -109,11 +114,13 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
       candlesRef.current = previous.candles;
       setCandles(previous.candles);
       setSource(previous.source);
+      setDelayed(previous.delayed === true);
       setStatus('ready');
     } else {
       candlesRef.current = [];
       setCandles([]);
       setSource('');
+      setDelayed(false);
       setStatus('loading');
     }
     fetchData();
@@ -121,7 +128,7 @@ export function useCandles(symbol, interval = '1h', { limit = 150, full = false,
     return () => clearInterval(timer.current);
   }, [fetchData, refreshMs, symbol, key, full]);
 
-  return { candles, status, refresh: fetchData, source, baseInterval };
+  return { candles, status, refresh: fetchData, source, baseInterval, delayed };
 }
 
 export default useCandles;

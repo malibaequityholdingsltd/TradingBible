@@ -182,7 +182,12 @@ export default function MarketPortfoliosPage() {
               sub={`${active.length} positions · ${status === 'live' ? 'quotes live' : status}`}
               actions={
                 <>
-                  <SourceLine source="quotes" delayed={false} />
+                  <SourceLine
+                    source={positionSymbols.length && status !== 'unavailable' && status !== 'error' ? 'quotes' : ''}
+                    delayed={status !== 'live'}
+                    count={active.length}
+                    loading={status === 'loading'}
+                  />
                   <button onClick={refresh} className="rounded-lg border border-[var(--ex-line)] px-2 py-1 text-[10px] font-semibold text-[var(--ex-text-2)]">Refresh</button>
                   <button onClick={exportPositions} disabled={!positions.length} className="inline-flex items-center gap-1 rounded-lg border border-[var(--ex-line)] px-2 py-1 text-[10px] font-semibold text-[var(--ex-text-2)] disabled:opacity-40"><Download className="h-3 w-3" /> CSV</button>
                 </>

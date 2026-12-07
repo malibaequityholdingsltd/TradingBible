@@ -116,7 +116,7 @@ export function Panel({ title, sub, actions, children, className = '', padded = 
   );
 }
 
-export function SourceLine({ source, delayed, asOf, count, loading = false, className = '' }) {
+export function SourceLine({ source, delayed = true, asOf, count, loading = false, className = '' }) {
   const hasRows = count == null || count > 0;
   const pending = loading && !source;
   const available = Boolean(source) && hasRows;

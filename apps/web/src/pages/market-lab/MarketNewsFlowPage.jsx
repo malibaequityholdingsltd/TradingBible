@@ -23,6 +23,7 @@ export default function MarketNewsFlowPage() {
   const [items, setItems] = useState([]);
   const [symbols, setSymbols] = useState([]);
   const [source, setSource] = useState('');
+  const [delayed, setDelayed] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
@@ -43,6 +44,7 @@ export default function MarketNewsFlowPage() {
       setItems(Array.isArray(json.items) ? json.items : []);
       setSymbols(Array.isArray(json.symbols) ? json.symbols : []);
       setSource(json.source || '');
+      setDelayed(json.delayed !== false);
       if (!json.available) setError(json.reason || 'The news feed is unavailable.');
     } catch (err) {
       setItems([]);
@@ -92,7 +94,7 @@ export default function MarketNewsFlowPage() {
             <Panel padded={false}>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ex-line)] px-3.5 py-3">
                 <Segmented options={CATEGORIES} value={category} onChange={setCategory} ariaLabel="News category" />
-                <SourceLine source={source} delayed={false} count={filtered.length} />
+                <SourceLine source={source} delayed={delayed} count={filtered.length} />
               </div>
               <div className="flex flex-wrap items-center gap-2 px-3.5 py-3">
                 <div className="relative">

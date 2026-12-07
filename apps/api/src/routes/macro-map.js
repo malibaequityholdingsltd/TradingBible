@@ -129,6 +129,8 @@ export default async (req, res) => {
 	const payload = {
 		available: countries.some((c) => [c.gdpGrowth, c.inflation, c.unemployment, c.debt, c.gdpPerCapita].some((v) => v != null)),
 		source: 'world-bank',
+		delayed: true,
+		cadence: 'annual',
 		updated: lastUpdated,
 		indicators: {
 			gdpGrowth: 'GDP growth (annual %)',

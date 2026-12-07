@@ -97,6 +97,7 @@ export default async (req, res) => {
 		return res.json({
 			available: curve.length > 0,
 			source: 'us-treasury',
+			delayed: true,
 			asOf: isoDate(latest?.Date),
 			previousAsOf: isoDate(previous?.Date),
 			curve,
@@ -111,6 +112,7 @@ export default async (req, res) => {
 		return res.json({
 			available: false,
 			source: 'us-treasury',
+			delayed: true,
 			reason: String(err?.message || 'Treasury feed unavailable'),
 			curve: [],
 			history: [],

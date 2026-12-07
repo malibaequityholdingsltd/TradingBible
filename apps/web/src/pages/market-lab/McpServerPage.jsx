@@ -129,7 +129,7 @@ export default function McpServerPage() {
 
         <div className="grid gap-3 md:grid-cols-2">
           <Panel title="API connectivity" sub="Checks the same public API base the MCP server uses">
-            <SourceLine source={status?.source || 'not checked'} delayed={false} />
+            <SourceLine source={status?.ok ? status.source : ''} delayed={true} />
             {status && (
               <div className={`mt-2 rounded-lg border px-3 py-2 text-xs ${status.ok ? 'border-[var(--ex-up)]/25 bg-[var(--ex-up)]/10 text-[var(--ex-up)]' : 'border-[var(--ex-warning)]/25 bg-[var(--ex-warning)]/10 text-[var(--ex-warning)]'}`}>
                 {status.label}

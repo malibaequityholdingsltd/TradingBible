@@ -37,7 +37,7 @@ function ChartTooltip({ active, payload, label, suffix = '%' }) {
 }
 
 export default function MarketYieldCurvesPage() {
-  const [data, setData] = useState({ curve: [], previousCurve: [], history: [], spreads: {} });
+  const [data, setData] = useState({ curve: [], previousCurve: [], history: [], spreads: {}, delayed: true });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [range, setRange] = useState('1y');
@@ -54,6 +54,7 @@ export default function MarketYieldCurvesPage() {
         history: Array.isArray(json.history) ? json.history : [],
         spreads: json.spreads || {},
         source: json.source || '',
+        delayed: json.delayed !== false,
         asOf: json.asOf || '',
         previousAsOf: json.previousAsOf || '',
         available: json.available !== false,
@@ -108,7 +109,7 @@ export default function MarketYieldCurvesPage() {
               <h2 className="text-sm font-semibold text-[var(--ex-text)]">Latest par curve</h2>
               <p className="mt-0.5 text-[11px] text-[var(--ex-muted)]">Yield on the vertical axis; maturity in months on a log-like visual scale.</p>
             </div>
-            <SourceLine source={data.source} delayed={false} asOf={data.asOf} count={latest.length} />
+            <SourceLine source={data.source} delayed={data.delayed !== false} asOf={data.asOf} count={latest.length} />
           </div>
           {loading ? <Loading label="Loading Treasury curve…" /> : error && !latest.length ? <div className="p-3.5"><Unavailable reason={error} onRetry={load} /></div> : (
             <div className="h-[330px] p-3.5">

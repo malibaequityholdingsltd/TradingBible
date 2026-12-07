@@ -122,6 +122,7 @@ export default async (req, res) => {
 			symbols,
 			source: sources.join('+') || 'unavailable',
 			sources,
+			delayed: true,
 			items,
 		});
 	} catch (err) {
@@ -131,6 +132,7 @@ export default async (req, res) => {
 			category,
 			symbols,
 			source: 'yahoo',
+			delayed: true,
 			reason: 'Could not reach the news feed.',
 			items: [],
 		});
